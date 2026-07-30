@@ -101,9 +101,7 @@ public:
     // 3. When client RPC completes, it restores its own parent via AsParent()
     //    to maintain the trace chain (see Controller::SubmitSpan)
     // 4. Server span calls EndAsParent() when submitting to clear TLS parent
-    void AsParent() {
-        SetTlsParentSpan(shared_from_this());
-    }
+    void AsParent() { __builtin_trap() /* STUB: not implemented */; }
 
     // Add log with time.
     void Annotate(const char* fmt, ...);
@@ -118,65 +116,54 @@ public:
     int64_t GetStartRealTimeUs() const;
     int64_t GetEndRealTimeUs() const;
 
-    void set_log_id(uint64_t cid) { _log_id = cid; }
-    void set_base_cid(bthread_id_t id) { _base_cid = id; }
-    void set_ending_cid(bthread_id_t id) { _ending_cid = id; }
-    void set_ending_tid(bthread_t tid) { _ending_tid = tid; }
-    void set_remote_side(const butil::EndPoint& pt) { _remote_side = pt; }
-    void set_protocol(ProtocolType p) { _protocol = p; }
-    void set_error_code(int error_code) { _error_code = error_code; }
-    void set_request_size(int size) { _request_size = size; }
-    void set_response_size(int size) { _response_size = size; }
-    void set_async(bool async) { _async = async; }
+    void set_log_id(uint64_t cid) { __builtin_trap() /* STUB: not implemented */; }
+    void set_base_cid(bthread_id_t id) { __builtin_trap() /* STUB: not implemented */; }
+    void set_ending_cid(bthread_id_t id) { __builtin_trap() /* STUB: not implemented */; }
+    void set_ending_tid(bthread_t tid) { __builtin_trap() /* STUB: not implemented */; }
+    void set_remote_side(const butil::EndPoint& pt) { __builtin_trap() /* STUB: not implemented */; }
+    void set_protocol(ProtocolType p) { __builtin_trap() /* STUB: not implemented */; }
+    void set_error_code(int error_code) { __builtin_trap() /* STUB: not implemented */; }
+    void set_request_size(int size) { __builtin_trap() /* STUB: not implemented */; }
+    void set_response_size(int size) { __builtin_trap() /* STUB: not implemented */; }
+    void set_async(bool async) { __builtin_trap() /* STUB: not implemented */; }
     
-    void set_base_real_us(int64_t tm) { _base_real_us = tm; }
+    void set_base_real_us(int64_t tm) { __builtin_trap() /* STUB: not implemented */; }
     void set_received_us(int64_t tm)
-    { _received_real_us = tm + _base_real_us; }
+    { __builtin_trap() /* STUB: not implemented */; }
     void set_start_parse_us(int64_t tm)
-    { _start_parse_real_us = tm + _base_real_us; }
+    { __builtin_trap() /* STUB: not implemented */; }
     void set_start_callback_us(int64_t tm)
-    { _start_callback_real_us = tm + _base_real_us; }
+    { __builtin_trap() /* STUB: not implemented */; }
     void set_start_send_us(int64_t tm)
-    { _start_send_real_us = tm + _base_real_us; }
+    { __builtin_trap() /* STUB: not implemented */; }
     void set_sent_us(int64_t tm)
-    { _sent_real_us = tm + _base_real_us; }
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    bool is_active() const {
-        if (_type == SPAN_TYPE_BTHREAD) {
-            return _ending_tid == INVALID_BTHREAD;
-        }
-        return _ending_cid == INVALID_BTHREAD_ID;
-    }
+    bool is_active() const { __builtin_trap() /* STUB: not implemented */; }
 
-    std::weak_ptr<Span> local_parent() const { return _local_parent; }
-    static std::shared_ptr<Span> tls_parent() {
-        auto parent = GetTlsParentSpan();
-        if (parent && parent->is_active()) {
-            return parent;
-        }
-        return nullptr;
-    }
+    std::weak_ptr<Span> local_parent() const { __builtin_trap() /* STUB: not implemented */; }
+    static std::shared_ptr<Span> tls_parent() { __builtin_trap() /* STUB: not implemented */; }
 
-    uint64_t trace_id() const { return _trace_id; }
-    uint64_t parent_span_id() const { return _parent_span_id; }
-    uint64_t span_id() const { return _span_id; }
-    uint64_t log_id() const { return _log_id; }
-    bthread_id_t base_cid() const { return _base_cid; }
-    bthread_id_t ending_cid() const { return _ending_cid; }
-    bthread_t ending_tid() const { return _ending_tid; }
-    const butil::EndPoint& remote_side() const { return _remote_side; }
-    SpanType type() const { return _type; }
-    ProtocolType protocol() const { return _protocol; }
-    int error_code() const { return _error_code; }
-    int request_size() const { return _request_size; }
-    int response_size() const { return _response_size; }
-    int64_t received_real_us() const { return _received_real_us; }
-    int64_t start_parse_real_us() const { return _start_parse_real_us; }
-    int64_t start_callback_real_us() const { return _start_callback_real_us; }
-    int64_t start_send_real_us() const { return _start_send_real_us; }
-    int64_t sent_real_us() const { return _sent_real_us; }
-    bool async() const { return _async; }
-    const std::string& full_method_name() const { return _full_method_name; }
+    uint64_t trace_id() const { __builtin_trap() /* STUB: not implemented */; }
+    uint64_t parent_span_id() const { __builtin_trap() /* STUB: not implemented */; }
+    uint64_t span_id() const { __builtin_trap() /* STUB: not implemented */; }
+    uint64_t log_id() const { __builtin_trap() /* STUB: not implemented */; }
+    bthread_id_t base_cid() const { __builtin_trap() /* STUB: not implemented */; }
+    bthread_id_t ending_cid() const { __builtin_trap() /* STUB: not implemented */; }
+    bthread_t ending_tid() const { __builtin_trap() /* STUB: not implemented */; }
+    const butil::EndPoint& remote_side() const { __builtin_trap() /* STUB: not implemented */; }
+    SpanType type() const { __builtin_trap() /* STUB: not implemented */; }
+    ProtocolType protocol() const { __builtin_trap() /* STUB: not implemented */; }
+    int error_code() const { __builtin_trap() /* STUB: not implemented */; }
+    int request_size() const { __builtin_trap() /* STUB: not implemented */; }
+    int response_size() const { __builtin_trap() /* STUB: not implemented */; }
+    int64_t received_real_us() const { __builtin_trap() /* STUB: not implemented */; }
+    int64_t start_parse_real_us() const { __builtin_trap() /* STUB: not implemented */; }
+    int64_t start_callback_real_us() const { __builtin_trap() /* STUB: not implemented */; }
+    int64_t start_send_real_us() const { __builtin_trap() /* STUB: not implemented */; }
+    int64_t sent_real_us() const { __builtin_trap() /* STUB: not implemented */; }
+    bool async() const { __builtin_trap() /* STUB: not implemented */; }
+    const std::string& full_method_name() const { __builtin_trap() /* STUB: not implemented */; }
     
     // Returns a copy instead of a reference for thread safety.
     // 
@@ -188,10 +175,7 @@ public:
     // However, returning by value is more robust: it prevents potential data races if
     // future code holds the reference longer, and has no performance penalty due to
     // C++11 move semantics (the temporary is moved, not copied, into protobuf).
-    std::string info() const { 
-        BAIDU_SCOPED_LOCK(_info_spinlock);
-        return _info; 
-    }
+    std::string info() const { __builtin_trap() /* STUB: not implemented */; }
     
 private:
     DISALLOW_COPY_AND_ASSIGN(Span);
@@ -205,12 +189,7 @@ private:
     // Called when server span is being submitted to prevent subsequent spans
     // from incorrectly linking to an ended span. Only clears if the current
     // TLS parent is this span (avoids clearing if another span has taken over).
-    void EndAsParent() {
-        std::shared_ptr<Span> current_parent = GetTlsParentSpan();
-        if (current_parent.get() == this) {
-            ClearTlsParentSpan();
-        }
-    }
+    void EndAsParent() { __builtin_trap() /* STUB: not implemented */; }
 
     uint64_t _trace_id;
     uint64_t _span_id;
@@ -256,8 +235,8 @@ private:
 
 class SpanContainer : public bvar::Collected {
 public:
-    explicit SpanContainer(const std::shared_ptr<Span>& span) : _span(span) {}
-    ~SpanContainer() {}
+    explicit SpanContainer(const std::shared_ptr<Span>& span) : _span(span) { __builtin_trap() /* STUB: not implemented */; }
+    ~SpanContainer() { __builtin_trap() /* STUB: not implemented */; }
 
     // Implementations of bvar::Collected
     void dump_and_destroy(size_t round_index) override;
@@ -266,7 +245,7 @@ public:
 
     void submit(int64_t cpuwide_us);
 
-    const std::shared_ptr<Span>& span() const { return _span; }
+    const std::shared_ptr<Span>& span() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     std::shared_ptr<Span> _span;
@@ -321,11 +300,7 @@ void ListSpans(SpanDB* db, int64_t before_this_time, size_t max_scan,
 
 // Check this function first before creating a span.
 // If rpcz of upstream is enabled, local rpcz is enabled automatically.
-inline bool IsTraceable(bool is_upstream_traced) {
-    extern bvar::CollectorSpeedLimit g_span_sl;
-    return is_upstream_traced ||
-        (FLAGS_enable_rpcz && bvar::is_collectable(&g_span_sl));
-}
+inline bool IsTraceable(bool is_upstream_traced) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc
 

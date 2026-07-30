@@ -170,11 +170,8 @@ friend void policy::ProcessThriftRequest(InputMessageBase*);
 
 public:
     struct Inheritable {
-        Inheritable() : log_id(0) {}
-        void Reset() {
-            log_id = 0;
-            request_id.clear();
-        }
+        Inheritable() : log_id(0) { __builtin_trap() /* STUB: not implemented */; }
+        void Reset() { __builtin_trap() /* STUB: not implemented */; }
 
         uint64_t log_id;
         std::string request_id;
@@ -194,14 +191,12 @@ public:
     // Set/get timeout in milliseconds for the RPC call. Use
     // ChannelOptions.timeout_ms on unset.
     void set_timeout_ms(int64_t timeout_ms);
-    int64_t timeout_ms() const { return _timeout_ms; }
+    int64_t timeout_ms() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Set/get the delay to send backup request in milliseconds. Use
     // ChannelOptions.backup_request_ms on unset.
     void set_backup_request_ms(int64_t timeout_ms);
-    void set_backup_request_policy(BackupRequestPolicy* policy) {
-        _backup_request_policy = policy;
-    }
+    void set_backup_request_policy(BackupRequestPolicy* policy) { __builtin_trap() /* STUB: not implemented */; }
     int64_t backup_request_ms() const;
 
     // Set/get maximum times of retrying. Use ChannelOptions.max_retry on unset.
@@ -215,98 +210,71 @@ public:
     //   * Retry may work for the error. E.g. No retry when the request is
     //     incorrect (EREQUEST), retrying is pointless.
     void set_max_retry(int max_retry);
-    int max_retry() const { return _max_retry; }
+    int max_retry() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get number of retries.
-    int retried_count() const { return _current_call.nretry; }
+    int retried_count() const { __builtin_trap() /* STUB: not implemented */; }
 
     // True if a backup request was sent during the RPC.
-    bool has_backup_request() const { return has_flag(FLAGS_BACKUP_REQUEST); }
+    bool has_backup_request() const { __builtin_trap() /* STUB: not implemented */; }
 
     // This function has different meanings in client and server side.
     // In client side it gets latency of the RPC call. While in server side,
     // it gets queue time before server processes the RPC call.
-    int64_t latency_us() const {
-        if (_end_time_us == UNSET_MAGIC_NUM) {
-            return butil::cpuwide_time_us() - _begin_time_us;
-        }
-        return _end_time_us - _begin_time_us;
-    }
+    int64_t latency_us() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Response of the RPC call (passed to CallMethod)
-    google::protobuf::Message* response() const { return _response; }
+    google::protobuf::Message* response() const { __builtin_trap() /* STUB: not implemented */; }
 
     // An identifier to send to server along with request. This is widely used
     // throughout baidu's servers to tag a searching session (a series of
     // queries following the topology of servers) with a same log_id.
     void set_log_id(uint64_t log_id);
 
-    void set_request_id(std::string request_id) { _inheritable.request_id = request_id; }
+    void set_request_id(std::string request_id) { __builtin_trap() /* STUB: not implemented */; }
 
     // Set type of service: http://en.wikipedia.org/wiki/Type_of_service
     // Current implementation has limits: If the connection is already
     // established, this setting has no effect until the connection is broken
     // and re-connected. And because of connection sharing, setting different
     // tos to a single connection is undefined.
-    void set_type_of_service(short tos) { _tos = tos; }
+    void set_type_of_service(short tos) { __builtin_trap() /* STUB: not implemented */; }
 
     // Set type of connections for sending RPC.
     // Use ChannelOptions.connection_type on unset.
-    void set_connection_type(ConnectionType type) { _connection_type = type; }
+    void set_connection_type(ConnectionType type) { __builtin_trap() /* STUB: not implemented */; }
 
     // Set compression method for request.
-    void set_request_compress_type(CompressType t) { _request_compress_type = t; }
+    void set_request_compress_type(CompressType t) { __builtin_trap() /* STUB: not implemented */; }
 
     // Set checksum type for request.
-    void set_request_checksum_type(ChecksumType t) { _request_checksum_type = t; }
+    void set_request_checksum_type(ChecksumType t) { __builtin_trap() /* STUB: not implemented */; }
 
     // Required by some load balancers.
-    void set_request_code(uint64_t request_code) {
-        add_flag(FLAGS_REQUEST_CODE);
-        _request_code = request_code;
-    }
-    bool has_request_code() const { return has_flag(FLAGS_REQUEST_CODE); }
-    uint64_t request_code() const { return _request_code; }
+    void set_request_code(uint64_t request_code) { __builtin_trap() /* STUB: not implemented */; }
+    bool has_request_code() const { __builtin_trap() /* STUB: not implemented */; }
+    uint64_t request_code() const { __builtin_trap() /* STUB: not implemented */; }
     
     // Mutable header of http request.
-    HttpHeader& http_request() {
-        if (_http_request == NULL) {
-            _http_request = new HttpHeader;
-        }
-        return *_http_request;
-    }
-    bool has_http_request() const { return _http_request; }
-    HttpHeader* release_http_request() {
-        HttpHeader* const tmp = _http_request;
-        _http_request = NULL;
-        return tmp;
-    }
+    HttpHeader& http_request() { __builtin_trap() /* STUB: not implemented */; }
+    bool has_http_request() const { __builtin_trap() /* STUB: not implemented */; }
+    HttpHeader* release_http_request() { __builtin_trap() /* STUB: not implemented */; }
 
-    UserFieldsMap* request_user_fields() {
-        if (!_request_user_fields) {
-            _request_user_fields = new UserFieldsMap;
-        }
-        return _request_user_fields;
-    }
+    UserFieldsMap* request_user_fields() { __builtin_trap() /* STUB: not implemented */; }
 
-    bool has_request_user_fields() const { return _request_user_fields; }
+    bool has_request_user_fields() const { __builtin_trap() /* STUB: not implemented */; }
 
-    UserFieldsMap* response_user_fields() {
-        if (!_response_user_fields) {
-            _response_user_fields = new UserFieldsMap;
-        }
-        return _response_user_fields;
-    }
+    UserFieldsMap* response_user_fields() { __builtin_trap() /* STUB: not implemented */; }
 
-    bool has_response_user_fields() const { return _response_user_fields; }
+    bool has_response_user_fields() const { __builtin_trap() /* STUB: not implemented */; }
 
     // User attached data or body of http request, which is wired to network
     // directly instead of being serialized into protobuf messages.
-    butil::IOBuf& request_attachment() { return _request_attachment; }
+    butil::IOBuf& request_attachment() { __builtin_trap() /* STUB: not implemented */; }
 
-    ConnectionType connection_type() const { return _connection_type; }
+    ConnectionType connection_type() const { __builtin_trap() /* STUB: not implemented */; }
     // Get the called method. May-be NULL for non-pb services.
-    const google::protobuf::MethodDescriptor* method() const { return _method; }
+    const google::protobuf::MethodDescriptor* method() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get the controllers for accessing sub channels in combo channels.
     // Ordinary channel:
@@ -328,7 +296,7 @@ public:
     // Get/own SampledRequest for sending dumped requests.
     // Deleted along with controller.
     void reset_sampled_request(SampledRequest* req);
-    const SampledRequest* sampled_request() const { return _sampled_request; }
+    const SampledRequest* sampled_request() const { __builtin_trap() /* STUB: not implemented */; }
     SampledRequest* release_sampled_request();
 
 
@@ -339,12 +307,12 @@ public:
 
     // Make the RPC end when the HTTP response has complete headers and let
     // user read the remaining body by using ReadProgressiveAttachmentBy().
-    void response_will_be_read_progressively() { add_flag(FLAGS_READ_PROGRESSIVELY); }
+    void response_will_be_read_progressively() { __builtin_trap() /* STUB: not implemented */; }
     // Make the RPC end when the HTTP request has complete headers and let
     // user read the remaining body by using ReadProgressiveAttachmentBy().
-    void request_will_be_read_progressively() { add_flag(FLAGS_READ_PROGRESSIVELY); }
+    void request_will_be_read_progressively() { __builtin_trap() /* STUB: not implemented */; }
     // True if response_will_be_read_progressively() was called.
-    bool is_response_read_progressively() const { return has_flag(FLAGS_READ_PROGRESSIVELY); }
+    bool is_response_read_progressively() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Read the remaining body after RPC:
     // - This function can only be called once.
@@ -358,35 +326,35 @@ public:
     void ReadProgressiveAttachmentBy(ProgressiveReader* r);
     
     // True if ReadProgressiveAttachmentBy() was ever called successfully.
-    bool has_progressive_reader() const { return has_flag(FLAGS_PROGRESSIVE_READER); }
+    bool has_progressive_reader() const { __builtin_trap() /* STUB: not implemented */; }
     
     // RPC may fail with EOVERCROWDED if the socket to write is too full
     // (limited by -socket_max_unwritten_bytes). In some scenarios, user
     // may wish to suppress the error completely. To do this, call this
     // method before doing the RPC.
-    void ignore_eovercrowded() { add_flag(FLAGS_IGNORE_EOVERCROWDED); }
+    void ignore_eovercrowded() { __builtin_trap() /* STUB: not implemented */; }
     
     // Set if the field of bytes in protobuf message should be encoded
     // to base64 string in HTTP request.
-    void set_pb_bytes_to_base64(bool f) { set_flag(FLAGS_PB_BYTES_TO_BASE64, f); }
-    bool has_pb_bytes_to_base64() const { return has_flag(FLAGS_PB_BYTES_TO_BASE64); }
+    void set_pb_bytes_to_base64(bool f) { __builtin_trap() /* STUB: not implemented */; }
+    bool has_pb_bytes_to_base64() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Set if the single repeated field in protobuf message should be encoded
     // as array when serialize/deserialize to/from json.
-    void set_pb_single_repeated_to_array(bool f) { set_flag(FLAGS_PB_SINGLE_REPEATED_TO_ARRAY, f); }
-    bool has_pb_single_repeated_to_array() const { return has_flag(FLAGS_PB_SINGLE_REPEATED_TO_ARRAY); }
+    void set_pb_single_repeated_to_array(bool f) { __builtin_trap() /* STUB: not implemented */; }
+    bool has_pb_single_repeated_to_array() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Set if convert the repeated field that has no entry to a empty array
     // of json in HTTP response.
-    void set_pb_jsonify_empty_array(bool f) { set_flag(FLAGS_PB_JSONIFY_EMPTY_ARRAY, f); }
-    bool has_pb_jsonify_empty_array() const { return has_flag(FLAGS_PB_JSONIFY_EMPTY_ARRAY); }
+    void set_pb_jsonify_empty_array(bool f) { __builtin_trap() /* STUB: not implemented */; }
+    bool has_pb_jsonify_empty_array() const { __builtin_trap() /* STUB: not implemented */; }
     
     // Whether to always print primitive fields. By default proto3 primitive
     // fields with default values will be omitted in JSON output. For example, an
     // int32 field set to 0 will be omitted. Set this flag to true will override
     // the default behavior and print primitive fields regardless of their values.
-    void set_always_print_primitive_fields(bool f) { set_flag(FLAGS_ALWAYS_PRINT_PRIMITIVE_FIELDS, f); }
-    bool has_always_print_primitive_fields() const { return has_flag(FLAGS_ALWAYS_PRINT_PRIMITIVE_FIELDS); }
+    void set_always_print_primitive_fields(bool f) { __builtin_trap() /* STUB: not implemented */; }
+    bool has_always_print_primitive_fields() const { __builtin_trap() /* STUB: not implemented */; }
     
 
     // Tell RPC that done of the RPC can be run in the same thread where
@@ -397,10 +365,10 @@ public:
     // if you don't know the consequences. Read implementions in channel.cpp
     // and controller.cpp to know more.
     void allow_done_to_run_in_place()
-    { add_flag(FLAGS_ALLOW_DONE_TO_RUN_IN_PLACE); }
+    { __builtin_trap() /* STUB: not implemented */; }
     // True iff above method was called.
     bool is_done_allowed_to_run_in_place() const
-    { return has_flag(FLAGS_ALLOW_DONE_TO_RUN_IN_PLACE); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // Create a background KEEPWRITE bthread to write to socket when issuing
     // RPCs, instead of trying to write to socket once in calling thread (see
@@ -410,8 +378,8 @@ public:
     // can set this flag.
     // Should provides better batch effect in situations like when you are
     // continually issuing lots of async RPC calls in only one thread.
-    void set_write_to_socket_in_background(bool f) { set_flag(FLAGS_WRITE_TO_SOCKET_IN_BACKGROUND, f); }
-    bool write_to_socket_in_background() const { return has_flag(FLAGS_WRITE_TO_SOCKET_IN_BACKGROUND); }
+    void set_write_to_socket_in_background(bool f) { __builtin_trap() /* STUB: not implemented */; }
+    bool write_to_socket_in_background() const { __builtin_trap() /* STUB: not implemented */; }
 
     // ------------------------------------------------------------------------
     //                      Server-side methods.
@@ -436,7 +404,7 @@ public:
     void NotifyOnCancel(google::protobuf::Closure* callback) override;
 
     // Returns the authenticated result. NULL if there is no authentication
-    const AuthContext* auth_context() const { return _auth_context; }
+    const AuthContext* auth_context() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Whether the underlying channel is using SSL
     bool is_ssl() const;
@@ -445,32 +413,23 @@ public:
     x509_st* get_peer_certificate() const;
 
     // Mutable header of http response.
-    HttpHeader& http_response() {
-        if (_http_response == NULL) {
-            _http_response = new HttpHeader;
-        }
-        return *_http_response;
-    }
-    bool has_http_response() const { return _http_response; }
-    HttpHeader* release_http_response() {
-        HttpHeader* const tmp = _http_response;
-        _http_response = NULL;
-        return tmp;
-    }
+    HttpHeader& http_response() { __builtin_trap() /* STUB: not implemented */; }
+    bool has_http_response() const { __builtin_trap() /* STUB: not implemented */; }
+    HttpHeader* release_http_response() { __builtin_trap() /* STUB: not implemented */; }
     
     // User attached data or body of http response, which is wired to network
     // directly instead of being serialized into protobuf messages.
-    butil::IOBuf& response_attachment() { return _response_attachment; }
+    butil::IOBuf& response_attachment() { __builtin_trap() /* STUB: not implemented */; }
 
     // Response Body of a failed HTTP call is set to be ErrorText() by default,
     // even if response_attachment() is non-empty.
     // If this flag is true, the http body of a failed HTTP call will not be
     // replaced by ErrorText() and should be managed by user self.
     void manage_http_body_on_error(bool manage_or_not)
-    { set_flag(FLAGS_MANAGE_HTTP_BODY_ON_ERROR, manage_or_not); }
+    { __builtin_trap() /* STUB: not implemented */; }
     
     bool does_manage_http_body_on_error() const
-    { return has_flag(FLAGS_MANAGE_HTTP_BODY_ON_ERROR); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // Create a ProgressiveAttachment to write (often after RPC).
     // If `stop_style' is FORCE_STOP, the underlying socket will be failed
@@ -479,13 +438,13 @@ public:
     butil::intrusive_ptr<ProgressiveAttachment>
     CreateProgressiveAttachment(StopStyle stop_style = WAIT_FOR_STOP);
 
-    bool has_progressive_writer() const { return _wpa != NULL; }
+    bool has_progressive_writer() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Set compression method for response.
-    void set_response_compress_type(CompressType t) { _response_compress_type = t; }
+    void set_response_compress_type(CompressType t) { __builtin_trap() /* STUB: not implemented */; }
 
     // Set checksum type for response.
-    void set_response_checksum_type(ChecksumType t) { _response_checksum_type = t; }
+    void set_response_checksum_type(ChecksumType t) { __builtin_trap() /* STUB: not implemented */; }
     
     // Non-zero when this RPC call is traced (by rpcz or rig).
     // NOTE: Only valid at server-side, always zero at client-side.
@@ -499,15 +458,15 @@ public:
     void CloseConnection(const char* reason_fmt, ...);
 
     // True if CloseConnection() was called.
-    bool IsCloseConnection() const { return has_flag(FLAGS_CLOSE_CONNECTION); }
+    bool IsCloseConnection() const { __builtin_trap() /* STUB: not implemented */; }
 
     // ServerOptions.security_mode is turned on, and the RPC is from
     // connections accepted from port (rather than internal_port)
-    bool is_security_mode() const { return has_flag(FLAGS_SECURITY_MODE); }
+    bool is_security_mode() const { __builtin_trap() /* STUB: not implemented */; }
 
     // The server running this RPC session.
     // Always NULL at client-side.
-    const Server* server() const { return _server; }
+    const Server* server() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get the data attached to current RPC session. The data is created by 
     // ServerOptions.session_local_data_factory and reused between different
@@ -515,7 +474,7 @@ public:
     void* session_local_data();
 
     // Get the data attached to a mongo session(practically a socket).
-    MongoContext* mongo_session_data() { return _mongo_session_data.get(); }
+    MongoContext* mongo_session_data() { __builtin_trap() /* STUB: not implemented */; }
     
     // -------------------------------------------------------------------
     //                      Both-side methods.
@@ -526,23 +485,20 @@ public:
     // Client-side: successful or last server called. Accessible from 
     // PackXXXRequest() in protocols.
     // Server-side: returns the client sending the request
-    butil::EndPoint remote_side() const { return _remote_side; }
+    butil::EndPoint remote_side() const { __builtin_trap() /* STUB: not implemented */; }
     
     // Client-side: the local address for talking with server, undefined until
     // this RPC succeeds (because the connection may not be established 
     // before RPC).
     // Server-side: the address that clients access.
-    butil::EndPoint local_side() const { return _local_side; }
+    butil::EndPoint local_side() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Protocol of the request sent by client or received by server.
-    ProtocolType request_protocol() const { return _request_protocol; }
+    ProtocolType request_protocol() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Resets the Controller to its initial state so that it may be reused in
     // a new call.  Must NOT be called while an RPC is in progress.
-    void Reset() override {
-        ResetNonPods();
-        ResetPods();
-    }
+    void Reset() override { __builtin_trap() /* STUB: not implemented */; }
     
     // Causes Failed() to return true on the client side.  "reason" will be
     // incorporated into the message returned by ErrorText().
@@ -565,25 +521,25 @@ public:
 
     // Last error code. Equals 0 iff Failed() is false.
     // If there's retry, latter code overwrites former one.
-    int ErrorCode() const { return _error_code; }
+    int ErrorCode() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Getters:
-    const Inheritable& inheritable() { return _inheritable; }
-    bool has_log_id() const { return has_flag(FLAGS_LOG_ID); }
-    uint64_t log_id() const { return _inheritable.log_id; }
-    const std::string& request_id() const { return _inheritable.request_id; }
-    CompressType request_compress_type() const { return _request_compress_type; }
-    CompressType response_compress_type() const { return _response_compress_type; }
-    ChecksumType request_checksum_type() const { return _request_checksum_type; }
-    ChecksumType response_checksum_type() const { return _response_checksum_type; }
+    const Inheritable& inheritable() { __builtin_trap() /* STUB: not implemented */; }
+    bool has_log_id() const { __builtin_trap() /* STUB: not implemented */; }
+    uint64_t log_id() const { __builtin_trap() /* STUB: not implemented */; }
+    const std::string& request_id() const { __builtin_trap() /* STUB: not implemented */; }
+    CompressType request_compress_type() const { __builtin_trap() /* STUB: not implemented */; }
+    CompressType response_compress_type() const { __builtin_trap() /* STUB: not implemented */; }
+    ChecksumType request_checksum_type() const { __builtin_trap() /* STUB: not implemented */; }
+    ChecksumType response_checksum_type() const { __builtin_trap() /* STUB: not implemented */; }
     const HttpHeader& http_request() const 
-    { return _http_request != NULL ? *_http_request : DefaultHttpHeader(); }
+    { __builtin_trap() /* STUB: not implemented */; }
     
     const HttpHeader& http_response() const
-    { return _http_response != NULL ? *_http_response : DefaultHttpHeader(); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    const butil::IOBuf& request_attachment() const { return _request_attachment; }
-    const butil::IOBuf& response_attachment() const { return _response_attachment; }
+    const butil::IOBuf& request_attachment() const { __builtin_trap() /* STUB: not implemented */; }
+    const butil::IOBuf& response_attachment() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get the object to write key/value which will be flushed into
     // LOG(INFO) when this controller is deleted.
@@ -595,16 +551,16 @@ public:
     // Contextual prefixes for LOGD/LOGI/LOGW/LOGE/LOGF macros
     class LogPrefixDummy {
     public:
-        LogPrefixDummy(const Controller* cntl) : _cntl(cntl) {}
-        void DoPrintLogPrefix(std::ostream& os) const { _cntl->DoPrintLogPrefix(os); }
+        LogPrefixDummy(const Controller* cntl) : _cntl(cntl) { __builtin_trap() /* STUB: not implemented */; }
+        void DoPrintLogPrefix(std::ostream& os) const { __builtin_trap() /* STUB: not implemented */; }
     private:
         const Controller* _cntl;
     };
     friend class LogPrefixDummy;
-    LogPrefixDummy LogPrefix() const { return LogPrefixDummy(this); }
+    LogPrefixDummy LogPrefix() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Return true if the remote side creates a stream.
-    bool has_remote_stream() { return _remote_stream_settings != NULL; }
+    bool has_remote_stream() { __builtin_trap() /* STUB: not implemented */; }
 
     // The id to cancel RPC call or join response.
     CallId call_id();
@@ -613,57 +569,49 @@ public:
     // int32_t Echo(EchoRequest req, EchoResponse res);
     //                           ^                 ^
     //                       request_name      response_name
-    void set_idl_names(const IdlNames& names) { _idl_names = names; }
-    IdlNames idl_names() const { return _idl_names; }
+    void set_idl_names(const IdlNames& names) { __builtin_trap() /* STUB: not implemented */; }
+    IdlNames idl_names() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get/set idl result. The type is limited to be integral.
     // int32_t Echo(EchoRequest req, EchoResponse res);
     //    ^
     //  result
-    void set_idl_result(int64_t result) { _idl_result = result; }
-    int64_t idl_result() const { return _idl_result; }
+    void set_idl_result(int64_t result) { __builtin_trap() /* STUB: not implemented */; }
+    int64_t idl_result() const { __builtin_trap() /* STUB: not implemented */; }
 
-    const std::string& thrift_method_name() { return _thrift_method_name; }
+    const std::string& thrift_method_name() { __builtin_trap() /* STUB: not implemented */; }
 
     // Get sock option. .e.g get vip info through ttm kernel module hook,
     int GetSockOption(int level, int optname, void* optval, socklen_t* optlen);
 
     // Get deadline of this RPC (since the Epoch in microseconds).
     // -1 means no deadline.
-    int64_t deadline_us() const { return _deadline_us; }
+    int64_t deadline_us() const { __builtin_trap() /* STUB: not implemented */; }
 
     using AfterRpcRespFnType = std::function<void(Controller* cntl,
                                                const google::protobuf::Message* req,
                                                const google::protobuf::Message* res)>;
 
-    void set_after_rpc_resp_fn(AfterRpcRespFnType&& fn) { _after_rpc_resp_fn = fn; }
+    void set_after_rpc_resp_fn(AfterRpcRespFnType&& fn) { __builtin_trap() /* STUB: not implemented */; }
 
     void CallAfterRpcResp(const google::protobuf::Message* req, const google::protobuf::Message* res);
 
-    void set_request_content_type(ContentType type) {
-        _request_content_type = type;
-    }
-    ContentType request_content_type() const {
-        return _request_content_type;
-    }
+    void set_request_content_type(ContentType type) { __builtin_trap() /* STUB: not implemented */; }
+    ContentType request_content_type() const { __builtin_trap() /* STUB: not implemented */; }
 
-    void set_response_content_type(ContentType type) {
-        _response_content_type = type;
-    }
-    ContentType response_content_type() const {
-        return _response_content_type;
-    }
+    void set_response_content_type(ContentType type) { __builtin_trap() /* STUB: not implemented */; }
+    ContentType response_content_type() const { __builtin_trap() /* STUB: not implemented */; }
 
     // If brpc acts as a server, this interface exposes the time when the RPC was received from the
     // socket. This function can be used in scenarios where the user code needs to understand the RPC
     // reception time, such as for precise control of timeouts. Users will require timing to start
     // from the receipt of the RPC. When the user processing function starts to handle the RPC, if
     // it is found that the RPC has timed out, it will be directly discarded
-    void set_rpc_received_us(int64_t received_us) { _rpc_received_us = received_us; }
+    void set_rpc_received_us(int64_t received_us) { __builtin_trap() /* STUB: not implemented */; }
 
     // Get the received time of RPC (in microseconds), if the returned value is 0, it means that
     // the received time of RPC is not recorded in the controller.
-    int64_t get_rpc_received_us() const { return _rpc_received_us; }
+    int64_t get_rpc_received_us() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     struct CompletionInfo {
@@ -737,21 +685,15 @@ private:
     void SaveClientSettings(ClientSettings*) const;
     void ApplyClientSettings(const ClientSettings&);
  
-    bool FailedInline() const { return _error_code; }
+    bool FailedInline() const { __builtin_trap() /* STUB: not implemented */; }
 
-    CallId get_id(int nretry) const {
-        CallId id = { _correlation_id.value + nretry + 1 };
-        return id;
-    }
+    CallId get_id(int nretry) const { __builtin_trap() /* STUB: not implemented */; }
 
     // Tell RPC that this particular call is used to do health check.
-    bool is_health_check_call() const { return has_flag(FLAGS_HEALTH_CHECK_CALL); }
+    bool is_health_check_call() const { __builtin_trap() /* STUB: not implemented */; }
 
 public:
-    CallId current_id() const {
-        CallId id = { _correlation_id.value + _current_call.nretry + 1 };
-        return id;
-    }
+    CallId current_id() const { __builtin_trap() /* STUB: not implemented */; }
 private:
     
     // Append server information to `_error_text'
@@ -760,7 +702,7 @@ private:
     // Contexts for tracking and ending a sent request.
     // One RPC to a channel may send several requests due to retrying.
     struct Call {
-        Call() { Reset(); }
+        Call() { __builtin_trap() /* STUB: not implemented */; }
         Call(Call*); //move semantics
         ~Call();
         void Reset();
@@ -785,15 +727,11 @@ private:
 
     void HandleStreamConnection(Socket *host_socket);
 
-    bool SingleServer() const { return _single_server_id != INVALID_SOCKET_ID; }
+    bool SingleServer() const { __builtin_trap() /* STUB: not implemented */; }
 
     void SubmitSpan();
 
-    void OnRPCBegin(int64_t begin_time_us) {
-        _begin_time_us = begin_time_us;
-        // make latency_us() return 0 when RPC is not over
-        _end_time_us = begin_time_us;
-    }
+    void OnRPCBegin(int64_t begin_time_us) { __builtin_trap() /* STUB: not implemented */; }
 
     void OnRPCEnd(int64_t end_time_us);
 
@@ -801,43 +739,26 @@ private:
     void DoneInBackupThread();
 
     // Utilities for manipulating _flags
-    inline void add_flag(uint32_t f) { _flags |= f; }
-    inline void clear_flag(uint32_t f) { _flags &= ~f; }
+    inline void add_flag(uint32_t f) { __builtin_trap() /* STUB: not implemented */; }
+    inline void clear_flag(uint32_t f) { __builtin_trap() /* STUB: not implemented */; }
     inline void set_flag(uint32_t f, bool t)
-    { return t ? add_flag(f) : clear_flag(f); }
-    inline bool has_flag(uint32_t f) const { return _flags & f; }
+    { __builtin_trap() /* STUB: not implemented */; }
+    inline bool has_flag(uint32_t f) const { __builtin_trap() /* STUB: not implemented */; }
 
     // BindSockAction stored in the FLAGS_BIND_SOCK_* bits of _flags instead
     // of a dedicated member.
-    void set_bind_sock_action(BindSockAction action) {
-        clear_flag(FLAGS_BIND_SOCK_RESERVE | FLAGS_BIND_SOCK_USE);
-        if (action == BIND_SOCK_RESERVE) {
-            add_flag(FLAGS_BIND_SOCK_RESERVE);
-        } else if (action == BIND_SOCK_USE) {
-            add_flag(FLAGS_BIND_SOCK_USE);
-        }
-    }
-    BindSockAction bind_sock_action() const {
-        if (has_flag(FLAGS_BIND_SOCK_RESERVE)) {
-            return BIND_SOCK_RESERVE;
-        }
-        if (has_flag(FLAGS_BIND_SOCK_USE)) {
-            return BIND_SOCK_USE;
-        }
-        return BIND_SOCK_NONE;
-    }
+    void set_bind_sock_action(BindSockAction action) { __builtin_trap() /* STUB: not implemented */; }
+    BindSockAction bind_sock_action() const { __builtin_trap() /* STUB: not implemented */; }
 
-    void set_used_by_rpc() { add_flag(FLAGS_USED_BY_RPC); }
-    bool is_used_by_rpc() const { return has_flag(FLAGS_USED_BY_RPC); }
+    void set_used_by_rpc() { __builtin_trap() /* STUB: not implemented */; }
+    bool is_used_by_rpc() const { __builtin_trap() /* STUB: not implemented */; }
 
-    bool has_enabled_circuit_breaker() const { 
-        return has_flag(FLAGS_ENABLED_CIRCUIT_BREAKER); 
-    }
+    bool has_enabled_circuit_breaker() const { __builtin_trap() /* STUB: not implemented */; }
 
-    bool is_ending_rpc() const { return has_flag(FLAGS_ENDING_RPC); }
+    bool is_ending_rpc() const { __builtin_trap() /* STUB: not implemented */; }
 
-    std::string& protocol_param() { return _thrift_method_name; }
-    const std::string& protocol_param() const { return _thrift_method_name; }
+    std::string& protocol_param() { __builtin_trap() /* STUB: not implemented */; }
+    const std::string& protocol_param() const { __builtin_trap() /* STUB: not implemented */; }
 
     void DoPrintLogPrefix(std::ostream& os) const;
 

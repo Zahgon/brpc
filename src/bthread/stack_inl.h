@@ -31,52 +31,20 @@ namespace bthread {
 #ifdef BUTIL_USE_ASAN
 namespace internal {
 
-BUTIL_FORCE_INLINE void ASanPoisonMemoryRegion(const StackStorage& storage) {
-    if (NULL == storage.bottom) {
-        return;
-    }
+BUTIL_FORCE_INLINE void ASanPoisonMemoryRegion(const StackStorage& storage) { __builtin_trap() /* STUB: not implemented */; }
 
-    CHECK_GT((void*)storage.bottom,
-             reinterpret_cast<void*>(storage.stacksize + + storage.guardsize));
-    BUTIL_ASAN_POISON_MEMORY_REGION(
-        (char*)storage.bottom - storage.stacksize, storage.stacksize);
-}
-
-BUTIL_FORCE_INLINE void ASanUnpoisonMemoryRegion(const StackStorage& storage) {
-    if (NULL == storage.bottom) {
-        return;
-    }
-    CHECK_GT(storage.bottom,
-             reinterpret_cast<void*>(storage.stacksize + storage.guardsize));
-    BUTIL_ASAN_UNPOISON_MEMORY_REGION(
-        (char*)storage.bottom - storage.stacksize, storage.stacksize);
-}
+BUTIL_FORCE_INLINE void ASanUnpoisonMemoryRegion(const StackStorage& storage) { __builtin_trap() /* STUB: not implemented */; }
 
 
-BUTIL_FORCE_INLINE void StartSwitchFiber(void** fake_stack_save, StackStorage& storage) {
-    if (NULL == storage.bottom) {
-        return;
-    }
-    RELEASE_ASSERT(storage.bottom >
-                   reinterpret_cast<void*>(storage.stacksize + storage.guardsize));
-    // Lowest address of this stack.
-    void* asan_stack_bottom = (char*)storage.bottom - storage.stacksize;
-    BUTIL_ASAN_START_SWITCH_FIBER(fake_stack_save, asan_stack_bottom, storage.stacksize);
-}
+BUTIL_FORCE_INLINE void StartSwitchFiber(void** fake_stack_save, StackStorage& storage) { __builtin_trap() /* STUB: not implemented */; }
 
-BUTIL_FORCE_INLINE void FinishSwitchFiber(void* fake_stack_save) {
-    BUTIL_ASAN_FINISH_SWITCH_FIBER(fake_stack_save, NULL, NULL);
-}
+BUTIL_FORCE_INLINE void FinishSwitchFiber(void* fake_stack_save) { __builtin_trap() /* STUB: not implemented */; }
 
 class ScopedASanFiberSwitcher {
 public:
-    ScopedASanFiberSwitcher(StackStorage& next_storage) {
-        StartSwitchFiber(&_fake_stack, next_storage);
-    }
+    ScopedASanFiberSwitcher(StackStorage& next_storage) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~ScopedASanFiberSwitcher() {
-        FinishSwitchFiber(_fake_stack);
-    }
+    ~ScopedASanFiberSwitcher() { __builtin_trap() /* STUB: not implemented */; }
 
     DISALLOW_COPY_AND_ASSIGN(ScopedASanFiberSwitcher);
 
@@ -123,98 +91,26 @@ struct LargeStackClass {
 
 template <typename StackClass> struct StackFactory {
     struct Wrapper : public ContextualStack {
-        explicit Wrapper(void (*entry)(intptr_t)) {
-            if (allocate_stack_storage(&storage, *StackClass::stack_size_flag,
-                                       FLAGS_guard_page_size) != 0) {
-                storage.zeroize();
-                context = NULL;
-                return;
-            }
-            context = bthread_make_fcontext(storage.bottom, storage.stacksize, entry);
-            stacktype = (StackType)StackClass::stacktype;
-            // It's poisoned prior to use.
-            BTHREAD_ASAN_POISON_MEMORY_REGION(storage);
-        }
-        ~Wrapper() {
-            if (context) {
-                context = NULL;
-                // Unpoison to avoid affecting other allocator.
-                BTHREAD_ASAN_UNPOISON_MEMORY_REGION(storage);
-                deallocate_stack_storage(&storage);
-                storage.zeroize();
-            }
-        }
+        explicit Wrapper(void (*entry)(intptr_t)) { __builtin_trap() /* STUB: not implemented */; }
+        ~Wrapper() { __builtin_trap() /* STUB: not implemented */; }
     };
     
-    static ContextualStack* get_stack(void (*entry)(intptr_t)) {
-        ContextualStack* cs = butil::get_object<Wrapper>(entry);
-        // Marks stack as addressable.
-        BTHREAD_ASAN_UNPOISON_MEMORY_REGION(cs->storage);
-        return cs;
-    }
+    static ContextualStack* get_stack(void (*entry)(intptr_t)) { __builtin_trap() /* STUB: not implemented */; }
     
-    static void return_stack(ContextualStack* cs) {
-        // Marks stack as unaddressable.
-        BTHREAD_ASAN_POISON_MEMORY_REGION(cs->storage);
-        butil::return_object(static_cast<Wrapper*>(cs));
-    }
+    static void return_stack(ContextualStack* cs) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <> struct StackFactory<MainStackClass> {
-    static ContextualStack* get_stack(void (*)(intptr_t)) {
-        ContextualStack* s = new (std::nothrow) ContextualStack;
-        if (NULL == s) {
-            return NULL;
-        }
-        s->context = NULL;
-        s->stacktype = STACK_TYPE_MAIN;
-        s->storage.zeroize();
-        return s;
-    }
+    static ContextualStack* get_stack(void (*)(intptr_t)) { __builtin_trap() /* STUB: not implemented */; }
     
-    static void return_stack(ContextualStack* s) {
-        delete s;
-    }
+    static void return_stack(ContextualStack* s) { __builtin_trap() /* STUB: not implemented */; }
 };
 
-inline ContextualStack* get_stack(StackType type, void (*entry)(intptr_t)) {
-    switch (type) {
-    case STACK_TYPE_PTHREAD:
-        return NULL;
-    case STACK_TYPE_SMALL:
-        return StackFactory<SmallStackClass>::get_stack(entry);
-    case STACK_TYPE_NORMAL:
-        return StackFactory<NormalStackClass>::get_stack(entry);
-    case STACK_TYPE_LARGE:
-        return StackFactory<LargeStackClass>::get_stack(entry);
-    case STACK_TYPE_MAIN:
-        return StackFactory<MainStackClass>::get_stack(entry);
-    }
-    return NULL;
-}
+inline ContextualStack* get_stack(StackType type, void (*entry)(intptr_t)) { __builtin_trap() /* STUB: not implemented */; }
 
-inline void return_stack(ContextualStack* s) {
-    if (NULL == s) {
-        return;
-    }
-    switch (s->stacktype) {
-    case STACK_TYPE_PTHREAD:
-        assert(false);
-        return;
-    case STACK_TYPE_SMALL:
-        return StackFactory<SmallStackClass>::return_stack(s);
-    case STACK_TYPE_NORMAL:
-        return StackFactory<NormalStackClass>::return_stack(s);
-    case STACK_TYPE_LARGE:
-        return StackFactory<LargeStackClass>::return_stack(s);
-    case STACK_TYPE_MAIN:
-        return StackFactory<MainStackClass>::return_stack(s);
-    }
-}
+inline void return_stack(ContextualStack* s) { __builtin_trap() /* STUB: not implemented */; }
 
-inline void jump_stack(ContextualStack* from, ContextualStack* to) {
-    bthread_jump_fcontext(&from->context, to->context, 0/*not skip remained*/);
-}
+inline void jump_stack(ContextualStack* from, ContextualStack* to) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace bthread
 
@@ -236,45 +132,35 @@ template <> struct ObjectPoolBlockMaxItem<
 
 template <> struct ObjectPoolFreeChunkMaxItem<
     bthread::StackFactory<bthread::SmallStackClass>::Wrapper> {
-    inline static size_t value() {
-        return (FLAGS_tc_stack_small <= 0 ? 0 : FLAGS_tc_stack_small);
-    }
+    inline static size_t value() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <> struct ObjectPoolFreeChunkMaxItem<
     bthread::StackFactory<bthread::NormalStackClass>::Wrapper> {
-    inline static size_t value() {
-        return (FLAGS_tc_stack_normal <= 0 ? 0 : FLAGS_tc_stack_normal);
-    }
+    inline static size_t value() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <> struct ObjectPoolFreeChunkMaxItem<
     bthread::StackFactory<bthread::LargeStackClass>::Wrapper> {
-    inline static size_t value() { return 1UL; }
+    inline static size_t value() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <> struct ObjectPoolValidator<
     bthread::StackFactory<bthread::LargeStackClass>::Wrapper> {
     inline static bool validate(
-        const bthread::StackFactory<bthread::LargeStackClass>::Wrapper* w) {
-        return w->context != NULL;
-    }
+        const bthread::StackFactory<bthread::LargeStackClass>::Wrapper* w) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <> struct ObjectPoolValidator<
     bthread::StackFactory<bthread::NormalStackClass>::Wrapper> {
     inline static bool validate(
-        const bthread::StackFactory<bthread::NormalStackClass>::Wrapper* w) {
-        return w->context != NULL;
-    }
+        const bthread::StackFactory<bthread::NormalStackClass>::Wrapper* w) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <> struct ObjectPoolValidator<
     bthread::StackFactory<bthread::SmallStackClass>::Wrapper> {
     inline static bool validate(
-        const bthread::StackFactory<bthread::SmallStackClass>::Wrapper* w) {
-        return w->context != NULL;
-    }
+        const bthread::StackFactory<bthread::SmallStackClass>::Wrapper* w) { __builtin_trap() /* STUB: not implemented */; }
 };
     
 }  // namespace butil

@@ -185,9 +185,7 @@ char (&ArraySizeHelper(const T (&array)[N]))[N];
 // its way into the language in the future.
 namespace butil {
 template<typename To, typename From>
-inline To implicit_cast(From const &f) {
-  return f;
-}
+inline To implicit_cast(From const &f) { __builtin_trap() /* STUB: not implemented */; }
 }
 
 #if defined(BUTIL_CXX11_ENABLED)
@@ -295,13 +293,7 @@ template <> struct CAssert<false> { static const char * x; };
 // is likely to surprise you.
 namespace butil {
 template <class Dest, class Source>
-inline Dest bit_cast(const Source& source) {
-  COMPILE_ASSERT(sizeof(Dest) == sizeof(Source), VerifySizesAreEqual);
-
-  Dest dest;
-  memcpy(&dest, &source, sizeof(dest));
-  return dest;
-}
+inline Dest bit_cast(const Source& source) { __builtin_trap() /* STUB: not implemented */; }
 }  // namespace butil
 
 // Used to explicitly mark the return value of a function as unused. If you are
@@ -314,8 +306,7 @@ inline Dest bit_cast(const Source& source) {
 //
 namespace butil {
 template<typename T>
-inline void ignore_result(const T&) {
-}
+inline void ignore_result(const T&) { __builtin_trap() /* STUB: not implemented */; }
 } // namespace butil
 
 // The following enum should be used only as a constructor argument to indicate
@@ -381,8 +372,8 @@ enum LinkerInitialized { LINKER_INITIALIZED };
 namespace butil {
 namespace internal {
 template <typename T> struct ArrayDeleter {
-    ArrayDeleter() : arr(0) {}
-    ~ArrayDeleter() { delete[] arr; }
+    ArrayDeleter() : arr(0) { __builtin_trap() /* STUB: not implemented */; }
+    ~ArrayDeleter() { __builtin_trap() /* STUB: not implemented */; }
     T* arr;
 };
 }}
@@ -408,12 +399,8 @@ template <typename T> struct ArrayDeleter {
 namespace butil {
 namespace internal {
 template <typename T> struct ArrayCtorDtor {
-    ArrayCtorDtor(void* arr, unsigned size) : _arr((T*)arr), _size(size) {
-        for (unsigned i = 0; i < size; ++i) { new (_arr + i) T; }
-    }
-    ~ArrayCtorDtor() {
-        for (unsigned i = 0; i < _size; ++i) { _arr[i].~T(); }
-    }
+    ArrayCtorDtor(void* arr, unsigned size) : _arr((T*)arr), _size(size) { __builtin_trap() /* STUB: not implemented */; }
+    ~ArrayCtorDtor() { __builtin_trap() /* STUB: not implemented */; }
 private:
     T* _arr;
     unsigned _size;

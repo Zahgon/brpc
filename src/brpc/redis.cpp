@@ -30,366 +30,95 @@ namespace brpc {
 DEFINE_bool(redis_verbose_crlf2space, false, "[DEBUG] Show \\r\\n as a space");
 
 RedisRequest::RedisRequest()
-    : NonreflectableMessage<RedisRequest>() {
-    SharedCtor();
-}
+    : NonreflectableMessage<RedisRequest>() { __builtin_trap() /* STUB: not implemented */; }
 
 RedisRequest::RedisRequest(const RedisRequest& from)
-    : NonreflectableMessage<RedisRequest>(from) {
-    SharedCtor();
-    MergeFrom(from);
-}
+    : NonreflectableMessage<RedisRequest>(from) { __builtin_trap() /* STUB: not implemented */; }
 
-void RedisRequest::SharedCtor() {
-    _ncommand = 0;
-    _has_error = false;
-    _cached_size_ = 0;
-}
+void RedisRequest::SharedCtor() { __builtin_trap() /* STUB: not implemented */; }
 
-RedisRequest::~RedisRequest() {
-    SharedDtor();
-}
+RedisRequest::~RedisRequest() { __builtin_trap() /* STUB: not implemented */; }
 
-void RedisRequest::SharedDtor() {
-}
+void RedisRequest::SharedDtor() { __builtin_trap() /* STUB: not implemented */; }
 
-void RedisRequest::SetCachedSize(int size) const {
-    _cached_size_ = size;
-}
+void RedisRequest::SetCachedSize(int size) const { __builtin_trap() /* STUB: not implemented */; }
 
-void RedisRequest::Clear() {
-    _ncommand = 0;
-    _has_error = false;
-    _buf.clear();
-}
+void RedisRequest::Clear() { __builtin_trap() /* STUB: not implemented */; }
 
-size_t RedisRequest::ByteSizeLong() const {
-    int total_size =  static_cast<int>(_buf.size());
-    _cached_size_ = total_size;
-    return total_size;
-}
+size_t RedisRequest::ByteSizeLong() const { __builtin_trap() /* STUB: not implemented */; }
 
-void RedisRequest::MergeFrom(const RedisRequest& from) {
-    CHECK_NE(&from, this);
-    _has_error = _has_error || from._has_error;
-    _buf.append(from._buf);
-    _ncommand += from._ncommand;
-}
+void RedisRequest::MergeFrom(const RedisRequest& from) { __builtin_trap() /* STUB: not implemented */; }
 
-bool RedisRequest::IsInitialized() const {
-    return _ncommand != 0;
-}
+bool RedisRequest::IsInitialized() const { __builtin_trap() /* STUB: not implemented */; }
 
-void RedisRequest::Swap(RedisRequest* other) {
-    if (other != this) {
-        _buf.swap(other->_buf);
-        std::swap(_ncommand, other->_ncommand);
-        std::swap(_has_error, other->_has_error);
-        std::swap(_cached_size_, other->_cached_size_);
-    }
-}
+void RedisRequest::Swap(RedisRequest* other) { __builtin_trap() /* STUB: not implemented */; }
 
-bool RedisRequest::AddCommand(const butil::StringPiece& command) {
-    if (_has_error) {
-        return false;
-    }
-    const butil::Status st = RedisCommandNoFormat(&_buf, command);
-    if (st.ok()) {
-        ++_ncommand;
-        return true;
-    } else {
-        CHECK(st.ok()) << st;
-        _has_error = true;
-        return false;
-    }
-}
+bool RedisRequest::AddCommand(const butil::StringPiece& command) { __builtin_trap() /* STUB: not implemented */; }
 
 bool RedisRequest::AddCommandByComponents(const butil::StringPiece* components,
-                                         size_t n) {
-    if (_has_error) {
-        return false;
-    }
-    const butil::Status st = RedisCommandByComponents(&_buf, components, n);
-    if (st.ok()) {
-        ++_ncommand;
-        return true;
-    } else {
-        CHECK(st.ok()) << st;
-        _has_error = true;
-        return false;
-    }
-}
+                                         size_t n) { __builtin_trap() /* STUB: not implemented */; }
 
-bool RedisRequest::AddCommandWithArgs(const char* fmt, ...) {
-    if (_has_error) {
-        return false;
-    }
-    va_list ap;
-    va_start(ap, fmt);
-    const butil::Status st = RedisCommandFormatV(&_buf, fmt, ap);
-    va_end(ap);
-    if (st.ok()) {
-        ++_ncommand;
-        return true;
-    } else {
-        CHECK(st.ok()) << st;
-        _has_error = true;
-        return false;
-    }
-}
+bool RedisRequest::AddCommandWithArgs(const char* fmt, ...) { __builtin_trap() /* STUB: not implemented */; }
 
-bool RedisRequest::AddCommandV(const char* fmt, va_list ap) {
-    if (_has_error) {
-        return false;
-    }
-    const butil::Status st = RedisCommandFormatV(&_buf, fmt, ap);
-    if (st.ok()) {
-        ++_ncommand;
-        return true;
-    } else {
-        CHECK(st.ok()) << st;
-        _has_error = true;
-        return false;
-    }
-}
+bool RedisRequest::AddCommandV(const char* fmt, va_list ap) { __builtin_trap() /* STUB: not implemented */; }
 
-bool RedisRequest::SerializeTo(butil::IOBuf* buf) const {
-    if (_has_error) {
-        LOG(ERROR) << "Reject serialization due to error in AddCommand[V]";
-        return false;
-    }
-    *buf = _buf;
-    return true;
-}
+bool RedisRequest::SerializeTo(butil::IOBuf* buf) const { __builtin_trap() /* STUB: not implemented */; }
 
-::google::protobuf::Metadata RedisRequest::GetMetadata() const {
-    ::google::protobuf::Metadata metadata{};
-    metadata.descriptor = RedisRequestBase::descriptor();
-    metadata.reflection = nullptr;
-    return metadata;
-}
+::google::protobuf::Metadata RedisRequest::GetMetadata() const { __builtin_trap() /* STUB: not implemented */; }
 
-void RedisRequest::Print(std::ostream& os) const {
-    butil::IOBuf cp = _buf;
-    butil::IOBuf seg;
-    while (cp.cut_until(&seg, "\r\n") == 0) {
-        os << seg;
-        if (FLAGS_redis_verbose_crlf2space) {
-            os << ' ';
-        } else {
-            os << "\\r\\n";
-        }
-        seg.clear();
-    }
-    if (!cp.empty()) {
-        os << cp;
-    }
-    if (_has_error) {
-        os << "[ERROR]";
-    }
-}
+void RedisRequest::Print(std::ostream& os) const { __builtin_trap() /* STUB: not implemented */; }
 
-std::ostream& operator<<(std::ostream& os, const RedisRequest& r) {
-    r.Print(os);
-    return os;
-}
+std::ostream& operator<<(std::ostream& os, const RedisRequest& r) { __builtin_trap() /* STUB: not implemented */; }
 
 RedisResponse::RedisResponse()
     : NonreflectableMessage<RedisResponse>()
-    , _first_reply(&_arena) {
-    SharedCtor();
-}
+    , _first_reply(&_arena) { __builtin_trap() /* STUB: not implemented */; }
 RedisResponse::RedisResponse(const RedisResponse& from)
     : NonreflectableMessage<RedisResponse>(from)
-    , _first_reply(&_arena) {
-    SharedCtor();
-    MergeFrom(from);
-}
+    , _first_reply(&_arena) { __builtin_trap() /* STUB: not implemented */; }
 
-void RedisResponse::SharedCtor() {
-    _other_replies = NULL;
-    _cached_size_ = 0;
-    _nreply = 0;
-}
+void RedisResponse::SharedCtor() { __builtin_trap() /* STUB: not implemented */; }
 
-RedisResponse::~RedisResponse() {
-    SharedDtor();
-}
+RedisResponse::~RedisResponse() { __builtin_trap() /* STUB: not implemented */; }
 
-void RedisResponse::SharedDtor() {
-}
+void RedisResponse::SharedDtor() { __builtin_trap() /* STUB: not implemented */; }
 
-void RedisResponse::SetCachedSize(int size) const {
-    _cached_size_ = size;
-}
+void RedisResponse::SetCachedSize(int size) const { __builtin_trap() /* STUB: not implemented */; }
 
-void RedisResponse::Clear() {
-    _first_reply.Reset();
-    _other_replies = NULL;
-    _arena.clear();
-    _nreply = 0;
-    _cached_size_ = 0;
-}
+void RedisResponse::Clear() { __builtin_trap() /* STUB: not implemented */; }
 
-size_t RedisResponse::ByteSizeLong() const {
-    return _cached_size_;
-}
+size_t RedisResponse::ByteSizeLong() const { __builtin_trap() /* STUB: not implemented */; }
 
-void RedisResponse::MergeFrom(const RedisResponse& from) {
-    CHECK_NE(&from, this);
-    if (from._nreply == 0) {
-        return;
-    }
-    _cached_size_ += from._cached_size_;
-    if (_nreply == 0) {
-        _first_reply.CopyFromDifferentArena(from._first_reply);
-    }
-    const int new_nreply = _nreply + from._nreply;
-    if (new_nreply == 1) {
-        _nreply = new_nreply;
-        return;
-    }
-    RedisReply* new_others =
-        (RedisReply*)_arena.allocate(sizeof(RedisReply) * (new_nreply - 1));
-    for (int i = 0; i < new_nreply - 1; ++i) {
-        new (new_others + i) RedisReply(&_arena);
-    }
-    int new_other_index = 0;
-    for (int i = 1; i < _nreply; ++i) {
-        new_others[new_other_index++].CopyFromSameArena(
-            _other_replies[i - 1]);
-    }
-    for (int i = !_nreply; i < from._nreply; ++i) {
-        new_others[new_other_index++].CopyFromDifferentArena(from.reply(i));
-    }
-    DCHECK_EQ(new_nreply - 1, new_other_index);
-    _other_replies = new_others;
-    _nreply = new_nreply;
-}
+void RedisResponse::MergeFrom(const RedisResponse& from) { __builtin_trap() /* STUB: not implemented */; }
 
-bool RedisResponse::IsInitialized() const {
-    return reply_size() > 0;
-}
+bool RedisResponse::IsInitialized() const { __builtin_trap() /* STUB: not implemented */; }
 
-void RedisResponse::Swap(RedisResponse* other) {
-    if (other != this) {
-        _first_reply.Swap(other->_first_reply);
-        std::swap(_other_replies, other->_other_replies);
-        _arena.swap(other->_arena);
-        std::swap(_nreply, other->_nreply);
-        std::swap(_cached_size_, other->_cached_size_);
-    }
-}
+void RedisResponse::Swap(RedisResponse* other) { __builtin_trap() /* STUB: not implemented */; }
 
-::google::protobuf::Metadata RedisResponse::GetMetadata() const {
-    ::google::protobuf::Metadata metadata{};
-    metadata.descriptor = RedisResponseBase::descriptor();
-    metadata.reflection = nullptr;
-    return metadata;
-}
+::google::protobuf::Metadata RedisResponse::GetMetadata() const { __builtin_trap() /* STUB: not implemented */; }
 
 // ===================================================================
 
-ParseError RedisResponse::ConsumePartialIOBuf(butil::IOBuf& buf, int reply_count) {
-    size_t oldsize = buf.size();
-    if (reply_size() == 0) {
-        ParseError err = _first_reply.ConsumePartialIOBuf(buf);
-        if (err != PARSE_OK) {
-            return err;
-        }
-        const size_t newsize = buf.size();
-        _cached_size_ += oldsize - newsize;
-        oldsize = newsize;
-        ++_nreply;
-    }
-    if (reply_count > 1) {
-        if (_other_replies == NULL) {
-            _other_replies = (RedisReply*)_arena.allocate(
-                sizeof(RedisReply) * (reply_count - 1));
-            if (_other_replies == NULL) {
-                LOG(ERROR) << "Fail to allocate RedisReply[" << reply_count -1 << "]";
-                return PARSE_ERROR_ABSOLUTELY_WRONG;
-            }
-            for (int i = 0; i < reply_count - 1; ++i) {
-                new (&_other_replies[i]) RedisReply(&_arena);
-            }
-        }
-        for (int i = reply_size(); i < reply_count; ++i) {
-            ParseError err = _other_replies[i - 1].ConsumePartialIOBuf(buf);
-            if (err != PARSE_OK) {
-                return err;
-            }
-            const size_t newsize = buf.size();
-            _cached_size_ += oldsize - newsize;
-            oldsize = newsize;
-            ++_nreply;
-        }
-    }
-    return PARSE_OK;
-}
+ParseError RedisResponse::ConsumePartialIOBuf(butil::IOBuf& buf, int reply_count) { __builtin_trap() /* STUB: not implemented */; }
 
-std::ostream& operator<<(std::ostream& os, const RedisResponse& response) {
-    if (response.reply_size() == 0) {
-        return os << "<empty response>";
-    } else if (response.reply_size() == 1) {
-        return os << response.reply(0);
-    } else {
-        os << '[';
-        for (int i = 0; i < response.reply_size(); ++i) {
-            if (i) {
-                os << ", ";
-            }
-            os << response.reply(i);
-        }
-        os << ']';
-    }
-    return os;
-}
+std::ostream& operator<<(std::ostream& os, const RedisResponse& response) { __builtin_trap() /* STUB: not implemented */; }
 
-bool RedisService::AddCommandHandler(const std::string& name, RedisCommandHandler* handler) {
-    std::string lcname = StringToLowerASCII(name);
-    auto it = _command_map.find(lcname);
-    if (it != _command_map.end()) {
-        LOG(ERROR) << "redis command name=" << name << " exist";
-        return false;
-    }
-    _command_map[lcname] = handler;
-    return true;
-}
+bool RedisService::AddCommandHandler(const std::string& name, RedisCommandHandler* handler) { __builtin_trap() /* STUB: not implemented */; }
 
-RedisCommandHandler* RedisService::FindCommandHandler(const butil::StringPiece& name) const {
-    auto it = _command_map.find(name.as_string());
-    if (it != _command_map.end()) {
-        return it->second;
-    }
-    return NULL;
-}
+RedisCommandHandler* RedisService::FindCommandHandler(const butil::StringPiece& name) const { __builtin_trap() /* STUB: not implemented */; }
 
-RedisCommandHandler* RedisCommandHandler::NewTransactionHandler() {
-    LOG(ERROR) << "NewTransactionHandler is not implemented";
-    return NULL;
-}
+RedisCommandHandler* RedisCommandHandler::NewTransactionHandler() { __builtin_trap() /* STUB: not implemented */; }
 
 // ========== impl of RedisConnContext ==========
 RedisConnContext::RedisConnContext(const RedisService* rs)
         : redis_service(rs)
         , batched_size(0)
-        , session(nullptr) {}
+        , session(nullptr) { __builtin_trap() /* STUB: not implemented */; }
 
-RedisConnContext::~RedisConnContext() { }
+RedisConnContext::~RedisConnContext() { __builtin_trap() /* STUB: not implemented */; }
 
-void RedisConnContext::Destroy() {
-    if (session) {
-        session->Destroy();
-    }
-    delete this;
-}
+void RedisConnContext::Destroy() { __builtin_trap() /* STUB: not implemented */; }
 
-void RedisConnContext::reset_session(Destroyable* s){
-    if (session) {
-        session->Destroy();
-    }
-    session = s;
-}
+void RedisConnContext::reset_session(Destroyable* s){ __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

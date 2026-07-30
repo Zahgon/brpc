@@ -29,7 +29,7 @@ struct DescribeOptions {
     DescribeOptions()
         : verbose(true)
         , use_html(false)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bool verbose;
     bool use_html;
@@ -37,34 +37,20 @@ struct DescribeOptions {
 
 class Describable {
 public:
-    virtual ~Describable() {}
-    virtual void Describe(std::ostream& os, const DescribeOptions&) const {
-        os << butil::class_name_str(*this);
-    }
+    virtual ~Describable() { __builtin_trap() /* STUB: not implemented */; }
+    virtual void Describe(std::ostream& os, const DescribeOptions&) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class NonConstDescribable {
 public:
-    virtual ~NonConstDescribable() {}
-    virtual void Describe(std::ostream& os, const DescribeOptions&) {
-        os << butil::class_name_str(*this);
-    }
+    virtual ~NonConstDescribable() { __builtin_trap() /* STUB: not implemented */; }
+    virtual void Describe(std::ostream& os, const DescribeOptions&) { __builtin_trap() /* STUB: not implemented */; }
 };
 
-inline std::ostream& operator<<(std::ostream& os, const Describable& obj) {
-    DescribeOptions options;
-    options.verbose = false;
-    obj.Describe(os, options);
-    return os;
-}
+inline std::ostream& operator<<(std::ostream& os, const Describable& obj) { __builtin_trap() /* STUB: not implemented */; }
 
 inline std::ostream& operator<<(std::ostream& os,
-                                NonConstDescribable& obj) {
-    DescribeOptions options;
-    options.verbose = false;
-    obj.Describe(os, options);
-    return os;
-}
+                                NonConstDescribable& obj) { __builtin_trap() /* STUB: not implemented */; }
 
 // Append `indent' spaces after each newline.
 // Example:
@@ -93,15 +79,9 @@ public:
         , _dest(dest.rdbuf())
         , _is_at_start_of_line(false)
         , _indent(indent, ' ')
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 protected:
-    int overflow(int ch) override {
-        if (_is_at_start_of_line && ch != '\n' ) {
-            _dest->sputn(_indent.data(), _indent.size());
-        }
-        _is_at_start_of_line = (ch == '\n');
-        return _dest->sputc(ch);
-    }
+    int overflow(int ch) override { __builtin_trap() /* STUB: not implemented */; }
 private:
     DISALLOW_COPY_AND_ASSIGN(IndentingOStream);
     std::streambuf* _dest;

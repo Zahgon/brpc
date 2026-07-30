@@ -54,9 +54,9 @@ namespace debug {
 template<typename T>
 class LeakTracker {
  public:
-  ~LeakTracker() {}
-  static void CheckForLeaks() {}
-  static int NumLiveInstances() { return -1; }
+  ~LeakTracker() { __builtin_trap() /* STUB: not implemented */; }
+  static void CheckForLeaks() { __builtin_trap() /* STUB: not implemented */; }
+  static int NumLiveInstances() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 #else
@@ -66,66 +66,17 @@ class LeakTracker {
 template<typename T>
 class LeakTracker : public LinkNode<LeakTracker<T> > {
  public:
-  LeakTracker() {
-    instances()->Append(this);
-  }
+  LeakTracker() { __builtin_trap() /* STUB: not implemented */; }
 
-  ~LeakTracker() {
-    this->RemoveFromList();
-  }
+  ~LeakTracker() { __builtin_trap() /* STUB: not implemented */; }
 
-  static void CheckForLeaks() {
-    // Walk the allocation list and print each entry it contains.
-    size_t count = 0;
+  static void CheckForLeaks() { __builtin_trap() /* STUB: not implemented */; }
 
-    // Copy the first 3 leak allocation callstacks onto the stack.
-    // This way if we hit the CHECK() in a release build, the leak
-    // information will be available in mini-dump.
-    const size_t kMaxStackTracesToCopyOntoStack = 3;
-    StackTrace stacktraces[kMaxStackTracesToCopyOntoStack];
-
-    for (LinkNode<LeakTracker<T> >* node = instances()->head();
-         node != instances()->end();
-         node = node->next()) {
-      StackTrace& allocation_stack = node->value()->allocation_stack_;
-
-      if (count < kMaxStackTracesToCopyOntoStack)
-        stacktraces[count] = allocation_stack;
-
-      ++count;
-      std::ostringstream err;
-      err << "Leaked " << node << " which was allocated by:";
-      allocation_stack.OutputToStream(&err);
-      LOG(ERROR) << err.str();
-    }
-
-    CHECK_EQ(0u, count);
-
-    // Hack to keep |stacktraces| and |count| alive (so compiler
-    // doesn't optimize it out, and it will appear in mini-dumps).
-    if (count == 0x1234) {
-      for (size_t i = 0; i < kMaxStackTracesToCopyOntoStack; ++i)
-        stacktraces[i].Print();
-    }
-  }
-
-  static int NumLiveInstances() {
-    // Walk the allocation list and count how many entries it has.
-    int count = 0;
-    for (LinkNode<LeakTracker<T> >* node = instances()->head();
-         node != instances()->end();
-         node = node->next()) {
-      ++count;
-    }
-    return count;
-  }
+  static int NumLiveInstances() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   // Each specialization of LeakTracker gets its own static storage.
-  static LinkedList<LeakTracker<T> >* instances() {
-    static LinkedList<LeakTracker<T> > list;
-    return &list;
-  }
+  static LinkedList<LeakTracker<T> >* instances() { __builtin_trap() /* STUB: not implemented */; }
 
   StackTrace allocation_stack_;
 };

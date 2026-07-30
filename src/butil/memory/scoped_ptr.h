@@ -113,38 +113,15 @@ class RefCountedThreadSafeBase;
 // invokes 'delete'. The default deleter for scoped_ptr<T>.
 template <class T>
 struct DefaultDeleter {
-  DefaultDeleter() {}
-  template <typename U> DefaultDeleter(const DefaultDeleter<U>&) {
-    // IMPLEMENTATION NOTE: C++11 20.7.1.1.2p2 only provides this constructor
-    // if U* is implicitly convertible to T* and U is not an array type.
-    //
-    // Correct implementation should use SFINAE to disable this
-    // constructor. However, since there are no other 1-argument constructors,
-    // using a COMPILE_ASSERT() based on is_convertible<> and requiring
-    // complete types is simpler and will cause compile failures for equivalent
-    // misuses.
-    //
-    // Note, the is_convertible<U*, T*> check also ensures that U is not an
-    // array. T is guaranteed to be a non-array, so any U* where U is an array
-    // cannot convert to T*.
-    enum { T_must_be_complete = sizeof(T) };
-    enum { U_must_be_complete = sizeof(U) };
-    COMPILE_ASSERT((butil::is_convertible<U*, T*>::value),
-                   U_ptr_must_implicitly_convert_to_T_ptr);
-  }
-  inline void operator()(T* ptr) const {
-    enum { type_must_be_complete = sizeof(T) };
-    delete ptr;
-  }
+  DefaultDeleter() { __builtin_trap() /* STUB: not implemented */; }
+  template <typename U> DefaultDeleter(const DefaultDeleter<U>&) { __builtin_trap() /* STUB: not implemented */; }
+  inline void operator()(T* ptr) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // Specialization of DefaultDeleter for array types.
 template <class T>
 struct DefaultDeleter<T[]> {
-  inline void operator()(T* ptr) const {
-    enum { type_must_be_complete = sizeof(T) };
-    delete[] ptr;
-  }
+  inline void operator()(T* ptr) const { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   // Disable this operator for any U != T because it is undefined to execute
@@ -169,9 +146,7 @@ struct DefaultDeleter<T[n]> {
 // scoped_ptr<int, butil::FreeDeleter> foo_ptr(
 //     static_cast<int*>(malloc(sizeof(int))));
 struct FreeDeleter {
-  inline void operator()(void* ptr) const {
-    free(ptr);
-  }
+  inline void operator()(void* ptr) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 namespace internal {
@@ -189,82 +164,32 @@ template <typename T> struct IsNotRefCounted {
 template <class T, class D>
 class scoped_ptr_impl {
  public:
-  explicit scoped_ptr_impl(T* p) : data_(p) { }
+  explicit scoped_ptr_impl(T* p) : data_(p) { __builtin_trap() /* STUB: not implemented */; }
 
   // Initializer for deleters that have data parameters.
-  scoped_ptr_impl(T* p, const D& d) : data_(p, d) {}
+  scoped_ptr_impl(T* p, const D& d) : data_(p, d) { __builtin_trap() /* STUB: not implemented */; }
 
   // Templated constructor that destructively takes the value from another
   // scoped_ptr_impl.
   template <typename U, typename V>
   scoped_ptr_impl(scoped_ptr_impl<U, V>* other)
-      : data_(other->release(), other->get_deleter()) {
-    // We do not support move-only deleters.  We could modify our move
-    // emulation to have butil::subtle::move() and butil::subtle::forward()
-    // functions that are imperfect emulations of their C++11 equivalents,
-    // but until there's a requirement, just assume deleters are copyable.
-  }
+      : data_(other->release(), other->get_deleter()) { __builtin_trap() /* STUB: not implemented */; }
 
   template <typename U, typename V>
-  void TakeState(scoped_ptr_impl<U, V>* other) {
-    // See comment in templated constructor above regarding lack of support
-    // for move-only deleters.
-    reset(other->release());
-    get_deleter() = other->get_deleter();
-  }
+  void TakeState(scoped_ptr_impl<U, V>* other) { __builtin_trap() /* STUB: not implemented */; }
 
-  ~scoped_ptr_impl() {
-    if (data_.ptr != NULL) {
-      // Not using get_deleter() saves one function call in non-optimized
-      // builds.
-      static_cast<D&>(data_)(data_.ptr);
-    }
-  }
+  ~scoped_ptr_impl() { __builtin_trap() /* STUB: not implemented */; }
 
-  void reset(T* p) {
-    // This is a self-reset, which is no longer allowed: http://crbug.com/162971
-    RELEASE_ASSERT(p == NULL || p != data_.ptr);
+  void reset(T* p) { __builtin_trap() /* STUB: not implemented */; }
 
-    // Note that running data_.ptr = p can lead to undefined behavior if
-    // get_deleter()(get()) deletes this. In order to prevent this, reset()
-    // should update the stored pointer before deleting its old value.
-    //
-    // However, changing reset() to use that behavior may cause current code to
-    // break in unexpected ways. If the destruction of the owned object
-    // dereferences the scoped_ptr when it is destroyed by a call to reset(),
-    // then it will incorrectly dispatch calls to |p| rather than the original
-    // value of |data_.ptr|.
-    //
-    // During the transition period, set the stored pointer to NULL while
-    // deleting the object. Eventually, this safety check will be removed to
-    // prevent the scenario initially described from occuring and
-    // http://crbug.com/176091 can be closed.
-    T* old = data_.ptr;
-    data_.ptr = NULL;
-    if (old != NULL)
-      static_cast<D&>(data_)(old);
-    data_.ptr = p;
-  }
+  T* get() const { __builtin_trap() /* STUB: not implemented */; }
 
-  T* get() const { return data_.ptr; }
+  D& get_deleter() { __builtin_trap() /* STUB: not implemented */; }
+  const D& get_deleter() const { __builtin_trap() /* STUB: not implemented */; }
 
-  D& get_deleter() { return data_; }
-  const D& get_deleter() const { return data_; }
+  void swap(scoped_ptr_impl& p2) { __builtin_trap() /* STUB: not implemented */; }
 
-  void swap(scoped_ptr_impl& p2) {
-    // Standard swap idiom: 'using std::swap' ensures that std::swap is
-    // present in the overload set, but we call swap unqualified so that
-    // any more-specific overloads can be used, if available.
-    using std::swap;
-    swap(static_cast<D&>(data_), static_cast<D&>(p2.data_));
-    swap(data_.ptr, p2.data_.ptr);
-  }
-
-  T* release() {
-    T* old_ptr = data_.ptr;
-    data_.ptr = NULL;
-    return old_ptr;
-  }
+  T* release() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   // Needed to allow type-converting constructor.
@@ -275,8 +200,8 @@ class scoped_ptr_impl {
   // empty class.  See e.g. http://www.cantrip.org/emptyopt.html for a good
   // discussion of this technique.
   struct Data : public D {
-    explicit Data(T* ptr_in) : ptr(ptr_in) {}
-    Data(T* ptr_in, const D& other) : D(other), ptr(ptr_in) {}
+    explicit Data(T* ptr_in) : ptr(ptr_in) { __builtin_trap() /* STUB: not implemented */; }
+    Data(T* ptr_in, const D& other) : D(other), ptr(ptr_in) { __builtin_trap() /* STUB: not implemented */; }
     T* ptr;
   };
 
@@ -318,13 +243,13 @@ class scoped_ptr {
   typedef D deleter_type;
 
   // Constructor.  Defaults to initializing with NULL.
-  scoped_ptr() : impl_(NULL) { }
+  scoped_ptr() : impl_(NULL) { __builtin_trap() /* STUB: not implemented */; }
 
   // Constructor.  Takes ownership of p.
-  explicit scoped_ptr(element_type* p) : impl_(p) { }
+  explicit scoped_ptr(element_type* p) : impl_(p) { __builtin_trap() /* STUB: not implemented */; }
 
   // Constructor.  Allows initialization of a stateful deleter.
-  scoped_ptr(element_type* p, const D& d) : impl_(p, d) { }
+  scoped_ptr(element_type* p, const D& d) : impl_(p, d) { __builtin_trap() /* STUB: not implemented */; }
 
   // Constructor.  Allows construction from a scoped_ptr rvalue for a
   // convertible type and deleter.
@@ -337,12 +262,10 @@ class scoped_ptr {
   // use of SFINAE. You only need to care about this if you modify the
   // implementation of scoped_ptr.
   template <typename U, typename V>
-  scoped_ptr(scoped_ptr<U, V> other) : impl_(&other.impl_) {
-    COMPILE_ASSERT(!butil::is_array<U>::value, U_cannot_be_an_array);
-  }
+  scoped_ptr(scoped_ptr<U, V> other) : impl_(&other.impl_) { __builtin_trap() /* STUB: not implemented */; }
 
   // Constructor.  Move constructor for C++03 move emulation of this type.
-  scoped_ptr(RValue rvalue) : impl_(&rvalue.object->impl_) { }
+  scoped_ptr(RValue rvalue) : impl_(&rvalue.object->impl_) { __builtin_trap() /* STUB: not implemented */; }
 
   // operator=.  Allows assignment from a scoped_ptr rvalue for a convertible
   // type and deleter.
@@ -355,31 +278,21 @@ class scoped_ptr {
   // You only need to care about this if you modify the implementation of
   // scoped_ptr.
   template <typename U, typename V>
-  scoped_ptr& operator=(scoped_ptr<U, V> rhs) {
-    COMPILE_ASSERT(!butil::is_array<U>::value, U_cannot_be_an_array);
-    impl_.TakeState(&rhs.impl_);
-    return *this;
-  }
+  scoped_ptr& operator=(scoped_ptr<U, V> rhs) { __builtin_trap() /* STUB: not implemented */; }
 
   // Reset.  Deletes the currently owned object, if any.
   // Then takes ownership of a new object, if given.
-  void reset(element_type* p = NULL) { impl_.reset(p); }
+  void reset(element_type* p = NULL) { __builtin_trap() /* STUB: not implemented */; }
 
   // Accessors to get the owned object.
   // operator* and operator-> will assert() if there is no current object.
-  element_type& operator*() const {
-    assert(impl_.get() != NULL);
-    return *impl_.get();
-  }
-  element_type* operator->() const  {
-    assert(impl_.get() != NULL);
-    return impl_.get();
-  }
-  element_type* get() const { return impl_.get(); }
+  element_type& operator*() const { __builtin_trap() /* STUB: not implemented */; }
+  element_type* operator->() const  { __builtin_trap() /* STUB: not implemented */; }
+  element_type* get() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Access to the deleter.
-  deleter_type& get_deleter() { return impl_.get_deleter(); }
-  const deleter_type& get_deleter() const { return impl_.get_deleter(); }
+  deleter_type& get_deleter() { __builtin_trap() /* STUB: not implemented */; }
+  const deleter_type& get_deleter() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Allow scoped_ptr<element_type> to be used in boolean expressions, but not
   // implicitly convertible to a real bool (which is dangerous).
@@ -393,27 +306,23 @@ class scoped_ptr {
       scoped_ptr::*Testable;
 
  public:
-  operator Testable() const { return impl_.get() ? &scoped_ptr::impl_ : NULL; }
+  operator Testable() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Comparison operators.
   // These return whether two scoped_ptr refer to the same object, not just to
   // two different but equal objects.
-  bool operator==(const element_type* p) const { return impl_.get() == p; }
-  bool operator!=(const element_type* p) const { return impl_.get() != p; }
+  bool operator==(const element_type* p) const { __builtin_trap() /* STUB: not implemented */; }
+  bool operator!=(const element_type* p) const { __builtin_trap() /* STUB: not implemented */; }
 
   // Swap two scoped pointers.
-  void swap(scoped_ptr& p2) {
-    impl_.swap(p2.impl_);
-  }
+  void swap(scoped_ptr& p2) { __builtin_trap() /* STUB: not implemented */; }
 
   // Release a pointer.
   // The return value is the current pointer held by this object.
   // If this object holds a NULL pointer, the return value is NULL.
   // After this operation, this object will hold a NULL pointer,
   // and will not own the object any more.
-  element_type* release() WARN_UNUSED_RESULT {
-    return impl_.release();
-  }
+  element_type* release() WARN_UNUSED_RESULT { __builtin_trap() /* STUB: not implemented */; }
 
   // C++98 doesn't support functions templates with default parameters which
   // makes it hard to write a PassAs() that understands converting the deleter
@@ -422,9 +331,7 @@ class scoped_ptr {
   // Until there is a use case for PassAs() with custom deleters, just ignore
   // the custom deleter.
   template <typename PassAsType>
-  scoped_ptr<PassAsType> PassAs() {
-    return scoped_ptr<PassAsType>(Pass());
-  }
+  scoped_ptr<PassAsType> PassAs() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   // Needed to reach into |impl_| in the constructor.
@@ -452,7 +359,7 @@ class scoped_ptr<T[], D> {
   typedef D deleter_type;
 
   // Constructor.  Defaults to initializing with NULL.
-  scoped_ptr() : impl_(NULL) { }
+  scoped_ptr() : impl_(NULL) { __builtin_trap() /* STUB: not implemented */; }
 
   // Constructor. Stores the given array. Note that the argument's type
   // must exactly match T*. In particular:
@@ -470,31 +377,25 @@ class scoped_ptr<T[], D> {
   //   to work around this may use implicit_cast<const T*>().
   //   However, because of the first bullet in this comment, users MUST
   //   NOT use implicit_cast<Base*>() to upcast the static type of the array.
-  explicit scoped_ptr(element_type* array) : impl_(array) { }
+  explicit scoped_ptr(element_type* array) : impl_(array) { __builtin_trap() /* STUB: not implemented */; }
 
   // Constructor.  Move constructor for C++03 move emulation of this type.
-  scoped_ptr(RValue rvalue) : impl_(&rvalue.object->impl_) { }
+  scoped_ptr(RValue rvalue) : impl_(&rvalue.object->impl_) { __builtin_trap() /* STUB: not implemented */; }
 
   // operator=.  Move operator= for C++03 move emulation of this type.
-  scoped_ptr& operator=(RValue rhs) {
-    impl_.TakeState(&rhs.object->impl_);
-    return *this;
-  }
+  scoped_ptr& operator=(RValue rhs) { __builtin_trap() /* STUB: not implemented */; }
 
   // Reset.  Deletes the currently owned array, if any.
   // Then takes ownership of a new object, if given.
-  void reset(element_type* array = NULL) { impl_.reset(array); }
+  void reset(element_type* array = NULL) { __builtin_trap() /* STUB: not implemented */; }
 
   // Accessors to get the owned array.
-  element_type& operator[](size_t i) const {
-    assert(impl_.get() != NULL);
-    return impl_.get()[i];
-  }
-  element_type* get() const { return impl_.get(); }
+  element_type& operator[](size_t i) const { __builtin_trap() /* STUB: not implemented */; }
+  element_type* get() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Access to the deleter.
-  deleter_type& get_deleter() { return impl_.get_deleter(); }
-  const deleter_type& get_deleter() const { return impl_.get_deleter(); }
+  deleter_type& get_deleter() { __builtin_trap() /* STUB: not implemented */; }
+  const deleter_type& get_deleter() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Allow scoped_ptr<element_type> to be used in boolean expressions, but not
   // implicitly convertible to a real bool (which is dangerous).
@@ -503,27 +404,23 @@ class scoped_ptr<T[], D> {
       scoped_ptr::*Testable;
 
  public:
-  operator Testable() const { return impl_.get() ? &scoped_ptr::impl_ : NULL; }
+  operator Testable() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Comparison operators.
   // These return whether two scoped_ptr refer to the same object, not just to
   // two different but equal objects.
-  bool operator==(element_type* array) const { return impl_.get() == array; }
-  bool operator!=(element_type* array) const { return impl_.get() != array; }
+  bool operator==(element_type* array) const { __builtin_trap() /* STUB: not implemented */; }
+  bool operator!=(element_type* array) const { __builtin_trap() /* STUB: not implemented */; }
 
   // Swap two scoped pointers.
-  void swap(scoped_ptr& p2) {
-    impl_.swap(p2.impl_);
-  }
+  void swap(scoped_ptr& p2) { __builtin_trap() /* STUB: not implemented */; }
 
   // Release a pointer.
   // The return value is the current pointer held by this object.
   // If this object holds a NULL pointer, the return value is NULL.
   // After this operation, this object will hold a NULL pointer,
   // and will not own the object any more.
-  element_type* release() WARN_UNUSED_RESULT {
-    return impl_.release();
-  }
+  element_type* release() WARN_UNUSED_RESULT { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   // Force element_type to be a complete type.
@@ -555,26 +452,18 @@ class scoped_ptr<T[], D> {
 
 // Free functions
 template <class T, class D>
-void swap(scoped_ptr<T, D>& p1, scoped_ptr<T, D>& p2) {
-  p1.swap(p2);
-}
+void swap(scoped_ptr<T, D>& p1, scoped_ptr<T, D>& p2) { __builtin_trap() /* STUB: not implemented */; }
 
 template <class T, class D>
-bool operator==(T* p1, const scoped_ptr<T, D>& p2) {
-  return p1 == p2.get();
-}
+bool operator==(T* p1, const scoped_ptr<T, D>& p2) { __builtin_trap() /* STUB: not implemented */; }
 
 template <class T, class D>
-bool operator!=(T* p1, const scoped_ptr<T, D>& p2) {
-  return p1 != p2.get();
-}
+bool operator!=(T* p1, const scoped_ptr<T, D>& p2) { __builtin_trap() /* STUB: not implemented */; }
 
 // A function to convert T* into scoped_ptr<T>
 // Doing e.g. make_scoped_ptr(new FooBarBaz<type>(arg)) is a shorter notation
 // for scoped_ptr<FooBarBaz<type> >(new FooBarBaz<type>(arg))
 template <typename T>
-scoped_ptr<T> make_scoped_ptr(T* ptr) {
-  return scoped_ptr<T>(ptr);
-}
+scoped_ptr<T> make_scoped_ptr(T* ptr) { __builtin_trap() /* STUB: not implemented */; }
 
 #endif  // BUTIL_MEMORY_SCOPED_PTR_H_

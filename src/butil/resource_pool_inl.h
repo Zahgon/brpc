@@ -48,15 +48,10 @@ template <typename T>
 struct ResourceId {
     uint64_t value;
 
-    operator uint64_t() const {
-        return value;
-    }
+    operator uint64_t() const { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename T2>
-    ResourceId<T2> cast() const {
-        ResourceId<T2> id = { value };
-        return id;
-    }
+    ResourceId<T2> cast() const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <typename T, size_t NITEM> 
@@ -530,19 +525,7 @@ private:
         return true;
     }
 
-    bool push_free_chunk(const FreeChunk& c) {
-        DynamicFreeChunk* p = (DynamicFreeChunk*)malloc(
-            offsetof(DynamicFreeChunk, ids) + sizeof(*c.ids) * c.nfree);
-        if (!p) {
-            return false;
-        }
-        p->nfree = c.nfree;
-        memcpy(p->ids, c.ids, sizeof(*c.ids) * c.nfree);
-        pthread_mutex_lock(&_free_chunks_mutex);
-        _free_chunks.push_back(p);
-        pthread_mutex_unlock(&_free_chunks_mutex);
-        return true;
-    }
+    bool push_free_chunk(const FreeChunk& c) { __builtin_trap() /* STUB: not implemented */; }
     
     static butil::static_atomic<ResourcePool*> _singleton;
     static pthread_mutex_t _singleton_mutex;
@@ -600,14 +583,10 @@ butil::static_atomic<size_t> ResourcePool<T>::_global_nfree = BUTIL_STATIC_ATOMI
 #endif
 
 template <typename T>
-inline bool operator==(ResourceId<T> id1, ResourceId<T> id2) {
-    return id1.value == id2.value;
-}
+inline bool operator==(ResourceId<T> id1, ResourceId<T> id2) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-inline bool operator!=(ResourceId<T> id1, ResourceId<T> id2) {
-    return id1.value != id2.value;
-}
+inline bool operator!=(ResourceId<T> id1, ResourceId<T> id2) { __builtin_trap() /* STUB: not implemented */; }
 
 // Disable comparisons between different typed ResourceId
 template <typename T1, typename T2>
@@ -617,19 +596,7 @@ template <typename T1, typename T2>
 bool operator!=(ResourceId<T1> id1, ResourceId<T2> id2);
 
 inline std::ostream& operator<<(std::ostream& os,
-                                ResourcePoolInfo const& info) {
-    return os << "local_pool_num: " << info.local_pool_num
-              << "\nblock_group_num: " << info.block_group_num
-              << "\nblock_num: " << info.block_num
-              << "\nitem_num: " << info.item_num
-              << "\nblock_item_num: " << info.block_item_num
-              << "\nfree_chunk_item_num: " << info.free_chunk_item_num
-              << "\ntotal_size: " << info.total_size;
-#ifdef BUTIL_RESOURCE_POOL_NEED_FREE_ITEM_NUM
-              << "\nfree_num: " << info.free_item_num
-#endif
-           ;
-}
+                                ResourcePoolInfo const& info) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil
 

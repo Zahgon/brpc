@@ -45,33 +45,17 @@
 namespace butil {
 
 template <typename T>
-bool PassValidate(const char*, T) {
-    return true;
-}
+bool PassValidate(const char*, T) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-bool PositiveInteger(const char*, T v) {
-    return v > 0;
-}
+bool PositiveInteger(const char*, T v) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-bool NonNegativeInteger(const char*, T v) {
-    return v >= 0;
-}
+bool NonNegativeInteger(const char*, T v) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 bool RegisterFlagValidatorOrDieImpl(
-    const T* flag, bool (*validate_fn)(const char*, T val)) {
-    static_assert(!butil::is_same<std::string, T>::value,
-                  "Not support string flags");
-    if (::GFLAGS_NAMESPACE::RegisterFlagValidator(flag, validate_fn)) {
-        return true;
-    }
-    // Error printed by gflags does not have newline. Add one to it.
-    char newline = '\n';
-    butil::ignore_result(write(2, &newline, 1));
-    _exit(1);
-}
+    const T* flag, bool (*validate_fn)(const char*, T val)) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace butil
 

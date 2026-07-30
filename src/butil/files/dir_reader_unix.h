@@ -37,46 +37,20 @@ class DirReaderUnix {
  public:
   explicit DirReaderUnix(const char* directory_path)
       : fd_(open(directory_path, O_RDONLY | O_DIRECTORY)),
-        dir_(NULL),current_(NULL) {
-      dir_ = fdopendir(fd_);
-  }
+        dir_(NULL),current_(NULL) { __builtin_trap() /* STUB: not implemented */; }
 
-  ~DirReaderUnix() {
-    if (NULL != dir_) {
-      if (IGNORE_EINTR(closedir(dir_)) == 0) { // this implicitly closes fd_
-        dir_ = NULL;
-      } else {
-        RAW_LOG(ERROR, "Failed to close directory.");
-      }
-    }
-  }
+  ~DirReaderUnix() { __builtin_trap() /* STUB: not implemented */; }
 
-  bool IsValid() const {
-    return dir_ != NULL;
-  }
+  bool IsValid() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Move to the next entry returning false if the iteration is complete.
-  bool Next() {
-    int err = readdir_r(dir_,&entry_, &current_);
-    if(0 != err || NULL == current_){
-        return false;
-    }
-    return true;
-  }
+  bool Next() { __builtin_trap() /* STUB: not implemented */; }
 
-  const char* name() const {
-    if (NULL == current_)
-      return NULL;
-    return current_->d_name;
-  }
+  const char* name() const { __builtin_trap() /* STUB: not implemented */; }
 
-  int fd() const {
-    return fd_;
-  }
+  int fd() const { __builtin_trap() /* STUB: not implemented */; }
 
-  static bool IsFallback() {
-    return false;
-  }
+  static bool IsFallback() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   const int fd_;

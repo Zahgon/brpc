@@ -31,14 +31,12 @@ class CouchbaseAuthenticator : public Authenticator {
  public:
   CouchbaseAuthenticator(const std::string& bucket_name,
                          const std::string& bucket_password)
-      : bucket_name_(bucket_name), bucket_password_(bucket_password) {}
+      : bucket_name_(bucket_name), bucket_password_(bucket_password) { __builtin_trap() /* STUB: not implemented */; }
 
   int GenerateCredential(std::string* auth_str) const;
 
   int VerifyCredential(const std::string&, const butil::EndPoint&,
-                       brpc::AuthContext*) const {
-    return 0;
-  }
+                       brpc::AuthContext*) const { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   const std::string bucket_name_;

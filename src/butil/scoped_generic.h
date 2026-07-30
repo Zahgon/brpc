@@ -64,8 +64,8 @@ class ScopedGeneric {
   // empty class.  See e.g. http://www.cantrip.org/emptyopt.html for a good
   // discussion of this technique.
   struct Data : public Traits {
-    explicit Data(const T& in) : generic(in) {}
-    Data(const T& in, const Traits& other) : Traits(other), generic(in) {}
+    explicit Data(const T& in) : generic(in) { __builtin_trap() /* STUB: not implemented */; }
+    Data(const T& in, const Traits& other) : Traits(other), generic(in) { __builtin_trap() /* STUB: not implemented */; }
     T generic;
   };
 
@@ -73,77 +73,48 @@ class ScopedGeneric {
   typedef T element_type;
   typedef Traits traits_type;
 
-  ScopedGeneric() : data_(traits_type::InvalidValue()) {}
+  ScopedGeneric() : data_(traits_type::InvalidValue()) { __builtin_trap() /* STUB: not implemented */; }
 
   // Constructor. Takes responsibility for freeing the resource associated with
   // the object T.
-  explicit ScopedGeneric(const element_type& value) : data_(value) {}
+  explicit ScopedGeneric(const element_type& value) : data_(value) { __builtin_trap() /* STUB: not implemented */; }
 
   // Constructor. Allows initialization of a stateful traits object.
   ScopedGeneric(const element_type& value, const traits_type& traits)
-      : data_(value, traits) {
-  }
+      : data_(value, traits) { __builtin_trap() /* STUB: not implemented */; }
 
   // Move constructor for C++03 move emulation.
   ScopedGeneric(RValue rvalue)
-      : data_(rvalue.object->release(), rvalue.object->get_traits()) {
-  }
+      : data_(rvalue.object->release(), rvalue.object->get_traits()) { __builtin_trap() /* STUB: not implemented */; }
 
-  ~ScopedGeneric() {
-    FreeIfNecessary();
-  }
+  ~ScopedGeneric() { __builtin_trap() /* STUB: not implemented */; }
 
   // Frees the currently owned object, if any. Then takes ownership of a new
   // object, if given. Self-resets are not allowed as on scoped_ptr. See
   // http://crbug.com/162971
-  void reset(const element_type& value = traits_type::InvalidValue()) {
-    RELEASE_ASSERT(data_.generic == traits_type::InvalidValue() ||
-                   data_.generic != value);
-    FreeIfNecessary();
-    data_.generic = value;
-  }
+  void reset(const element_type& value = traits_type::InvalidValue()) { __builtin_trap() /* STUB: not implemented */; }
 
-  void swap(ScopedGeneric& other) {
-    // Standard swap idiom: 'using std::swap' ensures that std::swap is
-    // present in the overload set, but we call swap unqualified so that
-    // any more-specific overloads can be used, if available.
-    using std::swap;
-    swap(static_cast<Traits&>(data_), static_cast<Traits&>(other.data_));
-    swap(data_.generic, other.data_.generic);
-  }
+  void swap(ScopedGeneric& other) { __builtin_trap() /* STUB: not implemented */; }
 
   // Release the object. The return value is the current object held by this
   // object. After this operation, this object will hold a null value, and
   // will not own the object any more.
-  element_type release() WARN_UNUSED_RESULT {
-    element_type old_generic = data_.generic;
-    data_.generic = traits_type::InvalidValue();
-    return old_generic;
-  }
+  element_type release() WARN_UNUSED_RESULT { __builtin_trap() /* STUB: not implemented */; }
 
-  const element_type& get() const { return data_.generic; }
+  const element_type& get() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Returns true if this object doesn't hold the special null value for the
   // associated data type.
-  bool is_valid() const { return data_.generic != traits_type::InvalidValue(); }
+  bool is_valid() const { __builtin_trap() /* STUB: not implemented */; }
 
-  bool operator==(const element_type& value) const {
-    return data_.generic == value;
-  }
-  bool operator!=(const element_type& value) const {
-    return data_.generic != value;
-  }
+  bool operator==(const element_type& value) const { __builtin_trap() /* STUB: not implemented */; }
+  bool operator!=(const element_type& value) const { __builtin_trap() /* STUB: not implemented */; }
 
-  Traits& get_traits() { return data_; }
-  const Traits& get_traits() const { return data_; }
+  Traits& get_traits() { __builtin_trap() /* STUB: not implemented */; }
+  const Traits& get_traits() const { __builtin_trap() /* STUB: not implemented */; }
 
  private:
-  void FreeIfNecessary() {
-    if (data_.generic != traits_type::InvalidValue()) {
-      data_.Free(data_.generic);
-      data_.generic = traits_type::InvalidValue();
-    }
-  }
+  void FreeIfNecessary() { __builtin_trap() /* STUB: not implemented */; }
 
   // Forbid comparison. If U != T, it totally doesn't make sense, and if U ==
   // T, it still doesn't make sense because you should never have the same
@@ -158,19 +129,13 @@ class ScopedGeneric {
 
 template<class T, class Traits>
 void swap(const ScopedGeneric<T, Traits>& a,
-          const ScopedGeneric<T, Traits>& b) {
-  a.swap(b);
-}
+          const ScopedGeneric<T, Traits>& b) { __builtin_trap() /* STUB: not implemented */; }
 
 template<class T, class Traits>
-bool operator==(const T& value, const ScopedGeneric<T, Traits>& scoped) {
-  return value == scoped.get();
-}
+bool operator==(const T& value, const ScopedGeneric<T, Traits>& scoped) { __builtin_trap() /* STUB: not implemented */; }
 
 template<class T, class Traits>
-bool operator!=(const T& value, const ScopedGeneric<T, Traits>& scoped) {
-  return value != scoped.get();
-}
+bool operator!=(const T& value, const ScopedGeneric<T, Traits>& scoped) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil
 

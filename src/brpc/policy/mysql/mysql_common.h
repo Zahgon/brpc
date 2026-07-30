@@ -127,68 +127,28 @@ enum MysqlStmtType : uint32_t {
 
 const char* MysqlFieldTypeToString(MysqlFieldType);
 
-inline std::string pack_encode_length(const uint64_t value) {
-    std::stringstream ss;
-    if (value <= 250) {
-        ss.put((char)value);
-    } else if (value <= 0xffff) {
-        ss.put((char)0xfc).put((char)value).put((char)(value >> 8));
-    } else if (value <= 0xffffff) {
-        ss.put((char)0xfd).put((char)value).put((char)(value >> 8)).put((char)(value >> 16));
-    } else {
-        ss.put((char)0xfe)
-            .put((char)value)
-            .put((char)(value >> 8))
-            .put((char)(value >> 16))
-            .put((char)(value >> 24))
-            .put((char)(value >> 32))
-            .put((char)(value >> 40))
-            .put((char)(value >> 48))
-            .put((char)(value >> 56));
-    }
-    return ss.str();
-}
+inline std::string pack_encode_length(const uint64_t value) { __builtin_trap() /* STUB: not implemented */; }
 
 // little endian order to host order
 #if !defined(ARCH_CPU_LITTLE_ENDIAN)
 
-inline uint16_t mysql_uint2korr(const uint8_t* A) {
-    return (uint16_t)(((uint16_t)(A[0])) + ((uint16_t)(A[1]) << 8));
-}
+inline uint16_t mysql_uint2korr(const uint8_t* A) { __builtin_trap() /* STUB: not implemented */; }
 
-inline uint32_t mysql_uint3korr(const uint8_t* A) {
-    return (uint32_t)(((uint32_t)(A[0])) + (((uint32_t)(A[1])) << 8) + (((uint32_t)(A[2])) << 16));
-}
+inline uint32_t mysql_uint3korr(const uint8_t* A) { __builtin_trap() /* STUB: not implemented */; }
 
-inline uint32_t mysql_uint4korr(const uint8_t* A) {
-    return (uint32_t)(((uint32_t)(A[0])) + (((uint32_t)(A[1])) << 8) + (((uint32_t)(A[2])) << 16) +
-                      (((uint32_t)(A[3])) << 24));
-}
+inline uint32_t mysql_uint4korr(const uint8_t* A) { __builtin_trap() /* STUB: not implemented */; }
 
-inline uint64_t mysql_uint8korr(const uint8_t* A) {
-    return (uint64_t)(((uint64_t)(A[0])) + (((uint64_t)(A[1])) << 8) + (((uint64_t)(A[2])) << 16) +
-                      (((uint64_t)(A[3])) << 24) + (((uint64_t)(A[4])) << 32) +
-                      (((uint64_t)(A[5])) << 40) + (((uint64_t)(A[6])) << 48) +
-                      (((uint64_t)(A[7])) << 56));
-}
+inline uint64_t mysql_uint8korr(const uint8_t* A) { __builtin_trap() /* STUB: not implemented */; }
 
 #else
 
-inline uint16_t mysql_uint2korr(const uint8_t* A) {
-    return *(uint16_t*)A;
-}
+inline uint16_t mysql_uint2korr(const uint8_t* A) { __builtin_trap() /* STUB: not implemented */; }
 
-inline uint32_t mysql_uint3korr(const uint8_t* A) {
-    return (uint32_t)(((uint32_t)(A[0])) + (((uint32_t)(A[1])) << 8) + (((uint32_t)(A[2])) << 16));
-}
+inline uint32_t mysql_uint3korr(const uint8_t* A) { __builtin_trap() /* STUB: not implemented */; }
 
-inline uint32_t mysql_uint4korr(const uint8_t* A) {
-    return *(uint32_t*)A;
-}
+inline uint32_t mysql_uint4korr(const uint8_t* A) { __builtin_trap() /* STUB: not implemented */; }
 
-inline uint64_t mysql_uint8korr(const uint8_t* A) {
-    return *(uint64_t*)A;
-}
+inline uint64_t mysql_uint8korr(const uint8_t* A) { __builtin_trap() /* STUB: not implemented */; }
 
 #endif
 

@@ -42,7 +42,7 @@ public:
 
     struct Server {
         explicit Server(SocketId s_id = 0, uint32_t s_w = 0, uint64_t s_c_w_s = 0)
-            : id(s_id), weight(s_w), current_weight_sum(s_c_w_s) {}
+            : id(s_id), weight(s_w), current_weight_sum(s_c_w_s) { __builtin_trap() /* STUB: not implemented */; }
         SocketId id;
         uint32_t weight;
         uint64_t current_weight_sum;
@@ -53,7 +53,7 @@ public:
         // The value is the index of the server in "server_list".
         std::map<SocketId, size_t> server_map;
         uint64_t weight_sum;
-        Servers() : weight_sum(0) {}
+        Servers() : weight_sum(0) { __builtin_trap() /* STUB: not implemented */; }
     };
 
 private:

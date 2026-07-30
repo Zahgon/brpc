@@ -48,9 +48,9 @@ public:
     // The space required by subclass at NsheadServiceOptions. subclass may
     // utilizes this feature to save the cost of allocating closure separately.
     // If subclass does not require space, this return value is NULL.
-    void* additional_space() { return _additional_space; }
+    void* additional_space() { __builtin_trap() /* STUB: not implemented */; }
 
-    int64_t received_us() const { return _received_us; }
+    int64_t received_us() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Don't send response back, used by MIMO.
     void DoNotRespond();
@@ -71,10 +71,10 @@ friend class DeleteNsheadClosure;
 };
 
 struct NsheadServiceOptions {
-    NsheadServiceOptions() : generate_status(true), additional_space(0) {}
+    NsheadServiceOptions() : generate_status(true), additional_space(0) { __builtin_trap() /* STUB: not implemented */; }
     NsheadServiceOptions(bool generate_status2, size_t additional_space2)
         : generate_status(generate_status2)
-        , additional_space(additional_space2) {}
+        , additional_space(additional_space2) { __builtin_trap() /* STUB: not implemented */; }
 
     bool generate_status;
     size_t additional_space;

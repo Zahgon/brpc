@@ -26,49 +26,9 @@
 
 namespace butil {
 
-int rvv_memcmp(const void* p1, const void* p2, size_t n) {
-    const uint8_t* src1 = static_cast<const uint8_t*>(p1);
-    const uint8_t* src2 = static_cast<const uint8_t*>(p2);
-    size_t remaining = n;
+int rvv_memcmp(const void* p1, const void* p2, size_t n) { __builtin_trap() /* STUB: not implemented */; }
 
-    while (remaining > 0) {
-        size_t vl = __riscv_vsetvl_e8m8(remaining);
-        vuint8m8_t v1 = __riscv_vle8_v_u8m8(src1, vl);
-        vuint8m8_t v2 = __riscv_vle8_v_u8m8(src2, vl);
-        vbool1_t neq = __riscv_vmsne_vv_u8m8_b1(v1, v2, vl);
-        long first = __riscv_vfirst_m_b1(neq, vl);
-
-        if (first >= 0) {
-            return static_cast<int>(src1[first]) - static_cast<int>(src2[first]);
-        }
-
-        src1 += vl;
-        src2 += vl;
-        remaining -= vl;
-    }
-    return 0;
-}
-
-const void* rvv_memchr(const void* s, int c, size_t n) {
-    const uint8_t* src = static_cast<const uint8_t*>(s);
-    uint8_t ch = static_cast<uint8_t>(c);
-    size_t remaining = n;
-
-    while (remaining > 0) {
-        size_t vl = __riscv_vsetvl_e8m8(remaining);
-        vuint8m8_t v = __riscv_vle8_v_u8m8(src, vl);
-        vbool1_t eq = __riscv_vmseq_vx_u8m8_b1(v, ch, vl);
-        long first = __riscv_vfirst_m_b1(eq, vl);
-
-        if (first >= 0) {
-            return src + first;
-        }
-
-        src += vl;
-        remaining -= vl;
-    }
-    return nullptr;
-}
+const void* rvv_memchr(const void* s, int c, size_t n) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil
 

@@ -56,7 +56,7 @@ public:
     void Describe(std::ostream &os, const DescribeOptions&) const override;
 
     // Current max_concurrency of the method.
-    int MaxConcurrency() const { return _cl ? _cl->MaxConcurrency() : 0; }
+    int MaxConcurrency() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
 friend class Server;
@@ -84,7 +84,7 @@ int HandleResponseWritten(bthread_id_t id, void* data, int error_code);
 class ConcurrencyRemover {
 public:
     ConcurrencyRemover(MethodStatus* status, Controller* c, int64_t received_us)
-        : _status(status) , _c(c) , _received_us(received_us) {}
+        : _status(status) , _c(c) , _received_us(received_us) { __builtin_trap() /* STUB: not implemented */; }
     ~ConcurrencyRemover();
 
 private:
@@ -94,28 +94,9 @@ private:
     int64_t _received_us;
 };
 
-inline bool MethodStatus::OnRequested(int* rejected_cc, Controller* cntl) {
-    const int cc = _nconcurrency.fetch_add(1, butil::memory_order_relaxed) + 1;
-    if (NULL == _cl || _cl->OnRequested(cc, cntl)) {
-        return true;
-    } 
-    if (rejected_cc) {
-        *rejected_cc = cc;
-    }
-    return false;
-}
+inline bool MethodStatus::OnRequested(int* rejected_cc, Controller* cntl) { __builtin_trap() /* STUB: not implemented */; }
 
-inline void MethodStatus::OnResponded(int error_code, int64_t latency) {
-    _nconcurrency.fetch_sub(1, butil::memory_order_relaxed);
-    if (0 == error_code) {
-        _latency_rec << latency;
-    } else {
-        _nerror_bvar << 1;
-    }
-    if (NULL != _cl) {
-        _cl->OnResponded(error_code, latency);
-    }
-}
+inline void MethodStatus::OnResponded(int error_code, int64_t latency) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc
 

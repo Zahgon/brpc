@@ -38,9 +38,7 @@ bthread_once_t* GetLeakySingleton<T>::g_create_leaky_singleton_once
     = new bthread_once_t;
 
 template <typename T>
-void GetLeakySingleton<T>::create_leaky_singleton() {
-    _instance = new T;
-}
+void GetLeakySingleton<T>::create_leaky_singleton() { __builtin_trap() /* STUB: not implemented */; }
 
 // To get a never-deleted singleton of a type T, just call
 // bthread::get_leaky_singleton<T>(). Most daemon (b)threads
@@ -49,12 +47,7 @@ void GetLeakySingleton<T>::create_leaky_singleton() {
 // before main() w/o initialization issues of global variables,
 // but also on bthread with hanging operation.
 template <typename T>
-inline T* get_leaky_singleton() {
-    using LeakySingleton = GetLeakySingleton<T>;
-    bthread_once(LeakySingleton::g_create_leaky_singleton_once,
-                 LeakySingleton::create_leaky_singleton);
-    return LeakySingleton::_instance;
-}
+inline T* get_leaky_singleton() { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace bthread
 

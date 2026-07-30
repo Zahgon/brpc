@@ -71,10 +71,10 @@ public:
     
     // Get # of worker threads.
     int concurrency() const 
-    { return _concurrency.load(butil::memory_order_acquire); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     int concurrency(bthread_tag_t tag) const 
-    { return _tagged_ngroup[tag].load(butil::memory_order_acquire); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void print_rq_sizes(std::ostream& os);
 
@@ -107,9 +107,7 @@ public:
 #endif // BRPC_BTHREAD_TRACER
 
     void push_ed_priority_queue(
-            bthread_tag_t tag, int priority_index, bthread_t tid) {
-        ed_priority_queue(tag, priority_index).push(tid);
-    }
+            bthread_tag_t tag, int priority_index, bthread_t tid) { __builtin_trap() /* STUB: not implemented */; }
 
     std::vector<bthread_t> get_living_bthreads();
 
@@ -122,20 +120,17 @@ private:
     int _destroy_group(TaskGroup*);
 
     // Tag group
-    TaggedGroups& tag_group(bthread_tag_t tag) { return _tagged_groups[tag]; }
+    TaggedGroups& tag_group(bthread_tag_t tag) { __builtin_trap() /* STUB: not implemented */; }
 
     // Tag ngroup
-    butil::atomic<size_t>& tag_ngroup(int tag) { return _tagged_ngroup[tag]; }
+    butil::atomic<size_t>& tag_ngroup(int tag) { __builtin_trap() /* STUB: not implemented */; }
 
     // Tag parking slot
-    TaggedParkingLot& tag_pl(bthread_tag_t tag) { return _tagged_pl[tag]; }
+    TaggedParkingLot& tag_pl(bthread_tag_t tag) { __builtin_trap() /* STUB: not implemented */; }
 
     // Priority queue for a specific ED within a tag
     WorkStealingQueue<bthread_t>& ed_priority_queue(
-            bthread_tag_t tag, int index) {
-        return _ed_priority_queues[
-            tag * _ed_priority_queue_num_of_each_tag + index];
-    }
+            bthread_tag_t tag, int index) { __builtin_trap() /* STUB: not implemented */; }
 
     int init_ed_priority_queues();
 
@@ -195,35 +190,14 @@ private:
 
 };
 
-inline bvar::LatencyRecorder& TaskControl::exposed_pending_time() {
-    bvar::LatencyRecorder* pt = _pending_time.load(butil::memory_order_consume);
-    if (!pt) {
-        pt = create_exposed_pending_time();
-    }
-    return *pt;
-}
+inline bvar::LatencyRecorder& TaskControl::exposed_pending_time() { __builtin_trap() /* STUB: not implemented */; }
 
-inline bvar::Adder<int64_t>& TaskControl::tag_nworkers(bthread_tag_t tag) {
-    return *_tagged_nworkers[tag];
-}
+inline bvar::Adder<int64_t>& TaskControl::tag_nworkers(bthread_tag_t tag) { __builtin_trap() /* STUB: not implemented */; }
 
-inline bvar::Adder<int64_t>& TaskControl::tag_nbthreads(bthread_tag_t tag) {
-    return *_tagged_nbthreads[tag];
-}
+inline bvar::Adder<int64_t>& TaskControl::tag_nbthreads(bthread_tag_t tag) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename F>
-inline void TaskControl::for_each_task_group(F const& f) {
-    if (_init.load(butil::memory_order_acquire) == false) {
-        return;
-    }
-    for (size_t i = 0; i < _tagged_groups.size(); ++i) {
-        auto ngroup = tag_ngroup(i).load(butil::memory_order_relaxed);
-        auto& groups = tag_group(i);
-        for (size_t j = 0; j < ngroup; ++j) {
-            f(groups[j]);
-        }
-    }
-}
+inline void TaskControl::for_each_task_group(F const& f) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace bthread
 

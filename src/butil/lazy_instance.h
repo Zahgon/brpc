@@ -60,19 +60,8 @@ struct DefaultLazyInstanceTraits {
   static const bool kAllowedToAccessOnNonjoinableThread;
 #endif
 
-  static Type* New(void* instance) {
-    DCHECK_EQ(reinterpret_cast<uintptr_t>(instance) & (ALIGNOF(Type) - 1), 0u)
-        << ": Bad boy, the buffer passed to placement new is not aligned!\n"
-        "This may break some stuff like SSE-based optimizations assuming the "
-        "<Type> objects are word aligned.";
-    // Use placement new to initialize our instance in our preallocated space.
-    // The parenthesis is very important here to force POD type initialization.
-    return new (instance) Type();
-  }
-  static void Delete(Type* instance) {
-    // Explicitly call the destructor.
-    instance->~Type();
-  }
+  static Type* New(void* instance) { __builtin_trap() /* STUB: not implemented */; }
+  static void Delete(Type* instance) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // NOTE(gejun): BullseyeCoverage Compile C++ 8.4.4 complains about `undefined
@@ -103,13 +92,8 @@ struct LeakyLazyInstanceTraits {
   static const bool kAllowedToAccessOnNonjoinableThread;
 #endif
 
-  static Type* New(void* instance) {
-    // Instruct LeakSanitizer to ignore the designated memory leak.
-    ANNOTATE_SCOPED_MEMORY_LEAK;
-    return DefaultLazyInstanceTraits<Type>::New(instance);
-  }
-  static void Delete(Type* instance) {
-  }
+  static Type* New(void* instance) { __builtin_trap() /* STUB: not implemented */; }
+  static void Delete(Type* instance) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <typename Type>
@@ -151,57 +135,11 @@ class LazyInstance {
   // instances.
   typedef LazyInstance<Type, internal::LeakyLazyInstanceTraits<Type> > Leaky;
 
-  Type& Get() {
-    return *Pointer();
-  }
+  Type& Get() { __builtin_trap() /* STUB: not implemented */; }
 
-  Type* Pointer() {
-#ifndef NDEBUG
-    // Avoid making TLS lookup on release builds.
-    if (!Traits::kAllowedToAccessOnNonjoinableThread)
-      ThreadRestrictions::AssertSingletonAllowed();
-#endif
-    // If any bit in the created mask is true, the instance has already been
-    // fully constructed.
-    static const subtle::AtomicWord kLazyInstanceCreatedMask =
-        ~internal::kLazyInstanceStateCreating;
+  Type* Pointer() { __builtin_trap() /* STUB: not implemented */; }
 
-    // We will hopefully have fast access when the instance is already created.
-    // Since a thread sees private_instance_ == 0 or kLazyInstanceStateCreating
-    // at most once, the load is taken out of NeedsInstance() as a fast-path.
-    // The load has acquire memory ordering as a thread which sees
-    // private_instance_ > creating needs to acquire visibility over
-    // the associated data (private_buf_). Pairing Release_Store is in
-    // CompleteLazyInstance().
-    subtle::AtomicWord value = subtle::Acquire_Load(&private_instance_);
-    if (!(value & kLazyInstanceCreatedMask) &&
-        internal::NeedsLazyInstance(&private_instance_)) {
-      // Create the instance in the space provided by |private_buf_|.
-      value = reinterpret_cast<subtle::AtomicWord>(
-          Traits::New(private_buf_.void_data()));
-      internal::CompleteLazyInstance(&private_instance_, value, this,
-                                     Traits::kRegisterOnExit ? OnExit : NULL);
-    }
-
-    // This annotation helps race detectors recognize correct lock-less
-    // synchronization between different threads calling Pointer().
-    // We suggest dynamic race detection tool that "Traits::New" above
-    // and CompleteLazyInstance(...) happens before "return instance()" below.
-    // See the corresponding HAPPENS_BEFORE in CompleteLazyInstance(...).
-    ANNOTATE_HAPPENS_AFTER(&private_instance_);
-    return instance();
-  }
-
-  bool operator==(Type* p) {
-    switch (subtle::NoBarrier_Load(&private_instance_)) {
-      case 0:
-        return p == NULL;
-      case internal::kLazyInstanceStateCreating:
-        return static_cast<void*>(p) == private_buf_.void_data();
-      default:
-        return p == instance();
-    }
-  }
+  bool operator==(Type* p) { __builtin_trap() /* STUB: not implemented */; }
 
   // Effectively private: member data is only public to allow the linker to
   // statically initialize it and to maintain a POD class. DO NOT USE FROM
@@ -212,19 +150,12 @@ class LazyInstance {
   butil::AlignedMemory<sizeof(Type), ALIGNOF(Type)> private_buf_;
 
  private:
-  Type* instance() {
-    return reinterpret_cast<Type*>(subtle::NoBarrier_Load(&private_instance_));
-  }
+  Type* instance() { __builtin_trap() /* STUB: not implemented */; }
 
   // Adapter function for use with AtExit.  This should be called single
   // threaded, so don't synchronize across threads.
   // Calling OnExit while the instance is in use by other threads is a mistake.
-  static void OnExit(void* lazy_instance) {
-    LazyInstance<Type, Traits>* me =
-        reinterpret_cast<LazyInstance<Type, Traits>*>(lazy_instance);
-    Traits::Delete(me->instance());
-    subtle::NoBarrier_Store(&me->private_instance_, 0);
-  }
+  static void OnExit(void* lazy_instance) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 }  // namespace butil

@@ -41,15 +41,9 @@ template <typename T>
 class NonreflectableMessage : public ::google::protobuf::Message {
 public:
     inline NonreflectableMessage() = default;
-    inline NonreflectableMessage(const NonreflectableMessage&) : NonreflectableMessage() {}
-    inline NonreflectableMessage& operator=(const NonreflectableMessage& other) {
-        CopyFrom(other);
-        return *this;
-    }
-    inline NonreflectableMessage& operator=(const T& other) {
-        CopyFrom(other);
-        return *this;
-    }
+    inline NonreflectableMessage(const NonreflectableMessage&) : NonreflectableMessage() { __builtin_trap() /* STUB: not implemented */; }
+    inline NonreflectableMessage& operator=(const NonreflectableMessage& other) { __builtin_trap() /* STUB: not implemented */; }
+    inline NonreflectableMessage& operator=(const T& other) { __builtin_trap() /* STUB: not implemented */; }
 
 #if GOOGLE_PROTOBUF_VERSION >= 5029000
     using ClassData = ::google::protobuf::internal::ClassData;
@@ -60,171 +54,99 @@ public:
 #endif
 
 #if GOOGLE_PROTOBUF_VERSION >= 5026000
-    const ClassData* GetClassData() const override {
-#    if GOOGLE_PROTOBUF_VERSION >= 5027000
-        return _class_data_.base();
-#    else
-        return nullptr;
-#    endif
-    }
+    const ClassData* GetClassData() const override { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 #if GOOGLE_PROTOBUF_VERSION < 3019000
-    Message* New() const override {
-        return new T();
-    }
+    Message* New() const override { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 #if GOOGLE_PROTOBUF_VERSION >= 3000000 && GOOGLE_PROTOBUF_VERSION < 5029000
-    Message* New(::google::protobuf::Arena* arena) const override {
-        return ::google::protobuf::Arena::Create<T>(arena);
-    }
+    Message* New(::google::protobuf::Arena* arena) const override { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
-    void CopyFrom(const ::google::protobuf::Message& other) PB_321_OVERRIDE {
-        if (&other == this) {
-            return;
-        }
-        Clear();
-        MergeFrom(other);
-    }
+    void CopyFrom(const ::google::protobuf::Message& other) PB_321_OVERRIDE { __builtin_trap() /* STUB: not implemented */; }
 
-    inline void CopyFrom(const NonreflectableMessage& other) {
-        if (&other == this) {
-            return;
-        }
-        Clear();
-        MergeFrom(other);
-    }
+    inline void CopyFrom(const NonreflectableMessage& other) { __builtin_trap() /* STUB: not implemented */; }
 
-    void MergeFrom(const ::google::protobuf::Message& other) PB_526_OVERRIDE {
-        if (&other == this) {
-            return;
-        }
-
-        // Cross-type merging is meaningless, call implementation of subclass
-#if GOOGLE_PROTOBUF_VERSION >= 3007000
-        const T* same_type_other = ::google::protobuf::DynamicCastToGenerated<T>(&other);
-#elif GOOGLE_PROTOBUF_VERSION >= 3000000
-        const T* same_type_other = ::google::protobuf::internal::DynamicCastToGenerated<const T>(&other);
-#endif // GOOGLE_PROTOBUF_VERSION
-        if (same_type_other != nullptr) {
-            MergeFrom(*same_type_other);
-        } else {
-            Message::MergeFrom(other);
-        }
-    }
+    void MergeFrom(const ::google::protobuf::Message& other) PB_526_OVERRIDE { __builtin_trap() /* STUB: not implemented */; }
 
     virtual void MergeFrom(const T&) = 0;
 
 #if GOOGLE_PROTOBUF_VERSION > 3019000 && GOOGLE_PROTOBUF_VERSION < 5026000
     // Unsupported by default.
-    std::string InitializationErrorString() const override {
-        return "unknown error";
-    }
+    std::string InitializationErrorString() const override { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 #if GOOGLE_PROTOBUF_VERSION < 3019000
     // Unsupported by default.
-    void DiscardUnknownFields() override {}
+    void DiscardUnknownFields() override { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 #if GOOGLE_PROTOBUF_VERSION >= 3004000 && GOOGLE_PROTOBUF_VERSION < 5026000
     // Unsupported by default.
-    size_t SpaceUsedLong() const override {
-        return 0;
-    }
+    size_t SpaceUsedLong() const override { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
     // Unsupported by default.
-    ::std::string GetTypeName() const PB_526_OVERRIDE {
-        return {};
-    }
+    ::std::string GetTypeName() const PB_526_OVERRIDE { __builtin_trap() /* STUB: not implemented */; }
 
-    void Clear() override {}
+    void Clear() override { __builtin_trap() /* STUB: not implemented */; }
 
 #if GOOGLE_PROTOBUF_VERSION < 3010000
-    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream*) override {
-        return true;
-    }
+    bool MergePartialFromCodedStream(::google::protobuf::io::CodedInputStream*) override { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
     // Quickly check if all required fields have values set.
     // Unsupported by default.
-    bool IsInitialized() const PB_527_OVERRIDE {
-        return true;
-    }
+    bool IsInitialized() const PB_527_OVERRIDE { __builtin_trap() /* STUB: not implemented */; }
 
 #if GOOGLE_PROTOBUF_VERSION >= 3010000 && GOOGLE_PROTOBUF_VERSION <= 5026000
     const char* _InternalParse(
-            const char* ptr, ::google::protobuf::internal::ParseContext*) override {
-        return ptr;
-    }
+            const char* ptr, ::google::protobuf::internal::ParseContext*) override { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
     // Size of bytes after serialization.
 #if GOOGLE_PROTOBUF_VERSION < 3004000
-    virtual size_t ByteSizeLong() const {
-        return 0;
-    }
+    virtual size_t ByteSizeLong() const { __builtin_trap() /* STUB: not implemented */; }
 
-    int ByteSize() const override {
-        return static_cast<int>(ByteSizeLong());
-    }
+    int ByteSize() const override { __builtin_trap() /* STUB: not implemented */; }
 #else
-    size_t ByteSizeLong() const override {
-        return 0;
-    }
+    size_t ByteSizeLong() const override { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 #if GOOGLE_PROTOBUF_VERSION >= 3007000 && GOOGLE_PROTOBUF_VERSION < 3010000
-    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream*) const override {}
+    void SerializeWithCachedSizes(::google::protobuf::io::CodedOutputStream*) const override { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 #if GOOGLE_PROTOBUF_VERSION >= 3010000 && GOOGLE_PROTOBUF_VERSION < 3011000
     uint8_t* InternalSerializeWithCachedSizesToArray(
-            uint8_t* ptr, ::google::protobuf::io::EpsCopyOutputStream*) const override {
-        return ptr;
-    }
+            uint8_t* ptr, ::google::protobuf::io::EpsCopyOutputStream*) const override { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 #if GOOGLE_PROTOBUF_VERSION >= 3011000
     uint8_t* _InternalSerialize(
-            uint8_t* ptr, ::google::protobuf::io::EpsCopyOutputStream*) const override {
-        return ptr;
-    }
+            uint8_t* ptr, ::google::protobuf::io::EpsCopyOutputStream*) const override { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 #if GOOGLE_PROTOBUF_VERSION < 4025000
     // Unnecessary for Nonreflectable message.
-    int GetCachedSize() const override {
-        return 0;
-    }
+    int GetCachedSize() const override { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 #if GOOGLE_PROTOBUF_VERSION < 4025000
     // Unnecessary for Nonreflectable message.
-    void SetCachedSize(int) const override {}
+    void SetCachedSize(int) const override { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 public:
     // Only can be used to determine whether the Types are the same.
-    ::google::protobuf::Metadata GetMetadata() const PB_527_OVERRIDE {
-        ::google::protobuf::Metadata metadata{};
-        // can only be used to
-        metadata.descriptor = reinterpret_cast<const ::google::protobuf::Descriptor*>(&_instance);
-        metadata.reflection = reinterpret_cast<const ::google::protobuf::Reflection*>(&_instance);
-        return metadata;
-    }
+    ::google::protobuf::Metadata GetMetadata() const PB_527_OVERRIDE { __builtin_trap() /* STUB: not implemented */; }
 
     // Only can be used to determine whether the Types are the same.
-    inline static const ::google::protobuf::Descriptor* descriptor() noexcept {
-        return default_instance().GetMetadata().descriptor;
-    }
+    inline static const ::google::protobuf::Descriptor* descriptor() noexcept { __builtin_trap() /* STUB: not implemented */; }
 
-    inline static const T& default_instance() noexcept {
-        return _instance;
-    }
+    inline static const T& default_instance() noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     static T _instance;
@@ -286,11 +208,7 @@ private:
                         nullptr, // descriptor_table
                         nullptr  // get_metadata_tracker
 #    endif
-                ) {
-            // Only can be used to determine whether the Types are the same.
-            descriptor = default_instance().GetMetadata().descriptor;
-            reflection = default_instance().GetMetadata().reflection;
-        }
+                ) { }
     };
 
     static const NonreflectableMessageClassData _class_data_;

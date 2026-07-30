@@ -451,16 +451,12 @@ namespace BUTIL_HASH_NAMESPACE {
 
 template<>
 struct hash<butil::FilePath> {
-  size_t operator()(const butil::FilePath& f) const {
-    return hash<butil::FilePath::StringType>()(f.value());
-  }
+  size_t operator()(const butil::FilePath& f) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 #elif defined(COMPILER_MSVC)
 
-inline size_t hash_value(const butil::FilePath& f) {
-  return hash_value(f.value());
-}
+inline size_t hash_value(const butil::FilePath& f) { __builtin_trap() /* STUB: not implemented */; }
 
 #endif  // COMPILER
 

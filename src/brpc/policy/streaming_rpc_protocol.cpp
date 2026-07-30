@@ -41,146 +41,21 @@ namespace policy {
 // 2 - body_size and meta_size are in network byte order
 void PackStreamMessage(butil::IOBuf* out,
                        const StreamFrameMeta &fm,
-                       const butil::IOBuf *data) {
-    const uint32_t data_length = data ? data->length() : 0;
-    const uint32_t meta_length = GetProtobufByteSize(fm);
-    char head[12];
-    uint32_t* dummy = (uint32_t*)head;  // suppresses strict-alias warning
-    *(uint32_t*)dummy = *(const uint32_t*)"STRM";
-    butil::RawPacker(head + 4)
-        .pack32(data_length + meta_length)
-        .pack32(meta_length);
-    out->append(head, ARRAY_SIZE(head));
-    butil::IOBufAsZeroCopyOutputStream wrapper(out);
-    CHECK(fm.SerializeToZeroCopyStream(&wrapper));
-    if (data != NULL) {
-        out->append(*data);
-    }
-}
+                       const butil::IOBuf *data) { __builtin_trap() /* STUB: not implemented */; }
 
 ParseResult ParseStreamingMessage(butil::IOBuf* source,
-                            Socket* socket, bool /*read_eof*/, const void* /*arg*/) {
-    char header_buf[12];
-    const size_t n = source->copy_to(header_buf, sizeof(header_buf));
-    if (n >= 4) {
-        void* dummy = header_buf;
-        if (*(const uint32_t*)dummy != *(const uint32_t*)"STRM") {
-            return MakeParseError(PARSE_ERROR_TRY_OTHERS);
-        }
-    } else {
-        if (memcmp(header_buf, "STRM", n) != 0) {
-            return MakeParseError(PARSE_ERROR_TRY_OTHERS);
-        }
-    }
-    if (n < sizeof(header_buf)) {
-        return MakeParseError(PARSE_ERROR_NOT_ENOUGH_DATA);
-    }
-    uint32_t body_size;
-    uint32_t meta_size;
-    butil::RawUnpacker(header_buf + 4).unpack32(body_size).unpack32(meta_size);
-    if (body_size > FLAGS_max_body_size) {
-        return MakeParseError(PARSE_ERROR_TOO_BIG_DATA);
-    } else if (source->length() < sizeof(header_buf) + body_size) {
-        return MakeParseError(PARSE_ERROR_NOT_ENOUGH_DATA);
-    }
-    if (BAIDU_UNLIKELY(meta_size > body_size)) {
-        LOG(ERROR) << "meta_size=" << meta_size << " is bigger than body_size="
-                   << body_size;
-        // Pop the message
-        source->pop_front(sizeof(header_buf) + body_size);
-        return MakeParseError(PARSE_ERROR_TRY_OTHERS);
-    }
-    source->pop_front(sizeof(header_buf));
-    butil::IOBuf meta_buf;
-    source->cutn(&meta_buf, meta_size);
-    butil::IOBuf payload;
-    source->cutn(&payload, body_size - meta_size);
+                            Socket* socket, bool /*read_eof*/, const void* /*arg*/) { __builtin_trap() /* STUB: not implemented */; }
 
-    do {
-        StreamFrameMeta fm;
-        if (!ParsePbFromIOBuf(&fm, meta_buf)) {
-            LOG(WARNING) << "Fail to Parse StreamFrameMeta from " << *socket;
-            break;
-        }
-        SocketUniquePtr ptr;
-        if (Socket::Address((SocketId)fm.stream_id(), &ptr) != 0) {
-            RPC_VLOG_IF(fm.frame_type() != FRAME_TYPE_RST 
-                            && fm.frame_type() != FRAME_TYPE_CLOSE
-                            && fm.frame_type() != FRAME_TYPE_FEEDBACK)
-                   << "Fail to find stream=" << fm.stream_id();
-            // It's normal that the stream is closed before receiving feedback frames from peer.
-            // In this case, RST frame should not be sent to peer, otherwise on-fly data can be lost.
-            if (fm.has_source_stream_id() && fm.frame_type() != FRAME_TYPE_FEEDBACK) {
-                SendStreamRst(socket, fm.source_stream_id());
-            }
-            break;
-        }
-        meta_buf.clear();  // to reduce memory resident
-        // ptr->conn() returns the connection-level context attached to the
-        // socket.  It may be NULL when the socket was found by ID but has no
-        // Stream object associated (e.g. during protocol probing or fuzz
-        // testing).  Calling OnReceived on a null pointer would crash.
-        Stream* stream_conn = (Stream*)ptr->conn();
-        if (stream_conn == NULL) {
-            LOG(FATAL) << "No stream object found";
-            break;
-        }
-        stream_conn->OnReceived(fm, &payload, socket);
-    } while (0);
+void ProcessStreamingMessage(InputMessageBase* /*msg*/) { __builtin_trap() /* STUB: not implemented */; }
 
-    // Hack input messenger
-    return MakeMessage(NULL);
-}
-
-void ProcessStreamingMessage(InputMessageBase* /*msg*/) {
-    CHECK(false) << "Should never be called";
-}
-
-void SendStreamRst(Socket *sock, int64_t remote_stream_id) {
-    CHECK(sock != NULL);
-    StreamFrameMeta fm;
-    fm.set_stream_id(remote_stream_id);
-    fm.set_frame_type(FRAME_TYPE_RST);
-    butil::IOBuf out;
-    PackStreamMessage(&out, fm, NULL);
-    Socket::WriteOptions wopt;
-    wopt.ignore_eovercrowded = true;
-    sock->Write(&out, &wopt);
-}
+void SendStreamRst(Socket *sock, int64_t remote_stream_id) { __builtin_trap() /* STUB: not implemented */; }
 
 void SendStreamClose(Socket *sock, int64_t remote_stream_id,
-                     int64_t source_stream_id) {
-    CHECK(sock != NULL);
-    StreamFrameMeta fm;
-    fm.set_stream_id(remote_stream_id);
-    fm.set_source_stream_id(source_stream_id);
-    fm.set_frame_type(FRAME_TYPE_CLOSE);
-    butil::IOBuf out;
-    PackStreamMessage(&out, fm, NULL);
-    Socket::WriteOptions wopt;
-    wopt.ignore_eovercrowded = true;
-    sock->Write(&out, &wopt);
-}
+                     int64_t source_stream_id) { __builtin_trap() /* STUB: not implemented */; }
 
 int SendStreamData(Socket* sock, const butil::IOBuf* data,
                    int64_t remote_stream_id, int64_t source_stream_id,
-                   bthread_id_t response_id) {
-    CHECK(sock != NULL);
-    StreamFrameMeta fm;
-    fm.set_stream_id(remote_stream_id);
-    fm.set_source_stream_id(source_stream_id);
-    fm.set_frame_type(FRAME_TYPE_DATA);
-    fm.set_has_continuation(false);
-    butil::IOBuf out;
-    PackStreamMessage(&out, fm, data);
-    Socket::WriteOptions wopt;
-    if (INVALID_BTHREAD_ID != response_id) {
-        wopt.id_wait = response_id;
-        wopt.notify_on_success = true;
-    }
-    wopt.ignore_eovercrowded = true;
-    return sock->Write(&out, &wopt);
-}
+                   bthread_id_t response_id) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace policy
 } // namespace brpc

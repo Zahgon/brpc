@@ -46,7 +46,7 @@ class TimeoutConcurrencyLimiter : public ConcurrencyLimiter {
               succ_count(0),
               failed_count(0),
               total_failed_us(0),
-              total_succ_us(0) {}
+              total_succ_us(0) { __builtin_trap() /* STUB: not implemented */; }
         int64_t start_time_us;
         int32_t succ_count;
         int32_t failed_count;

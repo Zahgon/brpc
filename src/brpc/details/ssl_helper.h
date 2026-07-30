@@ -57,15 +57,11 @@ enum SSLProtocol {
 };
 
 struct FreeSSLCTX {
-    inline void operator()(SSL_CTX* ctx) const {
-        if (ctx != NULL) {
-            SSL_CTX_free(ctx);
-        }
-    }
+    inline void operator()(SSL_CTX* ctx) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 struct SSLError {
-    explicit SSLError(unsigned long e) : error(e) { }
+    explicit SSLError(unsigned long e) : error(e) { __builtin_trap() /* STUB: not implemented */; }
     unsigned long error;
 };
 std::ostream& operator<<(std::ostream& os, const SSLError&);

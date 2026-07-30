@@ -32,7 +32,7 @@ namespace butil {
 class ZeroCopyStreamAsStreamBuf : public std::streambuf {
 public:
     ZeroCopyStreamAsStreamBuf(google::protobuf::io::ZeroCopyOutputStream* stream)
-        : _zero_copy_stream(stream) {}
+        : _zero_copy_stream(stream) { __builtin_trap() /* STUB: not implemented */; }
     virtual ~ZeroCopyStreamAsStreamBuf();
 
     // BackUp() unused bytes. Automatically called in destructor.

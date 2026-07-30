@@ -113,23 +113,17 @@ namespace brpc {
 namespace internal {
 
 template <typename T>
-inline T* get_pointer(T* p) {
-    return p;
-}
+inline T* get_pointer(T* p) { __builtin_trap() /* STUB: not implemented */; }
 
 class FunctionClosure0 : public ::google::protobuf::Closure {
  public:
   typedef void (*FunctionType)();
 
   FunctionClosure0(FunctionType function, bool self_deleting)
-    : function_(function), self_deleting_(self_deleting) {}
-  ~FunctionClosure0() {}
+    : function_(function), self_deleting_(self_deleting) { __builtin_trap() /* STUB: not implemented */; }
+  ~FunctionClosure0() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() override {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    function_();
-    if (needs_delete) delete this;
-  }
+  void Run() override { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   FunctionType function_;
@@ -142,14 +136,10 @@ class MethodClosure0 : public ::google::protobuf::Closure {
   typedef void (Class::*MethodType)();
 
   MethodClosure0(const Pointer& object, MethodType method, bool self_deleting)
-    : object_(object), method_(method), self_deleting_(self_deleting) {}
-  ~MethodClosure0() {}
+    : object_(object), method_(method), self_deleting_(self_deleting) { __builtin_trap() /* STUB: not implemented */; }
+  ~MethodClosure0() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    (get_pointer(object_)->*method_)();
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   Pointer object_;
@@ -165,14 +155,10 @@ class FunctionClosure1 : public ::google::protobuf::Closure {
   FunctionClosure1(FunctionType function, bool self_deleting,
                    Arg1 arg1)
     : function_(function), self_deleting_(self_deleting),
-      arg1_(arg1) {}
-  ~FunctionClosure1() {}
+      arg1_(arg1) { __builtin_trap() /* STUB: not implemented */; }
+  ~FunctionClosure1() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    function_(arg1_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   FunctionType function_;
@@ -188,14 +174,10 @@ class MethodClosure1 : public ::google::protobuf::Closure {
   MethodClosure1(const Pointer& object, MethodType method, bool self_deleting,
                  Arg1 arg1)
     : object_(object), method_(method), self_deleting_(self_deleting),
-      arg1_(arg1) {}
-  ~MethodClosure1() {}
+      arg1_(arg1) { __builtin_trap() /* STUB: not implemented */; }
+  ~MethodClosure1() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    (get_pointer(object_)->*method_)(arg1_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   Pointer object_;
@@ -212,14 +194,10 @@ class FunctionClosure2 : public ::google::protobuf::Closure {
   FunctionClosure2(FunctionType function, bool self_deleting,
                    Arg1 arg1, Arg2 arg2)
     : function_(function), self_deleting_(self_deleting),
-      arg1_(arg1), arg2_(arg2) {}
-  ~FunctionClosure2() {}
+      arg1_(arg1), arg2_(arg2) { __builtin_trap() /* STUB: not implemented */; }
+  ~FunctionClosure2() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    function_(arg1_, arg2_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   FunctionType function_;
@@ -236,14 +214,10 @@ class MethodClosure2 : public ::google::protobuf::Closure {
   MethodClosure2(const Pointer& object, MethodType method, bool self_deleting,
                  Arg1 arg1, Arg2 arg2)
     : object_(object), method_(method), self_deleting_(self_deleting),
-      arg1_(arg1), arg2_(arg2) {}
-  ~MethodClosure2() {}
+      arg1_(arg1), arg2_(arg2) { __builtin_trap() /* STUB: not implemented */; }
+  ~MethodClosure2() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    (get_pointer(object_)->*method_)(arg1_, arg2_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   Pointer object_;
@@ -261,14 +235,10 @@ class FunctionClosure3 : public ::google::protobuf::Closure {
   FunctionClosure3(FunctionType function, bool self_deleting,
                    Arg1 arg1, Arg2 arg2, Arg3 arg3)
     : function_(function), self_deleting_(self_deleting),
-      arg1_(arg1), arg2_(arg2), arg3_(arg3) {}
-  ~FunctionClosure3() {}
+      arg1_(arg1), arg2_(arg2), arg3_(arg3) { __builtin_trap() /* STUB: not implemented */; }
+  ~FunctionClosure3() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    function_(arg1_, arg2_, arg3_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   FunctionType function_;
@@ -286,14 +256,10 @@ class MethodClosure3 : public ::google::protobuf::Closure {
   MethodClosure3(const Pointer& object, MethodType method, bool self_deleting,
                  Arg1 arg1, Arg2 arg2, Arg3 arg3)
     : object_(object), method_(method), self_deleting_(self_deleting),
-      arg1_(arg1), arg2_(arg2),arg3_(arg3) {}
-  ~MethodClosure3() {}
+      arg1_(arg1), arg2_(arg2),arg3_(arg3) { __builtin_trap() /* STUB: not implemented */; }
+  ~MethodClosure3() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    (get_pointer(object_)->*method_)(arg1_, arg2_,arg3_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   Pointer object_;
@@ -312,14 +278,10 @@ class FunctionClosure4 : public ::google::protobuf::Closure {
   FunctionClosure4(FunctionType function, bool self_deleting,
                    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4)
     : function_(function), self_deleting_(self_deleting),
-      arg1_(arg1), arg2_(arg2), arg3_(arg3), arg4_(arg4) {}
-  ~FunctionClosure4() {}
+      arg1_(arg1), arg2_(arg2), arg3_(arg3), arg4_(arg4) { __builtin_trap() /* STUB: not implemented */; }
+  ~FunctionClosure4() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    function_(arg1_, arg2_, arg3_, arg4_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   FunctionType function_;
@@ -338,14 +300,10 @@ class MethodClosure4 : public ::google::protobuf::Closure {
   MethodClosure4(const Pointer& object, MethodType method, bool self_deleting,
                  Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4)
     : object_(object), method_(method), self_deleting_(self_deleting),
-      arg1_(arg1), arg2_(arg2),arg3_(arg3),arg4_(arg4) {}
-  ~MethodClosure4() {}
+      arg1_(arg1), arg2_(arg2),arg3_(arg3),arg4_(arg4) { __builtin_trap() /* STUB: not implemented */; }
+  ~MethodClosure4() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    (get_pointer(object_)->*method_)(arg1_, arg2_,arg3_,arg4_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   Pointer object_;
@@ -365,14 +323,10 @@ class FunctionClosure5 : public ::google::protobuf::Closure {
   FunctionClosure5(FunctionType function, bool self_deleting,
                    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5)
     : function_(function), self_deleting_(self_deleting),
-      arg1_(arg1), arg2_(arg2), arg3_(arg3), arg4_(arg4), arg5_(arg5) {}
-  ~FunctionClosure5() {}
+      arg1_(arg1), arg2_(arg2), arg3_(arg3), arg4_(arg4), arg5_(arg5) { __builtin_trap() /* STUB: not implemented */; }
+  ~FunctionClosure5() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    function_(arg1_, arg2_, arg3_, arg4_, arg5_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   FunctionType function_;
@@ -392,14 +346,10 @@ class MethodClosure5 : public ::google::protobuf::Closure {
   MethodClosure5(const Pointer& object, MethodType method, bool self_deleting,
                  Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5)
     : object_(object), method_(method), self_deleting_(self_deleting),
-      arg1_(arg1), arg2_(arg2),arg3_(arg3),arg4_(arg4),arg5_(arg5) {}
-  ~MethodClosure5() {}
+      arg1_(arg1), arg2_(arg2),arg3_(arg3),arg4_(arg4),arg5_(arg5) { __builtin_trap() /* STUB: not implemented */; }
+  ~MethodClosure5() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    (get_pointer(object_)->*method_)(arg1_, arg2_,arg3_,arg4_,arg5_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   Pointer object_;
@@ -420,14 +370,10 @@ class FunctionClosure6 : public ::google::protobuf::Closure {
   FunctionClosure6(FunctionType function, bool self_deleting,
                    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6)
     : function_(function), self_deleting_(self_deleting),
-      arg1_(arg1), arg2_(arg2), arg3_(arg3), arg4_(arg4), arg5_(arg5), arg6_(arg6) {}
-  ~FunctionClosure6() {}
+      arg1_(arg1), arg2_(arg2), arg3_(arg3), arg4_(arg4), arg5_(arg5), arg6_(arg6) { __builtin_trap() /* STUB: not implemented */; }
+  ~FunctionClosure6() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    function_(arg1_, arg2_, arg3_, arg4_, arg5_, arg6_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   FunctionType function_;
@@ -448,14 +394,10 @@ class MethodClosure6 : public ::google::protobuf::Closure {
   MethodClosure6(const Pointer& object, MethodType method, bool self_deleting,
                  Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6)
     : object_(object), method_(method), self_deleting_(self_deleting),
-      arg1_(arg1), arg2_(arg2),arg3_(arg3),arg4_(arg4),arg5_(arg5),arg6_(arg6) {}
-  ~MethodClosure6() {}
+      arg1_(arg1), arg2_(arg2),arg3_(arg3),arg4_(arg4),arg5_(arg5),arg6_(arg6) { __builtin_trap() /* STUB: not implemented */; }
+  ~MethodClosure6() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    (get_pointer(object_)->*method_)(arg1_, arg2_,arg3_,arg4_,arg5_,arg6_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   Pointer object_;
@@ -477,14 +419,10 @@ class FunctionClosure7 : public ::google::protobuf::Closure {
   FunctionClosure7(FunctionType function, bool self_deleting,
                    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7)
     : function_(function), self_deleting_(self_deleting),
-      arg1_(arg1), arg2_(arg2), arg3_(arg3), arg4_(arg4), arg5_(arg5), arg6_(arg6), arg7_(arg7) {}
-  ~FunctionClosure7() {}
+      arg1_(arg1), arg2_(arg2), arg3_(arg3), arg4_(arg4), arg5_(arg5), arg6_(arg6), arg7_(arg7) { __builtin_trap() /* STUB: not implemented */; }
+  ~FunctionClosure7() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    function_(arg1_, arg2_, arg3_, arg4_, arg5_, arg6_, arg7_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   FunctionType function_;
@@ -506,14 +444,10 @@ class MethodClosure7 : public ::google::protobuf::Closure {
   MethodClosure7(const Pointer& object, MethodType method, bool self_deleting,
                  Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7)
     : object_(object), method_(method), self_deleting_(self_deleting),
-      arg1_(arg1), arg2_(arg2),arg3_(arg3),arg4_(arg4),arg5_(arg5),arg6_(arg6),arg7_(arg7) {}
-  ~MethodClosure7() {}
+      arg1_(arg1), arg2_(arg2),arg3_(arg3),arg4_(arg4),arg5_(arg5),arg6_(arg6),arg7_(arg7) { __builtin_trap() /* STUB: not implemented */; }
+  ~MethodClosure7() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    (get_pointer(object_)->*method_)(arg1_, arg2_,arg3_,arg4_,arg5_,arg6_,arg7_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   Pointer object_;
@@ -537,14 +471,10 @@ class FunctionClosure8 : public ::google::protobuf::Closure {
   FunctionClosure8(FunctionType function, bool self_deleting,
                    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8)
     : function_(function), self_deleting_(self_deleting),
-      arg1_(arg1), arg2_(arg2), arg3_(arg3), arg4_(arg4), arg5_(arg5), arg6_(arg6), arg7_(arg7), arg8_(arg8) {}
-  ~FunctionClosure8() {}
+      arg1_(arg1), arg2_(arg2), arg3_(arg3), arg4_(arg4), arg5_(arg5), arg6_(arg6), arg7_(arg7), arg8_(arg8) { __builtin_trap() /* STUB: not implemented */; }
+  ~FunctionClosure8() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    function_(arg1_, arg2_, arg3_, arg4_, arg5_, arg6_, arg7_,arg8_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   FunctionType function_;
@@ -567,14 +497,10 @@ class MethodClosure8 : public ::google::protobuf::Closure {
   MethodClosure8(const Pointer& object, MethodType method, bool self_deleting,
                  Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8)
     : object_(object), method_(method), self_deleting_(self_deleting),
-      arg1_(arg1), arg2_(arg2),arg3_(arg3),arg4_(arg4),arg5_(arg5),arg6_(arg6),arg7_(arg7),arg8_(arg8) {}
-  ~MethodClosure8() {}
+      arg1_(arg1), arg2_(arg2),arg3_(arg3),arg4_(arg4),arg5_(arg5),arg6_(arg6),arg7_(arg7),arg8_(arg8) { __builtin_trap() /* STUB: not implemented */; }
+  ~MethodClosure8() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    (get_pointer(object_)->*method_)(arg1_, arg2_,arg3_,arg4_,arg5_,arg6_,arg7_,arg8_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   Pointer object_;
@@ -599,14 +525,10 @@ class FunctionClosure9 : public ::google::protobuf::Closure {
   FunctionClosure9(FunctionType function, bool self_deleting,
                    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9)
     : function_(function), self_deleting_(self_deleting),
-      arg1_(arg1), arg2_(arg2), arg3_(arg3), arg4_(arg4), arg5_(arg5), arg6_(arg6), arg7_(arg7), arg8_(arg8), arg9_(arg9) {}
-  ~FunctionClosure9() {}
+      arg1_(arg1), arg2_(arg2), arg3_(arg3), arg4_(arg4), arg5_(arg5), arg6_(arg6), arg7_(arg7), arg8_(arg8), arg9_(arg9) { __builtin_trap() /* STUB: not implemented */; }
+  ~FunctionClosure9() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    function_(arg1_, arg2_, arg3_, arg4_, arg5_, arg6_, arg7_,arg8_,arg9_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   FunctionType function_;
@@ -630,14 +552,10 @@ class MethodClosure9 : public ::google::protobuf::Closure {
   MethodClosure9(const Pointer& object, MethodType method, bool self_deleting,
                  Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9)
     : object_(object), method_(method), self_deleting_(self_deleting),
-      arg1_(arg1), arg2_(arg2),arg3_(arg3),arg4_(arg4),arg5_(arg5),arg6_(arg6),arg7_(arg7),arg8_(arg8),arg9_(arg9) {}
-  ~MethodClosure9() {}
+      arg1_(arg1), arg2_(arg2),arg3_(arg3),arg4_(arg4),arg5_(arg5),arg6_(arg6),arg7_(arg7),arg8_(arg8),arg9_(arg9) { __builtin_trap() /* STUB: not implemented */; }
+  ~MethodClosure9() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    (get_pointer(object_)->*method_)(arg1_, arg2_,arg3_,arg4_,arg5_,arg6_,arg7_,arg8_,arg9_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   Pointer object_;
@@ -662,14 +580,10 @@ class FunctionClosure10 : public ::google::protobuf::Closure {
   FunctionClosure10(FunctionType function, bool self_deleting,
                    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9, Arg10 arg10)
     : function_(function), self_deleting_(self_deleting),
-      arg1_(arg1), arg2_(arg2), arg3_(arg3), arg4_(arg4), arg5_(arg5), arg6_(arg6), arg7_(arg7), arg8_(arg8), arg9_(arg9), arg10_(arg10) {}
-  ~FunctionClosure10() {}
+      arg1_(arg1), arg2_(arg2), arg3_(arg3), arg4_(arg4), arg5_(arg5), arg6_(arg6), arg7_(arg7), arg8_(arg8), arg9_(arg9), arg10_(arg10) { __builtin_trap() /* STUB: not implemented */; }
+  ~FunctionClosure10() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    function_(arg1_, arg2_, arg3_, arg4_, arg5_, arg6_, arg7_,arg8_,arg9_,arg10_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   FunctionType function_;
@@ -694,14 +608,10 @@ class MethodClosure10 : public ::google::protobuf::Closure {
   MethodClosure10(const Pointer& object, MethodType method, bool self_deleting,
                  Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9, Arg10 arg10)
     : object_(object), method_(method), self_deleting_(self_deleting),
-      arg1_(arg1), arg2_(arg2),arg3_(arg3),arg4_(arg4),arg5_(arg5),arg6_(arg6),arg7_(arg7),arg8_(arg8),arg9_(arg9),arg10_(arg10) {}
-  ~MethodClosure10() {}
+      arg1_(arg1), arg2_(arg2),arg3_(arg3),arg4_(arg4),arg5_(arg5),arg6_(arg6),arg7_(arg7),arg8_(arg8),arg9_(arg9),arg10_(arg10) { __builtin_trap() /* STUB: not implemented */; }
+  ~MethodClosure10() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Run() {
-    bool needs_delete = self_deleting_;  // read in case callback deletes
-    (get_pointer(object_)->*method_)(arg1_, arg2_,arg3_,arg4_,arg5_,arg6_,arg7_,arg8_,arg9_,arg10_);
-    if (needs_delete) delete this;
-  }
+  void Run() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   Pointer object_;
@@ -722,278 +632,184 @@ class MethodClosure10 : public ::google::protobuf::Closure {
 }  // namespace internal
 
 // See Closure.
-inline ::google::protobuf::Closure* NewCallback(void (*function)()) {
-  return new internal::FunctionClosure0(function, true);
-}
+inline ::google::protobuf::Closure* NewCallback(void (*function)()) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
-inline ::google::protobuf::Closure* NewPermanentCallback(void (*function)()) {
-  return new internal::FunctionClosure0(function, false);
-}
+inline ::google::protobuf::Closure* NewPermanentCallback(void (*function)()) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Class, typename Pointer>
-inline ::google::protobuf::Closure* NewCallback(const Pointer& object, void (Class::*method)()) {
-  return new internal::MethodClosure0<Class, Pointer>(object, method, true);
-}
+inline ::google::protobuf::Closure* NewCallback(const Pointer& object, void (Class::*method)()) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Class, typename Pointer>
-inline ::google::protobuf::Closure* NewPermanentCallback(const Pointer& object, void (Class::*method)()) {
-  return new internal::MethodClosure0<Class, Pointer>(object, method, false);
-}
+inline ::google::protobuf::Closure* NewPermanentCallback(const Pointer& object, void (Class::*method)()) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Arg1>
 inline ::google::protobuf::Closure* NewCallback(void (*function)(Arg1),
-                            Arg1 arg1) {
-  return new internal::FunctionClosure1<Arg1>(function, true, arg1);
-}
+                            Arg1 arg1) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Arg1>
 inline ::google::protobuf::Closure* NewPermanentCallback(void (*function)(Arg1),
-                                     Arg1 arg1) {
-  return new internal::FunctionClosure1<Arg1>(function, false, arg1);
-}
+                                     Arg1 arg1) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Class, typename Pointer, typename Arg1>
 inline ::google::protobuf::Closure* NewCallback(const Pointer& object, void (Class::*method)(Arg1),
-                            Arg1 arg1) {
-  return new internal::MethodClosure1<Class, Pointer, Arg1>(object, method, true, arg1);
-}
+                            Arg1 arg1) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Class, typename Pointer, typename Arg1>
 inline ::google::protobuf::Closure* NewPermanentCallback(const Pointer& object, void (Class::*method)(Arg1),
-                                     Arg1 arg1) {
-  return new internal::MethodClosure1<Class, Pointer, Arg1>(object, method, false, arg1);
-}
+                                     Arg1 arg1) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Arg1, typename Arg2>
 inline ::google::protobuf::Closure* NewCallback(void (*function)(Arg1, Arg2),
-                            Arg1 arg1, Arg2 arg2) {
-  return new internal::FunctionClosure2<Arg1, Arg2>(
-    function, true, arg1, arg2);
-}
+                            Arg1 arg1, Arg2 arg2) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Arg1, typename Arg2>
 inline ::google::protobuf::Closure* NewPermanentCallback(void (*function)(Arg1, Arg2),
-                                     Arg1 arg1, Arg2 arg2) {
-  return new internal::FunctionClosure2<Arg1, Arg2>(
-    function, false, arg1, arg2);
-}
+                                     Arg1 arg1, Arg2 arg2) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Class, typename Pointer, typename Arg1, typename Arg2>
 inline ::google::protobuf::Closure* NewCallback(const Pointer& object, void (Class::*method)(Arg1, Arg2),
-                            Arg1 arg1, Arg2 arg2) {
-  return new internal::MethodClosure2<Class, Pointer, Arg1, Arg2>(
-    object, method, true, arg1, arg2);
-}
+                            Arg1 arg1, Arg2 arg2) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Class, typename Pointer, typename Arg1, typename Arg2>
 inline ::google::protobuf::Closure* NewPermanentCallback(
     const Pointer& object, void (Class::*method)(Arg1, Arg2),
-    Arg1 arg1, Arg2 arg2) {
-  return new internal::MethodClosure2<Class, Pointer, Arg1, Arg2>(
-    object, method, false, arg1, arg2);
-}
+    Arg1 arg1, Arg2 arg2) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Arg1, typename Arg2, typename Arg3>
 inline ::google::protobuf::Closure* NewCallback(void (*function)(Arg1, Arg2, Arg3),
-                            Arg1 arg1, Arg2 arg2, Arg3 arg3) {
-  return new internal::FunctionClosure3<Arg1, Arg2, Arg3>(
-    function, true, arg1, arg2, arg3);
-}
+                            Arg1 arg1, Arg2 arg2, Arg3 arg3) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Arg1, typename Arg2, typename Arg3>
 	inline ::google::protobuf::Closure* NewPermanentCallback(void (*function)(Arg1, Arg2, Arg3),
-								Arg1 arg1, Arg2 arg2, Arg3 arg3) {
-	  return new internal::FunctionClosure3<Arg1, Arg2, Arg3>(
-		function, false, arg1, arg2, arg3);
-}
+								Arg1 arg1, Arg2 arg2, Arg3 arg3) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure
 template <typename Class, typename Pointer, typename Arg1, typename Arg2, typename Arg3>
 inline ::google::protobuf::Closure* NewCallback(
     const Pointer& object, void (Class::*method)(Arg1, Arg2, Arg3),
-    Arg1 arg1, Arg2 arg2, Arg3 arg3) {
-  return new internal::MethodClosure3<Class, Pointer, Arg1, Arg2, Arg3>(
-    object, method, true, arg1, arg2, arg3);
-}
+    Arg1 arg1, Arg2 arg2, Arg3 arg3) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure
 template <typename Class, typename Pointer, typename Arg1, typename Arg2, typename Arg3>
 	inline ::google::protobuf::Closure* NewPermanentCallback(
 		const Pointer& object, void (Class::*method)(Arg1, Arg2, Arg3),
-		Arg1 arg1, Arg2 arg2, Arg3 arg3) {
-	  return new internal::MethodClosure3<Class, Pointer, Arg1, Arg2, Arg3>(
-		object, method, false, arg1, arg2, arg3);
-}
+		Arg1 arg1, Arg2 arg2, Arg3 arg3) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Arg1, typename Arg2, typename Arg3, typename Arg4>
 inline ::google::protobuf::Closure* NewCallback(void (*function)(Arg1, Arg2, Arg3, Arg4),
-                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4) {
-  return new internal::FunctionClosure4<Arg1, Arg2, Arg3, Arg4>(
-    function, true, arg1, arg2, arg3, arg4);
-}
+                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Arg1, typename Arg2, typename Arg3, typename Arg4>
 inline ::google::protobuf::Closure* NewPermanentCallback(void (*function)(Arg1, Arg2, Arg3, Arg4),
-                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4) {
-  return new internal::FunctionClosure4<Arg1, Arg2, Arg3, Arg4>(
-    function, false, arg1, arg2, arg3, arg4);
-}
+                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Class, typename Pointer, typename Arg1, typename Arg2, typename Arg3, typename Arg4>
 inline ::google::protobuf::Closure* NewCallback(
     const Pointer& object, void (Class::*method)(Arg1, Arg2, Arg3, Arg4),
-    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4) {
-  return new internal::MethodClosure4<Class, Pointer, Arg1, Arg2, Arg3, Arg4>(
-    object, method, true, arg1, arg2, arg3, arg4);
-}
+    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Class, typename Pointer, typename Arg1, typename Arg2, typename Arg3, typename Arg4>
 inline ::google::protobuf::Closure* NewPermanentCallback(
     const Pointer& object, void (Class::*method)(Arg1, Arg2, Arg3, Arg4),
-    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4) {
-  return new internal::MethodClosure4<Class, Pointer, Arg1, Arg2, Arg3, Arg4>(
-    object, method, false, arg1, arg2, arg3, arg4);
-}
+    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5>
 inline ::google::protobuf::Closure* NewCallback(void (*function)(Arg1, Arg2, Arg3, Arg4, Arg5),
-                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5) {
-  return new internal::FunctionClosure5<Arg1, Arg2, Arg3, Arg4, Arg5>(
-    function, true, arg1, arg2, arg3, arg4, arg5);
-}
+                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5>
 inline ::google::protobuf::Closure* NewPermanentCallback(void (*function)(Arg1, Arg2, Arg3, Arg4, Arg5),
-                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5) {
-  return new internal::FunctionClosure5<Arg1, Arg2, Arg3, Arg4, Arg5>(
-    function, false, arg1, arg2, arg3, arg4, arg5);
-}
+                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure
 template <typename Class, typename Pointer, typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5>
 inline ::google::protobuf::Closure* NewCallback(
     const Pointer& object, void (Class::*method)(Arg1, Arg2, Arg3, Arg4, Arg5),
-    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5) {
-  return new internal::MethodClosure5<Class, Pointer, Arg1, Arg2, Arg3, Arg4, Arg5>(
-    object, method, true, arg1, arg2, arg3, arg4, arg5);
-}
+    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure
 template <typename Class, typename Pointer, typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5>
 inline ::google::protobuf::Closure* NewPermanentCallback(
     const Pointer& object, void (Class::*method)(Arg1, Arg2, Arg3, Arg4, Arg5),
-    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5) {
-  return new internal::MethodClosure5<Class, Pointer, Arg1, Arg2, Arg3, Arg4, Arg5>(
-    object, method, false, arg1, arg2, arg3, arg4, arg5);
-}
+    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6>
 inline ::google::protobuf::Closure* NewCallback(void (*function)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6),
-                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6) {
-  return new internal::FunctionClosure6<Arg1, Arg2, Arg3, Arg4, Arg5, Arg6>(
-    function, true, arg1, arg2, arg3, arg4, arg5, arg6);
-}
+                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6>
 inline ::google::protobuf::Closure* NewPermanentCallback(void (*function)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6),
-                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6) {
-  return new internal::FunctionClosure6<Arg1, Arg2, Arg3, Arg4, Arg5, Arg6>(
-    function, false, arg1, arg2, arg3, arg4, arg5, arg6);
-}
+                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure
 template <typename Class, typename Pointer, typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6>
 inline ::google::protobuf::Closure* NewCallback(
     const Pointer& object, void (Class::*method)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6),
-    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6) {
-  return new internal::MethodClosure6<Class, Pointer, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6>(
-    object, method, true, arg1, arg2, arg3, arg4, arg5, arg6);
-}
+    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure
 template <typename Class, typename Pointer, typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6>
 inline ::google::protobuf::Closure* NewPermanentCallback(
     const Pointer& object, void (Class::*method)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6),
-    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6) {
-  return new internal::MethodClosure6<Class, Pointer, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6>(
-    object, method, false, arg1, arg2, arg3, arg4, arg5, arg6);
-}
+    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure
 template <typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6, typename Arg7>
 inline ::google::protobuf::Closure* NewCallback(void (*function)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7),
-                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7) {
-  return new internal::FunctionClosure7<Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7>(
-    function, true, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
-}
+                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6, typename Arg7>
 inline ::google::protobuf::Closure* NewPermanentCallback(void (*function)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7),
-                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7) {
-  return new internal::FunctionClosure7<Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7>(
-    function, false, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
-}
+                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7) { __builtin_trap() /* STUB: not implemented */; }
 
 
 // See Closure
 template <typename Class, typename Pointer, typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6, typename Arg7>
 inline ::google::protobuf::Closure* NewCallback(
     const Pointer& object, void (Class::*method)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7),
-    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7) {
-  return new internal::MethodClosure7<Class, Pointer, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7>(
-    object, method, true, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
-}
+    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7) { __builtin_trap() /* STUB: not implemented */; }
 
 
 // See Closure
 template <typename Class, typename Pointer, typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6, typename Arg7>
 inline ::google::protobuf::Closure* NewPermanentCallback(
     const Pointer& object, void (Class::*method)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7),
-    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7) {
-  return new internal::MethodClosure7<Class, Pointer, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7>(
-    object, method, false, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
-}
+    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7) { __builtin_trap() /* STUB: not implemented */; }
 
 
 
 // See Closure.
 template <typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6, typename Arg7, typename Arg8>
 inline ::google::protobuf::Closure* NewCallback(void (*function)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8),
-                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8) {
-  return new internal::FunctionClosure8<Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8>(
-    function, true, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
-}
+                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8) { __builtin_trap() /* STUB: not implemented */; }
 
 
 // See Closure.
 template <typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6, typename Arg7, typename Arg8>
 inline ::google::protobuf::Closure* NewPermanentCallback(void (*function)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8),
-                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8) {
-  return new internal::FunctionClosure8<Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8>(
-    function, false, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
-}
+                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8) { __builtin_trap() /* STUB: not implemented */; }
 
 
 
@@ -1001,95 +817,65 @@ inline ::google::protobuf::Closure* NewPermanentCallback(void (*function)(Arg1, 
 template <typename Class, typename Pointer, typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6, typename Arg7, typename Arg8>
 inline ::google::protobuf::Closure* NewCallback(
     const Pointer& object, void (Class::*method)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8),
-    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8) {
-  return new internal::MethodClosure8<Class, Pointer, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8>(
-    object, method, true, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
-}
+    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8) { __builtin_trap() /* STUB: not implemented */; }
 
 
 // See Closure
 template <typename Class, typename Pointer, typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6, typename Arg7, typename Arg8>
 inline ::google::protobuf::Closure* NewPermanentCallback(
     const Pointer& object, void (Class::*method)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8),
-    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8) {
-  return new internal::MethodClosure8<Class, Pointer, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8>(
-    object, method, false, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
-}
+    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8) { __builtin_trap() /* STUB: not implemented */; }
 
 
 // See Closure.
 template <typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6, typename Arg7, typename Arg8, typename Arg9>
 inline ::google::protobuf::Closure* NewCallback(void (*function)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9),
-                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9) {
-  return new internal::FunctionClosure9<Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9>(
-    function, true, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
-}
+                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9) { __builtin_trap() /* STUB: not implemented */; }
 
 
 // See Closure.
 template <typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6, typename Arg7, typename Arg8, typename Arg9>
 inline ::google::protobuf::Closure* NewPermanentCallback(void (*function)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9),
-                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9) {
-  return new internal::FunctionClosure9<Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9>(
-    function, false, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
-}
+                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9) { __builtin_trap() /* STUB: not implemented */; }
 
 
 // See Closure
 template <typename Class, typename Pointer, typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6, typename Arg7, typename Arg8, typename Arg9>
 inline ::google::protobuf::Closure* NewCallback(
     const Pointer& object, void (Class::*method)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9),
-    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9) {
-  return new internal::MethodClosure9<Class, Pointer, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9>(
-    object, method, true, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
-}
+    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9) { __builtin_trap() /* STUB: not implemented */; }
 
 
 // See Closure
 template <typename Class, typename Pointer, typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6, typename Arg7, typename Arg8, typename Arg9>
 inline ::google::protobuf::Closure* NewPermanentCallback(
     const Pointer& object, void (Class::*method)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9),
-    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9) {
-  return new internal::MethodClosure9<Class, Pointer, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9>(
-    object, method, false, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
-}
+    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9) { __builtin_trap() /* STUB: not implemented */; }
 
 // See Closure.
 template <typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6, typename Arg7, typename Arg8, typename Arg9, typename Arg10>
 inline ::google::protobuf::Closure* NewCallback(void (*function)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9, Arg10),
-                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9, Arg10 arg10) {
-  return new internal::FunctionClosure10<Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9, Arg10>(
-    function, true, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
-}
+                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9, Arg10 arg10) { __builtin_trap() /* STUB: not implemented */; }
 
 
 // See Closure.
 template <typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6, typename Arg7, typename Arg8, typename Arg9, typename Arg10>
 inline ::google::protobuf::Closure* NewPermanentCallback(void (*function)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9, Arg10),
-                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9, Arg10 arg10) {
-  return new internal::FunctionClosure10<Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9, Arg10>(
-    function, false, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
-}
+                            Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9, Arg10 arg10) { __builtin_trap() /* STUB: not implemented */; }
 
 
 // See Closure
 template <typename Class, typename Pointer, typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6, typename Arg7, typename Arg8, typename Arg9, typename Arg10>
 inline ::google::protobuf::Closure* NewCallback(
     const Pointer& object, void (Class::*method)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9, Arg10),
-    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9, Arg10 arg10) {
-  return new internal::MethodClosure10<Class, Pointer, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9, Arg10>(
-    object, method, true, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
-}
+    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9, Arg10 arg10) { __builtin_trap() /* STUB: not implemented */; }
 
 
 // See Closure
 template <typename Class, typename Pointer, typename Arg1, typename Arg2, typename Arg3, typename Arg4, typename Arg5, typename Arg6, typename Arg7, typename Arg8, typename Arg9, typename Arg10>
 inline ::google::protobuf::Closure* NewPermanentCallback(
     const Pointer& object, void (Class::*method)(Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9, Arg10),
-    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9, Arg10 arg10) {
-  return new internal::MethodClosure10<Class, Pointer, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9, Arg10>(
-    object, method, false, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10);
-}
+    Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, Arg7 arg7, Arg8 arg8, Arg9 arg9, Arg10 arg10) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc
 

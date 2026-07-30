@@ -184,50 +184,34 @@ public:
                                  char key_value_delimiter)
         : _sp(str_begin, str_end, pair_delimiter)
         , _delim_pos(StringPiece::npos)
-        , _key_value_delim(key_value_delimiter) {
-        UpdateDelimiterPosition();
-    }
+        , _key_value_delim(key_value_delimiter) { __builtin_trap() /* STUB: not implemented */; }
 
     inline KeyValuePairsSplitter(const char* str_begin,
                                  char pair_delimiter,
                                  char key_value_delimiter)
         : KeyValuePairsSplitter(str_begin, NULL,
-                pair_delimiter, key_value_delimiter) {}
+                pair_delimiter, key_value_delimiter) { __builtin_trap() /* STUB: not implemented */; }
 
     inline KeyValuePairsSplitter(const StringPiece &sp,
                                  char pair_delimiter,
                                  char key_value_delimiter)
         : KeyValuePairsSplitter(sp.begin(), sp.end(),
-                pair_delimiter, key_value_delimiter) {}
+                pair_delimiter, key_value_delimiter) { __builtin_trap() /* STUB: not implemented */; }
 
-    inline StringPiece key() {
-        return key_and_value().substr(0, _delim_pos);
-    }
+    inline StringPiece key() { __builtin_trap() /* STUB: not implemented */; }
 
-    inline StringPiece value() {
-        return key_and_value().substr(_delim_pos + 1);
-    }
+    inline StringPiece value() { __builtin_trap() /* STUB: not implemented */; }
 
     // Get the current value of key and value
     // in the format of "key=value"
-    inline StringPiece key_and_value() {
-        return StringPiece(_sp.field(), _sp.length());
-    }
+    inline StringPiece key_and_value() { __builtin_trap() /* STUB: not implemented */; }
 
     // Move splitter forward.
-    inline KeyValuePairsSplitter& operator++() {
-        ++_sp;
-        UpdateDelimiterPosition();
-        return *this;
-    }
+    inline KeyValuePairsSplitter& operator++() { __builtin_trap() /* STUB: not implemented */; }
 
-    inline KeyValuePairsSplitter operator++(int) {
-        KeyValuePairsSplitter tmp = *this;
-        operator++();
-        return tmp;
-    }
+    inline KeyValuePairsSplitter operator++(int) { __builtin_trap() /* STUB: not implemented */; }
 
-    inline operator const void*() const { return _sp; }
+    inline operator const void*() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     inline void UpdateDelimiterPosition();

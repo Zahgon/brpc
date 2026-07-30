@@ -105,20 +105,12 @@ BUTIL_DECL_ALIGNED_MEMORY(4096);
 
 BUTIL_EXPORT void* AlignedAlloc(size_t size, size_t alignment);
 
-inline void AlignedFree(void* ptr) {
-#if defined(COMPILER_MSVC)
-  _aligned_free(ptr);
-#else
-  free(ptr);
-#endif
-}
+inline void AlignedFree(void* ptr) { __builtin_trap() /* STUB: not implemented */; }
 
 // Deleter for use with scoped_ptr. E.g., use as
 //   scoped_ptr<Foo, butil::AlignedFreeDeleter> foo;
 struct AlignedFreeDeleter {
-  inline void operator()(void* ptr) const {
-    AlignedFree(ptr);
-  }
+  inline void operator()(void* ptr) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 }  // namespace butil

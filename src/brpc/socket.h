@@ -79,8 +79,8 @@ void SetSocketBufferOptions(int fd);
 // BeforeRecycle().
 class SocketUser {
 public:
-    virtual ~SocketUser() {}
-    virtual void BeforeRecycle(Socket*) {}
+    virtual ~SocketUser() { __builtin_trap() /* STUB: not implemented */; }
+    virtual void BeforeRecycle(Socket*) { __builtin_trap() /* STUB: not implemented */; }
 
     // Will be periodically called in a dedicated thread to check the
     // health.
@@ -99,7 +99,7 @@ public:
 // BeforeRecycle().
 class SocketConnection {
 public:
-    virtual ~SocketConnection() {}
+    virtual ~SocketConnection() { __builtin_trap() /* STUB: not implemented */; }
     virtual void BeforeRecycle(Socket*) = 0;
 
     // Establish a connection, call on_connect after connection finishes
@@ -118,7 +118,7 @@ public:
 // created by std::make_shared<T>() where T implements AppConnect
 class AppConnect {
 public:
-    virtual ~AppConnect() {}
+    virtual ~AppConnect() { __builtin_trap() /* STUB: not implemented */; }
 
     // Called after TCP connected. Call done(error, data) when
     // the application-level connection is established.
@@ -156,7 +156,7 @@ struct SocketVarsCollector {
         , nkeepwrite_second("rpc_keepwrite_second", &nkeepwrite)
         , nwaitepollout("rpc_waitepollout_count")
         , nwaitepollout_second("rpc_waitepollout_second", &nwaitepollout)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
     bvar::Adder<int64_t> nsocket;
     bvar::Adder<int64_t> channel_conn;
@@ -170,12 +170,8 @@ struct SocketVarsCollector {
 };
 
 struct PipelinedInfo {
-    PipelinedInfo() { reset(); }
-    void reset() {
-        count = 0;
-        auth_flags = 0;
-        id_wait = INVALID_BTHREAD_ID;
-    }
+    PipelinedInfo() { __builtin_trap() /* STUB: not implemented */; }
+    void reset() { __builtin_trap() /* STUB: not implemented */; }
     uint32_t count;
     uint32_t auth_flags;
     bthread_id_t id_wait;
@@ -189,46 +185,23 @@ class PackedPtr {
     static constexpr uint64_t POINTER_MASK = ((uint64_t)1 << MAX_POINTER_LEN) - 1;
     static constexpr uint64_t EXTRA_MASK = ~POINTER_MASK;
 public:
-    PackedPtr() : _data(0) {
-        BAIDU_CASSERT(sizeof(PackedPtr) == 8, sizeof_packed_ptr_must_be_8);
-    }
+    PackedPtr() : _data(0) { __builtin_trap() /* STUB: not implemented */; }
 
-    void set(T* ptr) {
-        // Clear the low 48 bits and then
-        // store the pointer in the low 48 bits.
-        _data = (_data & EXTRA_MASK) |
-                ((uint64_t)(uintptr_t)ptr & POINTER_MASK);
-    }
+    void set(T* ptr) { __builtin_trap() /* STUB: not implemented */; }
 
-    void reset() {
-        // Clear the low 48 bits.
-        _data &= EXTRA_MASK;
-    }
+    void reset() { __builtin_trap() /* STUB: not implemented */; }
 
-    T* get() const { return (T*)(_data & POINTER_MASK); }
+    T* get() const { __builtin_trap() /* STUB: not implemented */; }
 
-    void set_extra(uint16_t extra) {
-        // Clear the high 16 bits and then
-        // store the extra in the high 16 bits.
-        _data = (_data & POINTER_MASK) |
-                ((uint64_t)extra << MAX_POINTER_LEN);
-    }
+    void set_extra(uint16_t extra) { __builtin_trap() /* STUB: not implemented */; }
 
-    void reset_extra() {
-        // Clear the high 16 bits.
-        _data &= POINTER_MASK;
-    }
+    void reset_extra() { __builtin_trap() /* STUB: not implemented */; }
 
-    uint16_t extra() const { return _data >> MAX_POINTER_LEN; }
+    uint16_t extra() const { __builtin_trap() /* STUB: not implemented */; }
 
-    void set_ptr_and_extra(T* p, uint16_t extra) {
-        _data = ((uint64_t)(uintptr_t)p & POINTER_MASK) |
-                ((uint64_t)extra << MAX_POINTER_LEN);
-    }
+    void set_ptr_and_extra(T* p, uint16_t extra) { __builtin_trap() /* STUB: not implemented */; }
 
-    void reset_ptr_and_extra() {
-        _data = 0;
-    }
+    void reset_ptr_and_extra() { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     // Pointer is stored in the low 48 bits,

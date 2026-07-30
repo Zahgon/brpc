@@ -51,8 +51,8 @@ public:
                          HttpMethod request_method = HTTP_METHOD_GET);
     ~HttpMessage();
 
-    const butil::IOBuf &body() const { return _body; }
-    butil::IOBuf &body() { return _body; }
+    const butil::IOBuf &body() const { __builtin_trap() /* STUB: not implemented */; }
+    butil::IOBuf &body() { __builtin_trap() /* STUB: not implemented */; }
 
     // Parse from array, length=0 is treated as EOF.
     // Returns bytes parsed, -1 on failure.
@@ -63,15 +63,15 @@ public:
     // Returns bytes parsed, -1 on failure.
     ssize_t ParseFromIOBuf(const butil::IOBuf &buf);
 
-    bool Completed() const { return _stage == HTTP_ON_MESSAGE_COMPLETE; }
-    HttpParserStage stage() const { return _stage; }
+    bool Completed() const { __builtin_trap() /* STUB: not implemented */; }
+    HttpParserStage stage() const { __builtin_trap() /* STUB: not implemented */; }
 
-    HttpMethod request_method() const { return _request_method; }
+    HttpMethod request_method() const { __builtin_trap() /* STUB: not implemented */; }
 
-    HttpHeader& header() { return _header; }
-    const HttpHeader& header() const { return _header; }
-    size_t parsed_length() const { return _parsed_length; }
-    bool body_too_large() const { return _body_too_large; }
+    HttpHeader& header() { __builtin_trap() /* STUB: not implemented */; }
+    const HttpHeader& header() const { __builtin_trap() /* STUB: not implemented */; }
+    size_t parsed_length() const { __builtin_trap() /* STUB: not implemented */; }
+    bool body_too_large() const { __builtin_trap() /* STUB: not implemented */; }
     
     // Http parser callback functions
     static int on_message_begin(http_parser *);
@@ -84,13 +84,11 @@ public:
     static int on_body_cb(http_parser*, const char *, const size_t);
     static int on_message_complete_cb(http_parser *);
 
-    const http_parser& parser() const { return _parser; }
+    const http_parser& parser() const { __builtin_trap() /* STUB: not implemented */; }
 
-    bool read_body_progressively() const { return _read_body_progressively; }
+    bool read_body_progressively() const { __builtin_trap() /* STUB: not implemented */; }
 
-    void set_read_body_progressively(bool read_body_progressively) {
-        _read_body_progressively = read_body_progressively;
-    }
+    void set_read_body_progressively(bool read_body_progressively) { __builtin_trap() /* STUB: not implemented */; }
 
     // Send new parts of the body to the reader. If the body already has some
     // data, feed them to the reader immediately.

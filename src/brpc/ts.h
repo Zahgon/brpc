@@ -169,7 +169,7 @@ AACProfile AACObjectType2Profile(AACObjectType object_type);
 
 struct TsChannel {
     uint8_t continuity_counter;
-    TsChannel() : continuity_counter(0) {}
+    TsChannel() : continuity_counter(0) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // Map pids to TsChannels
@@ -211,24 +211,19 @@ public:
     // Make ByteSize() bigger for `num_stuffings' bytes.
     void AddPadding(size_t num_stuffings);
     
-    TsChannelGroup* channel_group() const { return _tschan_group; }
+    TsChannelGroup* channel_group() const { __builtin_trap() /* STUB: not implemented */; }
 
     bool payload_unit_start_indicator() const
-    { return _payload_unit_start_indicator; }
+    { __builtin_trap() /* STUB: not implemented */; }
     
-    TsPid pid() const { return _pid; }
+    TsPid pid() const { __builtin_trap() /* STUB: not implemented */; }
 
-    bool has_adaptation_field() const { return _adaptation_field; }
-    const TsAdaptationField& adaptation_field() const { return *_adaptation_field; }
-    TsAdaptationField* mutable_adaptation_field()  {
-        if (_adaptation_field) {
-            return _adaptation_field;
-        }
-        return CreateAdaptationField();
-    }
+    bool has_adaptation_field() const { __builtin_trap() /* STUB: not implemented */; }
+    const TsAdaptationField& adaptation_field() const { __builtin_trap() /* STUB: not implemented */; }
+    TsAdaptationField* mutable_adaptation_field()  { __builtin_trap() /* STUB: not implemented */; }
 
-    bool has_payload() const {  return _payload; }
-    const TsPayload& payload() const { return *_payload; }
+    bool has_payload() const { __builtin_trap() /* STUB: not implemented */; }
+    const TsPayload& payload() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     void Reset();
@@ -363,7 +358,7 @@ public:
     // This is the only method of stuffing allowed for Transport Stream packets
     // carrying PES packets. For Transport Stream packets carrying PSI, an
     // alternative stuffing method is described in 2.4.4.
-    uint8_t adaptation_field_length() const { return ByteSize() - 1; }
+    uint8_t adaptation_field_length() const { __builtin_trap() /* STUB: not implemented */; }
     
     // When set to '1' indicates that the discontinuity state is true for the
     // current Transport Stream packet.
@@ -672,7 +667,7 @@ public:
     virtual ~TsPayload();
     virtual size_t ByteSize() const = 0;
     virtual int Encode(void* data) const = 0;
-    const TsPacket* packet() const { return _packet; }
+    const TsPacket* packet() const { __builtin_trap() /* STUB: not implemented */; }
 private:
     const TsPacket* _packet;
 };
@@ -1038,7 +1033,7 @@ class TsPayloadPATProgram {
 public:
     TsPayloadPATProgram(int16_t number, TsPid pid);
     ~TsPayloadPATProgram();
-    size_t ByteSize() const { return 4; }
+    size_t ByteSize() const { __builtin_trap() /* STUB: not implemented */; }
     int Encode(void* data) const;
 
 public:
@@ -1231,8 +1226,8 @@ public:
     butil::Status Write(const RtmpVideoMessage&);
     butil::Status Write(const RtmpAudioMessage&);
 
-    int64_t discontinuity_counter() const { return _discontinuity_counter; }
-    void add_pat_pmt_on_next_write() { _encoded_pat_pmt = false; }
+    int64_t discontinuity_counter() const { __builtin_trap() /* STUB: not implemented */; }
+    void add_pat_pmt_on_next_write() { __builtin_trap() /* STUB: not implemented */; }
     
 private:
     struct TsMessage;

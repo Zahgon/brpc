@@ -35,7 +35,7 @@ namespace brpc {
 // NOTE: You don't have to implement this class.
 class NamingServiceActions {
 public:
-    virtual ~NamingServiceActions() {}
+    virtual ~NamingServiceActions() { __builtin_trap() /* STUB: not implemented */; }
     virtual void AddServers(const std::vector<ServerNode>& servers) = 0;
     virtual void RemoveServers(const std::vector<ServerNode>& servers) = 0;
     virtual void ResetServers(const std::vector<ServerNode>& servers) = 0;
@@ -58,19 +58,17 @@ public:
     // and simple impl, saving the cost of creating a bthread. However most
     // impl of RunNamingService never quit, thread is a must to prevent the
     // method from blocking the caller.
-    virtual bool RunNamingServiceReturnsQuickly() { return false; }
+    virtual bool RunNamingServiceReturnsQuickly() { __builtin_trap() /* STUB: not implemented */; }
 
     // Create/destroy an instance.
     // Caller is responsible for Destroy() the instance after usage.
     virtual NamingService* New() const = 0;
 
 protected:
-    virtual ~NamingService() {}
+    virtual ~NamingService() { __builtin_trap() /* STUB: not implemented */; }
 };
 
-inline Extension<const NamingService>* NamingServiceExtension() {
-    return Extension<const NamingService>::instance();
-}
+inline Extension<const NamingService>* NamingServiceExtension() { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc
 

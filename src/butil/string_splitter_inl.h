@@ -31,150 +31,58 @@ StringSplitter::StringSplitter(const char* str_begin,
     : _head(str_begin)
     , _str_tail(str_end)
     , _sep(sep)
-    , _empty_field_action(action) {
-    init();
-}
+    , _empty_field_action(action) { __builtin_trap() /* STUB: not implemented */; }
 
 StringSplitter::StringSplitter(const char* str, char sep,
                                EmptyFieldAction action)
-    : StringSplitter(str, NULL, sep, action) {}
+    : StringSplitter(str, NULL, sep, action) { __builtin_trap() /* STUB: not implemented */; }
 
 StringSplitter::StringSplitter(const StringPiece& input, char sep,
                                EmptyFieldAction action)
-    : StringSplitter(input.data(), input.data() + input.length(), sep, action) {}
+    : StringSplitter(input.data(), input.data() + input.length(), sep, action) { __builtin_trap() /* STUB: not implemented */; }
 
-void StringSplitter::init() {
-    // Find the starting _head and _tail.
-    if (__builtin_expect(_head != NULL, 1)) {
-        if (_empty_field_action == SKIP_EMPTY_FIELD) {
-            for (; not_end(_head) && *_head == _sep; ++_head) {}
-        }
-        for (_tail = _head; not_end(_tail) && *_tail != _sep; ++_tail) {}
-    } else {
-        _tail = NULL;
-    }
-}
+void StringSplitter::init() { __builtin_trap() /* STUB: not implemented */; }
 
-StringSplitter& StringSplitter::operator++() {
-    if (__builtin_expect(_tail != NULL, 1)) {
-        if (not_end(_tail)) {
-            ++_tail;
-            if (_empty_field_action == SKIP_EMPTY_FIELD) {
-                for (; not_end(_tail) && *_tail == _sep; ++_tail) {}
-            }
-        }
-        _head = _tail;
-        for (; not_end(_tail) && *_tail != _sep; ++_tail) {}
-    }
-    return *this;
-}
+StringSplitter& StringSplitter::operator++() { __builtin_trap() /* STUB: not implemented */; }
 
-StringSplitter StringSplitter::operator++(int) {
-    StringSplitter tmp = *this;
-    operator++();
-    return tmp;
-}
+StringSplitter StringSplitter::operator++(int) { __builtin_trap() /* STUB: not implemented */; }
 
-StringSplitter::operator const void*() const {
-    return (_head != NULL && not_end(_head)) ? _head : NULL;
-}
+StringSplitter::operator const void*() const { __builtin_trap() /* STUB: not implemented */; }
 
-const char* StringSplitter::field() const {
-    return _head;
-}
+const char* StringSplitter::field() const { __builtin_trap() /* STUB: not implemented */; }
 
-size_t StringSplitter::length() const {
-    return static_cast<size_t>(_tail - _head);
-}
+size_t StringSplitter::length() const { __builtin_trap() /* STUB: not implemented */; }
 
-StringPiece StringSplitter::field_sp() const {
-    return StringPiece(field(), length());
-}
+StringPiece StringSplitter::field_sp() const { __builtin_trap() /* STUB: not implemented */; }
 
-bool StringSplitter::not_end(const char* p) const {
-    return (_str_tail == NULL) ? *p : (p != _str_tail);
-}
+bool StringSplitter::not_end(const char* p) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringSplitter::to_int8(int8_t* pv) const {
-    long v = 0;
-    if (to_long(&v) == 0 && v >= -128 && v <= 127) {
-        *pv = (int8_t)v;
-        return 0;
-    }
-    return -1;
-}
+int StringSplitter::to_int8(int8_t* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringSplitter::to_uint8(uint8_t* pv) const {
-    unsigned long v = 0;
-    if (to_ulong(&v) == 0 && v <= 255) {
-        *pv = (uint8_t)v;
-        return 0;
-    }
-    return -1;
-}
+int StringSplitter::to_uint8(uint8_t* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringSplitter::to_int(int* pv) const {
-    long v = 0;
-    if (to_long(&v) == 0 && v >= INT_MIN && v <= INT_MAX) {
-        *pv = (int)v;
-        return 0;
-    }
-    return -1;
-}
+int StringSplitter::to_int(int* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringSplitter::to_uint(unsigned int* pv) const {
-    unsigned long v = 0;
-    if (to_ulong(&v) == 0 && v <= UINT_MAX) {
-        *pv = (unsigned int)v;
-        return 0;
-    }
-    return -1;
-}
+int StringSplitter::to_uint(unsigned int* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringSplitter::to_long(long* pv) const {
-    char* endptr = NULL;
-    *pv = strtol(field(), &endptr, 10);
-    return (endptr == field() + length()) ? 0 : -1;
-}
+int StringSplitter::to_long(long* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringSplitter::to_ulong(unsigned long* pv) const {
-    char* endptr = NULL;
-    *pv = strtoul(field(), &endptr, 10);
-    return (endptr == field() + length()) ? 0 : -1;
-}
+int StringSplitter::to_ulong(unsigned long* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringSplitter::to_longlong(long long* pv) const {
-    char* endptr = NULL;
-    *pv = strtoll(field(), &endptr, 10);
-    return (endptr == field() + length()) ? 0 : -1;
-}
+int StringSplitter::to_longlong(long long* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringSplitter::to_ulonglong(unsigned long long* pv) const {
-    char* endptr = NULL;
-    *pv = strtoull(field(), &endptr, 10);
-    return (endptr == field() + length()) ? 0 : -1;
-}
+int StringSplitter::to_ulonglong(unsigned long long* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringSplitter::to_float(float* pv) const {
-    char* endptr = NULL;
-    *pv = strtof(field(), &endptr);
-    return (endptr == field() + length()) ? 0 : -1;
-}
+int StringSplitter::to_float(float* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringSplitter::to_double(double* pv) const {
-    char* endptr = NULL;
-    *pv = strtod(field(), &endptr);
-    return (endptr == field() + length()) ? 0 : -1;
-}
+int StringSplitter::to_double(double* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
 StringMultiSplitter::StringMultiSplitter (
     const char* str, const char* seps, EmptyFieldAction action)
     : _head(str)
     , _str_tail(NULL)
     , _seps(seps)
-    , _empty_field_action(action) {
-    init();
-}
+    , _empty_field_action(action) { __builtin_trap() /* STUB: not implemented */; }
 
 StringMultiSplitter::StringMultiSplitter (
     const char* str_begin, const char* str_end,
@@ -182,149 +90,47 @@ StringMultiSplitter::StringMultiSplitter (
     : _head(str_begin)
     , _str_tail(str_end)
     , _seps(seps)
-    , _empty_field_action(action) {
-    init();
-}
+    , _empty_field_action(action) { __builtin_trap() /* STUB: not implemented */; }
 
-void StringMultiSplitter::init() {
-    if (__builtin_expect(_head != NULL, 1)) {
-        if (_empty_field_action == SKIP_EMPTY_FIELD) {
-            for (; not_end(_head) && is_sep(*_head); ++_head) {}
-        }
-        for (_tail = _head; not_end(_tail) && !is_sep(*_tail); ++_tail) {}
-    } else {
-        _tail = NULL;
-    }
-}
+void StringMultiSplitter::init() { __builtin_trap() /* STUB: not implemented */; }
 
-StringMultiSplitter& StringMultiSplitter::operator++() {
-    if (__builtin_expect(_tail != NULL, 1)) {
-        if (not_end(_tail)) {
-            ++_tail;
-            if (_empty_field_action == SKIP_EMPTY_FIELD) {
-                for (; not_end(_tail) && is_sep(*_tail); ++_tail) {}
-            }
-        }
-        _head = _tail;
-        for (; not_end(_tail) && !is_sep(*_tail); ++_tail) {}
-    }
-    return *this;
-}
+StringMultiSplitter& StringMultiSplitter::operator++() { __builtin_trap() /* STUB: not implemented */; }
 
-StringMultiSplitter StringMultiSplitter::operator++(int) {
-    StringMultiSplitter tmp = *this;
-    operator++();
-    return tmp;
-}
+StringMultiSplitter StringMultiSplitter::operator++(int) { __builtin_trap() /* STUB: not implemented */; }
 
-bool StringMultiSplitter::is_sep(char c) const {
-    for (const char* p = _seps; *p != '\0'; ++p) {
-        if (c == *p) {
-            return true;
-        }
-    }
-    return false;
-}
+bool StringMultiSplitter::is_sep(char c) const { __builtin_trap() /* STUB: not implemented */; }
 
-StringMultiSplitter::operator const void*() const {
-    return (_head != NULL && not_end(_head)) ? _head : NULL;
-}
+StringMultiSplitter::operator const void*() const { __builtin_trap() /* STUB: not implemented */; }
 
-const char* StringMultiSplitter::field() const {
-    return _head;
-}
+const char* StringMultiSplitter::field() const { __builtin_trap() /* STUB: not implemented */; }
 
-size_t StringMultiSplitter::length() const {
-    return static_cast<size_t>(_tail - _head);
-}
+size_t StringMultiSplitter::length() const { __builtin_trap() /* STUB: not implemented */; }
 
-StringPiece StringMultiSplitter::field_sp() const {
-    return StringPiece(field(), length());
-}
+StringPiece StringMultiSplitter::field_sp() const { __builtin_trap() /* STUB: not implemented */; }
 
-bool StringMultiSplitter::not_end(const char* p) const {
-    return (_str_tail == NULL) ? *p : (p != _str_tail);
-}
+bool StringMultiSplitter::not_end(const char* p) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringMultiSplitter::to_int8(int8_t* pv) const {
-    long v = 0;
-    if (to_long(&v) == 0 && v >= -128 && v <= 127) {
-        *pv = (int8_t)v;
-        return 0;
-    }
-    return -1;
-}
+int StringMultiSplitter::to_int8(int8_t* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringMultiSplitter::to_uint8(uint8_t* pv) const {
-    unsigned long v = 0;
-    if (to_ulong(&v) == 0 && v <= 255) {
-        *pv = (uint8_t)v;
-        return 0;
-    }
-    return -1;
-}
+int StringMultiSplitter::to_uint8(uint8_t* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringMultiSplitter::to_int(int* pv) const {
-    long v = 0;
-    if (to_long(&v) == 0 && v >= INT_MIN && v <= INT_MAX) {
-        *pv = (int)v;
-        return 0;
-    }
-    return -1;
-}
+int StringMultiSplitter::to_int(int* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringMultiSplitter::to_uint(unsigned int* pv) const {
-    unsigned long v = 0;
-    if (to_ulong(&v) == 0 && v <= UINT_MAX) {
-        *pv = (unsigned int)v;
-        return 0;
-    }
-    return -1;
-}
+int StringMultiSplitter::to_uint(unsigned int* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringMultiSplitter::to_long(long* pv) const {
-    char* endptr = NULL;
-    *pv = strtol(field(), &endptr, 10);
-    return (endptr == field() + length()) ? 0 : -1;
-}
+int StringMultiSplitter::to_long(long* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringMultiSplitter::to_ulong(unsigned long* pv) const {
-    char* endptr = NULL;
-    *pv = strtoul(field(), &endptr, 10);
-    return (endptr == field() + length()) ? 0 : -1;
-}
+int StringMultiSplitter::to_ulong(unsigned long* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringMultiSplitter::to_longlong(long long* pv) const {
-    char* endptr = NULL;
-    *pv = strtoll(field(), &endptr, 10);
-    return (endptr == field() + length()) ? 0 : -1;
-}
+int StringMultiSplitter::to_longlong(long long* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringMultiSplitter::to_ulonglong(unsigned long long* pv) const {
-    char* endptr = NULL;
-    *pv = strtoull(field(), &endptr, 10);
-    return (endptr == field() + length()) ? 0 : -1;
-}
+int StringMultiSplitter::to_ulonglong(unsigned long long* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringMultiSplitter::to_float(float* pv) const {
-    char* endptr = NULL;
-    *pv = strtof(field(), &endptr);
-    return (endptr == field() + length()) ? 0 : -1;
-}
+int StringMultiSplitter::to_float(float* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
-int StringMultiSplitter::to_double(double* pv) const {
-    char* endptr = NULL;
-    *pv = strtod(field(), &endptr);
-    return (endptr == field() + length()) ? 0 : -1;
-}
+int StringMultiSplitter::to_double(double* pv) const { __builtin_trap() /* STUB: not implemented */; }
 
-void KeyValuePairsSplitter::UpdateDelimiterPosition() {
-    const StringPiece key_value_pair(key_and_value());
-    _delim_pos = key_value_pair.find(_key_value_delim);
-    if (_delim_pos == StringPiece::npos) {
-        _delim_pos = key_value_pair.length();
-    }
-}
+void KeyValuePairsSplitter::UpdateDelimiterPosition() { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil
 

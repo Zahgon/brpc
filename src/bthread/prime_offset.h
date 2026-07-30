@@ -23,16 +23,9 @@
 
 namespace bthread {
 // Prime number offset for hash function.
-inline size_t prime_offset(size_t seed) {
-    uint32_t offsets[] = {
-        #include "bthread/offset_inl.list"
-    };
-    return offsets[seed % ARRAY_SIZE(offsets)];
-}
+inline size_t prime_offset(size_t seed) { __builtin_trap() /* STUB: not implemented */; }
 
-inline size_t prime_offset() {
-    return prime_offset(butil::fast_rand());
-}
+inline size_t prime_offset() { __builtin_trap() /* STUB: not implemented */; }
 }
 
 

@@ -66,23 +66,17 @@ static const bthread_key_t INVALID_BTHREAD_KEY = { 0, 0 };
 #if defined(__cplusplus)
 // Overload operators for bthread_key_t
 inline bool operator==(bthread_key_t key1, bthread_key_t key2)
-{ return key1.index == key2.index && key1.version == key2.version; }
+{ __builtin_trap() /* STUB: not implemented */; }
 inline bool operator!=(bthread_key_t key1, bthread_key_t key2)
-{ return !(key1 == key2); }
-inline bool operator<(bthread_key_t key1, bthread_key_t key2) {
-    return key1.index != key2.index ? (key1.index < key2.index) :
-        (key1.version < key2.version);
-}
+{ __builtin_trap() /* STUB: not implemented */; }
+inline bool operator<(bthread_key_t key1, bthread_key_t key2) { __builtin_trap() /* STUB: not implemented */; }
 inline bool operator>(bthread_key_t key1, bthread_key_t key2)
-{ return key2 < key1; }
+{ __builtin_trap() /* STUB: not implemented */; }
 inline bool operator<=(bthread_key_t key1, bthread_key_t key2)
-{ return !(key2 < key1); }
+{ __builtin_trap() /* STUB: not implemented */; }
 inline bool operator>=(bthread_key_t key1, bthread_key_t key2)
-{ return !(key1 < key2); }
-inline std::ostream& operator<<(std::ostream& os, bthread_key_t key) {
-    return os << "bthread_key_t{index=" << key.index << " version="
-              << key.version << '}';
-}
+{ __builtin_trap() /* STUB: not implemented */; }
+inline std::ostream& operator<<(std::ostream& os, bthread_key_t key) { __builtin_trap() /* STUB: not implemented */; }
 #endif  // __cplusplus
 
 typedef struct {
@@ -107,18 +101,8 @@ typedef struct bthread_attr_t {
     char name[BTHREAD_NAME_MAX_LENGTH + 1]; // do not use std::string to keep POD
 
 #if defined(__cplusplus)
-    void operator=(unsigned stacktype_and_flags) {
-        stack_type = (stacktype_and_flags & 7);
-        flags = (stacktype_and_flags & ~(unsigned)7u);
-        keytable_pool = NULL;
-        tag = BTHREAD_TAG_INVALID;
-    }
-    bthread_attr_t operator|(unsigned other_flags) const {
-        CHECK(!(other_flags & 7)) << "flags=" << other_flags;
-        bthread_attr_t tmp = *this;
-        tmp.flags |= (other_flags & ~(unsigned)7u);
-        return tmp;
-    }
+    void operator=(unsigned stacktype_and_flags) { __builtin_trap() /* STUB: not implemented */; }
+    bthread_attr_t operator|(unsigned other_flags) const { __builtin_trap() /* STUB: not implemented */; }
 #endif  // __cplusplus
 } bthread_attr_t;
 
@@ -184,7 +168,7 @@ typedef struct bthread_mutex_t {
     bthread_mutex_t()
         : butex(NULL), csite{}
         , enable_csite(false)
-        , owner{false, 0} {}
+        , owner{false, 0} { __builtin_trap() /* STUB: not implemented */; }
 
     DISALLOW_COPY_AND_ASSIGN(bthread_mutex_t);
 #endif
@@ -203,7 +187,7 @@ typedef struct {
 
 typedef struct bthread_cond_t {
 #if defined(__cplusplus)
-    bthread_cond_t() : m(NULL), seq(NULL) {}
+    bthread_cond_t() : m(NULL), seq(NULL) { __builtin_trap() /* STUB: not implemented */; }
     DISALLOW_COPY_AND_ASSIGN(bthread_cond_t);
 #endif
     bthread_mutex_t* m;
@@ -215,7 +199,7 @@ typedef struct {
 
 typedef struct bthread_sem_t {
 #if defined(__cplusplus)
-    bthread_sem_t() : butex(NULL), enable_csite(true) {}
+    bthread_sem_t() : butex(NULL), enable_csite(true) { __builtin_trap() /* STUB: not implemented */; }
     DISALLOW_COPY_AND_ASSIGN(bthread_sem_t);
 #endif
     unsigned* butex;
@@ -225,7 +209,7 @@ typedef struct bthread_sem_t {
 typedef struct bthread_rwlock_t {
 #if defined(__cplusplus)
     bthread_rwlock_t()
-        : writer_wait_count(0), lock_word(NULL) {}
+        : writer_wait_count(0), lock_word(NULL) { __builtin_trap() /* STUB: not implemented */; }
     DISALLOW_COPY_AND_ASSIGN(bthread_rwlock_t);
 #endif
     // Number of writers currently in flight (used as a butex):
@@ -293,19 +277,19 @@ static const bthread_id_t INVALID_BTHREAD_ID = {0};
 #if defined(__cplusplus)
 // Overload operators for bthread_id_t
 inline bool operator==(bthread_id_t id1, bthread_id_t id2)
-{ return id1.value == id2.value; }
+{ __builtin_trap() /* STUB: not implemented */; }
 inline bool operator!=(bthread_id_t id1, bthread_id_t id2)
-{ return !(id1 == id2); }
+{ __builtin_trap() /* STUB: not implemented */; }
 inline bool operator<(bthread_id_t id1, bthread_id_t id2)
-{ return id1.value < id2.value; }
+{ __builtin_trap() /* STUB: not implemented */; }
 inline bool operator>(bthread_id_t id1, bthread_id_t id2)
-{ return id2 < id1; }
+{ __builtin_trap() /* STUB: not implemented */; }
 inline bool operator<=(bthread_id_t id1, bthread_id_t id2)
-{ return !(id2 < id1); }
+{ __builtin_trap() /* STUB: not implemented */; }
 inline bool operator>=(bthread_id_t id1, bthread_id_t id2)
-{ return !(id1 < id2); }
+{ __builtin_trap() /* STUB: not implemented */; }
 inline std::ostream& operator<<(std::ostream& os, bthread_id_t id)
-{ return os << id.value; }
+{ __builtin_trap() /* STUB: not implemented */; }
 #endif  // __cplusplus
 
 typedef struct {

@@ -31,27 +31,21 @@ namespace brpc {
 
 // Representing a server inside LoadBalancer.
 struct ServerId {
-    ServerId() : id(0) {}
-    explicit ServerId(SocketId id_in) : id(id_in) {}
+    ServerId() : id(0) { __builtin_trap() /* STUB: not implemented */; }
+    explicit ServerId(SocketId id_in) : id(id_in) { __builtin_trap() /* STUB: not implemented */; }
     ServerId(SocketId id_in, const std::string& tag_in)
-        : id(id_in), tag(tag_in) {}
+        : id(id_in), tag(tag_in) { __builtin_trap() /* STUB: not implemented */; }
 
     SocketId id;
     std::string tag;
 };
 inline bool operator==(const ServerId& id1, const ServerId& id2)
-{ return id1.id == id2.id && id1.tag == id2.tag; }
+{ __builtin_trap() /* STUB: not implemented */; }
 inline bool operator!=(const ServerId& id1, const ServerId& id2)
-{ return !(id1 == id2); }
+{ __builtin_trap() /* STUB: not implemented */; }
 inline bool operator<(const ServerId& id1, const ServerId& id2)
-{ return id1.id != id2.id ? (id1.id < id2.id) : (id1.tag < id2.tag); }
-inline std::ostream& operator<<(std::ostream& os, const ServerId& tsid) {
-    os << tsid.id;
-    if (!tsid.tag.empty()) {
-        os << "(tag=" << tsid.tag << ')';
-    }
-    return os;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
+inline std::ostream& operator<<(std::ostream& os, const ServerId& tsid) { __builtin_trap() /* STUB: not implemented */; }
 
 // Statefully map ServerId to SocketId.
 class ServerId2SocketIdMapper {
@@ -82,14 +76,10 @@ namespace BUTIL_HASH_NAMESPACE {
 #if defined(COMPILER_GCC)
 template<>
 struct hash<brpc::ServerId> {
-    std::size_t operator()(const ::brpc::ServerId& tagged_id) const {
-        return hash<std::string>()(tagged_id.tag) * 101 + tagged_id.id;
-    }
+    std::size_t operator()(const ::brpc::ServerId& tagged_id) const { __builtin_trap() /* STUB: not implemented */; }
 };
 #elif defined(COMPILER_MSVC)
-inline size_t hash_value(const ::brpc::ServerId& tagged_id) {
-    return hash_value(tagged_id.tag) * 101 + tagged_id.id;
-}
+inline size_t hash_value(const ::brpc::ServerId& tagged_id) { __builtin_trap() /* STUB: not implemented */; }
 #endif  // COMPILER
 }
 

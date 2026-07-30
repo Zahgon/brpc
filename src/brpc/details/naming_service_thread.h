@@ -37,7 +37,7 @@ namespace brpc {
 // in OnRemovedServers first, then in OnAddedServers with the new tag.
 class NamingServiceWatcher {
 public:
-    virtual ~NamingServiceWatcher() {}
+    virtual ~NamingServiceWatcher() { __builtin_trap() /* STUB: not implemented */; }
     virtual void OnAddedServers(const std::vector<ServerId>& servers) = 0;
     virtual void OnRemovedServers(const std::vector<ServerId>& servers) = 0;
 };
@@ -45,9 +45,7 @@ public:
 struct GetNamingServiceThreadOptions {
     GetNamingServiceThreadOptions()
         : succeed_without_server(false)
-        , log_succeed_without_server(true) {
-    socket_option.socket_mode = SOCKET_MODE_TCP;
-}
+        , log_succeed_without_server(true) { __builtin_trap() /* STUB: not implemented */; }
     
     bool succeed_without_server;
     bool log_succeed_without_server;
@@ -61,9 +59,7 @@ class NamingServiceThread : public SharedObject, public Describable {
         ServerNode node;
         SocketId id;
 
-        inline bool operator<(const ServerNodeWithId& rhs) const {
-            return id != rhs.id ? (id < rhs.id) : (node < rhs.node);
-        }
+        inline bool operator<(const ServerNodeWithId& rhs) const { __builtin_trap() /* STUB: not implemented */; }
     };
     class Actions : public NamingServiceActions {
     public:
@@ -101,7 +97,7 @@ public:
     void EndWait(int error_code);
 
     int AddWatcher(NamingServiceWatcher* w, const NamingServiceFilter* f);
-    int AddWatcher(NamingServiceWatcher* w) { return AddWatcher(w, NULL); }
+    int AddWatcher(NamingServiceWatcher* w) { __builtin_trap() /* STUB: not implemented */; }
     int RemoveWatcher(NamingServiceWatcher* w);
 
     void Describe(std::ostream& os, const DescribeOptions&) const override;

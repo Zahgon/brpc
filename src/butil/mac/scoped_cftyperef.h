@@ -28,12 +28,8 @@ namespace butil {
 namespace internal {
 
 struct ScopedCFTypeRefTraits {
-  static void Retain(CFTypeRef object) {
-    CFRetain(object);
-  }
-  static void Release(CFTypeRef object) {
-    CFRelease(object);
-  }
+  static void Retain(CFTypeRef object) { __builtin_trap() /* STUB: not implemented */; }
+  static void Release(CFTypeRef object) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 }  // namespace internal
@@ -48,10 +44,10 @@ class ScopedCFTypeRef
       CFT object = NULL,
       butil::scoped_policy::OwnershipPolicy policy = butil::scoped_policy::ASSUME)
       : ScopedTypeRef<CFT,
-                      internal::ScopedCFTypeRefTraits>(object, policy) {}
+                      internal::ScopedCFTypeRefTraits>(object, policy) { __builtin_trap() /* STUB: not implemented */; }
 
   ScopedCFTypeRef(const ScopedCFTypeRef<CFT>& that)
-      : ScopedTypeRef<CFT, internal::ScopedCFTypeRefTraits>(that) {}
+      : ScopedTypeRef<CFT, internal::ScopedCFTypeRefTraits>(that) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 }  // namespace butil

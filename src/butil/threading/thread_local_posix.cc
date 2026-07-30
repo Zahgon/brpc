@@ -14,27 +14,16 @@ namespace butil {
 namespace internal {
 
 // static
-void ThreadLocalPlatform::AllocateSlot(SlotType* slot) {
-  int error = pthread_key_create(slot, NULL);
-  CHECK_EQ(error, 0);
-}
+void ThreadLocalPlatform::AllocateSlot(SlotType* slot) { __builtin_trap() /* STUB: not implemented */; }
 
 // static
-void ThreadLocalPlatform::FreeSlot(SlotType slot) {
-  int error = pthread_key_delete(slot);
-  DCHECK_EQ(0, error);
-}
+void ThreadLocalPlatform::FreeSlot(SlotType slot) { __builtin_trap() /* STUB: not implemented */; }
 
 // static
-void* ThreadLocalPlatform::GetValueFromSlot(SlotType slot) {
-  return pthread_getspecific(slot);
-}
+void* ThreadLocalPlatform::GetValueFromSlot(SlotType slot) { __builtin_trap() /* STUB: not implemented */; }
 
 // static
-void ThreadLocalPlatform::SetValueInSlot(SlotType slot, void* value) {
-  int error = pthread_setspecific(slot, value);
-  DCHECK_EQ(error, 0);
-}
+void ThreadLocalPlatform::SetValueInSlot(SlotType slot, void* value) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace internal
 }  // namespace butil

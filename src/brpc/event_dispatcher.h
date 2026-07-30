@@ -63,19 +63,15 @@ class IOEventData : public VersionedRefWithId<IOEventData> {
 public:
     explicit IOEventData(Forbidden f)
         : VersionedRefWithId<IOEventData>(f)
-        , _options{ NULL, NULL, NULL } {}
+        , _options{ NULL, NULL, NULL } { __builtin_trap() /* STUB: not implemented */; }
 
     DISALLOW_COPY_AND_ASSIGN(IOEventData);
 
     int CallInputEventCallback(uint32_t events,
-                               const bthread_attr_t& thread_attr) {
-        return _options.input_cb(_options.user_data, events, thread_attr);
-    }
+                               const bthread_attr_t& thread_attr) { __builtin_trap() /* STUB: not implemented */; }
 
     int CallOutputEventCallback(uint32_t events,
-                                const bthread_attr_t& thread_attr) {
-        return _options.output_cb(_options.user_data, events, thread_attr);
-    }
+                                const bthread_attr_t& thread_attr) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
 friend class VersionedRefWithId<IOEventData>;
@@ -114,7 +110,7 @@ public:
     // Stop bthread of this dispatcher.
     void Stop();
 
-    void set_priority_index(int idx) { _priority_index = idx; }
+    void set_priority_index(int idx) { __builtin_trap() /* STUB: not implemented */; }
 
     // Suspend calling thread until bthread of this dispatcher stops.
     void Join();
@@ -154,27 +150,15 @@ private:
     // Call user callback of input event and output event.
     template<bool IsInputEvent>
     static int OnEvent(IOEventDataId event_data_id, uint32_t events,
-                       const bthread_attr_t& thread_attr) {
-        EventDataUniquePtr data;
-        if (IOEventData::Address(event_data_id, &data) != 0) {
-            return -1;
-        }
-        return IsInputEvent ?
-               data->CallInputEventCallback(events, thread_attr) :
-               data->CallOutputEventCallback(events, thread_attr);
-    }
+                       const bthread_attr_t& thread_attr) { __builtin_trap() /* STUB: not implemented */; }
 
     static int CallInputEventCallback(IOEventDataId event_data_id,
                                       uint32_t events,
-                                      const bthread_attr_t& thread_attr) {
-        return OnEvent<true>(event_data_id, events, thread_attr);
-    }
+                                      const bthread_attr_t& thread_attr) { __builtin_trap() /* STUB: not implemented */; }
 
     static int CallOutputEventCallback(IOEventDataId event_data_id,
                                        uint32_t events,
-                                       const bthread_attr_t& thread_attr) {
-        return OnEvent<false>(event_data_id, events, thread_attr);
-    }
+                                       const bthread_attr_t& thread_attr) { __builtin_trap() /* STUB: not implemented */; }
 
     // The epoll/kqueue fd to watch events.
     int _event_dispatcher_fd;
@@ -208,101 +192,39 @@ public:
     IOEvent()
         : _init(false)
         , _event_data_id(INVALID_IO_EVENT_DATA_ID)
-        , _bthread_tag(bthread_self_tag()) {}
+        , _bthread_tag(bthread_self_tag()) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~IOEvent() { Reset(); }
+    ~IOEvent() { __builtin_trap() /* STUB: not implemented */; }
 
     DISALLOW_COPY_AND_ASSIGN(IOEvent);
 
-    int Init(void* user_data) {
-        if (_init) {
-            LOG(WARNING) << "IOEvent has been initialized";
-            return 0;
-        }
-        IOEventDataOptions options{ OnInputEvent, OnOutputEvent, user_data };
-        if (IOEventData::Create(&_event_data_id, options) != 0) {
-            LOG(ERROR) << "Fail to create EventData";
-            return -1;
-        }
-        _init = true;
-        return 0;
-    }
+    int Init(void* user_data) { __builtin_trap() /* STUB: not implemented */; }
 
-    void Reset() {
-        if (_init) {
-            IOEventData::SetFailedById(_event_data_id);
-            _init = false;
-        }
-    }
+    void Reset() { __builtin_trap() /* STUB: not implemented */; }
 
     // See comments of `EventDispatcher::AddConsumer'.
-    int AddConsumer(int fd) {
-        if (!_init) {
-            LOG(ERROR) << "IOEvent has not been initialized";
-            return -1;
-        }
-        return GetGlobalEventDispatcher(fd, _bthread_tag)
-            .AddConsumer(_event_data_id, fd);
-    }
+    int AddConsumer(int fd) { __builtin_trap() /* STUB: not implemented */; }
 
     // See comments of `EventDispatcher::RemoveConsumer'.
-    int RemoveConsumer(int fd) {
-        if (!_init) {
-            LOG(ERROR) << "IOEvent has not been initialized";
-            return -1;
-        }
-        return GetGlobalEventDispatcher(fd, _bthread_tag).RemoveConsumer(fd);
-    }
+    int RemoveConsumer(int fd) { __builtin_trap() /* STUB: not implemented */; }
 
     // See comments of `EventDispatcher::RegisterEvent'.
-    int RegisterEvent(int fd, bool pollin) {
-        if (!_init) {
-            LOG(ERROR) << "IOEvent has not been initialized";
-            return -1;
-        }
-        return GetGlobalEventDispatcher(fd, _bthread_tag)
-            .RegisterEvent(_event_data_id, fd, pollin);
-    }
+    int RegisterEvent(int fd, bool pollin) { __builtin_trap() /* STUB: not implemented */; }
 
     // See comments of `EventDispatcher::UnregisterEvent'.
-    int UnregisterEvent(int fd, bool pollin) {
-        if (!_init) {
-            LOG(ERROR) << "IOEvent has not been initialized";
-            return -1;
-        }
-        return GetGlobalEventDispatcher(fd, _bthread_tag)
-            .UnregisterEvent(_event_data_id, fd, pollin);
-    }
+    int UnregisterEvent(int fd, bool pollin) { __builtin_trap() /* STUB: not implemented */; }
 
-    void set_bthread_tag(bthread_tag_t bthread_tag) {
-        _bthread_tag = bthread_tag;
-    }
-    bthread_tag_t bthread_tag() const {
-        return _bthread_tag;
-    }
+    void set_bthread_tag(bthread_tag_t bthread_tag) { __builtin_trap() /* STUB: not implemented */; }
+    bthread_tag_t bthread_tag() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     // Generic callback to handle input event.
     static int OnInputEvent(void* user_data, uint32_t events,
-                            const bthread_attr_t& thread_attr) {
-        static_assert(
-            butil::is_result_int<decltype(&T::OnInputEvent),
-                                 void*, uint32_t,
-                                 bthread_attr_t>::value,
-            "T::OnInputEvent signature mismatch");
-        return T::OnInputEvent(user_data, events, thread_attr);
-    }
+                            const bthread_attr_t& thread_attr) { __builtin_trap() /* STUB: not implemented */; }
 
     // Generic callback to handle output event.
     static int OnOutputEvent(void* user_data, uint32_t events,
-                             const bthread_attr_t& thread_attr) {
-        static_assert(
-            butil::is_result_int<decltype(&T::OnOutputEvent),
-                                 void*, uint32_t,
-                                 bthread_attr_t>::value,
-            "T::OnInputEvent signature mismatch");
-        return T::OnOutputEvent(user_data, events, thread_attr);
-    }
+                             const bthread_attr_t& thread_attr) { __builtin_trap() /* STUB: not implemented */; }
 
     bool _init;
     IOEventDataId _event_data_id;

@@ -68,22 +68,22 @@ public:
     // heading and trailing spaces are allowed and skipped.
     // Returns 0 on success, -1 otherwise and status() is set.
     int SetHttpURL(const char* url);
-    int SetHttpURL(const std::string& url) { return SetHttpURL(url.c_str()); }
+    int SetHttpURL(const std::string& url) { __builtin_trap() /* STUB: not implemented */; }
     // syntactic sugar of SetHttpURL
-    void operator=(const char* url) { SetHttpURL(url); }
-    void operator=(const std::string& url) { SetHttpURL(url); }
+    void operator=(const char* url) { __builtin_trap() /* STUB: not implemented */; }
+    void operator=(const std::string& url) { __builtin_trap() /* STUB: not implemented */; }
 
     // Status of previous SetHttpURL or opreator=.
-    const butil::Status& status() const { return _st; }
+    const butil::Status& status() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Sub fields. Empty string if the field is not set.
-	const std::string& scheme() const { return _scheme; }
-    BAIDU_DEPRECATED const std::string& schema() const { return scheme(); }
-    const std::string& host() const { return _host; }
-    int port() const { return _port; } // -1 on unset.
-    const std::string& path() const { return _path; }
-    const std::string& user_info() const { return _user_info; }
-    const std::string& fragment() const { return _fragment; }
+	const std::string& scheme() const { __builtin_trap() /* STUB: not implemented */; }
+    BAIDU_DEPRECATED const std::string& schema() const { __builtin_trap() /* STUB: not implemented */; }
+    const std::string& host() const { __builtin_trap() /* STUB: not implemented */; }
+    int port() const { __builtin_trap() /* STUB: not implemented */; } // -1 on unset.
+    const std::string& path() const { __builtin_trap() /* STUB: not implemented */; }
+    const std::string& user_info() const { __builtin_trap() /* STUB: not implemented */; }
+    const std::string& fragment() const { __builtin_trap() /* STUB: not implemented */; }
     // NOTE: This method is not thread-safe because it may re-generate the
     // query-string if SetQuery()/RemoveQuery() were successfully called.
     const std::string& query() const;
@@ -92,22 +92,22 @@ public:
 
     // Overwrite parts of the URL.
     // NOTE: The input MUST be guaranteed to be valid.
-    void set_scheme(const std::string& scheme) { _scheme = scheme; }
-    BAIDU_DEPRECATED void set_schema(const std::string& s) { set_scheme(s); }
-    void set_path(const std::string& path) { _path = path; }
-    void set_host(const std::string& host) { _host = host; }
-    void set_port(int port) { _port = port; }
+    void set_scheme(const std::string& scheme) { __builtin_trap() /* STUB: not implemented */; }
+    BAIDU_DEPRECATED void set_schema(const std::string& s) { __builtin_trap() /* STUB: not implemented */; }
+    void set_path(const std::string& path) { __builtin_trap() /* STUB: not implemented */; }
+    void set_host(const std::string& host) { __builtin_trap() /* STUB: not implemented */; }
+    void set_port(int port) { __builtin_trap() /* STUB: not implemented */; }
     void SetHostAndPort(const std::string& host_and_optional_port);
     // Set path/query/fragment with the input in form of "path?query#fragment"
     void SetH2Path(const char* h2_path);
-    void SetH2Path(const std::string& path) { SetH2Path(path.c_str()); }
+    void SetH2Path(const std::string& path) { __builtin_trap() /* STUB: not implemented */; }
     
     // Get the value of a CASE-SENSITIVE key.
     // Returns pointer to the value, NULL when the key does not exist.
     const std::string* GetQuery(const char* key) const
-    { return get_query_map().seek(key); }
+    { __builtin_trap() /* STUB: not implemented */; }
     const std::string* GetQuery(const std::string& key) const
-    { return get_query_map().seek(key); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // Add key/value pair. Override existing value.
     void SetQuery(const std::string& key, const std::string& value);
@@ -119,10 +119,10 @@ public:
 
     // Get query iterators which are invalidated after calling SetQuery()
     // or SetHttpURL().
-    QueryIterator QueryBegin() const { return get_query_map().begin(); }
-    QueryIterator QueryEnd() const { return get_query_map().end(); }
+    QueryIterator QueryBegin() const { __builtin_trap() /* STUB: not implemented */; }
+    QueryIterator QueryEnd() const { __builtin_trap() /* STUB: not implemented */; }
     // #queries
-    size_t QueryCount() const { return get_query_map().size(); }
+    size_t QueryCount() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Print this URI to the ostream.
     // PrintWithoutHost only prints components including and after path.
@@ -134,12 +134,7 @@ friend class HttpMessage;
 
     void InitializeQueryMap() const;
 
-    QueryMap& get_query_map() const {
-        if (!_initialized_query_map) {
-            InitializeQueryMap();
-        }
-        return _query_map;
-    }
+    QueryMap& get_query_map() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Iterate _query_map and append all queries to `query'
     void AppendQueryString(std::string* query, bool append_question_mark) const;
@@ -161,55 +156,30 @@ friend class HttpMessage;
 // Returns 0 on success, -1 otherwise.
 int ParseURL(const char* url, std::string* scheme, std::string* host, int* port);
 
-inline void URI::SetQuery(const std::string& key, const std::string& value) {
-    get_query_map()[key] = value;
-    _query_was_modified = true;
-}
+inline void URI::SetQuery(const std::string& key, const std::string& value) { __builtin_trap() /* STUB: not implemented */; }
 
-inline size_t URI::RemoveQuery(const char* key) {
-    if (get_query_map().erase(key)) {
-        _query_was_modified = true;
-        return 1;
-    }
-    return 0;
-}
+inline size_t URI::RemoveQuery(const char* key) { __builtin_trap() /* STUB: not implemented */; }
 
-inline size_t URI::RemoveQuery(const std::string& key) {
-    if (get_query_map().erase(key)) {
-        _query_was_modified = true;
-        return 1;
-    }
-    return 0;
-}
+inline size_t URI::RemoveQuery(const std::string& key) { __builtin_trap() /* STUB: not implemented */; }
 
-inline const std::string& URI::query() const {
-    if (_initialized_query_map && _query_was_modified) {
-        _query_was_modified = false;
-        _query.clear();
-        AppendQueryString(&_query, false);
-    }
-    return _query;
-}
+inline const std::string& URI::query() const { __builtin_trap() /* STUB: not implemented */; }
 
-inline std::ostream& operator<<(std::ostream& os, const URI& uri) {
-    uri.Print(os);
-    return os;
-}
+inline std::ostream& operator<<(std::ostream& os, const URI& uri) { __builtin_trap() /* STUB: not implemented */; }
 
 // Split query in the format of "key1=value1&key2&key3=value3"
 class QuerySplitter : public butil::KeyValuePairsSplitter {
 public:
     inline QuerySplitter(const char* str_begin, const char* str_end)
         : KeyValuePairsSplitter(str_begin, str_end, '&', '=')
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
     inline QuerySplitter(const char* str_begin)
         : KeyValuePairsSplitter(str_begin, '&', '=')
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
     inline QuerySplitter(const butil::StringPiece &sp)
         : KeyValuePairsSplitter(sp, '&', '=')
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // A class to remove some specific keys in a query string, 
@@ -219,15 +189,15 @@ class QueryRemover {
 public:
     QueryRemover(const std::string* str);
 
-    butil::StringPiece key() { return _qs.key();}
-    butil::StringPiece value() { return _qs.value(); }
-    butil::StringPiece key_and_value() { return _qs.key_and_value(); }
+    butil::StringPiece key() { __builtin_trap() /* STUB: not implemented */; }
+    butil::StringPiece value() { __builtin_trap() /* STUB: not implemented */; }
+    butil::StringPiece key_and_value() { __builtin_trap() /* STUB: not implemented */; }
 
     // Move splitter forward.
     QueryRemover& operator++();
     QueryRemover operator++(int);
 
-    operator const void*() const { return _qs; }
+    operator const void*() const { __builtin_trap() /* STUB: not implemented */; }
 
     // After this function is called, current query will be removed from
     // modified_query(), calling this function more than once has no effect.
@@ -267,9 +237,7 @@ void append_query(std::string *query_string,
 
 namespace std {
 template<>
-inline void swap(brpc::URI &lhs, brpc::URI &rhs) {
-    lhs.Swap(rhs);
-}
+inline void swap(brpc::URI &lhs, brpc::URI &rhs) { __builtin_trap() /* STUB: not implemented */; }
 }  // namespace std
 
 #endif  //BRPC_URI_H

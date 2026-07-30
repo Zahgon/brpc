@@ -9,75 +9,20 @@
 
 namespace butil {
 
-ScopedTempDir::ScopedTempDir() {
-}
+ScopedTempDir::ScopedTempDir() { __builtin_trap() /* STUB: not implemented */; }
 
-ScopedTempDir::~ScopedTempDir() {
-  if (!path_.empty() && !Delete())
-    DLOG(WARNING) << "Could not delete temp dir in dtor.";
-}
+ScopedTempDir::~ScopedTempDir() { __builtin_trap() /* STUB: not implemented */; }
 
-bool ScopedTempDir::CreateUniqueTempDir() {
-  if (!path_.empty())
-    return false;
+bool ScopedTempDir::CreateUniqueTempDir() { __builtin_trap() /* STUB: not implemented */; }
 
-  // This "scoped_dir" prefix is only used on Windows and serves as a template
-  // for the unique name.
-  if (!butil::CreateNewTempDirectory(FILE_PATH_LITERAL("scoped_dir"), &path_))
-    return false;
+bool ScopedTempDir::CreateUniqueTempDirUnderPath(const FilePath& base_path) { __builtin_trap() /* STUB: not implemented */; }
 
-  return true;
-}
+bool ScopedTempDir::Set(const FilePath& path) { __builtin_trap() /* STUB: not implemented */; }
 
-bool ScopedTempDir::CreateUniqueTempDirUnderPath(const FilePath& base_path) {
-  if (!path_.empty())
-    return false;
+bool ScopedTempDir::Delete() { __builtin_trap() /* STUB: not implemented */; }
 
-  // If |base_path| does not exist, create it.
-  if (!butil::CreateDirectory(base_path))
-    return false;
+FilePath ScopedTempDir::Take() { __builtin_trap() /* STUB: not implemented */; }
 
-  // Create a new, uniquely named directory under |base_path|.
-  if (!butil::CreateTemporaryDirInDir(base_path,
-                                     FILE_PATH_LITERAL("scoped_dir_"),
-                                     &path_))
-    return false;
-
-  return true;
-}
-
-bool ScopedTempDir::Set(const FilePath& path) {
-  if (!path_.empty())
-    return false;
-
-  if (!DirectoryExists(path) && !butil::CreateDirectory(path))
-    return false;
-
-  path_ = path;
-  return true;
-}
-
-bool ScopedTempDir::Delete() {
-  if (path_.empty())
-    return false;
-
-  bool ret = butil::DeleteFile(path_, true);
-  if (ret) {
-    // We only clear the path if deleted the directory.
-    path_.clear();
-  }
-
-  return ret;
-}
-
-FilePath ScopedTempDir::Take() {
-  FilePath ret = path_;
-  path_ = FilePath();
-  return ret;
-}
-
-bool ScopedTempDir::IsValid() const {
-  return !path_.empty() && DirectoryExists(path_);
-}
+bool ScopedTempDir::IsValid() const { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil

@@ -35,11 +35,11 @@ public:
     };
 
     // Number of metas. Could be 0.
-    size_t MetaCount() const { return _metas.size(); }
+    size_t MetaCount() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get i-th Meta, out-of-range accesses may crash.
     // This method is mainly for iterating all metas.
-    const NamedMeta& MetaAt(size_t i) const { return _metas[i]; }
+    const NamedMeta& MetaAt(size_t i) const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get meta by |name|. NULL on not found.
     const butil::IOBuf* Meta(const char* name) const;
@@ -60,10 +60,10 @@ public:
     bool RemoveMeta(const butil::StringPiece& name);
 
     // Get the payload. Empty by default.
-    const butil::IOBuf& Payload() const { return _payload; }
+    const butil::IOBuf& Payload() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get a mutable pointer to the payload.
-    butil::IOBuf* MutablePayload() { return &_payload; }
+    butil::IOBuf* MutablePayload() { __builtin_trap() /* STUB: not implemented */; }
 
     // Clear payload and remove all meta.
     void Clear();
@@ -99,12 +99,12 @@ public:
 
     // 0 means no error.
     // END_OF_READER means all data in the IReader are successfully consumed.
-    int last_error() const { return _last_error; }
+    int last_error() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Total bytes consumed.
     // NOTE: this value may not equal to read bytes from the IReader even if
     // the reader runs out, due to parsing errors.
-    size_t offset() const { return _ncut; }
+    size_t offset() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     bool CutUntilNextRecordCandidate();

@@ -32,55 +32,27 @@ class RWLock {
 public:
     typedef bthread_rwlock_t* native_handler_type;
 
-    RWLock() {
-        int rc = bthread_rwlock_init(&_rwlock, NULL);
-        if (rc) {
-            throw std::system_error(std::error_code(rc, std::system_category()),
-                                    "RWLock constructor failed");
-        }
-    }
+    RWLock() { __builtin_trap() /* STUB: not implemented */; }
 
-    ~RWLock() {
-        CHECK_EQ(0, bthread_rwlock_destroy(&_rwlock));
-    }
+    ~RWLock() { __builtin_trap() /* STUB: not implemented */; }
 
     DISALLOW_COPY_AND_ASSIGN(RWLock);
 
-    native_handler_type native_handler() { return &_rwlock; }
+    native_handler_type native_handler() { __builtin_trap() /* STUB: not implemented */; }
 
-    void rdlock() {
-        int rc = bthread_rwlock_rdlock(&_rwlock);
-        if (rc) {
-            throw std::system_error(std::error_code(rc, std::system_category()),
-                                    "RWLock rdlock failed");
-        }
-    }
+    void rdlock() { __builtin_trap() /* STUB: not implemented */; }
 
-    bool try_rdlock() {
-        return 0 == bthread_rwlock_tryrdlock(&_rwlock);
-    }
+    bool try_rdlock() { __builtin_trap() /* STUB: not implemented */; }
 
-    bool timed_rdlock(const struct timespec* abstime) {
-        return 0 == bthread_rwlock_timedrdlock(&_rwlock, abstime);
-    }
+    bool timed_rdlock(const struct timespec* abstime) { __builtin_trap() /* STUB: not implemented */; }
 
-    void wrlock() {
-        int rc = bthread_rwlock_wrlock(&_rwlock);
-        if (rc) {
-            throw std::system_error(std::error_code(rc, std::system_category()),
-                                    "RWLock wrlock failed");
-        }
-    }
+    void wrlock() { __builtin_trap() /* STUB: not implemented */; }
 
-    bool try_wrlock() {
-        return 0 == bthread_rwlock_trywrlock(&_rwlock);
-    }
+    bool try_wrlock() { __builtin_trap() /* STUB: not implemented */; }
 
-    bool timed_wrlock(const struct timespec* abstime) {
-        return 0 == bthread_rwlock_timedwrlock(&_rwlock, abstime);
-    }
+    bool timed_wrlock(const struct timespec* abstime) { __builtin_trap() /* STUB: not implemented */; }
 
-    void unlock() { bthread_rwlock_unlock(&_rwlock); }
+    void unlock() { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     bthread_rwlock_t _rwlock{};
@@ -90,30 +62,12 @@ private:
 class RWLockRdGuard {
 public:
     explicit RWLockRdGuard(bthread_rwlock_t& rwlock)
-        : _rwlock(&rwlock) {
-#if !defined(NDEBUG)
-        const int rc = bthread_rwlock_rdlock(_rwlock);
-        if (rc) {
-            LOG(FATAL) << "Fail to rdlock bthread_rwlock_t=" << _rwlock << ", " << berror(rc);
-            _rwlock = NULL;
-        }
-#else
-        bthread_rwlock_rdlock(_rwlock);
-#endif // NDEBUG
-    }
+        : _rwlock(&rwlock) { __builtin_trap() /* STUB: not implemented */; }
 
     explicit RWLockRdGuard(RWLock& rwlock)
-        : RWLockRdGuard(*rwlock.native_handler()) {}
+        : RWLockRdGuard(*rwlock.native_handler()) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~RWLockRdGuard() {
-#ifndef NDEBUG
-        if (NULL != _rwlock) {
-            bthread_rwlock_unlock(_rwlock);
-        }
-#else
-        bthread_rwlock_unlock(_rwlock);
-#endif // NDEBUG
-    }
+    ~RWLockRdGuard() { __builtin_trap() /* STUB: not implemented */; }
 
     DISALLOW_COPY_AND_ASSIGN(RWLockRdGuard);
 
@@ -125,30 +79,12 @@ private:
 class RWLockWrGuard {
 public:
     explicit RWLockWrGuard(bthread_rwlock_t& rwlock)
-        : _rwlock(&rwlock) {
-#if !defined(NDEBUG)
-        const int rc = bthread_rwlock_wrlock(_rwlock);
-        if (rc) {
-            LOG(FATAL) << "Fail to wrlock bthread_rwlock_t=" << _rwlock << ", " << berror(rc);
-            _rwlock = NULL;
-        }
-#else
-        bthread_rwlock_wrlock(_rwlock);
-#endif // NDEBUG
-    }
+        : _rwlock(&rwlock) { __builtin_trap() /* STUB: not implemented */; }
 
     explicit RWLockWrGuard(RWLock& rwlock)
-        : RWLockWrGuard(*rwlock.native_handler()) {}
+        : RWLockWrGuard(*rwlock.native_handler()) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~RWLockWrGuard() {
-#ifndef NDEBUG
-        if (NULL != _rwlock) {
-            bthread_rwlock_unlock(_rwlock);
-        }
-#else
-        bthread_rwlock_unlock(_rwlock);
-#endif // NDEBUG
-    }
+    ~RWLockWrGuard() { __builtin_trap() /* STUB: not implemented */; }
 
     DISALLOW_COPY_AND_ASSIGN(RWLockWrGuard);
 
@@ -164,36 +100,9 @@ template <>
 class lock_guard<bthread_rwlock_t> {
 public:
     lock_guard(bthread_rwlock_t& rwlock, bool read)
-        :_rwlock(&rwlock), _read(read) {
-#if !defined(NDEBUG)
-        int rc;
-        if (_read) {
-            rc = bthread_rwlock_rdlock(_rwlock);
-        } else {
-            rc = bthread_rwlock_wrlock(_rwlock);
-        }
-        if (rc) {
-            LOG(FATAL) << "Fail to lock bthread_rwlock_t=" << _rwlock << ", " << berror(rc);
-            _rwlock = NULL;
-        }
-#else
-        if (_read) {
-            bthread_rwlock_rdlock(_rwlock);
-        } else {
-            bthread_rwlock_wrlock(_rwlock);
-        }
-#endif // NDEBUG
-    }
+        :_rwlock(&rwlock), _read(read) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~lock_guard() {
-#ifndef NDEBUG
-        if (NULL != _rwlock) {
-            bthread_rwlock_unlock(_rwlock);
-        }
-#else
-        bthread_rwlock_unlock(_rwlock);
-#endif // NDEBUG
-    }
+    ~lock_guard() { __builtin_trap() /* STUB: not implemented */; }
 
     DISALLOW_COPY_AND_ASSIGN(lock_guard);
 
@@ -206,7 +115,7 @@ template <>
 class lock_guard<bthread::RWLock> {
 public:
     lock_guard(bthread::RWLock& rwlock, bool read)
-        :_rwlock_guard(*rwlock.native_handler(), read) {}
+        :_rwlock_guard(*rwlock.native_handler(), read) { __builtin_trap() /* STUB: not implemented */; }
 
     DISALLOW_COPY_AND_ASSIGN(lock_guard);
 

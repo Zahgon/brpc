@@ -28,7 +28,7 @@ class Server;
 
 class ListService : public list {
 public:
-    explicit ListService(Server* server) : _server(server) {}
+    explicit ListService(Server* server) : _server(server) { __builtin_trap() /* STUB: not implemented */; }
     
     void default_method(::google::protobuf::RpcController* cntl_base,
                         const ::brpc::ListRequest* request,

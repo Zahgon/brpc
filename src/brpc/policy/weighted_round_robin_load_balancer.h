@@ -43,7 +43,7 @@ public:
 
 private:
     struct Server {
-        Server(SocketId s_id = 0, uint32_t s_w = 0): id(s_id), weight(s_w) {}
+        Server(SocketId s_id = 0, uint32_t s_w = 0): id(s_id), weight(s_w) { __builtin_trap() /* STUB: not implemented */; }
         SocketId id;
         uint32_t weight;
     };
@@ -60,15 +60,7 @@ private:
         Server remain_server;
         // If server list changed, we need calculate a new stride.
         bool IsNeededCalculateNewStride(const uint64_t curr_weight_sum,
-                                        const size_t curr_servers_num) {
-            if (curr_weight_sum != weight_sum 
-                || curr_servers_num != servers_num) {
-                weight_sum = curr_weight_sum;
-                servers_num = curr_servers_num;
-                return true;
-            }
-            return false;
-        }
+                                        const size_t curr_servers_num) { __builtin_trap() /* STUB: not implemented */; }
     private:
         uint64_t weight_sum = 0;
         size_t servers_num = 0;

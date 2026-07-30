@@ -10,24 +10,13 @@ namespace butil {
 
 namespace internal {
 
-bool PlatformThreadLocalStorage::AllocTLS(TLSKey* key) {
-  return !pthread_key_create(key,
-      butil::internal::PlatformThreadLocalStorage::OnThreadExit);
-}
+bool PlatformThreadLocalStorage::AllocTLS(TLSKey* key) { __builtin_trap() /* STUB: not implemented */; }
 
-void PlatformThreadLocalStorage::FreeTLS(TLSKey key) {
-  int ret = pthread_key_delete(key);
-  DCHECK_EQ(ret, 0);
-}
+void PlatformThreadLocalStorage::FreeTLS(TLSKey key) { __builtin_trap() /* STUB: not implemented */; }
 
-void* PlatformThreadLocalStorage::GetTLSValue(TLSKey key) {
-  return pthread_getspecific(key);
-}
+void* PlatformThreadLocalStorage::GetTLSValue(TLSKey key) { __builtin_trap() /* STUB: not implemented */; }
 
-void PlatformThreadLocalStorage::SetTLSValue(TLSKey key, void* value) {
-  int ret = pthread_setspecific(key, value);
-  DCHECK_EQ(ret, 0);
-}
+void PlatformThreadLocalStorage::SetTLSValue(TLSKey key, void* value) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace internal
 

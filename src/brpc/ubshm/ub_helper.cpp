@@ -36,85 +36,26 @@ bool g_skip_ub_init = false;
 
 butil::atomic<bool> g_ub_available(false);
 
-void GlobalRelease() {
-    g_ub_available.store(false, butil::memory_order_release);
-    UBShmEndpoint::GlobalRelease();
-    UBRingManager::UbrMgrFini();
-    ShmMgrFini();
-}
+void GlobalRelease() { __builtin_trap() /* STUB: not implemented */; }
 
-static inline void ExitWithError() {
-    GlobalRelease();
-    exit(1);
-}
+static inline void ExitWithError() { __builtin_trap() /* STUB: not implemented */; }
 
-static void GlobalUBInitializeOrDieImpl() {
-    if (BAIDU_UNLIKELY(g_skip_ub_init)) {
-        // Just for UT
-        return;
-    }
-
-    if (UBRingManager::UbrMgrInit()) {
-        PLOG(ERROR) << "Fail to UbrMgrInit";
-        ExitWithError();
-    }
-
-    if (TimerInit()) {
-        PLOG(ERROR) << "Fail to TimerInit";
-        ExitWithError();
-    }
-
-    if (ShmMgrInit()) {
-        PLOG(ERROR) << "Fail to ShmMgrInit";
-        ExitWithError();
-    }
-
-    if (UBShmEndpoint::GlobalInitialize() < 0) {
-        LOG(ERROR) << "ubring_recv_block_type incorrect "
-                   << "(valid value: default/large/huge)";
-        ExitWithError();
-    }
-
-    g_ub_available.store(true, butil::memory_order_relaxed);
-}
+static void GlobalUBInitializeOrDieImpl() { __builtin_trap() /* STUB: not implemented */; }
 
 static pthread_once_t initialize_ub_once = PTHREAD_ONCE_INIT;
 
-void GlobalUBInitializeOrDie() {
-    if (pthread_once(&initialize_ub_once,
-                     GlobalUBInitializeOrDieImpl) != 0) {
-        LOG(FATAL) << "Fail to pthread_once GlobalUBInitializeOrDie";
-        exit(1);
-    }
-}
+void GlobalUBInitializeOrDie() { __builtin_trap() /* STUB: not implemented */; }
 
-bool IsUBAvailable() {
-    return g_ub_available.load(butil::memory_order_acquire);
-}
+bool IsUBAvailable() { __builtin_trap() /* STUB: not implemented */; }
 
-void GlobalDisableUb() {
-    if (g_ub_available.exchange(false, butil::memory_order_acquire)) {
-        LOG(FATAL) << "ub is disabled due to some unrecoverable problem";
-    }
-}
+void GlobalDisableUb() { __builtin_trap() /* STUB: not implemented */; }
 
-bool SupportedByUB(std::string protocol) {
-    if (protocol.compare("baidu_std") == 0) {
-        return true;
-    }
-    return false;
-}
+bool SupportedByUB(std::string protocol) { __builtin_trap() /* STUB: not implemented */; }
 
 bool InitPollingModeWithTag(bthread_tag_t tag,
                             std::function<void(void)> callback,
                             std::function<void(void)> init_fn,
-                            std::function<void(void)> release_fn) {
-    if (UBShmEndpoint::PollingModeInitialize(tag, callback, init_fn,
-                                            release_fn) == 0) {
-        return true;
-    }
-    return false;
-}
+                            std::function<void(void)> release_fn) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace ubring
 }  // namespace brpc
@@ -126,11 +67,7 @@ bool InitPollingModeWithTag(bthread_tag_t tag,
 
 namespace brpc {
 namespace ubring {
-void GlobalUBInitializeOrDie() {
-    LOG(ERROR) << "brpc is not compiled with ubring. To enable it, please refer to "
-               << "https://github.com/apache/brpc/blob/master/docs/en/ubring.md";
-    exit(1);
-}
+void GlobalUBInitializeOrDie() { __builtin_trap() /* STUB: not implemented */; }
 }
 }
 

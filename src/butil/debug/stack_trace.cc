@@ -14,34 +14,13 @@
 namespace butil {
 namespace debug {
 
-StackTrace::StackTrace(const void* const* trace, size_t count) {
-  count = std::min(count, arraysize(trace_));
-  if (count)
-    memcpy(trace_, trace, count * sizeof(trace_[0]));
-  count_ = count;
-}
+StackTrace::StackTrace(const void* const* trace, size_t count) { __builtin_trap() /* STUB: not implemented */; }
 
-const void *const *StackTrace::Addresses(size_t* count) const {
-  *count = count_;
-  if (count_)
-    return trace_;
-  return NULL;
-}
+const void *const *StackTrace::Addresses(size_t* count) const { __builtin_trap() /* STUB: not implemented */; }
 
-size_t StackTrace::CopyAddressTo(void** buffer, size_t max_nframes) const {
-  size_t nframes = std::min(count_, max_nframes);
-  memcpy(buffer, trace_, nframes * sizeof(void*));
-  return nframes;
-}
+size_t StackTrace::CopyAddressTo(void** buffer, size_t max_nframes) const { __builtin_trap() /* STUB: not implemented */; }
 
-std::string StackTrace::ToString() const {
-  std::string str;
-  str.reserve(1024);
-#if !defined(__UCLIBC__)
-  OutputToString(str);
-#endif
-  return str;
-}
+std::string StackTrace::ToString() const { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace debug
 }  // namespace butil

@@ -35,105 +35,75 @@ class ScopedVector {
   typedef typename std::vector<T*>::const_reverse_iterator
       const_reverse_iterator;
 
-  ScopedVector() {}
-  ~ScopedVector() { clear(); }
-  ScopedVector(RValue other) { swap(*other.object); }
+  ScopedVector() { __builtin_trap() /* STUB: not implemented */; }
+  ~ScopedVector() { __builtin_trap() /* STUB: not implemented */; }
+  ScopedVector(RValue other) { __builtin_trap() /* STUB: not implemented */; }
 #if __cplusplus >= 201103L  // >= C++11
-  ScopedVector(std::initializer_list<value_type> il) : v_(il) {}
+  ScopedVector(std::initializer_list<value_type> il) : v_(il) { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
-  ScopedVector& operator=(RValue rhs) {
-    swap(*rhs.object);
-    return *this;
-  }
+  ScopedVector& operator=(RValue rhs) { __builtin_trap() /* STUB: not implemented */; }
 
-  reference operator[](size_t index) { return v_[index]; }
-  const_reference operator[](size_t index) const { return v_[index]; }
+  reference operator[](size_t index) { __builtin_trap() /* STUB: not implemented */; }
+  const_reference operator[](size_t index) const { __builtin_trap() /* STUB: not implemented */; }
 
-  bool empty() const { return v_.empty(); }
-  size_t size() const { return v_.size(); }
+  bool empty() const { __builtin_trap() /* STUB: not implemented */; }
+  size_t size() const { __builtin_trap() /* STUB: not implemented */; }
 
-  reverse_iterator rbegin() { return v_.rbegin(); }
-  const_reverse_iterator rbegin() const { return v_.rbegin(); }
-  reverse_iterator rend() { return v_.rend(); }
-  const_reverse_iterator rend() const { return v_.rend(); }
+  reverse_iterator rbegin() { __builtin_trap() /* STUB: not implemented */; }
+  const_reverse_iterator rbegin() const { __builtin_trap() /* STUB: not implemented */; }
+  reverse_iterator rend() { __builtin_trap() /* STUB: not implemented */; }
+  const_reverse_iterator rend() const { __builtin_trap() /* STUB: not implemented */; }
 
-  iterator begin() { return v_.begin(); }
-  const_iterator begin() const { return v_.begin(); }
-  iterator end() { return v_.end(); }
-  const_iterator end() const { return v_.end(); }
+  iterator begin() { __builtin_trap() /* STUB: not implemented */; }
+  const_iterator begin() const { __builtin_trap() /* STUB: not implemented */; }
+  iterator end() { __builtin_trap() /* STUB: not implemented */; }
+  const_iterator end() const { __builtin_trap() /* STUB: not implemented */; }
 
-  const_reference front() const { return v_.front(); }
-  reference front() { return v_.front(); }
-  const_reference back() const { return v_.back(); }
-  reference back() { return v_.back(); }
+  const_reference front() const { __builtin_trap() /* STUB: not implemented */; }
+  reference front() { __builtin_trap() /* STUB: not implemented */; }
+  const_reference back() const { __builtin_trap() /* STUB: not implemented */; }
+  reference back() { __builtin_trap() /* STUB: not implemented */; }
 
-  void push_back(T* elem) { v_.push_back(elem); }
+  void push_back(T* elem) { __builtin_trap() /* STUB: not implemented */; }
 
-  void pop_back() {
-    DCHECK(!empty());
-    delete v_.back();
-    v_.pop_back();
-  }
+  void pop_back() { __builtin_trap() /* STUB: not implemented */; }
 
-  std::vector<T*>& get() { return v_; }
-  const std::vector<T*>& get() const { return v_; }
-  void swap(std::vector<T*>& other) { v_.swap(other); }
-  void swap(ScopedVector<T>& other) { v_.swap(other.v_); }
-  void release(std::vector<T*>* out) {
-    out->swap(v_);
-    v_.clear();
-  }
+  std::vector<T*>& get() { __builtin_trap() /* STUB: not implemented */; }
+  const std::vector<T*>& get() const { __builtin_trap() /* STUB: not implemented */; }
+  void swap(std::vector<T*>& other) { __builtin_trap() /* STUB: not implemented */; }
+  void swap(ScopedVector<T>& other) { __builtin_trap() /* STUB: not implemented */; }
+  void release(std::vector<T*>* out) { __builtin_trap() /* STUB: not implemented */; }
 
-  void reserve(size_t capacity) { v_.reserve(capacity); }
+  void reserve(size_t capacity) { __builtin_trap() /* STUB: not implemented */; }
 
   // Resize, deleting elements in the disappearing range if we are shrinking.
-  void resize(size_t new_size) {
-    if (v_.size() > new_size)
-      STLDeleteContainerPointers(v_.begin() + new_size, v_.end());
-    v_.resize(new_size);
-  }
+  void resize(size_t new_size) { __builtin_trap() /* STUB: not implemented */; }
 
   template<typename InputIterator>
-  void assign(InputIterator begin, InputIterator end) {
-    v_.assign(begin, end);
-  }
+  void assign(InputIterator begin, InputIterator end) { __builtin_trap() /* STUB: not implemented */; }
 
-  void clear() { STLDeleteElements(&v_); }
+  void clear() { __builtin_trap() /* STUB: not implemented */; }
 
   // Like |clear()|, but doesn't delete any elements.
-  void weak_clear() { v_.clear(); }
+  void weak_clear() { __builtin_trap() /* STUB: not implemented */; }
 
   // Lets the ScopedVector take ownership of |x|.
-  iterator insert(iterator position, T* x) {
-    return v_.insert(position, x);
-  }
+  iterator insert(iterator position, T* x) { __builtin_trap() /* STUB: not implemented */; }
 
   // Lets the ScopedVector take ownership of elements in [first,last).
   template<typename InputIterator>
-  void insert(iterator position, InputIterator first, InputIterator last) {
-    v_.insert(position, first, last);
-  }
+  void insert(iterator position, InputIterator first, InputIterator last) { __builtin_trap() /* STUB: not implemented */; }
 
-  iterator erase(iterator position) {
-    delete *position;
-    return v_.erase(position);
-  }
+  iterator erase(iterator position) { __builtin_trap() /* STUB: not implemented */; }
 
-  iterator erase(iterator first, iterator last) {
-    STLDeleteContainerPointers(first, last);
-    return v_.erase(first, last);
-  }
+  iterator erase(iterator first, iterator last) { __builtin_trap() /* STUB: not implemented */; }
 
   // Like |erase()|, but doesn't delete the element at |position|.
-  iterator weak_erase(iterator position) {
-    return v_.erase(position);
-  }
+  iterator weak_erase(iterator position) { __builtin_trap() /* STUB: not implemented */; }
 
   // Like |erase()|, but doesn't delete the elements in [first, last).
-  iterator weak_erase(iterator first, iterator last) {
-    return v_.erase(first, last);
-  }
+  iterator weak_erase(iterator first, iterator last) { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   std::vector<T*> v_;

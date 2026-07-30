@@ -49,7 +49,7 @@ public:
     // `on_failed` will be called  before `on_closed`
     // when the stream is closed abnormally.
     virtual void on_failed(StreamId id, int error_code,
-                           const std::string& error_text) {}
+                           const std::string& error_text) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 struct StreamOptions {
@@ -59,7 +59,7 @@ struct StreamOptions {
         , idle_timeout_ms(-1)
         , messages_in_batch(128)
         , handler(NULL)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // stream max buffer size limit in [min_buf_size, max_buf_size]
     // If |min_buf_size| <= 0, there's no min size limit of buf size
@@ -88,7 +88,7 @@ struct StreamOptions {
 };
 
 struct StreamWriteOptions {
-    StreamWriteOptions() : write_in_background(false) {}
+    StreamWriteOptions() : write_in_background(false) { __builtin_trap() /* STUB: not implemented */; }
 
     // Write message to socket in background thread.
     // Provides batch write effect and better performance in situations when
@@ -162,14 +162,8 @@ int StreamClose(StreamId stream_id);
 namespace detail {
 
 struct StreamIdTraits {
-    inline static StreamId InvalidValue() {
-        return INVALID_STREAM_ID;
-    };
-    static void Free(StreamId f) {
-        if (f != INVALID_STREAM_ID) {
-            StreamClose(f);
-        }
-    }
+    inline static StreamId InvalidValue() { __builtin_trap() /* STUB: not implemented */; };
+    static void Free(StreamId f) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 }  // namespace detail

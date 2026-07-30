@@ -36,22 +36,14 @@ template <typename T> std::string ClassNameHelper<T>::name = demangle(typeid(T).
 }
 
 // Get name of class |T|, in std::string.
-template <typename T> const std::string& class_name_str() {
-    // We don't use static-variable-inside-function because before C++11
-    // local static variable is not guaranteed to be thread-safe.
-    return ClassNameHelper<T>::name;
-}
+template <typename T> const std::string& class_name_str() { __builtin_trap() /* STUB: not implemented */; }
 
 // Get name of class |T|, in const char*.
 // Address of returned name never changes.
-template <typename T> const char* class_name() {
-    return class_name_str<T>().c_str();
-}
+template <typename T> const char* class_name() { __builtin_trap() /* STUB: not implemented */; }
 
 // Get typename of |obj|, in std::string
-template <typename T> std::string class_name_str(T const& obj) {
-    return demangle(typeid(obj).name());
-}
+template <typename T> std::string class_name_str(T const& obj) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil
 

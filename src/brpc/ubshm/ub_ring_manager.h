@@ -49,9 +49,7 @@ typedef struct TagUbrLinkInfoMgr {
 
 class UBRingManager {
 public:
-    ~UBRingManager(){
-        UbrMgrFini();
-    }
+    ~UBRingManager(){ __builtin_trap() /* STUB: not implemented */; }
 
     static RETURN_CODE GetUbrDealMsgMaxCnt(const uint32_t capacity, uint32_t *deal_msg_max_cnt);
 
@@ -72,8 +70,7 @@ public:
     static int32_t UbEventCallback(const char *shm_name);
 
 private:
-    UBRingManager() {
-    }
+    UBRingManager() { __builtin_trap() /* STUB: not implemented */; }
 
     static UbrMgr g_ubr_mgr;
     static UbrLinkInfoMgr g_link_info_mgr;

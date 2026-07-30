@@ -34,7 +34,7 @@ public:
           const butil::StringPiece& gflag_name);
     
     // Calling hide() in dtor manually is a MUST required by Variable.
-    ~GFlag() { hide(); }
+    ~GFlag() { __builtin_trap() /* STUB: not implemented */; }
 
     void describe(std::ostream& os, bool quote_string) const override;
 
@@ -52,9 +52,7 @@ public:
     bool set_value(const char* value);
 
     // name of the gflag.
-    const std::string& gflag_name() const {
-        return _gflag_name.empty() ? name() : _gflag_name;
-    }
+    const std::string& gflag_name() const { __builtin_trap() /* STUB: not implemented */; }
     
 private:
     std::string _gflag_name;

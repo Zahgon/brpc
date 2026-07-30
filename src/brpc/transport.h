@@ -26,19 +26,9 @@ using OnEdgeTrigger = std::function<void (Socket*)>;
 class Transport {
     friend class TransportFactory;
 public:
-    static void* OnEdge(void* arg) {
-        // the enclosed Socket is valid and free to access inside this function.
-        SocketUniquePtr s(static_cast<Socket*>(arg));
-        const OnEdgeTrigger on_edge_trigger = s->_transport->GetOnEdgeTrigger();
-        on_edge_trigger(s.get());
-        return NULL;
-    }
+    static void* OnEdge(void* arg) { __builtin_trap() /* STUB: not implemented */; }
 
-    static void* ProcessInputMessage(void* void_arg) {
-        InputMessageBase* msg = static_cast<InputMessageBase*>(void_arg);
-        msg->_process(msg);
-        return NULL;
-    }
+    static void* ProcessInputMessage(void* void_arg) { __builtin_trap() /* STUB: not implemented */; }
     virtual ~Transport() = default;
     virtual void Init(Socket* socket, const SocketOptions& options) = 0;
     virtual void Release() = 0;
@@ -51,12 +41,8 @@ public:
     virtual void QueueMessage(InputMessageClosure& input_msg, int* num_bthread_created, bool last_msg) = 0;
     virtual void Debug(std::ostream &os) = 0;
 
-    bool HasOnEdgeTrigger() {
-        return _on_edge_trigger != NULL;
-    }
-    OnEdgeTrigger GetOnEdgeTrigger() {
-        return _on_edge_trigger;
-    }
+    bool HasOnEdgeTrigger() { __builtin_trap() /* STUB: not implemented */; }
+    OnEdgeTrigger GetOnEdgeTrigger() { __builtin_trap() /* STUB: not implemented */; }
 protected:
     Socket* _socket;
     std::shared_ptr<AppConnect> _default_connect;

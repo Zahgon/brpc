@@ -69,12 +69,12 @@ public:
     // Appends the current block of the SingleIOBuf to the given IOBuf.
     void append_to(IOBuf* buf) const;
 
-    const IOBuf::BlockRef& get_cur_ref() const { return _cur_ref; }
-    void* get_cur_block() { return (void*)_cur_ref.block; }
+    const IOBuf::BlockRef& get_cur_ref() const { __builtin_trap() /* STUB: not implemented */; }
+    void* get_cur_block() { __builtin_trap() /* STUB: not implemented */; }
 
     // Returns the number of underlying blocks in the SingleIOBuf,
     // which is either 1 if a block exists or 0 if none.
-    size_t backing_block_num() const { return _cur_ref.block != NULL ? 1 : 0; }
+    size_t backing_block_num() const { __builtin_trap() /* STUB: not implemented */; }
     
     // Assigns user date to the SingleIOBuf,
     // updates _cur_ref to point to the block storing the data.

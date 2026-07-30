@@ -28,13 +28,11 @@ namespace butil {
 // the right version of the class for your build configuration.
 class NonThreadSafeDoNothing {
  public:
-  bool CalledOnValidThread() const {
-    return true;
-  }
+  bool CalledOnValidThread() const { __builtin_trap() /* STUB: not implemented */; }
 
  protected:
-  ~NonThreadSafeDoNothing() {}
-  void DetachFromThread() {}
+  ~NonThreadSafeDoNothing() { __builtin_trap() /* STUB: not implemented */; }
+  void DetachFromThread() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // NonThreadSafe is a helper class used to help verify that methods of a

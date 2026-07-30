@@ -36,14 +36,10 @@ namespace bthread {
 // For exiting a bthread.
 class ExitException : public std::exception {
 public:
-    explicit ExitException(void* value) : _value(value) {}
-    ~ExitException() throw() {}
-    const char* what() const throw() override {
-        return "ExitException";
-    }
-    void* value() const {
-        return _value;
-    }
+    explicit ExitException(void* value) : _value(value) { __builtin_trap() /* STUB: not implemented */; }
+    ~ExitException() throw() { __builtin_trap() /* STUB: not implemented */; }
+    const char* what() const throw() override { __builtin_trap() /* STUB: not implemented */; }
+    void* value() const { __builtin_trap() /* STUB: not implemented */; }
 private:
     void* _value;
 };
@@ -62,12 +58,10 @@ public:
     };
 
     AtomicInteger128() = default;
-    explicit AtomicInteger128(Value value) : _value(value) {}
+    explicit AtomicInteger128(Value value) : _value(value) { __builtin_trap() /* STUB: not implemented */; }
 
     Value load() const;
-    Value load_unsafe() const {
-        return _value;
-    }
+    Value load_unsafe() const { __builtin_trap() /* STUB: not implemented */; }
 
     void store(Value value);
 
@@ -121,10 +115,7 @@ public:
     // Can't be called by current bthread directly because it often needs
     // the target to be suspended already.
     typedef void (*RemainedFn)(void*);
-    void set_remained(RemainedFn cb, void* arg) {
-        _last_context_remained = cb;
-        _last_context_remained_arg = arg;
-    }
+    void set_remained(RemainedFn cb, void* arg) { __builtin_trap() /* STUB: not implemented */; }
     
     // Suspend caller for at least |timeout_us| microseconds.
     // If |timeout_us| is 0, this function does nothing.
@@ -157,7 +148,7 @@ public:
     static bool is_stopped(bthread_t tid);
 
     // The bthread running run_main_task();
-    bthread_t main_tid() const { return _main_tid; }
+    bthread_t main_tid() const { __builtin_trap() /* STUB: not implemented */; }
     TaskStatistics main_stat() const;
     // Routine of the main task which should be called from a dedicated pthread.
     void run_main_task();
@@ -167,17 +158,17 @@ public:
 #undef current_task
 #endif
     // Meta/Identifier of current task in this group.
-    TaskMeta* current_task() const { return _cur_meta; }
-    bthread_t current_tid() const { return _cur_meta->tid; }
+    TaskMeta* current_task() const { __builtin_trap() /* STUB: not implemented */; }
+    bthread_t current_tid() const { __builtin_trap() /* STUB: not implemented */; }
     // Uptime of current task in nanoseconds.
     int64_t current_uptime_ns() const
-    { return butil::cpuwide_time_ns() - _cur_meta->cpuwide_start_ns; }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // True iff current task is the one running run_main_task()
-    bool is_current_main_task() const { return current_tid() == _main_tid; }
+    bool is_current_main_task() const { __builtin_trap() /* STUB: not implemented */; }
     // True iff current task is in pthread-mode.
     bool is_current_pthread_task() const
-    { return _cur_meta->stack == _main_stack; }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // Active time in nanoseconds spent by this TaskGroup.
     int64_t cumulated_cputime_ns() const;
@@ -198,7 +189,7 @@ public:
     void flush_nosignal_tasks_general();
 
     // The TaskControl that this TaskGroup belongs to.
-    TaskControl* control() const { return _control; }
+    TaskControl* control() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Call this instead of delete.
     void destroy_self();
@@ -215,22 +206,13 @@ public:
     void push_rq(bthread_t tid);
 
     // Returns size of local run queue.
-    size_t rq_size() const {
-        return _rq.volatile_size();
-    }
+    size_t rq_size() const { __builtin_trap() /* STUB: not implemented */; }
 
-    bthread_tag_t tag() const { return _tag; }
+    bthread_tag_t tag() const { __builtin_trap() /* STUB: not implemented */; }
 
-    pthread_t tid() const { return _tid; }
+    pthread_t tid() const { __builtin_trap() /* STUB: not implemented */; }
 
-    int64_t current_task_cpu_clock_ns() {
-        if (_last_cpu_clock_ns == 0) {
-            return 0;
-        }
-        int64_t total_ns = _cur_meta->stat.cpu_usage_ns;
-        total_ns += butil::cputhread_time_ns() - _last_cpu_clock_ns;
-        return total_ns;
-    }
+    int64_t current_task_cpu_clock_ns() { __builtin_trap() /* STUB: not implemented */; }
 
 private:
 friend class TaskControl;
@@ -240,39 +222,21 @@ friend class TaskControl;
         static constexpr int64_t LAST_SCHEDULING_TIME_MASK = 0x7FFFFFFFFFFFFFFFLL;
         static constexpr int64_t TASK_TYPE_MASK = 0x8000000000000000LL;
     public:
-        CPUTimeStat() : _last_run_ns_and_type(0), _cumulated_cputime_ns(0) {}
+        CPUTimeStat() : _last_run_ns_and_type(0), _cumulated_cputime_ns(0) { __builtin_trap() /* STUB: not implemented */; }
         CPUTimeStat(AtomicInteger128::Value value)
-            : _last_run_ns_and_type(value.v1), _cumulated_cputime_ns(value.v2) {}
+            : _last_run_ns_and_type(value.v1), _cumulated_cputime_ns(value.v2) { __builtin_trap() /* STUB: not implemented */; }
 
         // Convert to AtomicInteger128::Value for atomic operations.
-        explicit operator AtomicInteger128::Value() const {
-            return {_last_run_ns_and_type, _cumulated_cputime_ns};
-        }
+        explicit operator AtomicInteger128::Value() const { __builtin_trap() /* STUB: not implemented */; }
 
-        void set_last_run_ns(int64_t last_run_ns, bool main_task) {
-            _last_run_ns_and_type = (last_run_ns & LAST_SCHEDULING_TIME_MASK) |
-                                    (static_cast<int64_t>(main_task) << 63);
-        }
-        int64_t last_run_ns() const {
-            return _last_run_ns_and_type & LAST_SCHEDULING_TIME_MASK;
-        }
-        int64_t last_run_ns_and_type() const {
-            return _last_run_ns_and_type;
-        }
+        void set_last_run_ns(int64_t last_run_ns, bool main_task) { __builtin_trap() /* STUB: not implemented */; }
+        int64_t last_run_ns() const { __builtin_trap() /* STUB: not implemented */; }
+        int64_t last_run_ns_and_type() const { __builtin_trap() /* STUB: not implemented */; }
 
-        bool is_main_task() const {
-            return _last_run_ns_and_type & TASK_TYPE_MASK;
-        }
+        bool is_main_task() const { __builtin_trap() /* STUB: not implemented */; }
 
-        void add_cumulated_cputime_ns(int64_t cputime_ns, bool main_task) {
-            if (main_task) {
-                return;
-            }
-            _cumulated_cputime_ns += cputime_ns;
-        }
-        int64_t cumulated_cputime_ns() const {
-            return _cumulated_cputime_ns;
-        }
+        void add_cumulated_cputime_ns(int64_t cputime_ns, bool main_task) { __builtin_trap() /* STUB: not implemented */; }
+        int64_t cumulated_cputime_ns() const { __builtin_trap() /* STUB: not implemented */; }
 
     private:
         // The higher bit for task type, main task is 1, otherwise 0.
@@ -284,16 +248,10 @@ friend class TaskControl;
 
     class AtomicCPUTimeStat {
     public:
-        CPUTimeStat load() const {
-            return  _cpu_time_stat.load();
-        }
-        CPUTimeStat load_unsafe() const {
-            return _cpu_time_stat.load_unsafe();
-        }
+        CPUTimeStat load() const { __builtin_trap() /* STUB: not implemented */; }
+        CPUTimeStat load_unsafe() const { __builtin_trap() /* STUB: not implemented */; }
 
-        void store(CPUTimeStat cpu_time_stat) {
-            _cpu_time_stat.store(AtomicInteger128::Value(cpu_time_stat));
-        }
+        void store(CPUTimeStat cpu_time_stat) { __builtin_trap() /* STUB: not implemented */; }
 
     private:
         AtomicInteger128 _cpu_time_stat;
@@ -330,23 +288,13 @@ friend class TaskControl;
     // loop calling this function should end.
     bool wait_task(bthread_t* tid);
 
-    bool steal_task(bthread_t* tid) {
-        if (_remote_rq.pop(tid)) {
-            return true;
-        }
-#ifndef BTHREAD_DONT_SAVE_PARKING_STATE
-        _last_pl_state = _pl->get_state();
-#endif
-        return _control->steal_task(tid, &_steal_seed, _steal_offset);
-    }
+    bool steal_task(bthread_t* tid) { __builtin_trap() /* STUB: not implemented */; }
 
-    void set_tag(bthread_tag_t tag) { _tag = tag; }
+    void set_tag(bthread_tag_t tag) { __builtin_trap() /* STUB: not implemented */; }
 
-    void set_pl(ParkingLot* pl) { _pl = pl; }
+    void set_pl(ParkingLot* pl) { __builtin_trap() /* STUB: not implemented */; }
 
-    static bool is_main_task(TaskGroup* g, bthread_t tid) {
-        return g->_main_tid == tid;
-    }
+    static bool is_main_task(TaskGroup* g, bthread_t tid) { __builtin_trap() /* STUB: not implemented */; }
 
     TaskMeta* _cur_meta{NULL};
     

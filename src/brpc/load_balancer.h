@@ -45,7 +45,7 @@ public:
 
     struct SelectOut {
         explicit SelectOut(SocketUniquePtr* ptr_in)
-            : ptr(ptr_in), need_feedback(false) {}
+            : ptr(ptr_in), need_feedback(false) { __builtin_trap() /* STUB: not implemented */; }
         SocketUniquePtr* ptr;
         bool need_feedback;
     };
@@ -64,7 +64,7 @@ public:
         const Controller* controller;
     };
 
-    LoadBalancer() { }
+    LoadBalancer() { __builtin_trap() /* STUB: not implemented */; }
 
     // ====================================================================
     //  All methods must be thread-safe!
@@ -97,14 +97,14 @@ public:
     // Feedback this balancer with CallInfo gathered before RPC finishes.
     // This function is only called when corresponding SelectServer was
     // successful and out->need_feedback was set to true.
-    virtual void Feedback(const CallInfo& /*info*/) { }
+    virtual void Feedback(const CallInfo& /*info*/) { __builtin_trap() /* STUB: not implemented */; }
 
     // Create/destroy an instance.
     // Caller is responsible for Destroy() the instance after usage.
     virtual LoadBalancer* New(const butil::StringPiece& params) const = 0;
 
 protected:
-    virtual ~LoadBalancer() { }
+    virtual ~LoadBalancer() { __builtin_trap() /* STUB: not implemented */; }
 
     // Returns true and set `out' if the server is available (not failed, not logoff).
     // Otherwise, returns false.
@@ -123,51 +123,20 @@ public:
     int Init(const char* lb_name);
 
     int SelectServer(const LoadBalancer::SelectIn& in,
-                     LoadBalancer::SelectOut* out) {
-        if (FLAGS_show_lb_in_vars && !_exposed) {
-            ExposeLB();
-        }
-        return _lb->SelectServer(in, out);
-    }
+                     LoadBalancer::SelectOut* out) { __builtin_trap() /* STUB: not implemented */; }
 
-    void Feedback(const LoadBalancer::CallInfo& info) { _lb->Feedback(info); }
+    void Feedback(const LoadBalancer::CallInfo& info) { __builtin_trap() /* STUB: not implemented */; }
     
-    bool AddServer(const ServerId& server) {
-        if (_lb->AddServer(server)) {
-            _weight_sum.fetch_add(1, butil::memory_order_relaxed);
-            return true;
-        }
-        return false;
-    }
-    bool RemoveServer(const ServerId& server) {
-        if (_lb->RemoveServer(server)) {
-            _weight_sum.fetch_sub(1, butil::memory_order_relaxed);
-            return true;
-        }
-        return false;
-    }
+    bool AddServer(const ServerId& server) { __builtin_trap() /* STUB: not implemented */; }
+    bool RemoveServer(const ServerId& server) { __builtin_trap() /* STUB: not implemented */; }
     
-    size_t AddServersInBatch(const std::vector<ServerId>& servers) {
-        size_t n = _lb->AddServersInBatch(servers);
-        if (n) {
-            _weight_sum.fetch_add(n, butil::memory_order_relaxed);
-        }
-        return n;
-    }
+    size_t AddServersInBatch(const std::vector<ServerId>& servers) { __builtin_trap() /* STUB: not implemented */; }
 
-    size_t RemoveServersInBatch(const std::vector<ServerId>& servers) {
-        size_t n = _lb->RemoveServersInBatch(servers);
-        if (n) {
-            _weight_sum.fetch_sub(n, butil::memory_order_relaxed);
-        }
-        return n;
-    }
+    size_t RemoveServersInBatch(const std::vector<ServerId>& servers) { __builtin_trap() /* STUB: not implemented */; }
 
     virtual void Describe(std::ostream& os, const DescribeOptions&);
 
-    virtual int Weight() {
-        return _weight_sum.load(butil::memory_order_relaxed);
-    }
+    virtual int Weight() { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     static bool ParseParameters(const butil::StringPiece& lb_protocol,
@@ -184,9 +153,7 @@ private:
 };
 
 // For registering global instances.
-inline Extension<const LoadBalancer>* LoadBalancerExtension() {
-    return Extension<const LoadBalancer>::instance();
-}
+inline Extension<const LoadBalancer>* LoadBalancerExtension() { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc
 

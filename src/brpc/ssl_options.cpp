@@ -23,12 +23,12 @@ namespace brpc {
 VerifyOptions::VerifyOptions()
     : verify_depth(0)
     , verify_mode(VerifyMode::NOT_SET)
-{}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 ChannelSSLOptions::ChannelSSLOptions()
     : ciphers("DEFAULT")
     , protocols("TLSv1, TLSv1.1, TLSv1.2, TLSv1.3")
-{}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 ServerSSLOptions::ServerSSLOptions()
     : strict_sni(false)
@@ -37,6 +37,6 @@ ServerSSLOptions::ServerSSLOptions()
     , session_lifetime_s(300)
     , session_cache_size(20480)
     , ecdhe_curve_name("prime256v1")
-{}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

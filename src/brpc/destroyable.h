@@ -26,21 +26,21 @@ namespace brpc {
 
 class Destroyable {
 public:
-    virtual ~Destroyable() {}
+    virtual ~Destroyable() { __builtin_trap() /* STUB: not implemented */; }
     virtual void Destroy() = 0;
 };
 
 namespace detail {
 template <typename T> struct Destroyer {
-    void operator()(T* obj) const { if (obj) { obj->Destroy(); } }
+    void operator()(T* obj) const { __builtin_trap() /* STUB: not implemented */; }
 };
 }
 
 // A special unique_ptr that calls "obj->Destroy()" instead of "delete obj".
 template <typename T>
 struct DestroyingPtr : public std::unique_ptr<T, detail::Destroyer<T> > {
-    DestroyingPtr() {}
-    DestroyingPtr(T* p) : std::unique_ptr<T, detail::Destroyer<T> >(p) {}
+    DestroyingPtr() { __builtin_trap() /* STUB: not implemented */; }
+    DestroyingPtr(T* p) : std::unique_ptr<T, detail::Destroyer<T> >(p) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 } // namespace brpc

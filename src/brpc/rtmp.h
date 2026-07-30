@@ -113,7 +113,7 @@ struct RtmpAudioMessage {
     butil::IOBuf data;
 
     bool IsAACSequenceHeader() const;
-    size_t size() const { return data.size() + 1; }
+    size_t size() const { __builtin_trap() /* STUB: not implemented */; }
 };
 std::ostream& operator<<(std::ostream&, const RtmpAudioMessage&);
 
@@ -138,7 +138,7 @@ struct RtmpAACMessage {
     butil::Status Create(const RtmpAudioMessage& msg);
 
     // Size of serialized message.
-    size_t size() const { return data.size() + 2; }
+    size_t size() const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // the aac object type, for RTMP sequence header
@@ -219,7 +219,7 @@ struct RtmpVideoMessage {
     bool IsHEVCSequenceHeader() const;
     
     // Size of serialized message
-    size_t size() const { return data.size() + 1; }
+    size_t size() const { __builtin_trap() /* STUB: not implemented */; }
 };
 std::ostream& operator<<(std::ostream&, const RtmpVideoMessage&);
 
@@ -246,7 +246,7 @@ struct RtmpAVCMessage {
     butil::Status Create(const RtmpVideoMessage&);
 
     // Size of serialized message.
-    size_t size() const { return data.size() + 5; }
+    size_t size() const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // the profile for avc/h.264.
@@ -342,16 +342,16 @@ public:
                     AVCNaluFormat* format_inout);
     ~AVCNaluIterator();
     void operator++();
-    operator void*() const { return _data; }
-    butil::IOBuf& operator*() { return _cur_nalu; }
-    butil::IOBuf* operator->() { return &_cur_nalu; }
-    AVCNaluType nalu_type() const { return _nalu_type; }
+    operator void*() const { __builtin_trap() /* STUB: not implemented */; }
+    butil::IOBuf& operator*() { __builtin_trap() /* STUB: not implemented */; }
+    butil::IOBuf* operator->() { __builtin_trap() /* STUB: not implemented */; }
+    AVCNaluType nalu_type() const { __builtin_trap() /* STUB: not implemented */; }
 private:
     // `data' is mutable, improper to be copied.
     DISALLOW_COPY_AND_ASSIGN(AVCNaluIterator);
     bool next_as_annexb();
     bool next_as_ibmf();
-    void set_end() { _data = NULL; }
+    void set_end() { __builtin_trap() /* STUB: not implemented */; }
     butil::IOBuf* _data;
     butil::IOBuf _cur_nalu;
     AVCNaluFormat* _format;
@@ -578,38 +578,38 @@ public:
     //           google::protobuf::Closure* done);
 
     // Get id of the message stream.
-    uint32_t stream_id() const { return _message_stream_id; }
+    uint32_t stream_id() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get id of the chunk stream.
-    uint32_t chunk_stream_id() const { return _chunk_stream_id; }
+    uint32_t chunk_stream_id() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get ip/port of peer/self
     virtual butil::EndPoint remote_side() const;
     virtual butil::EndPoint local_side() const;
 
-    bool is_client_stream() const { return _is_client; }
-    bool is_server_stream() const { return !_is_client; }
+    bool is_client_stream() const { __builtin_trap() /* STUB: not implemented */; }
+    bool is_server_stream() const { __builtin_trap() /* STUB: not implemented */; }
 
     // True iff OnStop() was called.
-    bool is_stopped() const { return _stopped; }
+    bool is_stopped() const { __builtin_trap() /* STUB: not implemented */; }
 
     // When this stream is created, got from butil::gettimeofday_us().
-    int64_t create_realtime_us() const { return _create_realtime_us; }
+    int64_t create_realtime_us() const { __builtin_trap() /* STUB: not implemented */; }
     
-    bool is_paused() const { return _paused; }
+    bool is_paused() const { __builtin_trap() /* STUB: not implemented */; }
 
     // True if OnMetaData/OnCuePoint/OnXXXMessage() was ever called.
-    bool has_data_ever() const { return _has_data_ever; }
+    bool has_data_ever() const { __builtin_trap() /* STUB: not implemented */; }
 
     // The underlying socket for reading/writing.
-    Socket* socket() { return _rtmpsock.get(); }
-    const Socket* socket() const { return _rtmpsock.get(); }
+    Socket* socket() { __builtin_trap() /* STUB: not implemented */; }
+    const Socket* socket() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Returns true when the server accepted play or publish command.
     // The acquire fence makes sure the callsite seeing true must be after
     // sending play or publish command (possibly in another thread).
     bool is_server_accepted() const
-    { return _is_server_accepted.load(butil::memory_order_acquire); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // Explicitly notify error to current stream
     virtual void SignalError();
@@ -743,7 +743,7 @@ public:
 
     const RtmpClientOptions& options() const;
 
-    void swap(RtmpClient& other) { _impl.swap(other._impl); }
+    void swap(RtmpClient& other) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
 friend class RtmpClientStream;
@@ -751,13 +751,10 @@ friend class RtmpClientStream;
 };
 
 struct RtmpHashCode {
-    RtmpHashCode() : _has_hash_code(false), _hash_code(0) {}
-    void operator=(uint32_t hash_code) {
-        _has_hash_code = true;
-        _hash_code = hash_code;
-    }
-    operator uint32_t() const { return _hash_code; }
-    bool has_been_set() const { return _has_hash_code; }
+    RtmpHashCode() : _has_hash_code(false), _hash_code(0) { __builtin_trap() /* STUB: not implemented */; }
+    void operator=(uint32_t hash_code) { __builtin_trap() /* STUB: not implemented */; }
+    operator uint32_t() const { __builtin_trap() /* STUB: not implemented */; }
+    bool has_been_set() const { __builtin_trap() /* STUB: not implemented */; }
 private:
     bool _has_hash_code;
     uint32_t _hash_code;
@@ -789,7 +786,7 @@ struct RtmpClientStreamOptions {
     RtmpClientStreamOptions();
 
     const std::string& stream_name() const
-    { return !publish_name.empty() ? publish_name : play_name; }
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // Represent a "NetStream" in AS. Multiple streams can be multiplexed
@@ -819,7 +816,7 @@ public:
     int Pause(bool pause_or_unpause, double offset_ms);
 
     // The options passed to Init()
-    const RtmpClientStreamOptions& options() const { return _options; }
+    const RtmpClientStreamOptions& options() const { __builtin_trap() /* STUB: not implemented */; }
 
     // In form of "rtmp://HOST/APP/STREAM_NAME"
     std::string rtmp_url() const;
@@ -914,7 +911,7 @@ public:
     virtual void OnVideoMessage(brpc::RtmpVideoMessage* msg) = 0;
     virtual void OnSharedObjectMessage(RtmpSharedObjectMessage* msg) = 0;
     virtual void OnSubStreamStop(RtmpStreamBase* sub_stream) = 0;
-    virtual ~RtmpMessageHandler() {}
+    virtual ~RtmpMessageHandler() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class RtmpRetryingClientStream;
@@ -922,7 +919,7 @@ class RtmpRetryingClientStream;
 class RetryingClientMessageHandler : public RtmpMessageHandler {
 public:
     RetryingClientMessageHandler(RtmpRetryingClientStream* parent);
-    ~RetryingClientMessageHandler() {}
+    ~RetryingClientMessageHandler() { __builtin_trap() /* STUB: not implemented */; }
 
     void OnPlayable();
     void OnUserData(void*);
@@ -950,7 +947,7 @@ public:
     // Note: sub_stream is not OWNED by the creator.
     virtual void LaunchSubStream(RtmpStreamBase* sub_stream,
                                  RtmpRetryingClientStreamOptions* options) = 0;
-    virtual ~SubStreamCreator() {}
+    virtual ~SubStreamCreator() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class RtmpRetryingClientStream : public RtmpStreamBase {
@@ -990,7 +987,7 @@ public:
     // OnVideoMessage are called.
     virtual void OnPlayable();
 
-    const RtmpRetryingClientStreamOptions& options() const { return _options; }
+    const RtmpRetryingClientStreamOptions& options() const { __builtin_trap() /* STUB: not implemented */; }
 
 protected:
     ~RtmpRetryingClientStream();
@@ -1055,7 +1052,7 @@ butil::StringPiece RemoveProtocolPrefix(const butil::StringPiece& url);
 // to enable RTMP support.
 class RtmpService {
 public:
-    virtual ~RtmpService() {}
+    virtual ~RtmpService() { __builtin_trap() /* STUB: not implemented */; }
 
     // Called when receiving a Pong response from `remote_side'.
     virtual void OnPingResponse(const butil::EndPoint& remote_side,

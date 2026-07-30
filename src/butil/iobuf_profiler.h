@@ -40,16 +40,11 @@ struct IOBufSample {
     void* stack[28]; // backtrace.
     int nframes; // num of frames in stack.
 
-    static IOBufSample* New() {
-        return get_object<IOBufSample>();
-    }
+    static IOBufSample* New() { __builtin_trap() /* STUB: not implemented */; }
 
     static IOBufSample* Copy(IOBufSample* ref);
     static IOBufRefSampleSharedPtr CopyAndSharedWithDestroyer(IOBufSample* ref);
-    static void Destroy(IOBufSample* ref) {
-        ref->_hash_code = 0;
-        return_object(ref);
-    }
+    static void Destroy(IOBufSample* ref) { __builtin_trap() /* STUB: not implemented */; }
 
     size_t stack_hash_code() const;
 
@@ -62,7 +57,7 @@ friend ObjectPool<IOBufSample>;
         , count(0)
         , stack{}
         , nframes(0)
-        , _hash_code(0) {}
+        , _hash_code(0) { __builtin_trap() /* STUB: not implemented */; }
 
     ~IOBufSample() = default;
 
@@ -75,27 +70,17 @@ namespace detail {
 // Functor to compare IOBufRefSample.
 template <typename T>
 struct IOBufSampleEqual {
-    bool operator()(const T& c1, const T& c2) const {
-        return c1->stack_hash_code() ==c2->stack_hash_code() &&
-            c1->nframes == c2->nframes &&
-            memcmp(c1->stack, c2->stack, sizeof(void*) * c1->nframes) == 0;
-    }
+    bool operator()(const T& c1, const T& c2) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // Functor to hash IOBufRefSample.
 template <typename T>
 struct IOBufSampleHash {
-    size_t operator()(const T& c) const {
-        return c->stack_hash_code();
-    }
+    size_t operator()(const T& c) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 struct Destroyer {
-    void operator()(IOBufSample* ref) const {
-        if (ref) {
-            IOBufSample::Destroy(ref);
-        }
-    }
+    void operator()(IOBufSample* ref) const { __builtin_trap() /* STUB: not implemented */; }
 };
 }
 

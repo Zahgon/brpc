@@ -42,9 +42,7 @@ extern void DereferenceSocket(Socket*);
 // because Socket is an incomplete type where only this header is included.
 template<>
 struct VersionedRefWithIdDeleter<Socket> {
-    void operator()(Socket* m) const {
-        DereferenceSocket(m);
-    }
+    void operator()(Socket* m) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 typedef VersionedRefWithIdUniquePtr<Socket> SocketUniquePtr;

@@ -23,68 +23,27 @@
 namespace brpc {
 
 NsheadMessage::NsheadMessage()
-    : NonreflectableMessage<NsheadMessage>() {
-    SharedCtor();
-}
+    : NonreflectableMessage<NsheadMessage>() { __builtin_trap() /* STUB: not implemented */; }
 
 NsheadMessage::NsheadMessage(const NsheadMessage& from)
-    : NonreflectableMessage<NsheadMessage>(from) {
-    SharedCtor();
-    MergeFrom(from);
-}
+    : NonreflectableMessage<NsheadMessage>(from) { __builtin_trap() /* STUB: not implemented */; }
 
-void NsheadMessage::SharedCtor() {
-    memset(&head, 0, sizeof(head));
-}
+void NsheadMessage::SharedCtor() { __builtin_trap() /* STUB: not implemented */; }
 
-NsheadMessage::~NsheadMessage() {
-    SharedDtor();
-}
+NsheadMessage::~NsheadMessage() { __builtin_trap() /* STUB: not implemented */; }
 
-void NsheadMessage::SharedDtor() {
-}
+void NsheadMessage::SharedDtor() { __builtin_trap() /* STUB: not implemented */; }
 
-void NsheadMessage::Clear() {
-    memset(&head, 0, sizeof(head));
-    body.clear();
-}
+void NsheadMessage::Clear() { __builtin_trap() /* STUB: not implemented */; }
 
-size_t NsheadMessage::ByteSizeLong() const {
-    return sizeof(nshead_t) + body.size();
-}
+size_t NsheadMessage::ByteSizeLong() const { __builtin_trap() /* STUB: not implemented */; }
 
-void NsheadMessage::MergeFrom(const ::google::protobuf::Message& from) {
-    CHECK_NE(&from, this);
-    const NsheadMessage* source = dynamic_cast<const NsheadMessage*>(&from);
-    if (source == NULL) {
-        LOG(ERROR) << "Can only merge from NsheadMessage";
-        return;
-    } else {
-        MergeFrom(*source);
-    }
-}
+void NsheadMessage::MergeFrom(const ::google::protobuf::Message& from) { __builtin_trap() /* STUB: not implemented */; }
 
-void NsheadMessage::MergeFrom(const NsheadMessage& from) {
-    CHECK_NE(&from, this);
-    // No way to merge two nshead messages, just overwrite.
-    head = from.head;
-    body = from.body;
-}
+void NsheadMessage::MergeFrom(const NsheadMessage& from) { __builtin_trap() /* STUB: not implemented */; }
 
-void NsheadMessage::Swap(NsheadMessage* other) {
-    if (other != this) {
-        const nshead_t tmp = other->head;
-        other->head = head;
-        head = tmp;
-        body.swap(other->body);
-    }
-}
+void NsheadMessage::Swap(NsheadMessage* other) { __builtin_trap() /* STUB: not implemented */; }
 
-::google::protobuf::Metadata NsheadMessage::GetMetadata() const {
-    ::google::protobuf::Metadata metadata{};
-    metadata.descriptor = NsheadMessageBase::descriptor();
-    metadata.reflection = nullptr;
-    return metadata;
-}
+::google::protobuf::Metadata NsheadMessage::GetMetadata() const { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

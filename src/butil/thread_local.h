@@ -105,9 +105,7 @@ void thread_atexit_cancel(void (*fn)(void*), void* arg);
 
 // Delete the typed-T object whose address is `arg'. This is a common function
 // to thread_atexit.
-template <typename T> void delete_object(void* arg) {
-    delete static_cast<T*>(arg);
-}
+template <typename T> void delete_object(void* arg) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil
 

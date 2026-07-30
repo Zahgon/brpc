@@ -55,22 +55,13 @@ public:
     // Implement methods of Sampled.
     void dump_and_destroy(size_t round) override;
     void destroy() override;
-    bvar::CollectorSpeedLimit* speed_limit() override {
-        extern bvar::CollectorSpeedLimit g_rpc_dump_sl;
-        return &g_rpc_dump_sl;
-    }
+    bvar::CollectorSpeedLimit* speed_limit() override { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // If this function returns non-NULL, the caller must fill the returned
 // object and submit it for later dumping by calling SubmitSample(). If
 // the caller ignores non-NULL return value, the object is leaked.
-inline SampledRequest* AskToBeSampled() {
-    extern bvar::CollectorSpeedLimit g_rpc_dump_sl;
-    if (!FLAGS_rpc_dump || !bvar::is_collectable(&g_rpc_dump_sl)) {
-        return NULL;
-    }
-    return new (std::nothrow) SampledRequest;
-}
+inline SampledRequest* AskToBeSampled() { __builtin_trap() /* STUB: not implemented */; }
 
 // Read samples from dumped files in a directory.
 // Example:

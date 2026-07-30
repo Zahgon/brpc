@@ -60,13 +60,7 @@ DECLARE_bool(log_error_text);
 // different versions of protobuf have different methods
 // use template to avoid include `google/protobuf/message.h`
 template<typename T>
-inline uint32_t GetProtobufByteSize(const T& message) {
-#if GOOGLE_PROTOBUF_VERSION >= 3010000
-    return message.ByteSizeLong();
-#else
-    return static_cast<uint32_t>(message.ByteSize());
-#endif
-}
+inline uint32_t GetProtobufByteSize(const T& message) { __builtin_trap() /* STUB: not implemented */; }
 
 // 3 steps to add a new Protocol:
 // Step1: Add a new ProtocolType in src/brpc/options.proto
@@ -164,11 +158,9 @@ struct Protocol {
     const char* name;
 
     // True if this protocol is supported at client-side.
-    bool support_client() const {
-        return serialize_request && pack_request && process_response;
-    }
+    bool support_client() const { __builtin_trap() /* STUB: not implemented */; }
     // True if this protocol is supported at server-side.
-    bool support_server() const { return process_request; }
+    bool support_server() const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 const ConnectionType CONNECTION_TYPE_POOLED_AND_SHORT =
@@ -214,7 +206,7 @@ bool ParsePbFromString(google::protobuf::Message* msg, const std::string& str);
 class LogErrorTextAndDelete {
 public:
     explicit LogErrorTextAndDelete(bool delete_cntl = true)
-        : _delete_cntl(delete_cntl) {}
+        : _delete_cntl(delete_cntl) { __builtin_trap() /* STUB: not implemented */; }
     void operator()(Controller* c) const;
 private:
     bool _delete_cntl;
@@ -229,19 +221,11 @@ private:
 template <typename T, size_t N>
 class TemporaryArrayBuilder {
 public:
-    TemporaryArrayBuilder() : _size(0) {}
-    T& push() {
-        if (_size < N) {
-            return _arr[_size++];
-        } else {
-            CHECK(false) << "push to a full array, cap=" << N;
-            static T dummy;
-            return dummy;
-        }
-    }
-    T& operator[](size_t i) { return _arr[i]; }
-    size_t size() const { return _size; }
-    T* raw_array() { return _arr; }
+    TemporaryArrayBuilder() : _size(0) { __builtin_trap() /* STUB: not implemented */; }
+    T& push() { __builtin_trap() /* STUB: not implemented */; }
+    T& operator[](size_t i) { __builtin_trap() /* STUB: not implemented */; }
+    size_t size() const { __builtin_trap() /* STUB: not implemented */; }
+    T* raw_array() { __builtin_trap() /* STUB: not implemented */; }
 private:
     size_t _size;
     T _arr[N];

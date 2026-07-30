@@ -43,8 +43,8 @@ public:
                , _addr2(NULL)
                , _size1(0)
                , _size2(0)
-               , _addional_area(NULL) {}
-        Area(const butil::LinkerInitialized&) {}
+               , _addional_area(NULL) { __builtin_trap() /* STUB: not implemented */; }
+        Area(const butil::LinkerInitialized&) { __builtin_trap() /* STUB: not implemented */; }
         Area(const Area& rhs);
         Area& operator=(const Area& rhs);
         ~Area();
@@ -68,9 +68,9 @@ public:
         , _data(NULL)
         , _zc_stream(stream)
         , _pushed_bytes(0)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    ~OutputStream() { done(); }
+    ~OutputStream() { __builtin_trap() /* STUB: not implemented */; }
 
     // Append n bytes.
     void append(const void* data, int n);
@@ -98,12 +98,12 @@ public:
     void backup(int n);
     
     // Returns bytes pushed and cut since creation of this stream.
-    size_t pushed_bytes() const { return _pushed_bytes; }
+    size_t pushed_bytes() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Returns false if error occurred during serialization.
-    bool good() { return _good; }
+    bool good() { __builtin_trap() /* STUB: not implemented */; }
 
-    void set_bad() { _good = false; }
+    void set_bad() { __builtin_trap() /* STUB: not implemented */; }
 
     // Optionally called to backup buffered bytes to zero-copy stream.
     void done();
@@ -125,27 +125,17 @@ private:
 class StringWrapper {
 public:
     StringWrapper(const std::string& str)
-        : _data(str.c_str()), _size(str.size()) {}
-    StringWrapper(const char* str) {
-        if (str) {
-            _data = str;
-            _size = strlen(str);
-        } else {
-            _data = "";
-            _size = 0;
-        }
-    }
-    ~StringWrapper() { }
-    const char* data() const { return _data; }
-    size_t size() const { return _size; }
-    bool empty() const { return !_size; }
+        : _data(str.c_str()), _size(str.size()) { __builtin_trap() /* STUB: not implemented */; }
+    StringWrapper(const char* str) { __builtin_trap() /* STUB: not implemented */; }
+    ~StringWrapper() { __builtin_trap() /* STUB: not implemented */; }
+    const char* data() const { __builtin_trap() /* STUB: not implemented */; }
+    size_t size() const { __builtin_trap() /* STUB: not implemented */; }
+    bool empty() const { __builtin_trap() /* STUB: not implemented */; }
 private:
     const char* _data;
     size_t _size;
 };
-inline std::ostream& operator<<(std::ostream& os, const StringWrapper& sw) {
-    return os << butil::StringPiece(sw.data(), sw.size());
-}
+inline std::ostream& operator<<(std::ostream& os, const StringWrapper& sw) { __builtin_trap() /* STUB: not implemented */; }
 
 class Serializer {
 public:
@@ -153,9 +143,9 @@ public:
     explicit Serializer(OutputStream* stream);
     ~Serializer();
 
-    bool good() const { return _stream->good(); }
-    void set_bad() { _stream->set_bad(); }
-    size_t pushed_bytes() const { return _stream->pushed_bytes(); }
+    bool good() const { __builtin_trap() /* STUB: not implemented */; }
+    void set_bad() { __builtin_trap() /* STUB: not implemented */; }
+    size_t pushed_bytes() const { __builtin_trap() /* STUB: not implemented */; }
 
     // WARNING: Names to all methods cannot be longer that 254 bytes.
 

@@ -45,10 +45,7 @@ public:
     MemcacheRequest();
     ~MemcacheRequest() override;
     MemcacheRequest(const MemcacheRequest& from);
-    inline MemcacheRequest& operator=(const MemcacheRequest& from) {
-        CopyFrom(from);
-        return *this;
-    }
+    inline MemcacheRequest& operator=(const MemcacheRequest& from) { __builtin_trap() /* STUB: not implemented */; }
     void Swap(MemcacheRequest* other);
 
     bool Get(const butil::StringPiece& key);
@@ -83,10 +80,10 @@ public:
 
     bool Version();
 
-    int pipelined_count() const { return _pipelined_count; }
+    int pipelined_count() const { __builtin_trap() /* STUB: not implemented */; }
 
-    butil::IOBuf& raw_buffer() { return _buf; }
-    const butil::IOBuf& raw_buffer() const { return _buf; }
+    butil::IOBuf& raw_buffer() { __builtin_trap() /* STUB: not implemented */; }
+    const butil::IOBuf& raw_buffer() const { __builtin_trap() /* STUB: not implemented */; }
 
 public:
     // Protobuf methods.
@@ -99,7 +96,7 @@ public:
         ::google::protobuf::io::CodedInputStream* input) PB_310_OVERRIDE;
     void SerializeWithCachedSizes(
         ::google::protobuf::io::CodedOutputStream* output) const PB_310_OVERRIDE;
-    int GetCachedSize() const PB_425_OVERRIDE { return _cached_size_; }
+    int GetCachedSize() const PB_425_OVERRIDE { __builtin_trap() /* STUB: not implemented */; }
 
     ::google::protobuf::Metadata GetMetadata() const PB_527_OVERRIDE;
     
@@ -165,13 +162,10 @@ public:
     MemcacheResponse();
     ~MemcacheResponse() override;
     MemcacheResponse(const MemcacheResponse& from);
-    inline MemcacheResponse& operator=(const MemcacheResponse& from) {
-        CopyFrom(from);
-        return *this;
-    }
+    inline MemcacheResponse& operator=(const MemcacheResponse& from) { __builtin_trap() /* STUB: not implemented */; }
     void Swap(MemcacheResponse* other);
 
-    const std::string& LastError() const { return _err; }
+    const std::string& LastError() const { __builtin_trap() /* STUB: not implemented */; }
    
     bool PopGet(butil::IOBuf* value, uint32_t* flags, uint64_t* cas_value);
     bool PopGet(std::string* value, uint32_t* flags, uint64_t* cas_value);
@@ -186,8 +180,8 @@ public:
     bool PopDecrement(uint64_t* new_value, uint64_t* cas_value);
     bool PopTouch();
     bool PopVersion(std::string* version);
-    butil::IOBuf& raw_buffer() { return _buf; }
-    const butil::IOBuf& raw_buffer() const { return _buf; }
+    butil::IOBuf& raw_buffer() { __builtin_trap() /* STUB: not implemented */; }
+    const butil::IOBuf& raw_buffer() const { __builtin_trap() /* STUB: not implemented */; }
     static const char* status_str(Status);
 
 public:
@@ -201,7 +195,7 @@ public:
         ::google::protobuf::io::CodedInputStream* input) PB_310_OVERRIDE;
     void SerializeWithCachedSizes(
         ::google::protobuf::io::CodedOutputStream* output) const PB_310_OVERRIDE;
-    int GetCachedSize() const PB_425_OVERRIDE { return _cached_size_; }
+    int GetCachedSize() const PB_425_OVERRIDE { __builtin_trap() /* STUB: not implemented */; }
 
     ::google::protobuf::Metadata GetMetadata() const PB_527_OVERRIDE;
 

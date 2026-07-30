@@ -125,25 +125,20 @@ template <size_t size, bool small_object> struct TaskAllocatorBase {
 template <size_t size>
 struct TaskAllocatorBase<size, true> {
     inline static void* allocate(TaskNode* node)
-    { return node->static_task_mem; }
+    { __builtin_trap() /* STUB: not implemented */; }
     inline static void* get_allocated_mem(TaskNode* node)
-    { return node->static_task_mem; }
-    inline static void deallocate(TaskNode*) {}
+    { __builtin_trap() /* STUB: not implemented */; }
+    inline static void deallocate(TaskNode*) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template<size_t size>
 struct TaskAllocatorBase<size, false> {
-    inline static void* allocate(TaskNode* node) {
-        node->dynamic_task_mem = (char*)malloc(size);
-        return node->dynamic_task_mem;
-    }
+    inline static void* allocate(TaskNode* node) { __builtin_trap() /* STUB: not implemented */; }
 
     inline static void* get_allocated_mem(TaskNode* node)
-    { return node->dynamic_task_mem; }
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    inline static void deallocate(TaskNode* node) {
-        free(node->dynamic_task_mem);
-    }
+    inline static void deallocate(TaskNode* node) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <typename T>
@@ -177,11 +172,9 @@ public:
         _join_butex->store(0, butil::memory_order_relaxed);
     }
 
-    ~ExecutionQueueBase() {
-        butex_destroy(_join_butex);
-    }
+    ~ExecutionQueueBase() { __builtin_trap() /* STUB: not implemented */; }
 
-    bool stopped() const { return _stopped.load(butil::memory_order_acquire); }
+    bool stopped() const { __builtin_trap() /* STUB: not implemented */; }
     int stop();
     static int join(uint64_t id);
 protected:
@@ -201,30 +194,19 @@ private:
 
     bool _more_tasks(TaskNode* old_head, TaskNode** new_tail,
                      bool has_uniterated);
-    void _release_additional_reference() {
-        dereference();
-    }
+    void _release_additional_reference() { __builtin_trap() /* STUB: not implemented */; }
     void _on_recycle();
     int _execute(TaskNode* head, bool high_priority, int* niterated);
     static void* _execute_tasks(void* arg);
     static void* _execute_tasks_pthread(void* arg);
 
-    static inline uint32_t _version_of_id(uint64_t id) WARN_UNUSED_RESULT {
-        return (uint32_t)(id >> 32);
-    }
+    static inline uint32_t _version_of_id(uint64_t id) WARN_UNUSED_RESULT { __builtin_trap() /* STUB: not implemented */; }
 
-    static inline uint32_t _version_of_vref(int64_t vref) WARN_UNUSED_RESULT {
-        return (uint32_t)(vref >> 32);
-    }
+    static inline uint32_t _version_of_vref(int64_t vref) WARN_UNUSED_RESULT { __builtin_trap() /* STUB: not implemented */; }
 
-    static inline uint32_t _ref_of_vref(int64_t vref) WARN_UNUSED_RESULT {
-        return (int32_t)(vref & 0xFFFFFFFFul);
-    }
+    static inline uint32_t _ref_of_vref(int64_t vref) WARN_UNUSED_RESULT { __builtin_trap() /* STUB: not implemented */; }
 
-    static inline int64_t _make_vref(uint32_t version, int32_t ref) {
-        // 1: Intended conversion to uint32_t, nref=-1 is 00000000FFFFFFFF
-        return (((uint64_t)version) << 32) | (uint32_t/*1*/)ref;
-    }
+    static inline int64_t _make_vref(uint32_t version, int32_t ref) { __builtin_trap() /* STUB: not implemented */; }
 
     // Don't change the order of _head, _versioned_ref and _stopped unless you 
     // see improvement of performance in test
@@ -257,11 +239,7 @@ friend class TaskIterator<T>;
 public:
     typedef ExecutionQueue<T>                                   self_type;
     struct Dereferencer {
-        void operator()(self_type* queue) {
-            if (queue != NULL) {
-                queue->dereference();
-            }
-        }
+        void operator()(self_type* queue) { __builtin_trap() /* STUB: not implemented */; }
     };
     typedef scoped_ptr<self_type, Dereferencer>                 scoped_ptr_t;
     typedef bthread::ExecutionQueueId<T>                        id_t;
@@ -271,318 +249,118 @@ public:
     BAIDU_CASSERT(sizeof(execute_func_t) == sizeof(void*),
                   sizeof_function_must_be_equal_to_sizeof_voidptr);
 
-    static void clear_task_mem(TaskNode* node) {
-        T* const task = (T*)allocator::get_allocated_mem(node);
-        task->~T();
-        allocator::deallocate(node);
-    }
+    static void clear_task_mem(TaskNode* node) { __builtin_trap() /* STUB: not implemented */; }
 
     static int execute_task(void* meta, void* specific_function,
-                            TaskIteratorBase& it) {
-        execute_func_t f = (execute_func_t)specific_function;
-        return f(meta, static_cast<iterator&>(it));
-    }
+                            TaskIteratorBase& it) { __builtin_trap() /* STUB: not implemented */; }
 
     inline static int create(id_t* id, const ExecutionQueueOptions* options,
-                             execute_func_t execute_func, void* meta) {
-        return Base::create(&id->value, options, execute_task, 
-                            clear_task_mem, meta, (void*)execute_func);
-    }
+                             execute_func_t execute_func, void* meta) { __builtin_trap() /* STUB: not implemented */; }
 
-    inline static scoped_ptr_t address(id_t id) WARN_UNUSED_RESULT {
-        Base::scoped_ptr_t ptr = Base::address(id.value);
-        Base* b = ptr.release();
-        scoped_ptr_t ret((self_type*)b);
-        return ret.Pass();
-    }
+    inline static scoped_ptr_t address(id_t id) WARN_UNUSED_RESULT { __builtin_trap() /* STUB: not implemented */; }
 
-    int execute(typename butil::add_const_reference<T>::type task) {
-        return execute(task, NULL, NULL);
-    }
+    int execute(typename butil::add_const_reference<T>::type task) { __builtin_trap() /* STUB: not implemented */; }
 
     int execute(typename butil::add_const_reference<T>::type task,
-                const TaskOptions* options, TaskHandle* handle) {
-        return execute(std::forward<T>(const_cast<T&>(task)), options, handle);
-    }
+                const TaskOptions* options, TaskHandle* handle) { __builtin_trap() /* STUB: not implemented */; }
 
 
-    int execute(T&& task) {
-        return execute(std::forward<T>(task), NULL, NULL);
-    }
+    int execute(T&& task) { __builtin_trap() /* STUB: not implemented */; }
 
     int execute(T&& task,
-                const TaskOptions* options, TaskHandle* handle) {
-        if (stopped()) {
-            return EINVAL;
-        }
-        TaskNode* node = allocate_node();
-        if (BAIDU_UNLIKELY(node == NULL)) {
-            return ENOMEM;
-        }
-        void* const mem = allocator::allocate(node);
-        if (BAIDU_UNLIKELY(!mem)) {
-            return_task_node(node);
-            return ENOMEM;
-        }
-        new (mem) T(std::forward<T>(task));
-        node->stop_task = false;
-        TaskOptions opt;
-        if (options) {
-            opt = *options;
-        }
-        node->high_priority = opt.high_priority;
-        node->in_place = opt.in_place_if_possible;
-        if (handle) {
-            handle->node = node;
-            handle->version = node->version;
-        }
-        start_execute(node);
-        return 0;
-    }
+                const TaskOptions* options, TaskHandle* handle) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 inline ExecutionQueueOptions::ExecutionQueueOptions()
     : use_pthread(false)
     , bthread_attr(BTHREAD_ATTR_NORMAL)
     , executor(NULL)
-{}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 inline int execution_queue_start(
         ExecutionQueueId<T>* id,
         const ExecutionQueueOptions* options,
         int (*execute)(void* meta, TaskIterator<T>&),
-        void* meta) {
-   return ExecutionQueue<T>::create(id, options, execute, meta);
-}
+        void* meta) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 typename ExecutionQueue<T>::scoped_ptr_t 
-execution_queue_address(ExecutionQueueId<T> id) {
-    return ExecutionQueue<T>::address(id);
-}
+execution_queue_address(ExecutionQueueId<T> id) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 inline int execution_queue_execute(ExecutionQueueId<T> id, 
-                       typename butil::add_const_reference<T>::type task) {
-    return execution_queue_execute(id, task, NULL);
-}
+                       typename butil::add_const_reference<T>::type task) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 inline int execution_queue_execute(ExecutionQueueId<T> id, 
                        typename butil::add_const_reference<T>::type task,
-                       const TaskOptions* options) {
-    return execution_queue_execute(id, task, options, NULL);
-}
+                       const TaskOptions* options) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 inline int execution_queue_execute(ExecutionQueueId<T> id, 
                        typename butil::add_const_reference<T>::type task,
                        const TaskOptions* options,
-                       TaskHandle* handle) {
-    typename ExecutionQueue<T>::scoped_ptr_t
-        ptr = ExecutionQueue<T>::address(id);
-    if (ptr != NULL) {
-        return ptr->execute(task, options, handle);
-    } else {
-        return EINVAL;
-    }
-}
+                       TaskHandle* handle) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 inline int execution_queue_execute(ExecutionQueueId<T> id,
-                                   T&& task) {
-    return execution_queue_execute(id, std::forward<T>(task), NULL);
-}
+                                   T&& task) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 inline int execution_queue_execute(ExecutionQueueId<T> id,
                                    T&& task,
-                                   const TaskOptions* options) {
-    return execution_queue_execute(id, std::forward<T>(task), options, NULL);
-}
+                                   const TaskOptions* options) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 inline int execution_queue_execute(ExecutionQueueId<T> id,
                                    T&& task,
                                    const TaskOptions* options,
-                                   TaskHandle* handle) {
-    typename ExecutionQueue<T>::scoped_ptr_t
-            ptr = ExecutionQueue<T>::address(id);
-    if (ptr != NULL) {
-        return ptr->execute(std::forward<T>(task), options, handle);
-    } else {
-        return EINVAL;
-    }
-}
+                                   TaskHandle* handle) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-inline int execution_queue_stop(ExecutionQueueId<T> id) {
-    typename ExecutionQueue<T>::scoped_ptr_t 
-        ptr = ExecutionQueue<T>::address(id);
-    if (ptr != NULL) {
-        return ptr->stop();
-    } else {
-        return EINVAL;
-    }
-}
+inline int execution_queue_stop(ExecutionQueueId<T> id) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-inline int execution_queue_join(ExecutionQueueId<T> id) {
-    return ExecutionQueue<T>::join(id.value);
-}
+inline int execution_queue_join(ExecutionQueueId<T> id) { __builtin_trap() /* STUB: not implemented */; }
 
 inline TaskOptions::TaskOptions()
     : high_priority(false)
     , in_place_if_possible(false)
-{}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline TaskOptions::TaskOptions(bool high_priority, bool in_place_if_possible)
     : high_priority(high_priority)
     , in_place_if_possible(in_place_if_possible)
-{}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 //--------------------- TaskIterator ------------------------
 
-inline TaskIteratorBase::operator bool() const {
-    return !_is_stopped && !_should_break && _cur_node != NULL 
-           && !_cur_node->stop_task;
-}
+inline TaskIteratorBase::operator bool() const { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 inline typename TaskIterator<T>::reference
-TaskIterator<T>::operator*() const {
-    T* const ptr = (T* const)TaskAllocator<T>::get_allocated_mem(cur_node());
-    return *ptr;
-}
+TaskIterator<T>::operator*() const { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-TaskIterator<T>& TaskIterator<T>::operator++() {
-    TaskIteratorBase::operator++();
-    return *this;
-}
+TaskIterator<T>& TaskIterator<T>::operator++() { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-void TaskIterator<T>::operator++(int) {
-    operator++();
-}
+void TaskIterator<T>::operator++(int) { __builtin_trap() /* STUB: not implemented */; }
 
 inline TaskHandle::TaskHandle()
     : node(NULL)
     , version(0)
-{}
+{ __builtin_trap() /* STUB: not implemented */; }
 
-inline int execution_queue_cancel(const TaskHandle& h) {
-    if (h.node == NULL) {
-        return -1;
-    }
-    return h.node->cancel(h.version);
-}
+inline int execution_queue_cancel(const TaskHandle& h) { __builtin_trap() /* STUB: not implemented */; }
 
 // ---------------------ExecutionQueueBase--------------------
 inline bool ExecutionQueueBase::_more_tasks(
         TaskNode* old_head, TaskNode** new_tail, 
-        bool has_uniterated) {
+        bool has_uniterated) { __builtin_trap() /* STUB: not implemented */; }
 
-    CHECK(old_head->next == NULL);
-    // Try to set _head to NULL to mark that the execute is done.
-    TaskNode* new_head = old_head;
-    TaskNode* desired = NULL;
-    bool return_when_no_more = false;
-    if (has_uniterated) {
-        desired = old_head;
-        return_when_no_more = true;
-    }
-    if (_head.compare_exchange_strong(
-                new_head, desired, butil::memory_order_acquire)) {
-        // No one added new tasks.
-        return return_when_no_more;
-    }
-    CHECK_NE(new_head, old_head);
-    // Above acquire fence pairs release fence of exchange in Write() to make
-    // sure that we see all fields of requests set.
-
-    // Someone added new requests.
-    // Reverse the list until old_head.
-    TaskNode* tail = NULL;
-    if (new_tail) {
-        *new_tail = new_head;
-    }
-    TaskNode* p = new_head;
-    do {
-        while (p->next == TaskNode::UNCONNECTED) {
-            // TODO(gejun): elaborate this
-            sched_yield();
-        }
-        TaskNode* const saved_next = p->next;
-        p->next = tail;
-        tail = p;
-        p = saved_next;
-        CHECK(p != NULL);
-    } while (p != old_head);
-
-    // Link old list with new list.
-    old_head->next = tail;
-    return true;
-}
-
-inline int ExecutionQueueBase::dereference() {
-    const uint64_t vref = _versioned_ref.fetch_sub(
-            1, butil::memory_order_release);
-    const int32_t nref = _ref_of_vref(vref);
-    // We need make the fast path as fast as possible, don't put any extra
-    // code before this point
-    if (nref > 1) {
-        return 0;
-    }
-    const uint64_t id = _this_id;
-    if (__builtin_expect(nref == 1, 1)) {
-        const uint32_t ver = _version_of_vref(vref);
-        const uint32_t id_ver = _version_of_id(id);
-        // Besides first successful stop() adds 1 to version, one of
-        // those dereferencing nref from 1->0 adds another 1 to version.
-        // Notice "one of those": The wait-free address() may make ref of a
-        // version-unmatched slot change from 1 to 0 for mutiple times, we
-        // have to use version as a guard variable to prevent returning the
-        // executor to pool more than once.
-        if (__builtin_expect(ver == id_ver || ver == id_ver + 1, 1)) {
-            // sees nref:1->0, try to set version=id_ver+2,--nref.
-            // No retry: if version changes, the slot is already returned by
-            // another one who sees nref:1->0 concurrently; if nref changes,
-            // which must be non-zero, the slot will be returned when
-            // nref changes from 1->0 again.
-            // Example:
-            //       stop():  --nref, sees nref:1->0           (1)
-            //                try to set version=id_ver+2      (2)
-            //    address():  ++nref, unmatched version        (3)
-            //                --nref, sees nref:1->0           (4)
-            //                try to set version=id_ver+2      (5)
-            // 1,2,3,4,5 or 1,3,4,2,5:
-            //            stop() succeeds, address() fails at (5).
-            // 1,3,2,4,5: stop() fails with (2), the slot will be
-            //            returned by (5) of address()
-            // 1,3,4,5,2: stop() fails with (2), the slot is already
-            //            returned by (5) of address().
-            uint64_t expected_vref = vref - 1;
-            if (_versioned_ref.compare_exchange_strong(
-                        expected_vref, _make_vref(id_ver + 2, 0),
-                        butil::memory_order_acquire,
-                        butil::memory_order_relaxed)) {
-                _on_recycle();
-                // We don't return m immediately when the reference count
-                // reaches 0 as there might be in processing tasks. Instead
-                // _on_recycle would push a `stop_task' after which is executed
-                // m would be finally returned and reset
-                return 1;
-            }
-            return 0;
-        }
-        LOG(FATAL) << "Invalid id=" << id;
-        return -1;
-    }
-    LOG(FATAL) << "Over dereferenced id=" << id;
-    return -1;
-}
+inline int ExecutionQueueBase::dereference() { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace bthread
 

@@ -21,17 +21,12 @@ class AtomicSequenceNumber;
 // declared below.
 class StaticAtomicSequenceNumber {
  public:
-  inline int GetNext() {
-    return static_cast<int>(
-        butil::subtle::NoBarrier_AtomicIncrement(&seq_, 1) - 1);
-  }
+  inline int GetNext() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   friend class AtomicSequenceNumber;
 
-  inline void Reset() {
-    butil::subtle::Release_Store(&seq_, 0);
-  }
+  inline void Reset() { __builtin_trap() /* STUB: not implemented */; }
 
   butil::subtle::Atomic32 seq_;
 };
@@ -42,13 +37,9 @@ class StaticAtomicSequenceNumber {
 // sequence number in the global scope.
 class AtomicSequenceNumber {
  public:
-  AtomicSequenceNumber() {
-    seq_.Reset();
-  }
+  AtomicSequenceNumber() { __builtin_trap() /* STUB: not implemented */; }
 
-  inline int GetNext() {
-    return seq_.GetNext();
-  }
+  inline int GetNext() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   StaticAtomicSequenceNumber seq_;

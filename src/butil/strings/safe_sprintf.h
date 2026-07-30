@@ -139,23 +139,23 @@ struct Arg {
   enum Type { INT, UINT, STRING, POINTER };
 
   // Any integer-like value.
-  Arg(signed char c)        : i(c), width(sizeof(char)),      type(INT)  { }
-  Arg(unsigned char c)      : i(c), width(sizeof(char)),      type(UINT) { }
-  Arg(signed short j)       : i(j), width(sizeof(short)),     type(INT)  { }
-  Arg(unsigned short j)     : i(j), width(sizeof(short)),     type(UINT) { }
-  Arg(signed int j)         : i(j), width(sizeof(int)),       type(INT)  { }
-  Arg(unsigned int j)       : i(j), width(sizeof(int)),       type(UINT) { }
-  Arg(signed long j)        : i(j), width(sizeof(long)),      type(INT)  { }
-  Arg(unsigned long j)      : i(j), width(sizeof(long)),      type(UINT) { }
-  Arg(signed long long j)   : i(j), width(sizeof(long long)), type(INT)  { }
-  Arg(unsigned long long j) : i(j), width(sizeof(long long)), type(UINT) { }
+  Arg(signed char c)        : i(c), width(sizeof(char)),      type(INT)  { __builtin_trap() /* STUB: not implemented */; }
+  Arg(unsigned char c)      : i(c), width(sizeof(char)),      type(UINT) { __builtin_trap() /* STUB: not implemented */; }
+  Arg(signed short j)       : i(j), width(sizeof(short)),     type(INT)  { __builtin_trap() /* STUB: not implemented */; }
+  Arg(unsigned short j)     : i(j), width(sizeof(short)),     type(UINT) { __builtin_trap() /* STUB: not implemented */; }
+  Arg(signed int j)         : i(j), width(sizeof(int)),       type(INT)  { __builtin_trap() /* STUB: not implemented */; }
+  Arg(unsigned int j)       : i(j), width(sizeof(int)),       type(UINT) { __builtin_trap() /* STUB: not implemented */; }
+  Arg(signed long j)        : i(j), width(sizeof(long)),      type(INT)  { __builtin_trap() /* STUB: not implemented */; }
+  Arg(unsigned long j)      : i(j), width(sizeof(long)),      type(UINT) { __builtin_trap() /* STUB: not implemented */; }
+  Arg(signed long long j)   : i(j), width(sizeof(long long)), type(INT)  { __builtin_trap() /* STUB: not implemented */; }
+  Arg(unsigned long long j) : i(j), width(sizeof(long long)), type(UINT) { __builtin_trap() /* STUB: not implemented */; }
 
   // A C-style text string.
-  Arg(const char* s) : str(s), type(STRING) { }
-  Arg(char* s)       : str(s), type(STRING) { }
+  Arg(const char* s) : str(s), type(STRING) { __builtin_trap() /* STUB: not implemented */; }
+  Arg(char* s)       : str(s), type(STRING) { __builtin_trap() /* STUB: not implemented */; }
 
   // Any pointer value that can be cast to a "void*".
-  template<class T> Arg(T* p) : ptr((void*)p), type(POINTER) { }
+  template<class T> Arg(T* p) : ptr((void*)p), type(POINTER) { __builtin_trap() /* STUB: not implemented */; }
 
   union {
     // An integer-like value.
@@ -195,221 +195,103 @@ template<class T0, class T1, class T2, class T3, class T4,
          class T5, class T6, class T7, class T8, class T9>
 ssize_t SafeSNPrintf(char* buf, size_t N, const char* fmt,
                      T0 arg0, T1 arg1, T2 arg2, T3 arg3, T4 arg4,
-                     T5 arg5, T6 arg6, T7 arg7, T8 arg8, T9 arg9) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = {
-    arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9
-  };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+                     T5 arg5, T6 arg6, T7 arg7, T8 arg8, T9 arg9) { __builtin_trap() /* STUB: not implemented */; }
 
 template<size_t N,
          class T0, class T1, class T2, class T3, class T4,
          class T5, class T6, class T7, class T8, class T9>
 ssize_t SafeSPrintf(char (&buf)[N], const char* fmt,
                     T0 arg0, T1 arg1, T2 arg2, T3 arg3, T4 arg4,
-                    T5 arg5, T6 arg6, T7 arg7, T8 arg8, T9 arg9) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = {
-    arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9
-  };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+                    T5 arg5, T6 arg6, T7 arg7, T8 arg8, T9 arg9) { __builtin_trap() /* STUB: not implemented */; }
 
 template<class T0, class T1, class T2, class T3, class T4,
          class T5, class T6, class T7, class T8>
 ssize_t SafeSNPrintf(char* buf, size_t N, const char* fmt,
                      T0 arg0, T1 arg1, T2 arg2, T3 arg3, T4 arg4,
-                     T5 arg5, T6 arg6, T7 arg7, T8 arg8) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = {
-    arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8
-  };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+                     T5 arg5, T6 arg6, T7 arg7, T8 arg8) { __builtin_trap() /* STUB: not implemented */; }
 
 template<size_t N,
          class T0, class T1, class T2, class T3, class T4, class T5,
          class T6, class T7, class T8>
 ssize_t SafeSPrintf(char (&buf)[N], const char* fmt,
                     T0 arg0, T1 arg1, T2 arg2, T3 arg3, T4 arg4,
-                    T5 arg5, T6 arg6, T7 arg7, T8 arg8) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = {
-    arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8
-  };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+                    T5 arg5, T6 arg6, T7 arg7, T8 arg8) { __builtin_trap() /* STUB: not implemented */; }
 
 template<class T0, class T1, class T2, class T3, class T4, class T5,
          class T6, class T7>
 ssize_t SafeSNPrintf(char* buf, size_t N, const char* fmt,
                      T0 arg0, T1 arg1, T2 arg2, T3 arg3, T4 arg4,
-                     T5 arg5, T6 arg6, T7 arg7) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = {
-    arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7
-  };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+                     T5 arg5, T6 arg6, T7 arg7) { __builtin_trap() /* STUB: not implemented */; }
 
 template<size_t N,
          class T0, class T1, class T2, class T3, class T4, class T5,
          class T6, class T7>
 ssize_t SafeSPrintf(char (&buf)[N], const char* fmt,
                     T0 arg0, T1 arg1, T2 arg2, T3 arg3, T4 arg4,
-                    T5 arg5, T6 arg6, T7 arg7) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = {
-    arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7
-  };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+                    T5 arg5, T6 arg6, T7 arg7) { __builtin_trap() /* STUB: not implemented */; }
 
 template<class T0, class T1, class T2, class T3, class T4, class T5,
          class T6>
 ssize_t SafeSNPrintf(char* buf, size_t N, const char* fmt,
                      T0 arg0, T1 arg1, T2 arg2, T3 arg3, T4 arg4,
-                     T5 arg5, T6 arg6) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = {
-    arg0, arg1, arg2, arg3, arg4, arg5, arg6
-  };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+                     T5 arg5, T6 arg6) { __builtin_trap() /* STUB: not implemented */; }
 
 template<size_t N,
          class T0, class T1, class T2, class T3, class T4, class T5,
          class T6>
 ssize_t SafeSPrintf(char (&buf)[N], const char* fmt,
                     T0 arg0, T1 arg1, T2 arg2, T3 arg3, T4 arg4, T5 arg5,
-                    T6 arg6) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = {
-    arg0, arg1, arg2, arg3, arg4, arg5, arg6
-  };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+                    T6 arg6) { __builtin_trap() /* STUB: not implemented */; }
 
 template<class T0, class T1, class T2, class T3, class T4, class T5>
 ssize_t SafeSNPrintf(char* buf, size_t N, const char* fmt,
-                     T0 arg0, T1 arg1, T2 arg2, T3 arg3, T4 arg4, T5 arg5) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = { arg0, arg1, arg2, arg3, arg4, arg5 };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+                     T0 arg0, T1 arg1, T2 arg2, T3 arg3, T4 arg4, T5 arg5) { __builtin_trap() /* STUB: not implemented */; }
 
 template<size_t N,
          class T0, class T1, class T2, class T3, class T4, class T5>
 ssize_t SafeSPrintf(char (&buf)[N], const char* fmt,
-                    T0 arg0, T1 arg1, T2 arg2, T3 arg3, T4 arg4, T5 arg5) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = { arg0, arg1, arg2, arg3, arg4, arg5 };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+                    T0 arg0, T1 arg1, T2 arg2, T3 arg3, T4 arg4, T5 arg5) { __builtin_trap() /* STUB: not implemented */; }
 
 template<class T0, class T1, class T2, class T3, class T4>
 ssize_t SafeSNPrintf(char* buf, size_t N, const char* fmt,
-                     T0 arg0, T1 arg1, T2 arg2, T3 arg3, T4 arg4) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = { arg0, arg1, arg2, arg3, arg4 };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+                     T0 arg0, T1 arg1, T2 arg2, T3 arg3, T4 arg4) { __builtin_trap() /* STUB: not implemented */; }
 
 template<size_t N, class T0, class T1, class T2, class T3, class T4>
 ssize_t SafeSPrintf(char (&buf)[N], const char* fmt, T0 arg0, T1 arg1,
-                    T2 arg2, T3 arg3, T4 arg4) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = { arg0, arg1, arg2, arg3, arg4 };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+                    T2 arg2, T3 arg3, T4 arg4) { __builtin_trap() /* STUB: not implemented */; }
 
 template<class T0, class T1, class T2, class T3>
 ssize_t SafeSNPrintf(char* buf, size_t N, const char* fmt,
-                     T0 arg0, T1 arg1, T2 arg2, T3 arg3) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = { arg0, arg1, arg2, arg3 };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+                     T0 arg0, T1 arg1, T2 arg2, T3 arg3) { __builtin_trap() /* STUB: not implemented */; }
 
 template<size_t N, class T0, class T1, class T2, class T3>
 ssize_t SafeSPrintf(char (&buf)[N], const char* fmt,
-                    T0 arg0, T1 arg1, T2 arg2, T3 arg3) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = { arg0, arg1, arg2, arg3 };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+                    T0 arg0, T1 arg1, T2 arg2, T3 arg3) { __builtin_trap() /* STUB: not implemented */; }
 
 template<class T0, class T1, class T2>
 ssize_t SafeSNPrintf(char* buf, size_t N, const char* fmt,
-                     T0 arg0, T1 arg1, T2 arg2) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = { arg0, arg1, arg2 };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+                     T0 arg0, T1 arg1, T2 arg2) { __builtin_trap() /* STUB: not implemented */; }
 
 template<size_t N, class T0, class T1, class T2>
 ssize_t SafeSPrintf(char (&buf)[N], const char* fmt, T0 arg0, T1 arg1,
-                    T2 arg2) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = { arg0, arg1, arg2 };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+                    T2 arg2) { __builtin_trap() /* STUB: not implemented */; }
 
 template<class T0, class T1>
-ssize_t SafeSNPrintf(char* buf, size_t N, const char* fmt, T0 arg0, T1 arg1) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = { arg0, arg1 };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+ssize_t SafeSNPrintf(char* buf, size_t N, const char* fmt, T0 arg0, T1 arg1) { __builtin_trap() /* STUB: not implemented */; }
 
 template<size_t N, class T0, class T1>
-ssize_t SafeSPrintf(char (&buf)[N], const char* fmt, T0 arg0, T1 arg1) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = { arg0, arg1 };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+ssize_t SafeSPrintf(char (&buf)[N], const char* fmt, T0 arg0, T1 arg1) { __builtin_trap() /* STUB: not implemented */; }
 
 template<class T0>
-ssize_t SafeSNPrintf(char* buf, size_t N, const char* fmt, T0 arg0) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = { arg0 };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+ssize_t SafeSNPrintf(char* buf, size_t N, const char* fmt, T0 arg0) { __builtin_trap() /* STUB: not implemented */; }
 
 template<size_t N, class T0>
-ssize_t SafeSPrintf(char (&buf)[N], const char* fmt, T0 arg0) {
-  // Use Arg() object to record type information and then copy arguments to an
-  // array to make it easier to iterate over them.
-  const internal::Arg arg_array[] = { arg0 };
-  return internal::SafeSNPrintf(buf, N, fmt, arg_array, arraysize(arg_array));
-}
+ssize_t SafeSPrintf(char (&buf)[N], const char* fmt, T0 arg0) { __builtin_trap() /* STUB: not implemented */; }
 
 // Fast-path when we don't actually need to substitute any arguments.
 BUTIL_EXPORT ssize_t SafeSNPrintf(char* buf, size_t N, const char* fmt);
 template<size_t N>
-inline ssize_t SafeSPrintf(char (&buf)[N], const char* fmt) {
-  return SafeSNPrintf(buf, N, fmt);
-}
+inline ssize_t SafeSPrintf(char (&buf)[N], const char* fmt) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace strings
 }  // namespace butil

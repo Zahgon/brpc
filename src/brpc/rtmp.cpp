@@ -47,12 +47,9 @@ struct RtmpBvars {
         : client_count("rtmp_client_count")
         , client_stream_count("rtmp_client_stream_count")
         , retrying_client_stream_count("rtmp_retrying_client_stream_count")
-        , server_stream_count("rtmp_server_stream_count") {
-    }
+        , server_stream_count("rtmp_server_stream_count") { __builtin_trap() /* STUB: not implemented */; }
 };
-inline RtmpBvars* get_rtmp_bvars() {
-    return butil::get_leaky_singleton<RtmpBvars>();
-}
+inline RtmpBvars* get_rtmp_bvars() { __builtin_trap() /* STUB: not implemented */; }
 
 namespace policy {
 int SendC0C1(int fd, bool* is_simple_handshake);
@@ -60,534 +57,82 @@ int WriteWithoutOvercrowded(Socket*, SocketMessagePtr<>& msg);
 }
 
 FlvWriter::FlvWriter(butil::IOBuf* buf)
-    : _write_header(false), _buf(buf), _options() {
-}
+    : _write_header(false), _buf(buf), _options() { __builtin_trap() /* STUB: not implemented */; }
 
 FlvWriter::FlvWriter(butil::IOBuf* buf, const FlvWriterOptions& options)
-    : _write_header(false), _buf(buf), _options(options) {
-}
+    : _write_header(false), _buf(buf), _options(options) { __builtin_trap() /* STUB: not implemented */; }
 
-butil::Status FlvWriter::Write(const RtmpVideoMessage& msg) {
-    char buf[32];
-    char* p = buf;
-    if (!_write_header) {
-        _write_header = true;
-        const char flags_bit = static_cast<char>(_options.flv_content_type);
-        const char header[9] = { 'F', 'L', 'V', 0x01, flags_bit, 0, 0, 0, 0x09 };
-        memcpy(p, header, sizeof(header));
-        p += sizeof(header);
-        policy::WriteBigEndian4Bytes(&p, 0); // PreviousTagSize0
-    }
-    // FLV tag
-    *p++ = FLV_TAG_VIDEO;
-    policy::WriteBigEndian3Bytes(&p, msg.size());
-    policy::WriteBigEndian3Bytes(&p, (msg.timestamp & 0xFFFFFF));
-    *p++ = (msg.timestamp >> 24) & 0xFF;
-    policy::WriteBigEndian3Bytes(&p, 0); // StreamID
-    // header of VIDEODATA
-    *p++ = ((msg.frame_type & 0xF) << 4) | (msg.codec & 0xF);
-    _buf->append(buf, p - buf);
-    _buf->append(msg.data);
-    // PreviousTagSize
-    p = buf;
-    policy::WriteBigEndian4Bytes(&p, 11 + msg.size());
-    _buf->append(buf, p - buf);
-    return butil::Status::OK();
-}
+butil::Status FlvWriter::Write(const RtmpVideoMessage& msg) { __builtin_trap() /* STUB: not implemented */; }
 
-butil::Status FlvWriter::Write(const RtmpAudioMessage& msg) {
-    char buf[32];
-    char* p = buf;
-    if (!_write_header) {
-        _write_header = true;
-        const char flags_bit = static_cast<char>(_options.flv_content_type);
-        const char header[9] = { 'F', 'L', 'V', 0x01, flags_bit, 0, 0, 0, 0x09 };
-        memcpy(p, header, sizeof(header));
-        p += sizeof(header);
-        policy::WriteBigEndian4Bytes(&p, 0); // PreviousTagSize0
-    }
-    // FLV tag
-    *p++ = FLV_TAG_AUDIO;
-    policy::WriteBigEndian3Bytes(&p, msg.size());
-    policy::WriteBigEndian3Bytes(&p, (msg.timestamp & 0xFFFFFF));
-    *p++ = (msg.timestamp >> 24) & 0xFF;
-    policy::WriteBigEndian3Bytes(&p, 0); // StreamID
-    // header of AUDIODATA
-    *p++ = ((msg.codec & 0xF) << 4)
-        | ((msg.rate & 0x3) << 2)
-        | ((msg.bits & 0x1) << 1)
-        | (msg.type & 0x1);
-    _buf->append(buf, p - buf);
-    _buf->append(msg.data);
-    // PreviousTagSize
-    p = buf;
-    policy::WriteBigEndian4Bytes(&p, 11 + msg.size());
-    _buf->append(buf, p - buf);
-    return butil::Status::OK();
-}
+butil::Status FlvWriter::Write(const RtmpAudioMessage& msg) { __builtin_trap() /* STUB: not implemented */; }
 
-butil::Status FlvWriter::WriteScriptData(const butil::IOBuf& req_buf, uint32_t timestamp) {
-    char buf[32];
-    char* p = buf;
-    if (!_write_header) {
-        _write_header = true;
-        const char flags_bit = static_cast<char>(_options.flv_content_type);
-        const char header[9] = { 'F', 'L', 'V', 0x01, flags_bit, 0, 0, 0, 0x09 };
-        memcpy(p, header, sizeof(header));
-        p += sizeof(header);
-        policy::WriteBigEndian4Bytes(&p, 0); // PreviousTagSize0
-    }
-    // FLV tag
-    *p++ = FLV_TAG_SCRIPT_DATA;
-    policy::WriteBigEndian3Bytes(&p, req_buf.size());
-    policy::WriteBigEndian3Bytes(&p, (timestamp & 0xFFFFFF));
-    *p++ = (timestamp >> 24) & 0xFF;
-    policy::WriteBigEndian3Bytes(&p, 0); // StreamID
-    _buf->append(buf, p - buf);
-    _buf->append(req_buf);
-    // PreviousTagSize
-    p = buf;
-    policy::WriteBigEndian4Bytes(&p, 11 + req_buf.size());
-    _buf->append(buf, p - buf);
-    return butil::Status::OK();
-}
+butil::Status FlvWriter::WriteScriptData(const butil::IOBuf& req_buf, uint32_t timestamp) { __builtin_trap() /* STUB: not implemented */; }
 
-butil::Status FlvWriter::Write(const RtmpCuePoint& cuepoint) {
-    butil::IOBuf req_buf;
-    {
-        butil::IOBufAsZeroCopyOutputStream zc_stream(&req_buf);
-        AMFOutputStream ostream(&zc_stream);
-        WriteAMFString(RTMP_AMF0_SET_DATAFRAME, &ostream);
-        WriteAMFString(RTMP_AMF0_ON_CUE_POINT, &ostream);
-        WriteAMFObject(cuepoint.data, &ostream);
-        if (!ostream.good()) {
-            return butil::Status(EINVAL, "Fail to serialize cuepoint");
-        }
-    }
-    return WriteScriptData(req_buf, cuepoint.timestamp);
-}
+butil::Status FlvWriter::Write(const RtmpCuePoint& cuepoint) { __builtin_trap() /* STUB: not implemented */; }
 
-butil::Status FlvWriter::Write(const RtmpMetaData& metadata) {
-    butil::IOBuf req_buf;
-    {
-        butil::IOBufAsZeroCopyOutputStream zc_stream(&req_buf);
-        AMFOutputStream ostream(&zc_stream);
-        WriteAMFString(RTMP_AMF0_ON_META_DATA, &ostream);
-        WriteAMFObject(metadata.data, &ostream);
-        if (!ostream.good()) {
-            return butil::Status(EINVAL, "Fail to serialize metadata");
-        }
-    }
-    return WriteScriptData(req_buf, metadata.timestamp);
-}
+butil::Status FlvWriter::Write(const RtmpMetaData& metadata) { __builtin_trap() /* STUB: not implemented */; }
 
 FlvReader::FlvReader(butil::IOBuf* buf)
-    : _read_header(false), _buf(buf) {
-}
+    : _read_header(false), _buf(buf) { __builtin_trap() /* STUB: not implemented */; }
 
-butil::Status FlvReader::ReadHeader() {
-    if (!_read_header) {
-        // 9 is the size of FlvHeader, which is usually composed of
-        // { 'F', 'L', 'V', 0x01, 0x05, 0, 0, 0, 0x09 }.
-        char header_buf[9 + 4/* PreviousTagSize0 */];
-        const char* p = (const char*)_buf->fetch(header_buf, sizeof(header_buf));
-        if (p == NULL) {
-            return butil::Status(EAGAIN, "Fail to read, not enough data");
-        }
-        const char flv_header_signature[3] = { 'F', 'L', 'V' };
-        if (memcmp(p, flv_header_signature, sizeof(flv_header_signature)) != 0) {
-            LOG(FATAL) << "Fail to parse FLV header";
-            return butil::Status(EINVAL, "Fail to parse FLV header");
-        }
-        _buf->pop_front(sizeof(header_buf));
-        _read_header = true;
-    }
-    return butil::Status::OK();
-}
+butil::Status FlvReader::ReadHeader() { __builtin_trap() /* STUB: not implemented */; }
 
-butil::Status FlvReader::PeekMessageType(FlvTagType* type_out) {
-    butil::Status st = ReadHeader();
-    if (!st.ok()) {
-        return st;
-    }
-    const char* p = (const char*)_buf->fetch1();
-    if (p == NULL) {
-        return butil::Status(EAGAIN, "Fail to read, not enough data");
-    }
-    FlvTagType type = (FlvTagType)*p;
-    if (type != FLV_TAG_AUDIO && type != FLV_TAG_VIDEO &&
-        type != FLV_TAG_SCRIPT_DATA) {
-        return butil::Status(EINVAL, "Fail to parse FLV tag");
-    }
-    if (type_out) {
-        *type_out = type;
-    }
-    return butil::Status::OK();
-}
+butil::Status FlvReader::PeekMessageType(FlvTagType* type_out) { __builtin_trap() /* STUB: not implemented */; }
 
-butil::Status FlvReader::Read(RtmpVideoMessage* msg) {
-    char tags[11];
-    const unsigned char* p = (const unsigned char*)_buf->fetch(tags, sizeof(tags));
-    if (p == NULL) {
-        return butil::Status(EAGAIN, "Fail to read, not enough data");
-    }
-    if (*p != FLV_TAG_VIDEO) {
-        return butil::Status(EINVAL, "Fail to parse RtmpVideoMessage");
-    }
-    uint32_t msg_size = policy::ReadBigEndian3Bytes(p + 1);
-    uint32_t timestamp = policy::ReadBigEndian3Bytes(p + 4);
-    timestamp |= (*(p + 7) << 24);
-    // The tag body carries at least the 1-byte VideoTagHeader consumed below.
-    // A DataSize of 0 makes `msg_size - 1' wrap to 0xFFFFFFFF and the cutn()
-    // then swallows the whole remaining buffer as one message.
-    if (msg_size < 1) {
-        return butil::Status(EINVAL, "Invalid FLV video tag with DataSize=0");
-    }
-    if (_buf->length() < 11 + msg_size + 4/*PreviousTagSize*/) {
-        return butil::Status(EAGAIN, "Fail to read, not enough data");
-    }
-    _buf->pop_front(11);
-    char first_byte = 0;
-    CHECK(_buf->cut1(&first_byte));
-    msg->timestamp = timestamp;
-    msg->frame_type = (FlvVideoFrameType)((first_byte >> 4) & 0xF);
-    msg->codec = (FlvVideoCodec)(first_byte & 0xF);
-    // TODO(zhujiashun): check the validation of frame_type and codec
-    _buf->cutn(&msg->data, msg_size - 1);
-    _buf->pop_front(4/* PreviousTagSize0 */);
+butil::Status FlvReader::Read(RtmpVideoMessage* msg) { __builtin_trap() /* STUB: not implemented */; }
 
-    return butil::Status::OK();
-}
+butil::Status FlvReader::Read(RtmpAudioMessage* msg) { __builtin_trap() /* STUB: not implemented */; }
 
-butil::Status FlvReader::Read(RtmpAudioMessage* msg) {
-    char tags[11];
-    const unsigned char* p = (const unsigned char*)_buf->fetch(tags, sizeof(tags));
-    if (p == NULL) {
-        return butil::Status(EAGAIN, "Fail to read, not enough data");
-    }
-    if (*p != FLV_TAG_AUDIO) {
-        return butil::Status(EINVAL, "Fail to parse RtmpAudioMessage");
-    }
-    uint32_t msg_size = policy::ReadBigEndian3Bytes(p + 1);
-    uint32_t timestamp = policy::ReadBigEndian3Bytes(p + 4);
-    timestamp |= (*(p + 7) << 24);
-    // The tag body carries at least the 1-byte AudioTagHeader consumed below.
-    // A DataSize of 0 makes `msg_size - 1' wrap to 0xFFFFFFFF and the cutn()
-    // then swallows the whole remaining buffer as one message.
-    if (msg_size < 1) {
-        return butil::Status(EINVAL, "Invalid FLV audio tag with DataSize=0");
-    }
-    if (_buf->length() < 11 + msg_size + 4/*PreviousTagSize*/) {
-        return butil::Status(EAGAIN, "Fail to read, not enough data");
-    }
-    _buf->pop_front(11);
-    char first_byte = 0;
-    CHECK(_buf->cut1(&first_byte));
-    msg->timestamp = timestamp;
-    msg->codec = (FlvAudioCodec)((first_byte >> 4) & 0xF);
-    msg->rate = (FlvSoundRate)((first_byte >> 2) & 0x3);
-    msg->bits = (FlvSoundBits)((first_byte >> 1) & 0x1);
-    msg->type = (FlvSoundType)(first_byte & 0x1);
-    _buf->cutn(&msg->data, msg_size - 1);
-    _buf->pop_front(4/* PreviousTagSize0 */);
+butil::Status FlvReader::Read(RtmpMetaData* msg, std::string* name) { __builtin_trap() /* STUB: not implemented */; }
 
-    return butil::Status::OK();
-}
+const char* FlvVideoFrameType2Str(FlvVideoFrameType t) { __builtin_trap() /* STUB: not implemented */; }
 
-butil::Status FlvReader::Read(RtmpMetaData* msg, std::string* name) {
-    char tags[11];
-    const unsigned char* p = (const unsigned char*)_buf->fetch(tags, sizeof(tags));
-    if (p == NULL) {
-        return butil::Status(EAGAIN, "Fail to read, not enough data");
-    }
-    if (*p != FLV_TAG_SCRIPT_DATA) {
-        return butil::Status(EINVAL, "Fail to parse RtmpScriptMessage");
-    }
-    uint32_t msg_size = policy::ReadBigEndian3Bytes(p + 1);
-    uint32_t timestamp = policy::ReadBigEndian3Bytes(p + 4);
-    timestamp |= (*(p + 7) << 24);
-    if (_buf->length() < 11 + msg_size + 4/*PreviousTagSize*/) {
-        return butil::Status(EAGAIN, "Fail to read, not enough data");
-    }
-    _buf->pop_front(11);
-    butil::IOBuf req_buf;
-    _buf->cutn(&req_buf, msg_size);
-    _buf->pop_front(4/* PreviousTagSize0 */);
-    {
-        butil::IOBufAsZeroCopyInputStream zc_stream(req_buf);
-        AMFInputStream istream(&zc_stream);
-        if (!ReadAMFString(name, &istream)) {
-            return butil::Status(EINVAL, "Fail to read AMF string");
-        }
-        if (!ReadAMFObject(&msg->data, &istream)) {
-            return butil::Status(EINVAL, "Fail to read AMF object");
-        }
-    }
-    msg->timestamp = timestamp;
-    return butil::Status::OK();
-}
+const char* FlvVideoCodec2Str(FlvVideoCodec id) { __builtin_trap() /* STUB: not implemented */; }
 
-const char* FlvVideoFrameType2Str(FlvVideoFrameType t) {
-    switch (t) {
-    case FLV_VIDEO_FRAME_KEYFRAME:              return "keyframe";
-    case FLV_VIDEO_FRAME_INTERFRAME:            return "interframe";
-    case FLV_VIDEO_FRAME_DISPOSABLE_INTERFRAME: return "disposable interframe";
-    case FLV_VIDEO_FRAME_GENERATED_KEYFRAME:    return "generated keyframe";
-    case FLV_VIDEO_FRAME_INFOFRAME:             return "info/command frame";
-    } 
-    return "Unknown FlvVideoFrameType";
-}
+const char* FlvAudioCodec2Str(FlvAudioCodec codec) { __builtin_trap() /* STUB: not implemented */; }
 
-const char* FlvVideoCodec2Str(FlvVideoCodec id) {
-    switch (id) {
-    case FLV_VIDEO_JPEG:            return "JPEG";
-    case FLV_VIDEO_SORENSON_H263:   return "Sorenson H.263";
-    case FLV_VIDEO_SCREEN_VIDEO:    return "Screen video";
-    case FLV_VIDEO_ON2_VP6:         return "On2 VP6";
-    case FLV_VIDEO_ON2_VP6_WITH_ALPHA_CHANNEL:
-        return "On2 VP6 with alpha channel";
-    case FLV_VIDEO_SCREEN_VIDEO_V2: return "Screen video version 2";
-    case FLV_VIDEO_AVC:             return "AVC";
-    case FLV_VIDEO_HEVC:            return "H.265";
-    }
-    return "Unknown FlvVideoCodec";
-}
+const char* FlvSoundRate2Str(FlvSoundRate rate) { __builtin_trap() /* STUB: not implemented */; }
 
-const char* FlvAudioCodec2Str(FlvAudioCodec codec) {
-    switch (codec) {
-    case FLV_AUDIO_LINEAR_PCM_PLATFORM_ENDIAN:
-        return "Linear PCM, platform endian";
-    case FLV_AUDIO_ADPCM: return "ADPCM";
-    case FLV_AUDIO_MP3: return "MP3";
-    case FLV_AUDIO_LINEAR_PCM_LITTLE_ENDIAN:
-        return "Linear PCM, little endian";
-    case FLV_AUDIO_NELLYMOSER_16KHZ_MONO:
-        return "Nellymoser 16-kHz mono";
-    case FLV_AUDIO_NELLYMOSER_8KHZ_MONO:
-        return "Nellymoser 8-kHz mono";
-    case FLV_AUDIO_NELLYMOSER:
-        return "Nellymoser";
-    case FLV_AUDIO_G711_ALAW_LOGARITHMIC_PCM:
-        return "G.711 A-law logarithmic PCM";
-    case FLV_AUDIO_G711_MULAW_LOGARITHMIC_PCM:
-        return "G.711 mu-law logarithmic PCM";
-    case FLV_AUDIO_RESERVED:
-        return "reserved";
-    case FLV_AUDIO_AAC: return "AAC";
-    case FLV_AUDIO_SPEEX: return "Speex";
-    case FLV_AUDIO_MP3_8KHZ: return "MP3 8-Khz";
-    case FLV_AUDIO_DEVICE_SPECIFIC_SOUND:
-        return "Device-specific sound";
-    }
-    return "Unknown FlvAudioCodec";
-}
+const char* FlvSoundBits2Str(FlvSoundBits size) { __builtin_trap() /* STUB: not implemented */; }
 
-const char* FlvSoundRate2Str(FlvSoundRate rate) {
-    switch (rate) {
-    case FLV_SOUND_RATE_5512HZ:  return "5512";
-    case FLV_SOUND_RATE_11025HZ: return "11025";
-    case FLV_SOUND_RATE_22050HZ: return "22050";
-    case FLV_SOUND_RATE_44100HZ: return "44100";
-    }
-    return "Unknown FlvSoundRate";
-}
+const char* FlvSoundType2Str(FlvSoundType t) { __builtin_trap() /* STUB: not implemented */; }
 
-const char* FlvSoundBits2Str(FlvSoundBits size) {
-    switch (size) {
-    case FLV_SOUND_8BIT:  return "8";
-    case FLV_SOUND_16BIT: return "16";
-    }
-    return "Unknown FlvSoundBits";
-}
+std::ostream& operator<<(std::ostream& os, const RtmpAudioMessage& msg) { __builtin_trap() /* STUB: not implemented */; }
 
-const char* FlvSoundType2Str(FlvSoundType t) {
-    switch (t) {
-    case FLV_SOUND_MONO:   return "mono";
-    case FLV_SOUND_STEREO: return "stereo";
-    }
-    return "Unknown FlvSoundType";
-}
+std::ostream& operator<<(std::ostream& os, const RtmpVideoMessage& msg) { __builtin_trap() /* STUB: not implemented */; }
 
-std::ostream& operator<<(std::ostream& os, const RtmpAudioMessage& msg) {
-    return os << "AudioMessage{timestamp=" << msg.timestamp
-              << " codec=" << FlvAudioCodec2Str(msg.codec)
-              << " rate=" << FlvSoundRate2Str(msg.rate)
-              << " bits=" << FlvSoundBits2Str(msg.bits)
-              << " type=" << FlvSoundType2Str(msg.type)
-              << " data=" << butil::ToPrintable(msg.data) << '}';
-}
-
-std::ostream& operator<<(std::ostream& os, const RtmpVideoMessage& msg) {
-    return os << "VideoMessage{timestamp=" << msg.timestamp
-              << " type=" << FlvVideoFrameType2Str(msg.frame_type)
-              << " codec=" << FlvVideoCodec2Str(msg.codec)
-              << " data=" << butil::ToPrintable(msg.data) << '}';
-}
-
-butil::Status RtmpAACMessage::Create(const RtmpAudioMessage& msg) {
-    if (msg.codec != FLV_AUDIO_AAC) {
-        return butil::Status(EINVAL, "codec=%s is not AAC",
-                            FlvAudioCodec2Str(msg.codec));
-    }
-    const uint8_t* p = (const uint8_t*)msg.data.fetch1();
-    if (p == NULL) {
-        return butil::Status(EINVAL, "Not enough data in AudioMessage");
-    }
-    if (*p > FLV_AAC_PACKET_RAW) {
-        return butil::Status(EINVAL, "Invalid AAC packet_type=%d", (int)*p);
-    }
-    this->timestamp = msg.timestamp;
-    this->rate = msg.rate;
-    this->bits = msg.bits;
-    this->type = msg.type;
-    this->packet_type = (FlvAACPacketType)*p;
-    msg.data.append_to(&data, msg.data.size() - 1, 1);
-    return butil::Status::OK();
-}
+butil::Status RtmpAACMessage::Create(const RtmpAudioMessage& msg) { __builtin_trap() /* STUB: not implemented */; }
 
 AudioSpecificConfig::AudioSpecificConfig()
     : aac_object(AAC_OBJECT_UNKNOWN)
     , aac_sample_rate(0)
-    , aac_channels(0) {
-}
+    , aac_channels(0) { __builtin_trap() /* STUB: not implemented */; }
 
-butil::Status AudioSpecificConfig::Create(const butil::IOBuf& buf) {
-    if (buf.size() < 2u) {
-        return butil::Status(EINVAL, "data_size=%" PRIu64 " is too short",
-                             (uint64_t)buf.size());
-    }
-    char tmpbuf[2];
-    buf.copy_to(tmpbuf, arraysize(tmpbuf));
-    return Create(tmpbuf, arraysize(tmpbuf));
-}
+butil::Status AudioSpecificConfig::Create(const butil::IOBuf& buf) { __builtin_trap() /* STUB: not implemented */; }
 
-butil::Status AudioSpecificConfig::Create(const void* data, size_t len) {
-    if (len < 2u) {
-        return butil::Status(EINVAL, "data_size=%" PRIu64 " is too short", (uint64_t)len);
-    }
-    uint8_t profile_ObjectType = ((const char*)data)[0];
-    uint8_t samplingFrequencyIndex = ((const char*)data)[1];
-    aac_channels = (samplingFrequencyIndex >> 3) & 0x0f;
-    aac_sample_rate = ((profile_ObjectType << 1) & 0x0e) | ((samplingFrequencyIndex >> 7) & 0x01);
-    aac_object = (AACObjectType)((profile_ObjectType >> 3) & 0x1f);
-    if (aac_object == AAC_OBJECT_UNKNOWN) {
-        return butil::Status(EINVAL, "Invalid object type");
-    }
-    return butil::Status::OK();
-}
+butil::Status AudioSpecificConfig::Create(const void* data, size_t len) { __builtin_trap() /* STUB: not implemented */; }
 
-bool RtmpAudioMessage::IsAACSequenceHeader() const {
-    if (codec != FLV_AUDIO_AAC) {
-        return false;
-    }
-    const uint8_t* p = (const uint8_t*)data.fetch1();
-    if (p == NULL) {
-        return false;
-    }
-    return *p == FLV_AAC_PACKET_SEQUENCE_HEADER;
-}
+bool RtmpAudioMessage::IsAACSequenceHeader() const { __builtin_trap() /* STUB: not implemented */; }
 
-butil::Status RtmpAVCMessage::Create(const RtmpVideoMessage& msg) {
-    if (msg.codec != FLV_VIDEO_AVC) {
-        return butil::Status(EINVAL, "codec=%s is not AVC",
-                            FlvVideoCodec2Str(msg.codec));
-    }
-    uint8_t buf[4];
-    const uint8_t* p = (const uint8_t*)msg.data.fetch(buf, sizeof(buf));
-    if (p == NULL) {
-        return butil::Status(EINVAL, "Not enough data in VideoMessage");
-    }
-    if (*p > FLV_AVC_PACKET_END_OF_SEQUENCE) {
-        return butil::Status(EINVAL, "Invalid AVC packet_type=%d", (int)*p);
-    }
-    this->timestamp = msg.timestamp;
-    this->frame_type = msg.frame_type;
-    this->packet_type = (FlvAVCPacketType)*p;
-    this->composition_time = policy::ReadBigEndian3Bytes(p + 1);
-    msg.data.append_to(&data, msg.data.size() - 4, 4);
-    return butil::Status::OK();
-}
+butil::Status RtmpAVCMessage::Create(const RtmpVideoMessage& msg) { __builtin_trap() /* STUB: not implemented */; }
 
-bool RtmpVideoMessage::IsAVCSequenceHeader() const {
-    if (codec != FLV_VIDEO_AVC || frame_type != FLV_VIDEO_FRAME_KEYFRAME) {
-        return false;
-    }
-    const uint8_t* p = (const uint8_t*)data.fetch1();
-    if (p == NULL) {
-        return false;
-    }
-    return *p == FLV_AVC_PACKET_SEQUENCE_HEADER;
-}
+bool RtmpVideoMessage::IsAVCSequenceHeader() const { __builtin_trap() /* STUB: not implemented */; }
 
-bool RtmpVideoMessage::IsHEVCSequenceHeader() const {
-    if (codec != FLV_VIDEO_HEVC || frame_type != FLV_VIDEO_FRAME_KEYFRAME) {
-        return false;
-    }
-    const uint8_t* p = (const uint8_t*)data.fetch1();
-    if (p == NULL) {
-        return false;
-    }
-    return *p == FLV_AVC_PACKET_SEQUENCE_HEADER;
-}
+bool RtmpVideoMessage::IsHEVCSequenceHeader() const { __builtin_trap() /* STUB: not implemented */; }
 
-const char* AVCProfile2Str(AVCProfile p) {
-    switch (p) {
-    case AVC_PROFILE_BASELINE: return "Baseline";
-    case AVC_PROFILE_CONSTRAINED_BASELINE: return "ConstrainedBaseline";
-    case AVC_PROFILE_MAIN: return "Main";
-    case AVC_PROFILE_EXTENDED: return "Extended";
-    case AVC_PROFILE_HIGH: return "High";
-    case AVC_PROFILE_HIGH10: return "High10";
-    case AVC_PROFILE_HIGH10_INTRA: return "High10Intra";
-    case AVC_PROFILE_HIGH422: return "High422";
-    case AVC_PROFILE_HIGH422_INTRA: return "High422Intra";
-    case AVC_PROFILE_HIGH444: return "High444";
-    case AVC_PROFILE_HIGH444_PREDICTIVE: return "High444Predictive";
-    case AVC_PROFILE_HIGH444_INTRA: return "High444Intra";
-    }
-    return "Unknown";
-}
+const char* AVCProfile2Str(AVCProfile p) { __builtin_trap() /* STUB: not implemented */; }
 
 AVCDecoderConfigurationRecord::AVCDecoderConfigurationRecord()
     : width(0)
     , height(0)
     , avc_profile((AVCProfile)0)
     , avc_level((AVCLevel)0)
-    , length_size_minus1(-1) {
-}
+    , length_size_minus1(-1) { __builtin_trap() /* STUB: not implemented */; }
 
 std::ostream& operator<<(std::ostream& os,
-                         const AVCDecoderConfigurationRecord& r) {
-    os << "{profile=" << AVCProfile2Str(r.avc_profile)
-       << " level=" << (int)r.avc_level
-       << " length_size_minus1=" << (int)r.length_size_minus1
-       << " width=" << r.width
-       << " height=" << r.height
-       << " sps=[";
-    for (size_t i = 0; i < r.sps_list.size(); ++i) {
-        if (i) {
-            os << ' ';
-        }
-        os << r.sps_list[i].size();
-    }
-    os << "] pps=[";
-    for (size_t i = 0; i < r.pps_list.size(); ++i) {
-        if (i) {
-            os << ' ';
-        }
-        os << r.pps_list[i].size();
-    }
-    os << "]}";
-    return os;
-}
+                         const AVCDecoderConfigurationRecord& r) { __builtin_trap() /* STUB: not implemented */; }
 
-butil::Status AVCDecoderConfigurationRecord::Create(const butil::IOBuf& buf) {
-    // the buf should be short generally, copy it out to continuous memory
-    // to simplify parsing.
-    DEFINE_SMALL_ARRAY(char, cont_buf, buf.size(), 64);
-    buf.copy_to(cont_buf, buf.size());
-    return Create(cont_buf, buf.size());
-}
+butil::Status AVCDecoderConfigurationRecord::Create(const butil::IOBuf& buf) { __builtin_trap() /* STUB: not implemented */; }
 
 butil::Status AVCDecoderConfigurationRecord::Create(const void* data, size_t len) {
     butil::StringPiece buf((const char*)data, len);

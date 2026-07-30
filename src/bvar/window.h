@@ -48,29 +48,16 @@ public:
     class SeriesSampler : public detail::Sampler {
     public:
         struct Op {
-            explicit Op(R* var) : _var(var) {}
-            void operator()(value_type& v1, const value_type& v2) const {
-                _var->op()(v1, v2);
-            }
+            explicit Op(R* var) : _var(var) { __builtin_trap() /* STUB: not implemented */; }
+            void operator()(value_type& v1, const value_type& v2) const { __builtin_trap() /* STUB: not implemented */; }
         private:
             R* _var;
         };
         SeriesSampler(WindowBase* owner, R* var)
-            : _owner(owner), _series(Op(var)) {}
-        ~SeriesSampler() {}
-        void take_sample() override {
-            if (series_freq == SERIES_IN_SECOND) {
-                // Get one-second window value for PerSecond<>, otherwise the
-                // "smoother" plot may hide peaks.
-                _series.append(_owner->get_value(1));
-            } else {
-                // Get the value inside the full window. "get_value(1)" is 
-                // incorrect when users intend to see aggregated values of
-                // the full window in the plot.
-                _series.append(_owner->get_value());
-            }
-        }
-        void describe(std::ostream& os) { _series.describe(os, nullptr); }
+            : _owner(owner), _series(Op(var)) { __builtin_trap() /* STUB: not implemented */; }
+        ~SeriesSampler() { __builtin_trap() /* STUB: not implemented */; }
+        void take_sample() override { __builtin_trap() /* STUB: not implemented */; }
+        void describe(std::ostream& os) { __builtin_trap() /* STUB: not implemented */; }
     private:
         WindowBase* _owner;
         detail::Series<value_type, Op> _series;
@@ -80,79 +67,34 @@ public:
         : _var(var)
         , _window_size(window_size > 0 ? window_size : FLAGS_bvar_dump_interval)
         , _sampler(var->get_sampler())
-        , _series_sampler(nullptr) {
-        CHECK_EQ(0, _sampler->set_window_size(_window_size));
-    }
+        , _series_sampler(nullptr) { __builtin_trap() /* STUB: not implemented */; }
     
-    ~WindowBase() {
-        hide();
-        if (_series_sampler) {
-            _series_sampler->destroy();
-            _series_sampler = nullptr;
-        }
-    }
+    ~WindowBase() { __builtin_trap() /* STUB: not implemented */; }
 
-    bool get_span(time_t window_size, detail::Sample<value_type>* result) const {
-        return _sampler->get_value(window_size, result);
-    }
+    bool get_span(time_t window_size, detail::Sample<value_type>* result) const { __builtin_trap() /* STUB: not implemented */; }
 
-    bool get_span(detail::Sample<value_type>* result) const {
-        return get_span(_window_size, result);
-    }
+    bool get_span(detail::Sample<value_type>* result) const { __builtin_trap() /* STUB: not implemented */; }
 
-    virtual value_type get_value(time_t window_size) const {
-        detail::Sample<value_type> tmp;
-        if (get_span(window_size, &tmp)) {
-            return tmp.data;
-        }
-        return value_type();
-    }
+    virtual value_type get_value(time_t window_size) const { __builtin_trap() /* STUB: not implemented */; }
 
-    value_type get_value() const { return get_value(_window_size); }
+    value_type get_value() const { __builtin_trap() /* STUB: not implemented */; }
     
-    void describe(std::ostream& os, bool quote_string) const override {
-        if (butil::is_same<value_type, std::string>::value && quote_string) {
-            os << '"' << get_value() << '"';
-        } else {
-            os << get_value();
-        }
-    }
+    void describe(std::ostream& os, bool quote_string) const override { __builtin_trap() /* STUB: not implemented */; }
     
 #ifdef BAIDU_INTERNAL
-    void get_value(boost::any* value) const override { *value = get_value(); }
+    void get_value(boost::any* value) const override { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
-    time_t window_size() const { return _window_size; }
+    time_t window_size() const { __builtin_trap() /* STUB: not implemented */; }
 
-    int describe_series(std::ostream& os, const SeriesOptions& options) const override {
-        if (_series_sampler == nullptr) {
-            return 1;
-        }
-        if (!options.test_only) {
-            _series_sampler->describe(os);
-        }
-        return 0;
-    }
+    int describe_series(std::ostream& os, const SeriesOptions& options) const override { __builtin_trap() /* STUB: not implemented */; }
 
-    void get_samples(std::vector<value_type> *samples) const {
-        samples->clear();
-        samples->reserve(_window_size);
-        return _sampler->get_samples(samples, _window_size);
-    }
+    void get_samples(std::vector<value_type> *samples) const { __builtin_trap() /* STUB: not implemented */; }
 
 protected:
     int expose_impl(const butil::StringPiece& prefix,
                     const butil::StringPiece& name,
-                    DisplayFilter display_filter) override {
-        const int rc = Variable::expose_impl(prefix, name, display_filter);
-        if (rc == 0 &&
-            _series_sampler == nullptr &&
-            FLAGS_save_series) {
-            _series_sampler = new SeriesSampler(this, _var);
-            _series_sampler->schedule();
-        }
-        return rc;
-    }
+                    DisplayFilter display_filter) override { __builtin_trap() /* STUB: not implemented */; }
 
     R* _var;
     time_t _window_size;
@@ -178,16 +120,12 @@ class Window : public detail::WindowBase<R, series_freq> {
 public:
     // Different from PerSecond, we require window_size here because get_value
     // of Window is largely affected by window_size while PerSecond is not.
-    Window(R* var, time_t window_size) : Base(var, window_size) {}
+    Window(R* var, time_t window_size) : Base(var, window_size) { __builtin_trap() /* STUB: not implemented */; }
     Window(const butil::StringPiece& name, R* var, time_t window_size)
-        : Base(var, window_size) {
-        this->expose(name);
-    }
+        : Base(var, window_size) { __builtin_trap() /* STUB: not implemented */; }
     Window(const butil::StringPiece& prefix,
            const butil::StringPiece& name, R* var, time_t window_size)
-        : Base(var, window_size) {
-        this->expose_as(prefix, name);
-    }
+        : Base(var, window_size) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // Get data per second within a time window.
@@ -200,44 +138,21 @@ class PerSecond : public detail::WindowBase<R, SERIES_IN_SECOND> {
     typedef typename R::sampler_type sampler_type;
 public:
     // If window_size is non-positive or absent, use FLAGS_bvar_dump_interval.
-    PerSecond(R* var) : Base(var, -1) {}
-    PerSecond(R* var, time_t window_size) : Base(var, window_size) {}
-    PerSecond(const butil::StringPiece& name, R* var) : Base(var, -1) {
-        this->expose(name);
-    }
+    PerSecond(R* var) : Base(var, -1) { __builtin_trap() /* STUB: not implemented */; }
+    PerSecond(R* var, time_t window_size) : Base(var, window_size) { __builtin_trap() /* STUB: not implemented */; }
+    PerSecond(const butil::StringPiece& name, R* var) : Base(var, -1) { __builtin_trap() /* STUB: not implemented */; }
     PerSecond(const butil::StringPiece& name, R* var, time_t window_size)
-        : Base(var, window_size) {
-        this->expose(name);
-    }
+        : Base(var, window_size) { __builtin_trap() /* STUB: not implemented */; }
     PerSecond(const butil::StringPiece& prefix,
               const butil::StringPiece& name, R* var)
-        : Base(var, -1) {
-        this->expose_as(prefix, name);
-    }
+        : Base(var, -1) { __builtin_trap() /* STUB: not implemented */; }
     PerSecond(const butil::StringPiece& prefix,
               const butil::StringPiece& name, R* var, time_t window_size)
-        : Base(var, window_size) {
-        this->expose_as(prefix, name);
-    }
+        : Base(var, window_size) { __builtin_trap() /* STUB: not implemented */; }
 
-    value_type get_value(time_t window_size) const override {
-        detail::Sample<value_type> s;
-        this->get_span(window_size, &s);
-        // We may test if the multiplication overflows and use integral ops
-        // if possible. However signed/unsigned 32-bit/64-bit make the solution
-        // complex. Since this function is not called often, we use floating
-        // point for simplicity.
-        if (s.time_us <= 0) {
-            return static_cast<value_type>(0);
-        }
-        if (butil::is_floating_point<value_type>::value) {
-            return static_cast<value_type>(s.data * 1000000.0 / s.time_us);
-        } else {
-            return static_cast<value_type>(round(s.data * 1000000.0 / s.time_us));
-        }
-    }
+    value_type get_value(time_t window_size) const override { __builtin_trap() /* STUB: not implemented */; }
 
-    value_type get_value() const { return Base::get_value(); }
+    value_type get_value() const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 namespace adapter {
@@ -249,7 +164,7 @@ public:
     typedef bvar::Window<var_type > window_type;
     typedef typename R::value_type value_type;
     struct WindowExVar {
-        WindowExVar(time_t window_size) : window(&var, window_size) {}
+        WindowExVar(time_t window_size) : window(&var, window_size) { __builtin_trap() /* STUB: not implemented */; }
         var_type var;
         window_type window;
     };
@@ -262,7 +177,7 @@ public:
     typedef bvar::PerSecond<var_type > window_type;
     typedef typename R::value_type value_type;
     struct WindowExVar {
-        WindowExVar(time_t window_size) : window(&var, window_size) {}
+        WindowExVar(time_t window_size) : window(&var, window_size) { __builtin_trap() /* STUB: not implemented */; }
         var_type var;
         window_type window;
     };
@@ -276,31 +191,17 @@ public:
 
     WindowExAdapter(time_t window_size)
         : _window_size(window_size > 0 ? window_size : FLAGS_bvar_dump_interval)
-        , _window_ex_var(_window_size) {
-    }
+        , _window_ex_var(_window_size) { __builtin_trap() /* STUB: not implemented */; }
 
-    value_type get_value() const {
-        return _window_ex_var.window.get_value();
-    }
+    value_type get_value() const { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename ANT_TYPE>
-    WindowExAdapter& operator<<(ANT_TYPE value) {
-        _window_ex_var.var << value;
-        return *this;
-    }
+    WindowExAdapter& operator<<(ANT_TYPE value) { __builtin_trap() /* STUB: not implemented */; }
 
     // Implement Variable::describe()
-    void describe(std::ostream& os, bool quote_string) const {
-        if (butil::is_same<value_type, std::string>::value && quote_string) {
-            os << '"' << get_value() << '"';
-        } else {
-            os << get_value();
-        }
-    }
+    void describe(std::ostream& os, bool quote_string) const { __builtin_trap() /* STUB: not implemented */; }
 
-    virtual ~WindowExAdapter() {
-        hide();
-    }
+    virtual ~WindowExAdapter() { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     time_t      _window_size;
@@ -320,17 +221,13 @@ class WindowEx : public adapter::WindowExAdapter<R, adapter::WindowExType<R> > {
 public:
     typedef adapter::WindowExAdapter<R, adapter::WindowExType<R> > Base;
 
-    WindowEx() : Base(window_size) {}
+    WindowEx() : Base(window_size) { __builtin_trap() /* STUB: not implemented */; }
 
-    WindowEx(const butil::StringPiece& name) : Base(window_size) {
-        this->expose(name);
-    }
+    WindowEx(const butil::StringPiece& name) : Base(window_size) { __builtin_trap() /* STUB: not implemented */; }
 
     WindowEx(const butil::StringPiece& prefix,
              const butil::StringPiece& name)
-        : Base(window_size) {
-        this->expose_as(prefix, name);
-    }
+        : Base(window_size) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // Get data per second within a time window.
@@ -344,17 +241,13 @@ class PerSecondEx : public adapter::WindowExAdapter<R, adapter::PerSecondExType<
 public:
     typedef adapter::WindowExAdapter<R, adapter::PerSecondExType<R> > Base;
 
-    PerSecondEx() : Base(window_size) {}
+    PerSecondEx() : Base(window_size) { __builtin_trap() /* STUB: not implemented */; }
 
-    PerSecondEx(const butil::StringPiece& name) : Base(window_size) {
-        this->expose(name);
-    }
+    PerSecondEx(const butil::StringPiece& name) : Base(window_size) { __builtin_trap() /* STUB: not implemented */; }
 
     PerSecondEx(const butil::StringPiece& prefix,
                 const butil::StringPiece& name)
-        : Base(window_size) {
-        this->expose_as(prefix, name);
-    }
+        : Base(window_size) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 }  // namespace bvar

@@ -33,45 +33,34 @@ namespace brpc {
 struct ChannelSignature {
     uint64_t data[2];
     
-    ChannelSignature() { Reset(); }
-    void Reset() { data[0] = data[1] = 0; }
+    ChannelSignature() { __builtin_trap() /* STUB: not implemented */; }
+    void Reset() { __builtin_trap() /* STUB: not implemented */; }
 };
 
-inline bool operator==(const ChannelSignature& s1, const ChannelSignature& s2) {
-    return s1.data[0] == s2.data[0] && s1.data[1] == s2.data[1];
-}
-inline bool operator!=(const ChannelSignature& s1, const ChannelSignature& s2) {
-    return !(s1 == s2);
-}
+inline bool operator==(const ChannelSignature& s1, const ChannelSignature& s2) { __builtin_trap() /* STUB: not implemented */; }
+inline bool operator!=(const ChannelSignature& s1, const ChannelSignature& s2) { __builtin_trap() /* STUB: not implemented */; }
 
 // The following fields uniquely define a Socket. In other word,
 // Socket can't be shared between 2 different SocketMapKeys
 struct SocketMapKey {
     explicit SocketMapKey(const butil::EndPoint& pt)
         : peer(pt)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
     SocketMapKey(const butil::EndPoint& pt, const ChannelSignature& cs)
         : peer(pt), channel_signature(cs)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
     SocketMapKey(const ServerNode& sn, const ChannelSignature& cs)
         : peer(sn), channel_signature(cs)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
     ServerNode peer;
     ChannelSignature channel_signature;
 };
 
-inline bool operator==(const SocketMapKey& k1, const SocketMapKey& k2) {
-    return k1.peer == k2.peer && k1.channel_signature == k2.channel_signature;
-};
+inline bool operator==(const SocketMapKey& k1, const SocketMapKey& k2) { __builtin_trap() /* STUB: not implemented */; };
 
 struct SocketMapKeyHasher {
-    size_t operator()(const SocketMapKey& key) const {
-        size_t h = butil::DefaultHasher<butil::EndPoint>()(key.peer.addr);
-        h = h * 101 + butil::DefaultHasher<std::string>()(key.peer.tag);
-        h = h * 101 + key.channel_signature.data[1];
-        return h;
-    }
+    size_t operator()(const SocketMapKey& key) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 
@@ -85,26 +74,12 @@ int SocketMapInsert(const SocketMapKey& key, SocketId* id,
 inline int SocketMapInsert(const SocketMapKey& key, SocketId* id,
                     const std::shared_ptr<SocketSSLContext>& ssl_ctx,
                     SocketMode socket_mode,
-                    const HealthCheckOption& hc_option) {
-    SocketOptions opt;
-    opt.remote_side = key.peer.addr;
-    opt.initial_ssl_ctx = ssl_ctx;
-    opt.socket_mode = socket_mode;
-    opt.hc_option = hc_option;
-    return SocketMapInsert(key, id, opt);
-}
+                    const HealthCheckOption& hc_option) { __builtin_trap() /* STUB: not implemented */; }
 
 inline int SocketMapInsert(const SocketMapKey& key, SocketId* id,
-                    const std::shared_ptr<SocketSSLContext>& ssl_ctx) {
-    HealthCheckOption hc_option;
-    return SocketMapInsert(key, id, ssl_ctx, SOCKET_MODE_TCP, hc_option);
-}
+                    const std::shared_ptr<SocketSSLContext>& ssl_ctx) { __builtin_trap() /* STUB: not implemented */; }
 
-inline int SocketMapInsert(const SocketMapKey& key, SocketId* id) {
-    std::shared_ptr<SocketSSLContext> empty_ptr;
-    HealthCheckOption hc_option;
-    return SocketMapInsert(key, id, empty_ptr, SOCKET_MODE_TCP, hc_option);
-}
+inline int SocketMapInsert(const SocketMapKey& key, SocketId* id) { __builtin_trap() /* STUB: not implemented */; }
 
 // Find the SocketId associated with `key'.
 // Return 0 on found, -1 otherwise.
@@ -123,7 +98,7 @@ void SocketMapList(std::vector<SocketId>* ids);
 // SocketMap creates sockets on-demand by calling this object.
 class SocketCreator {
 public:
-    virtual ~SocketCreator() {}
+    virtual ~SocketCreator() { __builtin_trap() /* STUB: not implemented */; }
     virtual int CreateSocket(const SocketOptions& opt, SocketId* id) = 0;
 };
 
@@ -173,32 +148,18 @@ public:
     int Insert(const SocketMapKey& key, SocketId* id,
                const std::shared_ptr<SocketSSLContext>& ssl_ctx,
                SocketMode socket_mode,
-               const HealthCheckOption& hc_option) {
-        SocketOptions opt;
-        opt.remote_side = key.peer.addr;
-        opt.initial_ssl_ctx = ssl_ctx;
-        opt.socket_mode = socket_mode;
-        opt.hc_option = hc_option;
-        return Insert(key, id, opt);
-}
+               const HealthCheckOption& hc_option) { __builtin_trap() /* STUB: not implemented */; }
 
     int Insert(const SocketMapKey& key, SocketId* id,
-               const std::shared_ptr<SocketSSLContext>& ssl_ctx) {
-        HealthCheckOption hc_option;
-        return Insert(key, id, ssl_ctx, SOCKET_MODE_TCP, hc_option);
-    }
-    int Insert(const SocketMapKey& key, SocketId* id) {
-        std::shared_ptr<SocketSSLContext> empty_ptr;
-        HealthCheckOption hc_option;
-        return Insert(key, id, empty_ptr, SOCKET_MODE_TCP, hc_option);
-    }
+               const std::shared_ptr<SocketSSLContext>& ssl_ctx) { __builtin_trap() /* STUB: not implemented */; }
+    int Insert(const SocketMapKey& key, SocketId* id) { __builtin_trap() /* STUB: not implemented */; }
     int Insert(const SocketMapKey& key, SocketId* id, SocketOptions& opt);
 
     void Remove(const SocketMapKey& key, SocketId expected_id);
     int Find(const SocketMapKey& key, SocketId* id);
     void List(std::vector<SocketId>* ids);
     void List(std::vector<butil::EndPoint>* pts);
-    const SocketMapOptions& options() const { return _options; }
+    const SocketMapOptions& options() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     void RemoveInternal(const SocketMapKey& key, SocketId id,

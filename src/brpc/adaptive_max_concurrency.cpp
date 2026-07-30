@@ -27,93 +27,30 @@ namespace brpc {
 
 AdaptiveMaxConcurrency::AdaptiveMaxConcurrency()
     : _value(UNLIMITED())
-    , _max_concurrency(0) {
-}
+    , _max_concurrency(0) { __builtin_trap() /* STUB: not implemented */; }
 
 AdaptiveMaxConcurrency::AdaptiveMaxConcurrency(int max_concurrency)
-    : _max_concurrency(0) {
-    if (max_concurrency <= 0) {
-        _value = UNLIMITED();
-        _max_concurrency = 0;
-    } else {
-        _value = butil::string_printf("%d", max_concurrency);
-        _max_concurrency = max_concurrency;
-    }
-}
+    : _max_concurrency(0) { __builtin_trap() /* STUB: not implemented */; }
 
 AdaptiveMaxConcurrency::AdaptiveMaxConcurrency(
     const TimeoutConcurrencyConf& value)
-    : _value("timeout"), _max_concurrency(-1), _timeout_conf(value) {}
+    : _value("timeout"), _max_concurrency(-1), _timeout_conf(value) { __builtin_trap() /* STUB: not implemented */; }
 
 inline bool CompareStringPieceWithoutCase(
-    const butil::StringPiece& s1, const char* s2) {
-    DCHECK(s2 != NULL);
-    if (std::strlen(s2) != s1.size()) {
-        return false;
-    }
-    return ::strncasecmp(s1.data(), s2, s1.size()) == 0;
-}
+    const butil::StringPiece& s1, const char* s2) { __builtin_trap() /* STUB: not implemented */; }
 
 AdaptiveMaxConcurrency::AdaptiveMaxConcurrency(const butil::StringPiece& value)
-    : _max_concurrency(0) {
-    int max_concurrency = 0;
-    if (butil::StringToInt(value, &max_concurrency)) {
-        operator=(max_concurrency);
-    } else {
-        value.CopyToString(&_value);
-        _max_concurrency = -1;
-    }
-}
+    : _max_concurrency(0) { __builtin_trap() /* STUB: not implemented */; }
 
-void AdaptiveMaxConcurrency::operator=(const butil::StringPiece& value) {
-    int max_concurrency = 0;
-    if (butil::StringToInt(value, &max_concurrency)) {
-        return operator=(max_concurrency);
-    } else {
-        value.CopyToString(&_value);
-        _max_concurrency = -1;
-    }
-    if (_cl) {
-        _cl->ResetMaxConcurrency(*this);
-    }
-}
+void AdaptiveMaxConcurrency::operator=(const butil::StringPiece& value) { __builtin_trap() /* STUB: not implemented */; }
 
-void AdaptiveMaxConcurrency::operator=(int max_concurrency) {
-    if (max_concurrency <= 0) {
-        _value = UNLIMITED();
-        _max_concurrency = 0;
-    } else {
-        _value = butil::string_printf("%d", max_concurrency);
-        _max_concurrency = max_concurrency;
-    }
-    if (_cl) {
-        _cl->ResetMaxConcurrency(*this);
-    }
-}
+void AdaptiveMaxConcurrency::operator=(int max_concurrency) { __builtin_trap() /* STUB: not implemented */; }
 
-void AdaptiveMaxConcurrency::operator=(const TimeoutConcurrencyConf& value) {
-    _value = "timeout";
-    _max_concurrency = -1;
-    _timeout_conf = value;
-    if (_cl) {
-        _cl->ResetMaxConcurrency(*this);
-    }
-}
+void AdaptiveMaxConcurrency::operator=(const TimeoutConcurrencyConf& value) { __builtin_trap() /* STUB: not implemented */; }
 
-const std::string& AdaptiveMaxConcurrency::type() const {
-    if (_max_concurrency > 0) {
-        return CONSTANT();
-    } else if (_max_concurrency == 0) {
-        return UNLIMITED();
-    } else {
-        return _value;
-    }
-}
+const std::string& AdaptiveMaxConcurrency::type() const { __builtin_trap() /* STUB: not implemented */; }
 
 bool operator==(const AdaptiveMaxConcurrency& adaptive_concurrency,
-                const butil::StringPiece& concurrency) {
-    return CompareStringPieceWithoutCase(concurrency, 
-                                         adaptive_concurrency.value().c_str());
-}
+                const butil::StringPiece& concurrency) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace brpc

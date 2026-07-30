@@ -26,9 +26,7 @@
 namespace butil {
 
 template <typename T>
-T* create_leaky_singleton_obj() {
-    return new T();
-}
+T* create_leaky_singleton_obj() { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 class GetLeakySingleton {
@@ -44,12 +42,7 @@ template <typename T>
 pthread_once_t GetLeakySingleton<T>::g_create_leaky_singleton_once = PTHREAD_ONCE_INIT;
 
 template <typename T>
-void GetLeakySingleton<T>::create_leaky_singleton() {
-    T* obj = create_leaky_singleton_obj<T>();
-    butil::subtle::Release_Store(
-        &g_leaky_singleton_untyped,
-        reinterpret_cast<butil::subtle::AtomicWord>(obj));
-}
+void GetLeakySingleton<T>::create_leaky_singleton() { __builtin_trap() /* STUB: not implemented */; }
 
 // To get a never-deleted singleton of a type T, just call get_leaky_singleton<T>().
 // Most daemon threads or objects that need to be always-on can be created by
@@ -57,26 +50,12 @@ void GetLeakySingleton<T>::create_leaky_singleton() {
 // This function can be called safely before main() w/o initialization issues of
 // global variables.
 template <typename T>
-inline T* get_leaky_singleton() {
-    const butil::subtle::AtomicWord value = butil::subtle::Acquire_Load(
-        &GetLeakySingleton<T>::g_leaky_singleton_untyped);
-    if (value) {
-        return reinterpret_cast<T*>(value);
-    }
-    pthread_once(&GetLeakySingleton<T>::g_create_leaky_singleton_once,
-                 GetLeakySingleton<T>::create_leaky_singleton);
-    return reinterpret_cast<T*>(
-        GetLeakySingleton<T>::g_leaky_singleton_untyped);
-}
+inline T* get_leaky_singleton() { __builtin_trap() /* STUB: not implemented */; }
 
 // True(non-NULL) if the singleton is created.
 // The returned object (if not NULL) can be used directly.
 template <typename T>
-inline T* has_leaky_singleton() {
-    return reinterpret_cast<T*>(
-        butil::subtle::Acquire_Load(
-            &GetLeakySingleton<T>::g_leaky_singleton_untyped));
-}
+inline T* has_leaky_singleton() { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace butil
 

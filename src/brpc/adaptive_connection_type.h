@@ -33,7 +33,7 @@ namespace brpc {
 ConnectionType StringToConnectionType(const butil::StringPiece& type,
                                       bool print_log_on_unknown);
 inline ConnectionType StringToConnectionType(const butil::StringPiece& type)
-{ return StringToConnectionType(type, true); }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 // Convert a ConnectionType to a c-style string.
 const char* ConnectionTypeToString(ConnectionType);
@@ -41,19 +41,16 @@ const char* ConnectionTypeToString(ConnectionType);
 // Assignable by both ConnectionType and names.
 class AdaptiveConnectionType {
 public:
-    AdaptiveConnectionType() : _type(CONNECTION_TYPE_UNKNOWN), _error(false) {}
-    AdaptiveConnectionType(ConnectionType type) : _type(type), _error(false) {}
-    ~AdaptiveConnectionType() {}
+    AdaptiveConnectionType() : _type(CONNECTION_TYPE_UNKNOWN), _error(false) { __builtin_trap() /* STUB: not implemented */; }
+    AdaptiveConnectionType(ConnectionType type) : _type(type), _error(false) { __builtin_trap() /* STUB: not implemented */; }
+    ~AdaptiveConnectionType() { __builtin_trap() /* STUB: not implemented */; }
 
-    void operator=(ConnectionType type) {
-        _type = type;
-        _error = false;
-    }
+    void operator=(ConnectionType type) { __builtin_trap() /* STUB: not implemented */; }
     void operator=(const butil::StringPiece& name);
 
-    operator ConnectionType() const { return _type; }
-    const char* name() const { return ConnectionTypeToString(_type); }
-    bool has_error() const { return _error; }
+    operator ConnectionType() const { __builtin_trap() /* STUB: not implemented */; }
+    const char* name() const { __builtin_trap() /* STUB: not implemented */; }
+    bool has_error() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     ConnectionType _type;

@@ -45,23 +45,19 @@ public:
     std::string get_description();
    
     // Get mvariable name
-    const std::string& name() const { return _name; }
+    const std::string& name() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Expose this mvariable globally so that it's counted in following
     // functions:
     //      list_exposed
     //      count_exposed
     // Return 0 on success, -1 otherwise.
-    int expose(const butil::StringPiece& name) {
-        return expose_impl(butil::StringPiece(), name);
-    }
+    int expose(const butil::StringPiece& name) { __builtin_trap() /* STUB: not implemented */; }
 
     // Expose this mvariable globally with a prefix
     // Return 0 on success, -1 otherwise.
     int expose_as(const butil::StringPiece& prefix,
-                  const butil::StringPiece& name) {
-        return expose_impl(prefix, name);
-    }
+                  const butil::StringPiece& name) { __builtin_trap() /* STUB: not implemented */; }
 
     // Dump this mvariable
     virtual size_t dump(Dumper* dumper, const DumpOptions* options) = 0;
@@ -116,16 +112,13 @@ protected:
 template <typename KeyType>
 class MVariable : public MVariableBase {
 public:
-    explicit MVariable(const KeyType& labels) : _labels(labels.cbegin(), labels.cend()) {
-        static_assert(std::is_same<typename KeyType::value_type, std::string>::value,
-                      "value_type of KeyType must be std::string");
-    }
+    explicit MVariable(const KeyType& labels) : _labels(labels.cbegin(), labels.cend()) { __builtin_trap() /* STUB: not implemented */; }
 
     // Get mvariable labels
-    const KeyType& labels() const { return _labels; }
+    const KeyType& labels() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get number of mvariable labels
-    size_t count_labels() const { return _labels.size(); }
+    size_t count_labels() const { __builtin_trap() /* STUB: not implemented */; }
 
 protected:
     KeyType  _labels;

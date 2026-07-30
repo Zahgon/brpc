@@ -25,72 +25,36 @@ namespace subtle {
 
 inline AtomicWord NoBarrier_CompareAndSwap(volatile AtomicWord* ptr,
                                            AtomicWord old_value,
-                                           AtomicWord new_value) {
-  return NoBarrier_CompareAndSwap(
-      reinterpret_cast<volatile Atomic32*>(ptr), old_value, new_value);
-}
+                                           AtomicWord new_value) { __builtin_trap() /* STUB: not implemented */; }
 
 inline AtomicWord NoBarrier_AtomicExchange(volatile AtomicWord* ptr,
-                                           AtomicWord new_value) {
-  return NoBarrier_AtomicExchange(
-      reinterpret_cast<volatile Atomic32*>(ptr), new_value);
-}
+                                           AtomicWord new_value) { __builtin_trap() /* STUB: not implemented */; }
 
 inline AtomicWord NoBarrier_AtomicIncrement(volatile AtomicWord* ptr,
-                                            AtomicWord increment) {
-  return NoBarrier_AtomicIncrement(
-      reinterpret_cast<volatile Atomic32*>(ptr), increment);
-}
+                                            AtomicWord increment) { __builtin_trap() /* STUB: not implemented */; }
 
 inline AtomicWord Barrier_AtomicIncrement(volatile AtomicWord* ptr,
-                                          AtomicWord increment) {
-  return Barrier_AtomicIncrement(
-      reinterpret_cast<volatile Atomic32*>(ptr), increment);
-}
+                                          AtomicWord increment) { __builtin_trap() /* STUB: not implemented */; }
 
 inline AtomicWord Acquire_CompareAndSwap(volatile AtomicWord* ptr,
                                          AtomicWord old_value,
-                                         AtomicWord new_value) {
-  return butil::subtle::Acquire_CompareAndSwap(
-      reinterpret_cast<volatile Atomic32*>(ptr), old_value, new_value);
-}
+                                         AtomicWord new_value) { __builtin_trap() /* STUB: not implemented */; }
 
 inline AtomicWord Release_CompareAndSwap(volatile AtomicWord* ptr,
                                          AtomicWord old_value,
-                                         AtomicWord new_value) {
-  return butil::subtle::Release_CompareAndSwap(
-      reinterpret_cast<volatile Atomic32*>(ptr), old_value, new_value);
-}
+                                         AtomicWord new_value) { __builtin_trap() /* STUB: not implemented */; }
 
-inline void NoBarrier_Store(volatile AtomicWord *ptr, AtomicWord value) {
-  NoBarrier_Store(
-      reinterpret_cast<volatile Atomic32*>(ptr), value);
-}
+inline void NoBarrier_Store(volatile AtomicWord *ptr, AtomicWord value) { __builtin_trap() /* STUB: not implemented */; }
 
-inline void Acquire_Store(volatile AtomicWord* ptr, AtomicWord value) {
-  return butil::subtle::Acquire_Store(
-      reinterpret_cast<volatile Atomic32*>(ptr), value);
-}
+inline void Acquire_Store(volatile AtomicWord* ptr, AtomicWord value) { __builtin_trap() /* STUB: not implemented */; }
 
-inline void Release_Store(volatile AtomicWord* ptr, AtomicWord value) {
-  return butil::subtle::Release_Store(
-      reinterpret_cast<volatile Atomic32*>(ptr), value);
-}
+inline void Release_Store(volatile AtomicWord* ptr, AtomicWord value) { __builtin_trap() /* STUB: not implemented */; }
 
-inline AtomicWord NoBarrier_Load(volatile const AtomicWord *ptr) {
-  return NoBarrier_Load(
-      reinterpret_cast<volatile const Atomic32*>(ptr));
-}
+inline AtomicWord NoBarrier_Load(volatile const AtomicWord *ptr) { __builtin_trap() /* STUB: not implemented */; }
 
-inline AtomicWord Acquire_Load(volatile const AtomicWord* ptr) {
-  return butil::subtle::Acquire_Load(
-      reinterpret_cast<volatile const Atomic32*>(ptr));
-}
+inline AtomicWord Acquire_Load(volatile const AtomicWord* ptr) { __builtin_trap() /* STUB: not implemented */; }
 
-inline AtomicWord Release_Load(volatile const AtomicWord* ptr) {
-  return butil::subtle::Release_Load(
-      reinterpret_cast<volatile const Atomic32*>(ptr));
-}
+inline AtomicWord Release_Load(volatile const AtomicWord* ptr) { __builtin_trap() /* STUB: not implemented */; }
 
 }   // namespace butil::subtle
 }   // namespace butil

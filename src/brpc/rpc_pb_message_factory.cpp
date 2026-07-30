@@ -20,9 +20,9 @@
 namespace brpc {
 
 struct DefaultRpcPBMessages : public RpcPBMessages {
-    DefaultRpcPBMessages() : request(NULL), response(NULL) {}
-    ::google::protobuf::Message* Request() override { return request; }
-    ::google::protobuf::Message* Response() override { return response; }
+    DefaultRpcPBMessages() : request(NULL), response(NULL) { __builtin_trap() /* STUB: not implemented */; }
+    ::google::protobuf::Message* Request() override { __builtin_trap() /* STUB: not implemented */; }
+    ::google::protobuf::Message* Response() override { __builtin_trap() /* STUB: not implemented */; }
 
     ::google::protobuf::Message* request;
     ::google::protobuf::Message* response;
@@ -31,20 +31,8 @@ struct DefaultRpcPBMessages : public RpcPBMessages {
 
 RpcPBMessages* DefaultRpcPBMessageFactory::Get(
         const ::google::protobuf::Service& service,
-        const ::google::protobuf::MethodDescriptor& method) {
-    auto messages = butil::get_object<DefaultRpcPBMessages>();
-    messages->request = service.GetRequestPrototype(&method).New();
-    messages->response = service.GetResponsePrototype(&method).New();
-    return messages;
-}
+        const ::google::protobuf::MethodDescriptor& method) { __builtin_trap() /* STUB: not implemented */; }
 
-void DefaultRpcPBMessageFactory::Return(RpcPBMessages* messages) {
-    auto default_messages = static_cast<DefaultRpcPBMessages*>(messages);
-    delete default_messages->request;
-    delete default_messages->response;
-    default_messages->request = NULL;
-    default_messages->response = NULL;
-    butil::return_object(default_messages);
-}
+void DefaultRpcPBMessageFactory::Return(RpcPBMessages* messages) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

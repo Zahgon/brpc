@@ -41,10 +41,7 @@ public:
     void ProcessEvent(bthread_attr_t attr) override;
     void QueueMessage(InputMessageClosure& inputMsg, int* num_bthread_created, bool last_msg) override;
     void Debug(std::ostream &os) override;
-    rdma::RdmaEndpoint* GetRdmaEp() {
-        CHECK(_rdma_ep != NULL);
-        return _rdma_ep;
-    }
+    rdma::RdmaEndpoint* GetRdmaEp() { __builtin_trap() /* STUB: not implemented */; }
     static int ContextInitOrDie(bool serverOrNot, const void* _options);
 private:
     static bool OptionsAvailableForRdma(const ChannelOptions* opt);

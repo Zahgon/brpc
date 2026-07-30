@@ -28,8 +28,8 @@ namespace policy {
 // Diffie-Hellman key exchange
 class DHWrapper {
 public:
-    DHWrapper() : _pdh(NULL) {}
-    ~DHWrapper() { clear(); }
+    DHWrapper() : _pdh(NULL) { __builtin_trap() /* STUB: not implemented */; }
+    ~DHWrapper() { __builtin_trap() /* STUB: not implemented */; }
     
     // initialize dh, generate the public and private key.
     // set `ensure_128bytes_public_key' to true to ensure public key is 128bytes

@@ -10,8 +10,6 @@
 
 namespace butil {
 
-std::ostream& operator<<(std::ostream& out, const NullableString16& value) {
-  return value.is_null() ? out << "(null)" : out << UTF16ToUTF8(value.string());
-}
+std::ostream& operator<<(std::ostream& out, const NullableString16& value) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil

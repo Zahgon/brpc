@@ -49,25 +49,18 @@ public:
     };
 
     // Create a success status.
-    Status() : _state(NULL) { }
+    Status() : _state(NULL) { __builtin_trap() /* STUB: not implemented */; }
     // Return a success status.
-    static Status OK() { return Status(); }
+    static Status OK() { __builtin_trap() /* STUB: not implemented */; }
 
-    ~Status() { reset(); }
+    ~Status() { __builtin_trap() /* STUB: not implemented */; }
 
     // Create a failed status.
     // error_text is formatted from `fmt' and following arguments.
     Status(int code, const char* fmt, ...) 
         __attribute__ ((__format__ (__printf__, 3, 4)))
-        : _state(NULL) {
-        va_list ap;
-        va_start(ap, fmt);
-        set_errorv(code, fmt, ap);
-        va_end(ap);
-    }
-    Status(int code, const butil::StringPiece& error_msg) : _state(NULL) {
-        set_error(code, error_msg);
-    }
+        : _state(NULL) { __builtin_trap() /* STUB: not implemented */; }
+    Status(int code, const butil::StringPiece& error_msg) : _state(NULL) { __builtin_trap() /* STUB: not implemented */; }
 
     // Copy the specified status. Internal fields are deeply copied.
     Status(const Status& s);
@@ -84,28 +77,21 @@ public:
     int set_errorv(int code, const char* error_format, va_list args);
 
     // Returns true iff the status indicates success.
-    bool ok() const { return (_state == NULL); }
+    bool ok() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get the error code
-    int error_code() const {
-        return (_state == NULL) ? 0 : _state->code;
-    }
+    int error_code() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Return a string representation of the status.
     // Returns "OK" for success.
     // NOTICE:
     //   * You can print a Status to std::ostream directly
     //   * if message contains '\0', error_cstr() will not be shown fully.
-    const char* error_cstr() const {
-        return (_state == NULL ? "OK" : _state->message);
-    }
-    butil::StringPiece error_data() const {
-        return (_state == NULL ? butil::StringPiece("OK", 2) 
-                : butil::StringPiece(_state->message, _state->size));
-    }
+    const char* error_cstr() const { __builtin_trap() /* STUB: not implemented */; }
+    butil::StringPiece error_data() const { __builtin_trap() /* STUB: not implemented */; }
     std::string error_str() const;
 
-    void swap(butil::Status& other) { std::swap(_state, other._state); }
+    void swap(butil::Status& other) { __builtin_trap() /* STUB: not implemented */; }
 
 private:    
     // OK status has a NULL _state.  Otherwise, _state is a State object
@@ -115,42 +101,15 @@ private:
     static State* copy_state(const State* s);
 };
 
-inline Status::Status(const Status& s) {
-    _state = (s._state == NULL) ? NULL : copy_state(s._state);
-}
+inline Status::Status(const Status& s) { __builtin_trap() /* STUB: not implemented */; }
 
-inline int Status::set_error(int code, const char* msg, ...) {
-    va_list ap;
-    va_start(ap, msg);
-    const int rc = set_errorv(code, msg, ap);
-    va_end(ap);
-    return rc;
-}
+inline int Status::set_error(int code, const char* msg, ...) { __builtin_trap() /* STUB: not implemented */; }
 
-inline void Status::reset() {
-    free(_state);
-    _state = NULL;
-}
+inline void Status::reset() { __builtin_trap() /* STUB: not implemented */; }
 
-inline void Status::operator=(const Status& s) {
-    // The following condition catches both aliasing (when this == &s),
-    // and the common case where both s and *this are ok.
-    if (_state == s._state) {
-        return;
-    }
-    if (s._state == NULL) {
-        free(_state);
-        _state = NULL;
-    } else {
-        set_error(s._state->code,
-                  butil::StringPiece(s._state->message, s._state->size));
-    }
-}
+inline void Status::operator=(const Status& s) { __builtin_trap() /* STUB: not implemented */; }
 
-inline std::ostream& operator<<(std::ostream& os, const Status& st) {
-    // NOTE: don't use st.error_text() which is inaccurate if message has '\0'
-    return os << st.error_data();
-}
+inline std::ostream& operator<<(std::ostream& os, const Status& st) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil
 

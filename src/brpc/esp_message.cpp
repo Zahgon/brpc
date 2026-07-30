@@ -23,50 +23,22 @@
 namespace brpc {
 
 EspMessage::EspMessage()
-    : NonreflectableMessage<EspMessage>() {
-    SharedCtor();
-}
+    : NonreflectableMessage<EspMessage>() { __builtin_trap() /* STUB: not implemented */; }
 
-void EspMessage::SharedCtor() {
-    memset(&head, 0, sizeof(head));
-}
+void EspMessage::SharedCtor() { __builtin_trap() /* STUB: not implemented */; }
 
-EspMessage::~EspMessage() {
-    SharedDtor();
-}
+EspMessage::~EspMessage() { __builtin_trap() /* STUB: not implemented */; }
 
-void EspMessage::SharedDtor() {
-}
+void EspMessage::SharedDtor() { __builtin_trap() /* STUB: not implemented */; }
 
-void EspMessage::Clear() {
-    head.body_len = 0;
-    body.clear();
-}
+void EspMessage::Clear() { __builtin_trap() /* STUB: not implemented */; }
 
-size_t EspMessage::ByteSizeLong() const {
-    return sizeof(head) + body.size();
-}
+size_t EspMessage::ByteSizeLong() const { __builtin_trap() /* STUB: not implemented */; }
 
-void EspMessage::MergeFrom(const EspMessage& from) {
-    CHECK_NE(&from, this);
-    head = from.head;
-    body = from.body;
-}
+void EspMessage::MergeFrom(const EspMessage& from) { __builtin_trap() /* STUB: not implemented */; }
 
-void EspMessage::Swap(EspMessage* other) {
-    if (other != this) {
-        const EspHead tmp = other->head;
-        other->head = head;
-        head = tmp;
-        body.swap(other->body);
-    }
-}
+void EspMessage::Swap(EspMessage* other) { __builtin_trap() /* STUB: not implemented */; }
 
-::google::protobuf::Metadata EspMessage::GetMetadata() const {
-    ::google::protobuf::Metadata metadata{};
-    metadata.descriptor = EspMessageBase::descriptor();
-    metadata.reflection = nullptr;
-    return metadata;
-}
+::google::protobuf::Metadata EspMessage::GetMetadata() const { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

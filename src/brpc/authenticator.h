@@ -29,23 +29,23 @@ namespace brpc {
 
 class AuthContext {
 public:
-    AuthContext() : _is_service(false) {}
-    ~AuthContext() {}
+    AuthContext() : _is_service(false) { __builtin_trap() /* STUB: not implemented */; }
+    ~AuthContext() { __builtin_trap() /* STUB: not implemented */; }
 
-    const std::string& user() const { return _user; }
-    void set_user(const std::string& user) { _user = user; }
+    const std::string& user() const { __builtin_trap() /* STUB: not implemented */; }
+    void set_user(const std::string& user) { __builtin_trap() /* STUB: not implemented */; }
     
-    const std::string& group() const { return _group; }
-    void set_group(const std::string& group) { _group = group; }
+    const std::string& group() const { __builtin_trap() /* STUB: not implemented */; }
+    void set_group(const std::string& group) { __builtin_trap() /* STUB: not implemented */; }
 
-    const std::string& roles() const { return _roles; }
-    void set_roles(const std::string& roles) { _roles = roles; }
+    const std::string& roles() const { __builtin_trap() /* STUB: not implemented */; }
+    void set_roles(const std::string& roles) { __builtin_trap() /* STUB: not implemented */; }
 
-    const std::string& starter() const { return _starter; }
-    void set_starter(const std::string& starter) { _starter = starter; }
+    const std::string& starter() const { __builtin_trap() /* STUB: not implemented */; }
+    void set_starter(const std::string& starter) { __builtin_trap() /* STUB: not implemented */; }
 
-    bool is_service() const { return _is_service; }
-    void set_is_service(bool is_service) { _is_service = is_service; }
+    bool is_service() const { __builtin_trap() /* STUB: not implemented */; }
+    void set_is_service(bool is_service) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     bool _is_service;
@@ -77,18 +77,11 @@ public:
     // Implement this method to unauthorized error text which
     // will be sent as a part of error text in baidu_std/hulu_pbrpc
     // protocol or body in http protocol.
-    virtual std::string GetUnauthorizedErrorText() const {
-        return "";
-    }
+    virtual std::string GetUnauthorizedErrorText() const { __builtin_trap() /* STUB: not implemented */; }
 
 };
 
-inline std::ostream& operator<<(std::ostream& os, const AuthContext& ctx) {
-    return os << "[name=" << ctx.user() << " [This is a "
-              << (ctx.is_service() ? "service" : "user")
-              << "], group=" << ctx.group() << ", roles=" << ctx.roles()
-              << ", starter=" << ctx.starter() << "]";
-}
+inline std::ostream& operator<<(std::ostream& os, const AuthContext& ctx) { __builtin_trap() /* STUB: not implemented */; }
 
 
 } // namespace brpc

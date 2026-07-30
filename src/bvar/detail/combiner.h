@@ -42,7 +42,7 @@ public:
     typedef typename Combiner::result_type result_type;
     typedef typename Combiner::Agent agent_type;
 
-    GlobalValue(agent_type* a, Combiner* c) : _a(a), _c(c) {}
+    GlobalValue(agent_type* a, Combiner* c) : _a(a), _c(c) { __builtin_trap() /* STUB: not implemented */; }
 
     // Call this method to unlock tls element and lock the combiner.
     // Unlocking tls element avoids potential deadlock with
@@ -51,17 +51,10 @@ public:
     // After this method is called (and before unlock), tls element and
     // global_result will not be changed provided this method is called
     // from the thread owning the agent.
-    result_type* lock() {
-        _a->element._lock.Release();
-        _c->_lock.Acquire();
-        return &_c->_global_result;
-    }
+    result_type* lock() { __builtin_trap() /* STUB: not implemented */; }
 
     // Call this method to unlock the combiner and lock tls element again.
-    void unlock() {
-        _c->_lock.Release();
-        _a->element._lock.Acquire();
-    }
+    void unlock() { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     agent_type* _a;
@@ -73,35 +66,18 @@ template <typename T, typename Enabler = void>
 class ElementContainer {
 template <typename> friend class GlobalValue;
 public:
-    void load(T* out) {
-        butil::AutoLock guard(_lock);
-        *out = _value;
-    }
+    void load(T* out) { __builtin_trap() /* STUB: not implemented */; }
 
-    void store(const T& new_value) {
-        butil::AutoLock guard(_lock);
-        _value = new_value;
-    }
+    void store(const T& new_value) { __builtin_trap() /* STUB: not implemented */; }
 
-    void exchange(T* prev, const T& new_value) {
-        butil::AutoLock guard(_lock);
-        *prev = _value;
-        _value = new_value;
-    }
+    void exchange(T* prev, const T& new_value) { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename Op, typename T1>
-    void modify(const Op &op, const T1 &value2) {
-        butil::AutoLock guard(_lock);
-        call_op_returning_void(op, _value, value2);
-    }
+    void modify(const Op &op, const T1 &value2) { __builtin_trap() /* STUB: not implemented */; }
 
     // [Unique]
     template <typename Op, typename GlobalValue>
-    void merge_global(const Op &op, GlobalValue & global_value) {
-        _lock.Acquire();
-        op(global_value, _value);
-        _lock.Release();
-    }
+    void merge_global(const Op &op, GlobalValue & global_value) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     T _value;
@@ -114,39 +90,17 @@ class ElementContainer<
 public:
     // We don't need any memory fencing here, every op is relaxed.
     
-    inline void load(T* out) {
-        *out = _value.load(butil::memory_order_relaxed);
-    }
+    inline void load(T* out) { __builtin_trap() /* STUB: not implemented */; }
 
-    inline void store(T new_value) {
-        _value.store(new_value, butil::memory_order_relaxed);
-    }
+    inline void store(T new_value) { __builtin_trap() /* STUB: not implemented */; }
 
-    inline void exchange(T* prev, T new_value) {
-        *prev = _value.exchange(new_value, butil::memory_order_relaxed);
-    }
+    inline void exchange(T* prev, T new_value) { __builtin_trap() /* STUB: not implemented */; }
 
     // [Unique]
-    inline bool compare_exchange_weak(T& expected, T new_value) {
-        return _value.compare_exchange_weak(expected, new_value,
-                                            butil::memory_order_relaxed);
-    }
+    inline bool compare_exchange_weak(T& expected, T new_value) { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename Op, typename T1>
-    void modify(const Op &op, const T1 &value2) {
-        T old_value = _value.load(butil::memory_order_relaxed);
-        T new_value = old_value;
-        call_op_returning_void(op, new_value, value2);
-        // There's a contention with the reset operation of combiner,
-        // if the tls value has been modified during _op, the
-        // compare_exchange_weak operation will fail and recalculation is
-        // to be processed according to the new version of value
-        while (!_value.compare_exchange_weak(
-                   old_value, new_value, butil::memory_order_relaxed)) {
-            new_value = old_value;
-            call_op_returning_void(op, new_value, value2);
-        }
-    }
+    void modify(const Op &op, const T1 &value2) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     butil::atomic<T> _value;
@@ -165,17 +119,9 @@ public:
 friend class GlobalValue<self_type>;
 
     struct Agent : public butil::LinkNode<Agent> {
-        ~Agent() {
-            self_shared_type c = combiner.lock();
-            if (nullptr != c) {
-                c->commit_and_erase(this);
-            }
-        }
+        ~Agent() { __builtin_trap() /* STUB: not implemented */; }
         
-        void reset(const ElementTp& val, const self_shared_type& c) {
-            combiner = c;
-            element.store(val);
-        }
+        void reset(const ElementTp& val, const self_shared_type& c) { __builtin_trap() /* STUB: not implemented */; }
 
         // Call op(GlobalValue<Combiner> &, ElementTp &) to merge tls element
         // into global_result. The common impl. is:
@@ -205,13 +151,7 @@ friend class GlobalValue<self_type>;
         // 
         // NOTE: Only available to non-atomic types.
         template <typename Op>
-        void merge_global(const Op &op, self_shared_type& c) {
-            const self_shared_type& c_ref = nullptr != c ? c : combiner.lock();
-            if (nullptr != c_ref) {
-                GlobalValue<self_type> g(this, c_ref.get());
-                element.merge_global(op, g);
-            }
-        }
+        void merge_global(const Op &op, self_shared_type& c) { __builtin_trap() /* STUB: not implemented */; }
 
         ElementContainer<ElementTp> element;
     private:
@@ -228,127 +168,29 @@ friend class GlobalValue<self_type>;
         , _op(op)
         , _global_result(result_identity)
         , _result_identity(result_identity)
-        , _element_identity(element_identity) {
-    }
+        , _element_identity(element_identity) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~AgentCombiner() {
-        if (_id >= 0) {
-            // NOTE: We intentionally do NOT walk `_agents` here (e.g. via the
-            // previously existed `clear_all_agents()`).
-            //
-            // `Agent` instances live inside per-thread `ThreadBlock`s owned by
-            // `AgentGroup` and are destroyed when their owning thread exits
-            // (via `_destroy_tls_blocks`). At that point `~Agent` calls
-            // `combiner.lock()`; if the combiner has already started its
-            // destruction the `weak_ptr` is expired and the agent will skip
-            // `commit_and_erase`, leaving its `LinkNode` linked to this
-            // combiner's `_agents`. If we tried to traverse `_agents` here we
-            // could touch agent nodes whose `ThreadBlock` was just freed by
-            // a concurrent thread-exit, causing heap-use-after-free
-            // (see issue #2937 follow-up).
-            //
-            // It is safe to leave the list "dirty" because:
-            //   * `butil::LinkedList` / `butil::LinkNode` have trivial
-            //     destructors and never traverse on destruction, so tearing
-            //     down `_agents` here does not dereference any agent node.
-            //   * After this combiner is gone, every still-alive `Agent` will
-            //     observe `combiner.expired() == true` in `~Agent` and skip
-            //     `commit_and_erase`, so the dangling `prev_/next_` pointers
-            //     in those agents are never read.
-            //   * If the freed `_id` is later reused by a new combiner and the
-            //     same TLS slot is taken, `get_or_create_tls_agent` will call
-            //     `Agent::reset` and `Append` the agent into the new
-            //     combiner's `_agents`. `LinkNode::InsertBefore` only writes
-            //     `prev_/next_` (never reads their stale values), so the
-            //     dangling pointers are safely overwritten.
-            //   * `Agent::element` is destroyed together with the `ThreadBlock`,
-            //     so any non-POD resource it holds is still released; if the
-            //     agent slot is reused, `Agent::reset` will overwrite the
-            //     element value before it is observed again.
-            AgentGroup::destroy_agent(_id);
-            _id = -1;
-        }
-    }
+    ~AgentCombiner() { __builtin_trap() /* STUB: not implemented */; }
     
     // [Threadsafe] May be called from anywhere
-    ResultTp combine_agents() const {
-        ElementTp tls_value;
-        butil::AutoLock guard(_lock);
-        ResultTp ret = _global_result;
-        for (butil::LinkNode<Agent>* node = _agents.head();
-             node != _agents.end(); node = node->next()) {
-            node->value()->element.load(&tls_value);
-            call_op_returning_void(_op, ret, tls_value);
-        }
-        return ret;
-    }
+    ResultTp combine_agents() const { __builtin_trap() /* STUB: not implemented */; }
 
     typename butil::add_cr_non_integral<ElementTp>::type
-    element_identity() const { return _element_identity; }
+    element_identity() const { __builtin_trap() /* STUB: not implemented */; }
     typename butil::add_cr_non_integral<ResultTp>::type
-    result_identity() const { return _result_identity; }
+    result_identity() const { __builtin_trap() /* STUB: not implemented */; }
 
     // [Threadsafe] May be called from anywhere.
-    ResultTp reset_all_agents() {
-        ElementTp prev;
-        butil::AutoLock guard(_lock);
-        ResultTp tmp = _global_result;
-        _global_result = _result_identity;
-        for (butil::LinkNode<Agent>* node = _agents.head();
-             node != _agents.end(); node = node->next()) {
-            node->value()->element.exchange(&prev, _element_identity);
-            call_op_returning_void(_op, tmp, prev);
-        }
-        return tmp;
-    }
+    ResultTp reset_all_agents() { __builtin_trap() /* STUB: not implemented */; }
 
     // Always called from the thread owning the agent.
-    void commit_and_erase(Agent* agent) {
-        if (nullptr == agent) {
-            return;
-        }
-        ElementTp local;
-        butil::AutoLock guard(_lock);
-        // TODO: For non-atomic types, we can pass the reference to op directly.
-        // But atomic types cannot. The code is a little troublesome to write.
-        agent->element.load(&local);
-        call_op_returning_void(_op, _global_result, local);
-        agent->RemoveFromList();
-    }
+    void commit_and_erase(Agent* agent) { __builtin_trap() /* STUB: not implemented */; }
 
     // Always called from the thread owning the agent
-    void commit_and_clear(Agent* agent) {
-        if (nullptr == agent) {
-            return;
-        }
-        ElementTp prev;
-        butil::AutoLock guard(_lock);
-        agent->element.exchange(&prev, _element_identity);
-        call_op_returning_void(_op, _global_result, prev);
-    }
+    void commit_and_clear(Agent* agent) { __builtin_trap() /* STUB: not implemented */; }
 
     // We need this function to be as fast as possible.
-    Agent* get_or_create_tls_agent() {
-        Agent* agent = AgentGroup::get_tls_agent(_id);
-        if (!agent) {
-            // Create the agent
-            agent = AgentGroup::get_or_create_tls_agent(_id);
-            if (nullptr == agent) {
-                LOG(FATAL) << "Fail to create agent";
-                return nullptr;
-            }
-        }
-        if (!agent->combiner.expired()) {
-            return agent;
-        }
-        agent->reset(_element_identity, this->shared_from_this());
-        // TODO: Is uniqueness-checking necessary here?
-        {
-            butil::AutoLock guard(_lock);
-            _agents.Append(agent);
-        }
-        return agent;
-    }
+    Agent* get_or_create_tls_agent() { __builtin_trap() /* STUB: not implemented */; }
 
     // NOTE: `clear_all_agents()` is intentionally kept but no longer called
     // from `~AgentCombiner` (see the long comment in `~AgentCombiner`).
@@ -376,9 +218,9 @@ friend class GlobalValue<self_type>;
     //     }
     // }
 
-    const BinaryOp& op() const { return _op; }
+    const BinaryOp& op() const { __builtin_trap() /* STUB: not implemented */; }
 
-    bool valid() const { return _id >= 0; }
+    bool valid() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     AgentId                                     _id;

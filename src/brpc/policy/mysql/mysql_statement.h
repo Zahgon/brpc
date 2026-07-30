@@ -51,17 +51,11 @@ private:
 };
 
 inline MysqlStatement::MysqlStatement(const Channel& channel, const butil::StringPiece& str)
-    : _str(str.data(), str.size()), _param_count(0) {
-    Init(channel);
-}
+    : _str(str.data(), str.size()), _param_count(0) { __builtin_trap() /* STUB: not implemented */; }
 
-inline const butil::StringPiece MysqlStatement::str() const {
-    return butil::StringPiece(_str);
-}
+inline const butil::StringPiece MysqlStatement::str() const { __builtin_trap() /* STUB: not implemented */; }
 
-inline uint16_t MysqlStatement::param_count() const {
-    return _param_count;
-}
+inline uint16_t MysqlStatement::param_count() const { __builtin_trap() /* STUB: not implemented */; }
 
 MysqlStatementUniquePtr NewMysqlStatement(const Channel& channel, const butil::StringPiece& str);
 

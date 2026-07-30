@@ -45,7 +45,7 @@ void PackUbrpcRequest(butil::IOBuf* buf,
 class UbrpcAdaptor : public NsheadPbServiceAdaptor {
 public:
     explicit UbrpcAdaptor(mcpack2pb::SerializationFormat format)
-        : _format(format) {}
+        : _format(format) { __builtin_trap() /* STUB: not implemented */; }
     
     void ParseNsheadMeta(const Server& svr,
                         const NsheadMessage& request,
@@ -68,12 +68,12 @@ private:
 
 class UbrpcCompackAdaptor : public UbrpcAdaptor {
 public:
-    UbrpcCompackAdaptor() : UbrpcAdaptor(mcpack2pb::FORMAT_COMPACK) {}
+    UbrpcCompackAdaptor() : UbrpcAdaptor(mcpack2pb::FORMAT_COMPACK) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class UbrpcMcpack2Adaptor : public UbrpcAdaptor {
 public:
-    UbrpcMcpack2Adaptor() : UbrpcAdaptor(mcpack2pb::FORMAT_MCPACK_V2) {}
+    UbrpcMcpack2Adaptor() : UbrpcAdaptor(mcpack2pb::FORMAT_MCPACK_V2) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 }  // namespace policy

@@ -12,49 +12,18 @@
 namespace butil {
 
 // static
-GlobalDescriptors* GlobalDescriptors::GetInstance() {
-  typedef Singleton<butil::GlobalDescriptors,
-                    LeakySingletonTraits<butil::GlobalDescriptors> >
-      GlobalDescriptorsSingleton;
-  return GlobalDescriptorsSingleton::get();
-}
+GlobalDescriptors* GlobalDescriptors::GetInstance() { __builtin_trap() /* STUB: not implemented */; }
 
-int GlobalDescriptors::Get(Key key) const {
-  const int ret = MaybeGet(key);
+int GlobalDescriptors::Get(Key key) const { __builtin_trap() /* STUB: not implemented */; }
 
-  if (ret == -1)
-    DLOG(FATAL) << "Unknown global descriptor: " << key;
-  return ret;
-}
+int GlobalDescriptors::MaybeGet(Key key) const { __builtin_trap() /* STUB: not implemented */; }
 
-int GlobalDescriptors::MaybeGet(Key key) const {
-  for (Mapping::const_iterator
-       i = descriptors_.begin(); i != descriptors_.end(); ++i) {
-    if (i->first == key)
-      return i->second;
-  }
+void GlobalDescriptors::Set(Key key, int fd) { __builtin_trap() /* STUB: not implemented */; }
 
-  return -1;
-}
+void GlobalDescriptors::Reset(const Mapping& mapping) { __builtin_trap() /* STUB: not implemented */; }
 
-void GlobalDescriptors::Set(Key key, int fd) {
-  for (Mapping::iterator
-       i = descriptors_.begin(); i != descriptors_.end(); ++i) {
-    if (i->first == key) {
-      i->second = fd;
-      return;
-    }
-  }
+GlobalDescriptors::GlobalDescriptors() { __builtin_trap() /* STUB: not implemented */; }
 
-  descriptors_.emplace_back(key, fd);
-}
-
-void GlobalDescriptors::Reset(const Mapping& mapping) {
-  descriptors_ = mapping;
-}
-
-GlobalDescriptors::GlobalDescriptors() {}
-
-GlobalDescriptors::~GlobalDescriptors() {}
+GlobalDescriptors::~GlobalDescriptors() { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil

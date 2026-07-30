@@ -90,13 +90,13 @@ struct HelloMessage {
 // Base class of an RDMA handshake, shared by both roles.
 class RdmaHandshake {
 public:
-    RdmaHandshake(RdmaEndpoint* ep, int version) : _ep(ep), _version(version) {}
+    RdmaHandshake(RdmaEndpoint* ep, int version) : _ep(ep), _version(version) { __builtin_trap() /* STUB: not implemented */; }
     virtual ~RdmaHandshake() = default;
 
     DISALLOW_COPY_AND_ASSIGN(RdmaHandshake);
 
     // Wire-level protocol version (2 for "RDMA", 3 for "RDM3").
-    int ProtocolVersion() const { return _version; }
+    int ProtocolVersion() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Build and send the local hello (including the protocol magic).
     // Returns 0 on success, -1 on IO error (errno set).
@@ -122,7 +122,7 @@ protected:
 class ServerRdmaHandshake : public RdmaHandshake {
 public:
     ServerRdmaHandshake(RdmaEndpoint* ep, butil::IOBuf* source, int version)
-        : RdmaHandshake(ep, version), _source(source) {}
+        : RdmaHandshake(ep, version), _source(source) { __builtin_trap() /* STUB: not implemented */; }
 
 protected:
     butil::IOBuf* _source;
@@ -131,7 +131,7 @@ protected:
 // v2 handshake (legacy "RDMA" magic, 36B binary HelloMessage).
 class RdmaHandshakeClientV2 : public RdmaHandshake {
 public:
-    explicit RdmaHandshakeClientV2(RdmaEndpoint* ep) : RdmaHandshake(ep, 2) {}
+    explicit RdmaHandshakeClientV2(RdmaEndpoint* ep) : RdmaHandshake(ep, 2) { __builtin_trap() /* STUB: not implemented */; }
     int SendLocalHello() override;
     RemoteHelloResult ReceiveAndParseRemoteHello(ParsedHello* remote) override;
 };
@@ -139,7 +139,7 @@ public:
 class RdmaHandshakeServerV2 : public ServerRdmaHandshake {
 public:
     RdmaHandshakeServerV2(RdmaEndpoint* ep, butil::IOBuf* source)
-        : ServerRdmaHandshake(ep, source, 2) {}
+        : ServerRdmaHandshake(ep, source, 2) { __builtin_trap() /* STUB: not implemented */; }
     int SendLocalHello() override;
     RemoteHelloResult ReceiveAndParseRemoteHello(ParsedHello* remote) override;
 };
@@ -148,7 +148,7 @@ public:
 // [ "RDM3" 4B ][ pb_size 4B (big-endian) ][ RdmaHello protobuf bytes ]
 class RdmaHandshakeClientV3 : public RdmaHandshake {
 public:
-    explicit RdmaHandshakeClientV3(RdmaEndpoint* ep) : RdmaHandshake(ep, 3) {}
+    explicit RdmaHandshakeClientV3(RdmaEndpoint* ep) : RdmaHandshake(ep, 3) { __builtin_trap() /* STUB: not implemented */; }
     int SendLocalHello() override;
     RemoteHelloResult ReceiveAndParseRemoteHello(ParsedHello* remote) override;
 };
@@ -156,7 +156,7 @@ public:
 class RdmaHandshakeServerV3 : public ServerRdmaHandshake {
 public:
     RdmaHandshakeServerV3(RdmaEndpoint* ep, butil::IOBuf* source)
-        : ServerRdmaHandshake(ep, source, 3) {}
+        : ServerRdmaHandshake(ep, source, 3) { __builtin_trap() /* STUB: not implemented */; }
     int SendLocalHello() override;
     RemoteHelloResult ReceiveAndParseRemoteHello(ParsedHello* remote) override;
 };

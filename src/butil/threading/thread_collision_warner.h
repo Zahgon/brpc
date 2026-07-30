@@ -183,9 +183,7 @@ class BUTIL_EXPORT ThreadCollisionWarner {
       warner_->Enter();
     }
 
-    ~ScopedCheck() {
-      warner_->Leave();
-    }
+    ~ScopedCheck() { __builtin_trap() /* STUB: not implemented */; }
 
    private:
     ThreadCollisionWarner* warner_;
@@ -202,9 +200,7 @@ class BUTIL_EXPORT ThreadCollisionWarner {
       warner_->EnterSelf();
     }
 
-    ~ScopedRecursiveCheck() {
-      warner_->Leave();
-    }
+    ~ScopedRecursiveCheck() { __builtin_trap() /* STUB: not implemented */; }
 
    private:
     ThreadCollisionWarner* warner_;

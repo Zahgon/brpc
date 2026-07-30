@@ -269,46 +269,29 @@ public:
     const_iterator restore_iterator(const PositionHint&) const;
 
     // Always returns true.
-    bool initialized() const { return _buckets != NULL; }
+    bool initialized() const { __builtin_trap() /* STUB: not implemented */; }
 
-    bool empty() const { return _size == 0; }
-    size_t size() const { return _size; }
-    size_t bucket_count() const { return _nbucket; }
-    u_int load_factor () const { return _load_factor; }
+    bool empty() const { __builtin_trap() /* STUB: not implemented */; }
+    size_t size() const { __builtin_trap() /* STUB: not implemented */; }
+    size_t bucket_count() const { __builtin_trap() /* STUB: not implemented */; }
+    u_int load_factor () const { __builtin_trap() /* STUB: not implemented */; }
 
     // Returns #nodes of longest bucket in this map. This scans all buckets.
     BucketInfo bucket_info() const;
 
     struct Bucket {
-        Bucket() : next((Bucket*)-1UL) {}
-        explicit Bucket(const _K& k) : next(NULL) {
-            element_space_.Init(k);
-        }
-        Bucket(const Bucket& other) : next(NULL) {
-            element_space_.Init(other.element());
-        }
+        Bucket() : next((Bucket*)-1UL) { __builtin_trap() /* STUB: not implemented */; }
+        explicit Bucket(const _K& k) : next(NULL) { __builtin_trap() /* STUB: not implemented */; }
+        Bucket(const Bucket& other) : next(NULL) { __builtin_trap() /* STUB: not implemented */; }
 
-        bool is_valid() const { return next != (const Bucket*)-1UL; }
-        void set_invalid() { next = (Bucket*)-1UL; }
+        bool is_valid() const { __builtin_trap() /* STUB: not implemented */; }
+        void set_invalid() { __builtin_trap() /* STUB: not implemented */; }
         // NOTE: Only be called when is_valid() is true.
-        Element& element() { return *element_space_; }
-        const Element& element() const { return *element_space_; }
-        void destroy_element() { element_space_.Destroy(); }
+        Element& element() { __builtin_trap() /* STUB: not implemented */; }
+        const Element& element() const { __builtin_trap() /* STUB: not implemented */; }
+        void destroy_element() { __builtin_trap() /* STUB: not implemented */; }
 
-        void swap(Bucket& rhs) {
-            if (!is_valid() && !rhs.is_valid()) {
-                return;
-            } else if (is_valid() && !rhs.is_valid()) {
-                rhs.element_space_.Init(std::move(element()));
-                destroy_element();
-            } else if (!is_valid() && rhs.is_valid()) {
-                element_space_.Init(std::move(rhs.element()));
-                rhs.destroy_element();
-            } else {
-                element().swap(rhs.element());
-            }
-            std::swap(next, rhs.next);
-        }
+        void swap(Bucket& rhs) { __builtin_trap() /* STUB: not implemented */; }
 
         Bucket* next;
 
@@ -322,9 +305,9 @@ template <typename _Map, typename _Element> friend class SparseFlatMapIterator;
 
     struct NewBucketsInfo {
         NewBucketsInfo()
-            : buckets(NULL), thumbnail(NULL), nbucket(0) {}
+            : buckets(NULL), thumbnail(NULL), nbucket(0) { __builtin_trap() /* STUB: not implemented */; }
         NewBucketsInfo(Bucket* b, uint64_t* t, size_t n)
-            : buckets(b), thumbnail(t), nbucket(n) {}
+            : buckets(b), thumbnail(t), nbucket(n) { __builtin_trap() /* STUB: not implemented */; }
 
         Bucket* buckets;
         uint64_t* thumbnail;
@@ -341,40 +324,21 @@ template <typename _Map, typename _Element> friend class SparseFlatMapIterator;
     template<bool Multi = _Multi>
     typename std::enable_if<Multi, mapped_type&>::type operator[](const key_type& key);
 
-    allocator_type& get_allocator() { return _pool.get_allocator(); }
-    allocator_type get_allocator() const { return _pool.get_allocator(); }
+    allocator_type& get_allocator() { __builtin_trap() /* STUB: not implemented */; }
+    allocator_type get_allocator() const { __builtin_trap() /* STUB: not implemented */; }
 
     // True if buckets need to be resized before holding `size' elements.
-    bool is_too_crowded(size_t size) const {
-        return is_too_crowded(size, _nbucket, _load_factor);
-    }
-    static bool is_too_crowded(size_t size, size_t nbucket, u_int load_factor) {
-        return size * 100 >= nbucket * load_factor;
-    }
+    bool is_too_crowded(size_t size) const { __builtin_trap() /* STUB: not implemented */; }
+    static bool is_too_crowded(size_t size, size_t nbucket, u_int load_factor) { __builtin_trap() /* STUB: not implemented */; }
 
-    void init_load_factor(u_int load_factor) {
-        if (_is_default_load_factor) {
-            _is_default_load_factor = false;
-            _load_factor = load_factor;
-        }
-    }
+    void init_load_factor(u_int load_factor) { __builtin_trap() /* STUB: not implemented */; }
 
     // True if using default buckets.
-    bool is_default_buckets() const {
-        return _buckets == (Bucket*)(&_default_buckets);
-    }
+    bool is_default_buckets() const { __builtin_trap() /* STUB: not implemented */; }
 
     static void init_buckets_and_thumbnail(Bucket* buckets,
                                            uint64_t* thumbnail,
-                                           size_t nbucket) {
-        for (size_t i = 0; i < nbucket; ++i) {
-            buckets[i].set_invalid();
-        }
-        buckets[nbucket].next = NULL;
-        if (_Sparse) {
-            bit_array_clear(thumbnail, nbucket);
-        }
-    }
+                                           size_t nbucket) { __builtin_trap() /* STUB: not implemented */; }
 
     static const size_t default_nthumbnail = BIT_ARRAY_LEN(DEFAULT_NBUCKET);
     // Note: need an extra bucket to let iterator know where buckets end.
@@ -421,37 +385,37 @@ public:
     explicit FlatSet(const hasher& hashfn = hasher(),
                      const key_equal& eql = key_equal(),
                      const allocator_type& alloc = allocator_type())
-        : _map(hashfn, eql, alloc) {}
-    void swap(FlatSet & rhs) { _map.swap(rhs._map); }
+        : _map(hashfn, eql, alloc) { __builtin_trap() /* STUB: not implemented */; }
+    void swap(FlatSet & rhs) { __builtin_trap() /* STUB: not implemented */; }
 
     int init(size_t nbucket, u_int load_factor = 80)
-    { return _map.init(nbucket, load_factor); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     const void* insert(const key_type& key)
-    { return _map.insert(key, FlatMapVoid()); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename K2>
-    size_t erase(const K2& key) { return _map.erase(key, NULL); }
+    size_t erase(const K2& key) { __builtin_trap() /* STUB: not implemented */; }
 
-    void clear() { return _map.clear(); }
-    void clear_and_reset_pool() { return _map.clear_and_reset_pool(); }
+    void clear() { __builtin_trap() /* STUB: not implemented */; }
+    void clear_and_reset_pool() { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename K2>
-    const void* seek(const K2& key) const { return _map.seek(key); }
+    const void* seek(const K2& key) const { __builtin_trap() /* STUB: not implemented */; }
 
-    bool resize(size_t nbucket) { return _map.resize(nbucket); }
+    bool resize(size_t nbucket) { __builtin_trap() /* STUB: not implemented */; }
     
-    iterator begin() { return _map.begin(); }
-    iterator end() { return _map.end(); }
-    const_iterator begin() const { return _map.begin(); }
-    const_iterator end() const { return _map.end(); }
+    iterator begin() { __builtin_trap() /* STUB: not implemented */; }
+    iterator end() { __builtin_trap() /* STUB: not implemented */; }
+    const_iterator begin() const { __builtin_trap() /* STUB: not implemented */; }
+    const_iterator end() const { __builtin_trap() /* STUB: not implemented */; }
 
-    bool initialized() const { return _map.initialized(); }
-    bool empty() const { return _map.empty(); }
-    size_t size() const { return _map.size(); }
-    size_t bucket_count() const { return _map.bucket_count(); }
-    u_int load_factor () const { return _map.load_factor(); }
-    BucketInfo bucket_info() const { return _map.bucket_info(); }
+    bool initialized() const { __builtin_trap() /* STUB: not implemented */; }
+    bool empty() const { __builtin_trap() /* STUB: not implemented */; }
+    size_t size() const { __builtin_trap() /* STUB: not implemented */; }
+    size_t bucket_count() const { __builtin_trap() /* STUB: not implemented */; }
+    u_int load_factor () const { __builtin_trap() /* STUB: not implemented */; }
+    BucketInfo bucket_info() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     Map _map;
@@ -483,30 +447,27 @@ public:
     // and do initialization by calling _pair(k, T()), _value will be copy
     // constructed from the defaultly constructed instance(not zeroized for
     // POD) which is wrong generally.
-    explicit FlatMapElement(const K& k) : _key(k), _value(T()) {}
+    explicit FlatMapElement(const K& k) : _key(k), _value(T()) { __builtin_trap() /* STUB: not implemented */; }
     //                                             ^^^^^^^^^^^
 
     FlatMapElement(const FlatMapElement& rhs)
-        : _key(rhs._key), _value(rhs._value) {}
+        : _key(rhs._key), _value(rhs._value) { __builtin_trap() /* STUB: not implemented */; }
 
     FlatMapElement(FlatMapElement&& rhs) noexcept
-        : _key(std::move(rhs._key)), _value(std::move(rhs._value)) {}
+        : _key(std::move(rhs._key)), _value(std::move(rhs._value)) { __builtin_trap() /* STUB: not implemented */; }
 
-    const K& first_ref() const { return _key; }
-    T& second_ref() { return _value; }
-    T&& second_movable_ref() { return std::move(_value); }
-    value_type& value_ref() { return *reinterpret_cast<value_type*>(this); }
+    const K& first_ref() const { __builtin_trap() /* STUB: not implemented */; }
+    T& second_ref() { __builtin_trap() /* STUB: not implemented */; }
+    T&& second_movable_ref() { __builtin_trap() /* STUB: not implemented */; }
+    value_type& value_ref() { __builtin_trap() /* STUB: not implemented */; }
     inline static const K& first_ref_from_value(const value_type& v)
-    { return v.first; }
+    { __builtin_trap() /* STUB: not implemented */; }
     inline static const T& second_ref_from_value(const value_type& v)
-    { return v.second; }
+    { __builtin_trap() /* STUB: not implemented */; }
     inline static T&& second_movable_ref_from_value(value_type& v)
-    { return std::move(v.second); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    void swap(FlatMapElement& rhs) {
-        std::swap(_key, rhs._key);
-        std::swap(_value, rhs._value);
-    }
+    void swap(FlatMapElement& rhs) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     K _key;
@@ -518,22 +479,17 @@ class FlatMapElement<K, FlatMapVoid> {
 public:
     typedef const K value_type;
     // See the comment in the above FlatMapElement.
-    explicit FlatMapElement(const K& k) : _key(k) {}
-    FlatMapElement(const FlatMapElement& rhs) : _key(rhs._key) {}
-    FlatMapElement(FlatMapElement&& rhs) noexcept : _key(std::move(rhs._key)) {}
+    explicit FlatMapElement(const K& k) : _key(k) { __builtin_trap() /* STUB: not implemented */; }
+    FlatMapElement(const FlatMapElement& rhs) : _key(rhs._key) { __builtin_trap() /* STUB: not implemented */; }
+    FlatMapElement(FlatMapElement&& rhs) noexcept : _key(std::move(rhs._key)) { __builtin_trap() /* STUB: not implemented */; }
 
-    const K& first_ref() const { return _key; }
-    FlatMapVoid& second_ref() { return second_ref_from_value(_key); }
-    FlatMapVoid& second_movable_ref() { return second_ref(); }
-    value_type& value_ref() { return _key; }
-    inline static const K& first_ref_from_value(value_type& v) { return v; }
-    inline static FlatMapVoid& second_ref_from_value(value_type&) {
-        static FlatMapVoid dummy;
-        return dummy;
-    }
-    inline static const FlatMapVoid& second_movable_ref_from_value(value_type& v) {
-        return second_ref_from_value(v);
-    }
+    const K& first_ref() const { __builtin_trap() /* STUB: not implemented */; }
+    FlatMapVoid& second_ref() { __builtin_trap() /* STUB: not implemented */; }
+    FlatMapVoid& second_movable_ref() { __builtin_trap() /* STUB: not implemented */; }
+    value_type& value_ref() { __builtin_trap() /* STUB: not implemented */; }
+    inline static const K& first_ref_from_value(value_type& v) { __builtin_trap() /* STUB: not implemented */; }
+    inline static FlatMapVoid& second_ref_from_value(value_type&) { __builtin_trap() /* STUB: not implemented */; }
+    inline static const FlatMapVoid& second_movable_ref_from_value(value_type& v) { __builtin_trap() /* STUB: not implemented */; }
 private:
     K _key;
 };
@@ -544,28 +500,9 @@ struct DefaultHasher : public BUTIL_HASH_NAMESPACE::hash<K> {};
 
 template <>
 struct DefaultHasher<std::string> {
-    std::size_t operator()(const butil::StringPiece& s) const {
-        std::size_t result = 0;
-        for (butil::StringPiece::const_iterator
-                 i = s.begin(); i != s.end(); ++i) {
-            result = result * 101 + *i;
-        }
-        return result;
-    }
-    std::size_t operator()(const char* s) const {
-        std::size_t result = 0;
-        for (; *s; ++s) {
-            result = result * 101 + *s;
-        }
-        return result;
-    }
-    std::size_t operator()(const std::string& s) const {
-        std::size_t result = 0;
-        for (std::string::const_iterator i = s.begin(); i != s.end(); ++i) {
-            result = result * 101 + *i;
-        }
-        return result;        
-    }
+    std::size_t operator()(const butil::StringPiece& s) const { __builtin_trap() /* STUB: not implemented */; }
+    std::size_t operator()(const char* s) const { __builtin_trap() /* STUB: not implemented */; }
+    std::size_t operator()(const std::string& s) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <typename K>
@@ -575,63 +512,47 @@ struct DefaultEqualTo : public std::equal_to<K> {
 template <>
 struct DefaultEqualTo<std::string> {
     bool operator()(const std::string& s1, const std::string& s2) const
-    { return s1 == s2; }
+    { __builtin_trap() /* STUB: not implemented */; }
     bool operator()(const std::string& s1, const butil::StringPiece& s2) const
-    { return s1 == s2; }
+    { __builtin_trap() /* STUB: not implemented */; }
     bool operator()(const std::string& s1, const char* s2) const
-    { return s1 == s2; }
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // find_cstr and find_lowered_cstr
 template <typename _T, typename _Hash, typename _Equal, bool _Sparse>
 const _T* find_cstr(const FlatMap<std::string, _T, _Hash, _Equal, _Sparse>& m,
-                    const char* key) {
-    return m.seek(key);
-}
+                    const char* key) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename _T, typename _Hash, typename _Equal, bool _Sparse>
 _T* find_cstr(FlatMap<std::string, _T, _Hash, _Equal, _Sparse>& m,
-              const char* key) {
-    return m.seek(key);
-}
+              const char* key) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename _T, typename _Hash, typename _Equal, bool _Sparse>
 const _T* find_cstr(const FlatMap<std::string, _T, _Hash, _Equal, _Sparse>& m,
-                    const char* key, size_t length) {
-    return m.seek(butil::StringPiece(key, length));
-}
+                    const char* key, size_t length) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename _T, typename _Hash, typename _Equal, bool _Sparse>
 _T* find_cstr(FlatMap<std::string, _T, _Hash, _Equal, _Sparse>& m,
-              const char* key, size_t length) {
-    return m.seek(butil::StringPiece(key, length));
-}
+              const char* key, size_t length) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename _T, typename _Hash, typename _Equal, bool _Sparse>
 const _T* find_lowered_cstr(
     const FlatMap<std::string, _T, _Hash, _Equal, _Sparse>& m,
-    const char* key) {
-    return m.seek(*tls_stringmap_temp.get_lowered_string(key));
-}
+    const char* key) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename _T, typename _Hash, typename _Equal, bool _Sparse>
 _T* find_lowered_cstr(FlatMap<std::string, _T, _Hash, _Equal, _Sparse>& m,
-                      const char* key) {
-    return m.seek(*tls_stringmap_temp.get_lowered_string(key));
-}
+                      const char* key) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename _T, typename _Hash, typename _Equal, bool _Sparse>
 const _T* find_lowered_cstr(
     const FlatMap<std::string, _T, _Hash, _Equal, _Sparse>& m,
-    const char* key, size_t length) {
-    return m.seek(*tls_stringmap_temp.get_lowered_string(key, length));
-}
+    const char* key, size_t length) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename _T, typename _Hash, typename _Equal, bool _Sparse>
 _T* find_lowered_cstr(FlatMap<std::string, _T, _Hash, _Equal, _Sparse>& m,
-                      const char* key, size_t length) {
-    return m.seek(*tls_stringmap_temp.get_lowered_string(key, length));
-}
+                      const char* key, size_t length) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil
 

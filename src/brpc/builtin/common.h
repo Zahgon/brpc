@@ -65,7 +65,7 @@ void PrintRealDateTime(std::ostream& os, int64_t tm);
 void PrintRealDateTime(std::ostream& os, int64_t tm, bool ignore_microseconds);
 
 struct PrintedAsDateTime {
-    PrintedAsDateTime(int64_t realtime2) : realtime(realtime2) {}
+    PrintedAsDateTime(int64_t realtime2) : realtime(realtime2) { __builtin_trap() /* STUB: not implemented */; }
     int64_t realtime;
 };
 std::ostream& operator<<(std::ostream& os, const PrintedAsDateTime&);
@@ -73,10 +73,10 @@ std::ostream& operator<<(std::ostream& os, const PrintedAsDateTime&);
 struct Path {
     static const butil::EndPoint *LOCAL;
     Path(const char* uri2, const butil::EndPoint* html_addr2)
-        : uri(uri2), html_addr(html_addr2), text(NULL) {}
+        : uri(uri2), html_addr(html_addr2), text(NULL) { __builtin_trap() /* STUB: not implemented */; }
     
     Path(const char* uri2, const butil::EndPoint* html_addr2, const char* text2)
-        : uri(uri2), html_addr(html_addr2), text(text2) {}
+        : uri(uri2), html_addr(html_addr2), text(text2) { __builtin_trap() /* STUB: not implemented */; }
 
     const char* uri;
     const butil::EndPoint* html_addr;
@@ -126,23 +126,14 @@ void Time2GMT(time_t t, char* buf, size_t size);
 
 template <typename T>
 struct MinWidth {
-    MinWidth(const T& obj2, size_t nspace2) : obj(&obj2), nspace(nspace2)  {}
+    MinWidth(const T& obj2, size_t nspace2) : obj(&obj2), nspace(nspace2)  { __builtin_trap() /* STUB: not implemented */; }
     const T* obj;
     size_t nspace;
 };
 template <typename T>
-MinWidth<T> min_width(const T& obj, size_t nspace) {
-    return MinWidth<T>(obj, nspace);
-}
+MinWidth<T> min_width(const T& obj, size_t nspace) { __builtin_trap() /* STUB: not implemented */; }
 template <typename T>
-inline std::ostream& operator<<(std::ostream& os, const MinWidth<T>& fw) {
-    const std::streampos old_pos = os.tellp();
-    os << *fw.obj;
-    for (size_t i = os.tellp() - old_pos; i < fw.nspace; ++i) {
-        os << ' ';
-    }
-    return os;
-}
+inline std::ostream& operator<<(std::ostream& os, const MinWidth<T>& fw) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc
 

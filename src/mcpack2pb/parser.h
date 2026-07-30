@@ -42,9 +42,9 @@ public:
         , _data(NULL)
         , _zc_stream(stream)
         , _popped_bytes(0)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    ~InputStream() { }
+    ~InputStream() { __builtin_trap() /* STUB: not implemented */; }
 
     // Pop at-most n bytes from front side.
     // Returns bytes popped.
@@ -67,14 +67,14 @@ public:
     uint8_t peek1();
 
     // Returns bytes popped and cut since creation of this stream.
-    size_t popped_bytes() const { return _popped_bytes; }
+    size_t popped_bytes() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Returns false if error occurred in other consuming functions.
-    bool good() const { return _good; }
+    bool good() const { __builtin_trap() /* STUB: not implemented */; }
     
     // If the error prevents parsing from going on, call this method.
     // This method is also called in other functions in this class.
-    void set_bad() { _good = false; }
+    void set_bad() { __builtin_trap() /* STUB: not implemented */; }
     
 private:
     bool _good;
@@ -91,19 +91,15 @@ class ISOArrayIterator;
 // Represent a piece of unparsed(and unread) data of InputStream.
 struct UnparsedValue {
     UnparsedValue()
-        : _type(FIELD_UNKNOWN), _stream(NULL), _size(0) {}
+        : _type(FIELD_UNKNOWN), _stream(NULL), _size(0) { __builtin_trap() /* STUB: not implemented */; }
     UnparsedValue(FieldType type, InputStream* stream, size_t size)
-        : _type(type), _stream(stream), _size(size) {}
-    void set(FieldType type, InputStream* stream, size_t size) {
-        _type = type;
-        _stream = stream;
-        _size = size;
-    }
+        : _type(type), _stream(stream), _size(size) { __builtin_trap() /* STUB: not implemented */; }
+    void set(FieldType type, InputStream* stream, size_t size) { __builtin_trap() /* STUB: not implemented */; }
     
-    FieldType type() const { return _type; }
-    InputStream* stream() { return _stream; }
-    const InputStream* stream() const { return _stream; }
-    size_t size() const { return _size; }
+    FieldType type() const { __builtin_trap() /* STUB: not implemented */; }
+    InputStream* stream() { __builtin_trap() /* STUB: not implemented */; }
+    const InputStream* stream() const { __builtin_trap() /* STUB: not implemented */; }
+    size_t size() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Convert to concrete value. These functions can only be called once!
     ObjectIterator as_object();
@@ -126,7 +122,7 @@ struct UnparsedValue {
 private:
 friend class ObjectIterator;
 friend class ArrayIterator;
-    void set_end() { _type = FIELD_UNKNOWN; }
+    void set_end() { __builtin_trap() /* STUB: not implemented */; }
     
     FieldType _type;
     InputStream* _stream;
@@ -152,28 +148,25 @@ public:
     };
 
     // Parse `n' bytes from `stream' as fields of an object.
-    ObjectIterator(InputStream* stream, size_t n) { init(stream, n); }
+    ObjectIterator(InputStream* stream, size_t n) { __builtin_trap() /* STUB: not implemented */; }
     explicit ObjectIterator(UnparsedValue& value)
-    { init(value.stream(), value.size()); }
-    ~ObjectIterator() {}
+    { __builtin_trap() /* STUB: not implemented */; }
+    ~ObjectIterator() { __builtin_trap() /* STUB: not implemented */; }
 
-    Field* operator->() { return &_current_field; }
-    Field& operator*() { return _current_field; }
+    Field* operator->() { __builtin_trap() /* STUB: not implemented */; }
+    Field& operator*() { __builtin_trap() /* STUB: not implemented */; }
     void operator++();
-    operator void*() const { return (void*)_current_field.value.type(); }
+    operator void*() const { __builtin_trap() /* STUB: not implemented */; }
     
     // Number of fields in the object.
-    uint32_t field_count() const { return _field_count; }
+    uint32_t field_count() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     void init(InputStream* stream, size_t n);
-    void set_bad() {
-        set_end();
-        _stream->set_bad();
-    }
-    void set_end() { _current_field.value._type = FIELD_UNKNOWN; }
+    void set_bad() { __builtin_trap() /* STUB: not implemented */; }
+    void set_end() { __builtin_trap() /* STUB: not implemented */; }
     size_t left_size() const
-    { return _expected_popped_end - _expected_popped_bytes; }
+    { __builtin_trap() /* STUB: not implemented */; }
     
     Field _current_field;
     uint32_t _field_count;
@@ -192,28 +185,25 @@ class ArrayIterator {
 public:
     typedef UnparsedValue Field;
 
-    ArrayIterator(InputStream* stream, size_t size) { init(stream, size); }
+    ArrayIterator(InputStream* stream, size_t size) { __builtin_trap() /* STUB: not implemented */; }
     explicit ArrayIterator(UnparsedValue& value)
-    { init(value.stream(), value.size()); }
-    ~ArrayIterator() {}
+    { __builtin_trap() /* STUB: not implemented */; }
+    ~ArrayIterator() { __builtin_trap() /* STUB: not implemented */; }
 
-    Field* operator->() { return &_current_field; }
-    Field& operator*() { return _current_field; }
+    Field* operator->() { __builtin_trap() /* STUB: not implemented */; }
+    Field& operator*() { __builtin_trap() /* STUB: not implemented */; }
     void operator++();
-    operator void*() const { return (void*)_current_field.type(); }
+    operator void*() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Number of items in the array.
-    uint32_t item_count() const { return _item_count; }
+    uint32_t item_count() const { __builtin_trap() /* STUB: not implemented */; }
     
 private:
     void init(InputStream* stream, size_t n);
-    void set_bad() {
-        set_end();
-        _stream->set_bad();
-    }
-    void set_end() { _current_field._type = FIELD_UNKNOWN; }
+    void set_bad() { __builtin_trap() /* STUB: not implemented */; }
+    void set_end() { __builtin_trap() /* STUB: not implemented */; }
     size_t left_size() const
-    { return _expected_popped_end - _expected_popped_bytes; }
+    { __builtin_trap() /* STUB: not implemented */; }
     
     Field _current_field;
     uint32_t _item_count;
@@ -226,35 +216,32 @@ private:
 //   ISOArrayIterator it(unparsed_value);
 class ISOArrayIterator {
 public:
-    ISOArrayIterator(InputStream* stream, size_t size) { init(stream, size); }
+    ISOArrayIterator(InputStream* stream, size_t size) { __builtin_trap() /* STUB: not implemented */; }
     explicit ISOArrayIterator(UnparsedValue& value)
-    { init(value.stream(), value.size()); }
-    ~ISOArrayIterator() {}
+    { __builtin_trap() /* STUB: not implemented */; }
+    ~ISOArrayIterator() { __builtin_trap() /* STUB: not implemented */; }
     void operator++();
-    operator void*() const { return (void*)(uintptr_t)_item_type; }
+    operator void*() const { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename T> T as_integer() const;
     template <typename T> T as_fp() const;
-    int64_t as_int64() const { return as_integer<int64_t>(); }
-    uint64_t as_uint64() const { return as_integer<uint64_t>(); }
-    int32_t as_int32() const { return as_integer<int32_t>(); }
-    uint32_t as_uint32() const { return as_integer<uint32_t>(); }
-    bool as_bool() const { return as_integer<bool>(); }
-    float as_float() const { return as_fp<float>(); }
-    double as_double() const { return as_fp<double>(); }
+    int64_t as_int64() const { __builtin_trap() /* STUB: not implemented */; }
+    uint64_t as_uint64() const { __builtin_trap() /* STUB: not implemented */; }
+    int32_t as_int32() const { __builtin_trap() /* STUB: not implemented */; }
+    uint32_t as_uint32() const { __builtin_trap() /* STUB: not implemented */; }
+    bool as_bool() const { __builtin_trap() /* STUB: not implemented */; }
+    float as_float() const { __builtin_trap() /* STUB: not implemented */; }
+    double as_double() const { __builtin_trap() /* STUB: not implemented */; }
 
-    PrimitiveFieldType item_type() const { return _item_type; }
+    PrimitiveFieldType item_type() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Number of items in the array.
-    uint32_t item_count() const { return _item_count; }
+    uint32_t item_count() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     void init(InputStream* stream, size_t n);
-    void set_bad() {
-        set_end();
-        _stream->set_bad();
-    }
-    void set_end() { _item_type = (PrimitiveFieldType)0; }
+    void set_bad() { __builtin_trap() /* STUB: not implemented */; }
+    void set_end() { __builtin_trap() /* STUB: not implemented */; }
 
     int _buf_index;
     int _buf_count;

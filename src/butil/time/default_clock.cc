@@ -6,10 +6,8 @@
 
 namespace butil {
 
-DefaultClock::~DefaultClock() {}
+DefaultClock::~DefaultClock() { __builtin_trap() /* STUB: not implemented */; }
 
-Time DefaultClock::Now() {
-  return Time::Now();
-}
+Time DefaultClock::Now() { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil

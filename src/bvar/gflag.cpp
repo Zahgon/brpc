@@ -23,69 +23,20 @@
 
 namespace bvar {
 
-GFlag::GFlag(const butil::StringPiece& gflag_name) {
-    expose(gflag_name);
-}
+GFlag::GFlag(const butil::StringPiece& gflag_name) { __builtin_trap() /* STUB: not implemented */; }
 
 GFlag::GFlag(const butil::StringPiece& prefix,
       const butil::StringPiece& gflag_name)
-    : _gflag_name(gflag_name.data(), gflag_name.size()) {
-    expose_as(prefix, gflag_name);
-}
+    : _gflag_name(gflag_name.data(), gflag_name.size()) { __builtin_trap() /* STUB: not implemented */; }
 
-void GFlag::describe(std::ostream& os, bool quote_string) const {
-    GFLAGS_NAMESPACE::CommandLineFlagInfo info;
-    if (!GFLAGS_NAMESPACE::GetCommandLineFlagInfo(gflag_name().c_str(), &info)) {
-        if (quote_string) {
-            os << '"';
-        }
-        os << "Unknown gflag=" << gflag_name();
-        if (quote_string) {
-            os << '"';
-        }
-    } else {
-        if (quote_string && info.type == "string") {
-            os << '"' << info.current_value << '"';
-        } else {
-            os << info.current_value;
-        }
-    }
-}
+void GFlag::describe(std::ostream& os, bool quote_string) const { __builtin_trap() /* STUB: not implemented */; }
 
 #ifdef BAIDU_INTERNAL
-void GFlag::get_value(boost::any* value) const {
-    GFLAGS_NAMESPACE::CommandLineFlagInfo info;
-    if (!GFLAGS_NAMESPACE::GetCommandLineFlagInfo(gflag_name().c_str(), &info)) {
-        *value = "Unknown gflag=" + gflag_name();
-    } else if (info.type == "string") {
-        *value = info.current_value;
-    } else if (info.type == "int32") {
-        *value = static_cast<int>(atoi(info.current_value.c_str()));
-    } else if (info.type == "int64") {
-        *value = static_cast<int64_t>(atoll(info.current_value.c_str()));
-    } else if (info.type == "uint64") {
-        *value = static_cast<uint64_t>(
-            strtoull(info.current_value.c_str(), nullptr, 10));
-    } else if (info.type == "bool") {
-        *value = (info.current_value == "true");
-    } else if (info.type == "double") {
-        *value = strtod(info.current_value.c_str(), nullptr);
-    } else {
-        *value = "Unknown type=" + info.type + " of gflag=" + gflag_name();
-    }
-}
+void GFlag::get_value(boost::any* value) const { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
-std::string GFlag::get_value() const {
-    std::string str;
-    if (!GFLAGS_NAMESPACE::GetCommandLineOption(gflag_name().c_str(), &str)) {
-        return "Unknown gflag=" + gflag_name();
-    }
-    return str;
-}
+std::string GFlag::get_value() const { __builtin_trap() /* STUB: not implemented */; }
 
-bool GFlag::set_value(const char* value) {
-    return !GFLAGS_NAMESPACE::SetCommandLineOption(gflag_name().c_str(), value).empty();
-}
+bool GFlag::set_value(const char* value) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace bvar

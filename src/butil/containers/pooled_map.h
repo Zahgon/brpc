@@ -119,47 +119,35 @@ public:
     };
     
 public:
-    PooledAllocator() {}
-    PooledAllocator(const PooledAllocator&) {}
+    PooledAllocator() { __builtin_trap() /* STUB: not implemented */; }
+    PooledAllocator(const PooledAllocator&) { __builtin_trap() /* STUB: not implemented */; }
     template <typename U1, size_t BS2>
-    PooledAllocator(const PooledAllocator<U1, BS2>&) {}
-    void operator=(const PooledAllocator&) {}
+    PooledAllocator(const PooledAllocator<U1, BS2>&) { __builtin_trap() /* STUB: not implemented */; }
+    void operator=(const PooledAllocator&) { __builtin_trap() /* STUB: not implemented */; }
     template <typename U1, size_t BS2>
-    void operator=(const PooledAllocator<U1, BS2>&) {}
+    void operator=(const PooledAllocator<U1, BS2>&) { __builtin_trap() /* STUB: not implemented */; }
 
-    void swap(PooledAllocator& other) { _pool.swap(other._pool); }
+    void swap(PooledAllocator& other) { __builtin_trap() /* STUB: not implemented */; }
 
     // Convert references to pointers.
-    pointer address(reference r) const { return &r; }
-    const_pointer address(const_reference r) const { return &r; }
+    pointer address(reference r) const { __builtin_trap() /* STUB: not implemented */; }
+    const_pointer address(const_reference r) const { __builtin_trap() /* STUB: not implemented */; }
 
     // Allocate storage for n values of T1.
-    pointer allocate(size_type n, PooledAllocator<void, 0>::const_pointer = 0) {
-        if (n == 1) {
-            return (pointer)_pool.get();
-        } else {
-            return (pointer)malloc(n * sizeof(T1));
-        }
-    }
+    pointer allocate(size_type n, PooledAllocator<void, 0>::const_pointer = 0) { __builtin_trap() /* STUB: not implemented */; }
 
     // Deallocate storage obtained by a call to allocate.
-    void deallocate(pointer p, size_type n) {
-        if (n == 1) {
-            return _pool.back(p);
-        } else {
-            free(p);
-        }
-    }
+    void deallocate(pointer p, size_type n) { __builtin_trap() /* STUB: not implemented */; }
 
     // Return the largest possible storage available through a call to allocate.
-    size_type max_size() const { return 0xFFFFFFFF / sizeof(T1); }
+    size_type max_size() const { __builtin_trap() /* STUB: not implemented */; }
 
-    void construct(pointer ptr) { ::new (ptr) T1; }
-    void construct(pointer ptr, const T1& val) { ::new (ptr) T1(val); }
+    void construct(pointer ptr) { __builtin_trap() /* STUB: not implemented */; }
+    void construct(pointer ptr, const T1& val) { __builtin_trap() /* STUB: not implemented */; }
     template <class U1> void construct(pointer ptr, const U1& val)
-    { ::new (ptr) T1(val); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    void destroy(pointer p) { p->T1::~T1(); }
+    void destroy(pointer p) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     butil::SingleThreadedPool<sizeof(T1), BLOCK_SIZE, 1> _pool;
@@ -169,10 +157,10 @@ private:
 // and vice versa. It's clear that our allocator can't be exchanged.
 template <typename T1, size_t S1, typename T2, size_t S2>
 bool operator==(const PooledAllocator<T1, S1>&, const PooledAllocator<T2, S2>&)
-{ return false; }
+{ __builtin_trap() /* STUB: not implemented */; }
 template <typename T1, size_t S1, typename T2, size_t S2>
 bool operator!=(const PooledAllocator<T1, S1>& a, const PooledAllocator<T2, S2>& b)
-{ return !(a == b); }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace details
 } // namespace butil
@@ -188,9 +176,7 @@ bool operator!=(const PooledAllocator<T1, S1>& a, const PooledAllocator<T2, S2>&
 namespace std {
 template <class T1, size_t BLOCK_SIZE>
 inline void swap(::butil::details::PooledAllocator<T1, BLOCK_SIZE> &lhs,
-                 ::butil::details::PooledAllocator<T1, BLOCK_SIZE> &rhs){
-    lhs.swap(rhs);
-}
+                 ::butil::details::PooledAllocator<T1, BLOCK_SIZE> &rhs){ __builtin_trap() /* STUB: not implemented */; }
 }  // namespace std
 
 #endif  // BUTIL_POOLED_MAP_H

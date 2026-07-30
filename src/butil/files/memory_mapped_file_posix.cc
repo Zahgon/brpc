@@ -13,36 +13,10 @@
 
 namespace butil {
 
-MemoryMappedFile::MemoryMappedFile() : data_(NULL), length_(0) {
-}
+MemoryMappedFile::MemoryMappedFile() : data_(NULL), length_(0) { __builtin_trap() /* STUB: not implemented */; }
 
-bool MemoryMappedFile::MapFileToMemory() {
-  ThreadRestrictions::AssertIOAllowed();
+bool MemoryMappedFile::MapFileToMemory() { __builtin_trap() /* STUB: not implemented */; }
 
-  struct stat file_stat;
-  if (fstat(file_.GetPlatformFile(), &file_stat) == -1 ) {
-    DPLOG(ERROR) << "fstat " << file_.GetPlatformFile();
-    return false;
-  }
-  length_ = file_stat.st_size;
-
-  data_ = static_cast<uint8_t*>(
-      mmap(NULL, length_, PROT_READ, MAP_SHARED, file_.GetPlatformFile(), 0));
-  if (data_ == MAP_FAILED)
-    DPLOG(ERROR) << "mmap " << file_.GetPlatformFile();
-
-  return data_ != MAP_FAILED;
-}
-
-void MemoryMappedFile::CloseHandles() {
-  ThreadRestrictions::AssertIOAllowed();
-
-  if (data_ != NULL)
-    munmap(data_, length_);
-  file_.Close();
-
-  data_ = NULL;
-  length_ = 0;
-}
+void MemoryMappedFile::CloseHandles() { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil

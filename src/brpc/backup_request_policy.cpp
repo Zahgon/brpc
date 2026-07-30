@@ -40,61 +40,16 @@ public:
         , _total_window(&_total_count, window_size_seconds)
         , _backup_window(&_backup_count, window_size_seconds)
         , _cached_ratio(0.0)
-        , _last_update_us(0) {
-    }
+        , _last_update_us(0) { __builtin_trap() /* STUB: not implemented */; }
 
     // All atomic operations use relaxed ordering intentionally.
     // This is best-effort rate limiting: a slightly stale ratio is
     // acceptable for approximate throttling. Within a single update interval,
     // the cached ratio is not updated, so bursts up to update_interval_seconds
     // in duration can exceed the configured max_backup_ratio transiently.
-    bool ShouldAllow() const {
-        const int64_t now_us = butil::cpuwide_time_us();
-        int64_t last_us = _last_update_us.load(butil::memory_order_relaxed);
-        double ratio = _cached_ratio.load(butil::memory_order_relaxed);
+    bool ShouldAllow() const { __builtin_trap() /* STUB: not implemented */; }
 
-        if (now_us - last_us >= _update_interval_us) {
-            if (_last_update_us.compare_exchange_strong(
-                    last_us, now_us, butil::memory_order_relaxed)) {
-                int64_t total = _total_window.get_value();
-                int64_t backup = _backup_window.get_value();
-                // Fall back to cumulative counts when the window has no
-                // sampled data yet (cold-start within the first few seconds).
-                if (total <= 0) {
-                    total = _total_count.get_value();
-                    backup = _backup_count.get_value();
-                }
-                if (total > 0) {
-                    ratio = static_cast<double>(backup) / total;
-                } else if (backup > 0) {
-                    // Backups issued but no completions in window yet (latency spike).
-                    // Be conservative to prevent backup storms.
-                    ratio = 1.0;
-                } else {
-                    // True cold-start: no traffic yet. Allow freely.
-                    ratio = 0.0;
-                }
-                _cached_ratio.store(ratio, butil::memory_order_relaxed);
-            }
-        }
-
-        bool allow = ratio < _max_backup_ratio;
-        if (allow) {
-            // Count backup decisions immediately for faster feedback
-            // during latency spikes (before RPCs complete).
-            _backup_count << 1;
-        }
-        return allow;
-    }
-
-    void OnRPCEnd(const Controller* /*controller*/) {
-        // Count each completed user-level RPC (called once per RPC, not per leg).
-        // Backup decisions are counted in ShouldAllow() at decision time for
-        // faster feedback. As a result, the effective suppression threshold is
-        // (backup_count / total_count), where total_count is the number of
-        // user RPCs that have completed.
-        _total_count << 1;
-    }
+    void OnRPCEnd(const Controller* /*controller*/) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     double  _max_backup_ratio;
@@ -119,20 +74,13 @@ public:
                             int update_interval_seconds)
         : _backup_request_ms(backup_request_ms)
         , _rate_limiter(max_backup_ratio, window_size_seconds,
-                        update_interval_seconds) {
-    }
+                        update_interval_seconds) { __builtin_trap() /* STUB: not implemented */; }
 
-    int32_t GetBackupRequestMs(const Controller* /*controller*/) const override {
-        return _backup_request_ms;
-    }
+    int32_t GetBackupRequestMs(const Controller* /*controller*/) const override { __builtin_trap() /* STUB: not implemented */; }
 
-    bool DoBackup(const Controller* /*controller*/) const override {
-        return _rate_limiter.ShouldAllow();
-    }
+    bool DoBackup(const Controller* /*controller*/) const override { __builtin_trap() /* STUB: not implemented */; }
 
-    void OnRPCEnd(const Controller* controller) override {
-        _rate_limiter.OnRPCEnd(controller);
-    }
+    void OnRPCEnd(const Controller* controller) override { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     int32_t _backup_request_ms;
@@ -140,38 +88,6 @@ private:
 };
 
 BackupRequestPolicy* CreateRateLimitedBackupPolicy(
-    const RateLimitedBackupPolicyOptions& options) {
-    if (options.backup_request_ms < -1) {
-        LOG(ERROR) << "Invalid backup_request_ms=" << options.backup_request_ms
-                   << ", must be >= -1 (-1 means inherit from ChannelOptions)";
-        return NULL;
-    }
-    if (options.max_backup_ratio <= 0 || options.max_backup_ratio > 1.0) {
-        LOG(ERROR) << "Invalid max_backup_ratio=" << options.max_backup_ratio
-                   << ", must be in (0, 1]";
-        return NULL;
-    }
-    if (options.window_size_seconds < 1 || options.window_size_seconds > 3600) {
-        LOG(ERROR) << "Invalid window_size_seconds=" << options.window_size_seconds
-                   << ", must be in [1, 3600]";
-        return NULL;
-    }
-    if (options.update_interval_seconds < 1) {
-        LOG(ERROR) << "Invalid update_interval_seconds="
-                   << options.update_interval_seconds << ", must be >= 1";
-        return NULL;
-    }
-    if (options.update_interval_seconds > options.window_size_seconds) {
-        LOG(WARNING) << "update_interval_seconds=" << options.update_interval_seconds
-                     << " exceeds window_size_seconds=" << options.window_size_seconds
-                     << "; the ratio window will rarely refresh within its own period";
-    }
-    // Plain new (without std::nothrow): brpc follows the project-wide convention
-    // of letting OOM throw/abort rather than returning NULL. NULL return from
-    // this factory already signals invalid parameters, not allocation failure.
-    return new RateLimitedBackupPolicy(
-        options.backup_request_ms, options.max_backup_ratio,
-        options.window_size_seconds, options.update_interval_seconds);
-}
+    const RateLimitedBackupPolicyOptions& options) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

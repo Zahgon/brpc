@@ -292,9 +292,7 @@ BUTIL_EXPORT bool BaseInitLoggingImpl(const LoggingSettings& settings);
 // This function may be called a second time to re-direct logging (e.g after
 // loging in to a user partition), however it should never be called more than
 // twice.
-inline bool InitLogging(const LoggingSettings& settings) {
-    return BaseInitLoggingImpl(settings);
-}
+inline bool InitLogging(const LoggingSettings& settings) { __builtin_trap() /* STUB: not implemented */; }
 
 // Sets the log level. Anything at or above this level will be written to the
 // log file/displayed to the user (if applicable). Anything below this level
@@ -319,17 +317,15 @@ BUTIL_EXPORT void SetLogAssertHandler(LogAssertHandler handler);
 
 class LogSink {
 public:
-    LogSink() {}
-    virtual ~LogSink() {}
+    LogSink() { __builtin_trap() /* STUB: not implemented */; }
+    virtual ~LogSink() { __builtin_trap() /* STUB: not implemented */; }
     // Called when a log is ready to be written out.
     // Returns true to stop further processing.
     virtual bool OnLogMessage(int severity, const char* file, int line,
                               const butil::StringPiece& log_content) = 0;
     virtual bool OnLogMessage(int severity, const char* file,
                               int line, const char* /*func*/,
-                              const butil::StringPiece& log_content) {
-        return OnLogMessage(severity, file, line, log_content);
-    }
+                              const butil::StringPiece& log_content) { __builtin_trap() /* STUB: not implemented */; }
 private:
     DISALLOW_COPY_AND_ASSIGN(LogSink);
 };
@@ -639,12 +635,7 @@ void print_vlog_sites(VLogSitePrinter*);
 // be out of line, while the "Impl" code should be inline.  Caller
 // takes ownership of the returned string.
 template<class t1, class t2>
-std::string* MakeCheckOpString(const t1& v1, const t2& v2, const char* names) {
-    std::ostringstream ss;
-    ss << names << " (" << v1 << " vs " << v2 << "). ";
-    std::string* msg = new std::string(ss.str());
-    return msg;
-}
+std::string* MakeCheckOpString(const t1& v1, const t2& v2, const char* names) { __builtin_trap() /* STUB: not implemented */; }
 
 // MSVC doesn't like complex extern templates and DLLs.
 #if !defined(COMPILER_MSVC)
@@ -905,7 +896,7 @@ BUTIL_EXPORT std::string SystemErrorCodeToString(SystemErrorCode error_code);
 // creation of std::string which allocates memory internally.
 class CharArrayStreamBuf : public std::streambuf {
 public:
-    explicit CharArrayStreamBuf() : _data(NULL), _size(0) {}
+    explicit CharArrayStreamBuf() : _data(NULL), _size(0) { __builtin_trap() /* STUB: not implemented */; }
     ~CharArrayStreamBuf() override;
 
     int overflow(int ch) override;
@@ -924,27 +915,15 @@ friend void DestroyLogStream(LogStream*);
 public:
     LogStream()
         : std::ostream(this), _file("-"), _line(0), _func("-")
-        , _severity(0) , _noflush(false), _is_check(false), _backtrace(false) {
-    }
+        , _severity(0) , _noflush(false), _is_check(false), _backtrace(false) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~LogStream() {
-        _noflush = false;
-        Flush();
-    }
+    ~LogStream() { __builtin_trap() /* STUB: not implemented */; }
 
-    inline LogStream& operator<<(LogStream& (*m)(LogStream&)) {
-        return m(*this);
-    }
+    inline LogStream& operator<<(LogStream& (*m)(LogStream&)) { __builtin_trap() /* STUB: not implemented */; }
 
-    inline LogStream& operator<<(std::ostream& (*m)(std::ostream&)) {
-        m(*(std::ostream*)this);
-        return *this;
-    }
+    inline LogStream& operator<<(std::ostream& (*m)(std::ostream&)) { __builtin_trap() /* STUB: not implemented */; }
 
-    template <typename T> inline LogStream& operator<<(T const& t) {
-        *(std::ostream*)this << t;
-        return *this;
-    }
+    template <typename T> inline LogStream& operator<<(T const& t) { __builtin_trap() /* STUB: not implemented */; }
 
     // Reset the log prefix: "I0711 15:14:01.830110 12735 server.cpp:93] "
     LogStream& SetPosition(const LogChar* file, int line, LogSeverity);
@@ -953,33 +932,24 @@ public:
     LogStream& SetPosition(const LogChar* file, int line, const LogChar* func, LogSeverity);
 
     // Make FlushIfNeed() no-op once.
-    LogStream& DontFlushOnce() {
-        _noflush = true;
-        return *this;
-    }
+    LogStream& DontFlushOnce() { __builtin_trap() /* STUB: not implemented */; }
 
-    LogStream& SetCheck() {
-        _is_check = true;
-        return *this;
-    }
+    LogStream& SetCheck() { __builtin_trap() /* STUB: not implemented */; }
 
-    LogStream& SetBacktrace() {
-        _backtrace = true;
-        return *this;
-    }
+    LogStream& SetBacktrace() { __builtin_trap() /* STUB: not implemented */; }
 
-    bool empty() const { return pbase() == pptr(); }
+    bool empty() const { __builtin_trap() /* STUB: not implemented */; }
 
     butil::StringPiece content() const
-    { return butil::StringPiece(pbase(), pptr() - pbase()); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     std::string content_str() const
-    { return std::string(pbase(), pptr() - pbase()); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    const LogChar* file() const { return _file; }
-    int line() const { return _line; }
-    const LogChar* func() const { return _func; }
-    LogSeverity severity() const { return _severity; }
+    const LogChar* file() const { __builtin_trap() /* STUB: not implemented */; }
+    int line() const { __builtin_trap() /* STUB: not implemented */; }
+    const LogChar* func() const { __builtin_trap() /* STUB: not implemented */; }
+    LogSeverity severity() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     void FlushWithoutReset();
@@ -987,20 +957,7 @@ private:
     // Flush log into sink(if registered) or stderr.
     // NOTE: make this method private to limit the callsites so that the
     // stack-frame removal in FlushWithoutReset() is always safe.
-    inline void Flush() {
-        const bool res = _noflush;
-        _noflush = false;
-        if (!res) {
-            // Save and restore thread-local error code after Flush().
-            const SystemErrorCode err = GetLastSystemErrorCode();
-            FlushWithoutReset();
-            reset();
-            clear();
-            SetLastSystemErrorCode(err);
-            _is_check = false;
-            _backtrace = false;
-        }
-    }
+    inline void Flush() { __builtin_trap() /* STUB: not implemented */; }
 
     const LogChar* _file;
     int _line;
@@ -1052,20 +1009,17 @@ private:
 
 // A non-macro interface to the log facility; (useful
 // when the logging level is not a compile-time constant).
-inline void LogAtLevel(int const log_level, const butil::StringPiece &msg) {
-    LogMessage(__FILE__, __LINE__, __func__,
-               log_level).stream() << msg;
-}
+inline void LogAtLevel(int const log_level, const butil::StringPiece &msg) { __builtin_trap() /* STUB: not implemented */; }
 
 // This class is used to explicitly ignore values in the conditional
 // logging macros.  This avoids compiler warnings like "value computed
 // is not used" and "statement has no effect".
 class LogMessageVoidify {
 public:
-    LogMessageVoidify() { }
+    LogMessageVoidify() { __builtin_trap() /* STUB: not implemented */; }
     // This has to be an operator with a precedence lower than << but
     // higher than ?:
-    void operator&(std::ostream&) { }
+    void operator&(std::ostream&) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 #if defined(OS_WIN)
@@ -1145,10 +1099,7 @@ BUTIL_EXPORT void RawLog(int level, const char* message);
 BUTIL_EXPORT std::wstring GetLogFileFullPath();
 #endif
 
-inline LogStream& noflush(LogStream& ls) {
-    ls.DontFlushOnce();
-    return ls;
-}
+inline LogStream& noflush(LogStream& ls) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace logging
 
@@ -1163,9 +1114,7 @@ using ::logging::print_vlog_sites;
 // common cases. Non-ASCII characters will be converted to UTF-8 by these
 // operators.
 BUTIL_EXPORT std::ostream& operator<<(std::ostream& out, const wchar_t* wstr);
-inline std::ostream& operator<<(std::ostream& out, const std::wstring& wstr) {
-    return out << wstr.c_str();
-}
+inline std::ostream& operator<<(std::ostream& out, const std::wstring& wstr) { __builtin_trap() /* STUB: not implemented */; }
 
 // The NOTIMPLEMENTED() macro annotates codepaths which have
 // not been implemented yet.

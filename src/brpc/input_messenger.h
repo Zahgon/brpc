@@ -76,14 +76,10 @@ struct InputMessageHandler {
 
 class InputMessageClosure {
 public:
-    InputMessageClosure() : _msg(NULL) { }
+    InputMessageClosure() : _msg(NULL) { __builtin_trap() /* STUB: not implemented */; }
     ~InputMessageClosure() noexcept(false);
 
-    InputMessageBase* release() {
-        InputMessageBase* m = _msg;
-        _msg = NULL;
-        return m;
-    }
+    InputMessageBase* release() { __builtin_trap() /* STUB: not implemented */; }
 
     void reset(InputMessageBase* m);
 
@@ -160,10 +156,7 @@ private:
 };
 
 // Get the global InputMessenger at client-side.
-BUTIL_FORCE_INLINE InputMessenger* get_client_side_messenger() {
-    extern InputMessenger* g_messenger;
-    return g_messenger;
-}
+BUTIL_FORCE_INLINE InputMessenger* get_client_side_messenger() { __builtin_trap() /* STUB: not implemented */; }
 
 InputMessenger* get_or_new_client_side_messenger();
 

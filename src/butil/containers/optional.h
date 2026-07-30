@@ -56,7 +56,7 @@ namespace internal {
 // Used to indicate an optional object that does not contain a value.
 struct nullopt_t {
     // It must not be default-constructible to avoid ambiguity for `opt = {}'.
-    explicit nullopt_t(internal::optional_forbidden_t) noexcept {}
+    explicit nullopt_t(internal::optional_forbidden_t) noexcept { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // Instance to use for the construction of `optional`.
@@ -68,9 +68,7 @@ class bad_optional_access : public std::exception {
 public:
     bad_optional_access() = default;
     ~bad_optional_access() override = default;
-    const char* what() const noexcept override {
-        return "optional has no value";
-    }
+    const char* what() const noexcept override { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <typename T>
@@ -137,9 +135,9 @@ public:
     static_assert(!is_array<value_type>::value,
                   "Instantiation of optional with an array type is ill-formed");
 
-    optional() : _engaged(false) {}
+    optional() : _engaged(false) { __builtin_trap() /* STUB: not implemented */; }
 
-    optional(nullopt_t) : optional() {}
+    optional(nullopt_t) : optional() { __builtin_trap() /* STUB: not implemented */; }
 
     optional(const optional& rhs) = default;
 
@@ -150,94 +148,59 @@ public:
         std::is_constructible<T, const U&>::value &&
         !internal::is_constructible_convertible_from_optional<T, U>::value &&
         std::is_convertible<const U&, T>::value, bool>::type = false>
-    optional(const optional<U>& rhs) : _engaged(rhs.has_value()) {
-        if (_engaged) {
-            _storage.Init(*rhs);
-        }
-    }
+    optional(const optional<U>& rhs) : _engaged(rhs.has_value()) { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename U, typename std::enable_if<
         !std::is_same<T, U>::value &&
         std::is_constructible<T, const U&>::value &&
         !internal::is_constructible_convertible_from_optional<T, U>::value &&
         !std::is_convertible<const U&, T>::value, bool>::type = false>
-    explicit optional(const optional<U>& rhs) : _engaged(rhs.has_value()) {
-        if (_engaged) {
-            _storage.Init(*rhs);
-        }
-    }
+    explicit optional(const optional<U>& rhs) : _engaged(rhs.has_value()) { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename U, typename std::enable_if<
         !std::is_same<T, U>::value &&
         std::is_constructible<T, U&&>::value &&
         !internal::is_constructible_convertible_from_optional<T, U>::value &&
         std::is_convertible<U&&, T>::value, bool>::type = false>
-    optional(optional<U>&& rhs) : _engaged(rhs.has_value()) {
-        if (_engaged) {
-            _storage.Init(std::move(*rhs));
-            rhs.reset();
-        }
-    }
+    optional(optional<U>&& rhs) : _engaged(rhs.has_value()) { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename U, typename std::enable_if<
         !std::is_same<T, U>::value &&
         std::is_constructible<T, U&&>::value &&
         !internal::is_constructible_convertible_from_optional<T, U>::value &&
         !std::is_convertible<U&&, T>::value, bool>::type = false>
-    explicit optional(optional<U>&& rhs) : _engaged(rhs.has_value()) {
-        if (_engaged) {
-            _storage.Init(std::move(*rhs));
-            rhs.reset();
-        }
-    }
+    explicit optional(optional<U>&& rhs) : _engaged(rhs.has_value()) { __builtin_trap() /* STUB: not implemented */; }
 
-    optional(const T& value) : _engaged(true) {
-        _storage.Init(value);
-    }
+    optional(const T& value) : _engaged(true) { __builtin_trap() /* STUB: not implemented */; }
 
-    optional(T&& value) : _engaged(true) {
-        _storage.Init(std::move(value));
-    }
+    optional(T&& value) : _engaged(true) { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename... Args,
               std::enable_if<std::is_constructible<T, Args&&...>::value>* = nullptr>
-    explicit optional(const in_place_t, Args&&... args) : _engaged(true) {
-        _storage.Init(std::forward<Args>(args)...);
-    }
+    explicit optional(const in_place_t, Args&&... args) : _engaged(true) { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename U, typename... Args, typename std::enable_if<
         std::is_constructible<T, std::initializer_list<U>&, Args&&...>::value>::type>
     optional(in_place_t, std::initializer_list<U> il, Args&&... args)
-        : _engaged(true) {
-        _storage.Init(il, std::forward<Args>(args)...);
-    }
+        : _engaged(true) { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename U = T, typename std::enable_if<
         !std::is_same<in_place_t, typename std::decay<U>::type>::value &&
         !std::is_same<optional<T>, typename std::decay<U>::type>::value &&
         std::is_constructible<T, U&&>::value &&
         std::is_convertible<U&&, T>::value, bool>::type = false>
-    optional(U&& v) : _engaged(true) {
-        _storage.Init(std::forward<U>(v));
-    }
+    optional(U&& v) : _engaged(true) { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename U = T, typename std::enable_if<
         !std::is_same<in_place_t, typename std::decay<U>::type>::value &&
         !std::is_same<optional<T>, typename std::decay<U>::type>::value &&
         std::is_constructible<T, U&&>::value &&
         !std::is_convertible<U&&, T>::value, bool>::type = false>
-    explicit optional(U&& v) : _engaged(true) {
-        _storage.Init(std::forward<U>(v));
-    }
+    explicit optional(U&& v) : _engaged(true) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~optional() {
-        reset();
-    }
+    ~optional() { __builtin_trap() /* STUB: not implemented */; }
 
-    optional& operator=(nullopt_t) noexcept {
-        reset();
-        return *this;
-    }
+    optional& operator=(nullopt_t) noexcept { __builtin_trap() /* STUB: not implemented */; }
 
     optional& operator=(const optional& rhs) = default;
 
@@ -249,156 +212,57 @@ public:
         !std::is_same<optional<T>, typename remove_cvref<U>::type>::value &&
         std::is_constructible<T, U>::value && std::is_assignable<T&, U>::value &&
         (!std::is_scalar<T>::value || !std::is_same<T, typename std::decay<U>::type>::value)>::type>
-    optional& operator=(U&& v) {
-        reset();
-        _storage.Init(std::forward<U>(v));
-        _engaged = true;
-        return *this;
-    }
+    optional& operator=(U&& v) { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename U, typename = typename std::enable_if<
         !std::is_same<T, U>::value &&
         !internal::is_constructible_convertible_assignable_from_optional<T, U>::value &&
         std::is_constructible<T, const U&>::value &&
         std::is_assignable<T&, const U&>::value>::type>
-    optional& operator=(const optional<U>& rhs) {
-        if (rhs) {
-            operator=(*rhs);
-        } else {
-            reset();
-        }
-        return *this;
-    }
+    optional& operator=(const optional<U>& rhs) { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename U, typename = typename std::enable_if<
         !std::is_same<T, U>::value &&
         !internal::is_constructible_convertible_assignable_from_optional<T, U>::value &&
         std::is_constructible<T, U>::value &&
         std::is_assignable<T&, U>::value>::type>
-    optional& operator=(optional<U>&& rhs) {
-        if (rhs) {
-            operator=(std::move(*rhs));
-        } else {
-            reset();
-        }
-        return *this;
-    }
+    optional& operator=(optional<U>&& rhs) { __builtin_trap() /* STUB: not implemented */; }
 
     // Accesses the contained value.
-    T& operator*() {
-        if (!_engaged) {
-            throw bad_optional_access();
-        }
-        return *_storage;
-    }
-    const T& operator*() const {
-        if (!_engaged) {
-            throw bad_optional_access();
-        }
-        return *_storage;
-    }
-    T* operator->() {
-        return _storage.get();
-    }
-    const T* operator->() const {
-        return _storage.get();
-    }
+    T& operator*() { __builtin_trap() /* STUB: not implemented */; }
+    const T& operator*() const { __builtin_trap() /* STUB: not implemented */; }
+    T* operator->() { __builtin_trap() /* STUB: not implemented */; }
+    const T* operator->() const { __builtin_trap() /* STUB: not implemented */; }
 
-    explicit operator bool() const { return _engaged; }
+    explicit operator bool() const { __builtin_trap() /* STUB: not implemented */; }
 
-    bool has_value() const { return _engaged; }
+    bool has_value() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Returns the contained value if the `optional` is not empty,
     // otherwise throws `bad_optional_access`.
-    const T& value() const & {
-        if (!_engaged) {
-            throw bad_optional_access();
-        }
-
-        return *_storage;
-    }
-    T& value() & {
-        if (!_engaged) {
-            throw bad_optional_access();
-        }
-
-        return *_storage;
-    }
-    T&& value() && {
-        if (!_engaged) {
-            throw bad_optional_access();
-        }
-
-        return std::move(*_storage);
-    }
-    const T&& value() const && {
-        if (!_engaged) {
-            throw bad_optional_access();
-        }
-
-        return std::move(*_storage);
-    }
+    const T& value() const & { __builtin_trap() /* STUB: not implemented */; }
+    T& value() & { __builtin_trap() /* STUB: not implemented */; }
+    T&& value() && { __builtin_trap() /* STUB: not implemented */; }
+    const T&& value() const && { __builtin_trap() /* STUB: not implemented */; }
 
     // Returns the contained value if the `optional` is not empty,
     // otherwise returns default `v'.
     template <typename U>
-    constexpr T value_or(U&& v) const& {
-        static_assert(std::is_copy_constructible<value_type>::value,
-                      "T can not be copy constructible");
-        static_assert(std::is_convertible<U&&, value_type>::value,
-                      "U can not be convertible to T");
-
-        return static_cast<bool>(*this) ? **this : static_cast<T>(std::forward<U>(v));
-    }
+    constexpr T value_or(U&& v) const& { return {}; }
     template <typename U>
-    T value_or(U&& v) && {
-        static_assert(std::is_move_constructible<value_type>::value,
-                      "T can not be move constructible");
-        static_assert(std::is_convertible<U&&, value_type>::value,
-                      "U can not be convertible to T");
+    T value_or(U&& v) && { __builtin_trap() /* STUB: not implemented */; }
 
-        return static_cast<bool>(*this) ?
-            std::move(**this) : static_cast<T>(std::forward<U>(v));
-    }
-
-    void swap(optional& rhs) noexcept {
-        if (_engaged && rhs._engaged) {
-            std::swap(**this, *rhs);
-        } else if (_engaged) {
-            rhs = std::move(*this);
-            reset();
-        } else if (rhs._engaged) {
-            *this = std::move(rhs);
-            rhs.reset();
-        }
-    }
+    void swap(optional& rhs) noexcept { __builtin_trap() /* STUB: not implemented */; }
 
     // Destroys any contained value if the `optional` is not empty.
-    void reset() {
-        if (_engaged) {
-            _storage.Destroy();
-            _engaged = false;
-        }
-    }
+    void reset() { __builtin_trap() /* STUB: not implemented */; }
 
     // Constructs the contained value in-place.
     // Return a reference to the new contained value.
     template <typename... Args>
-    T& emplace(Args&&... args) {
-        static_assert(std::is_constructible<T, Args&&...>::value,
-                      "T can not be constructible with these arguments");
-        reset();
-        _storage.Init(std::forward<Args>(args)...);
-        _engaged = true;
-        return *_storage;
-    }
+    T& emplace(Args&&... args) { __builtin_trap() /* STUB: not implemented */; }
     template <typename U, typename... Args>
-    T& emplace(std::initializer_list<U> il, Args&&... args) {
-        static_assert(std::is_constructible<T, std::initializer_list<U>&, Args&&...>::value,
-                      "T can not be constructible with these arguments");
-
-        return emplace(il, std::forward<Args>(args)...);
-    }
+    T& emplace(std::initializer_list<U> il, Args&&... args) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     bool _engaged;
@@ -406,154 +270,109 @@ private:
 };
 
 template <typename T>
-void swap(optional<T>& a, optional<T>& b) noexcept { a.swap(b); }
+void swap(optional<T>& a, optional<T>& b) noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 // Creates a non-empty 'optional<T>`.
 template <typename T>
-optional<typename std::decay<T>::type> make_optional(T&& v) {
-    return optional<typename std::decay<T>::type>(std::forward<T>(v));
-}
+optional<typename std::decay<T>::type> make_optional(T&& v) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename... Args>
-optional<T> make_optional(Args&&... args) {
-    return optional<T>(in_place, std::forward<Args>(args)...);
-}
+optional<T> make_optional(Args&&... args) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename U, typename... Args>
-optional<T> make_optional(std::initializer_list<U> il, Args&&... args) {
-    return optional<T>(in_place, il, std::forward<Args>(args)...);
-}
+optional<T> make_optional(std::initializer_list<U> il, Args&&... args) { __builtin_trap() /* STUB: not implemented */; }
 
 // Compares optional objects.
 // Supports comparisons between 'optional<T>` and 'optional<U>`,
 // between 'optional<T>` and `U', and between 'optional<T>` and `nullopt'.
 // Empty optionals are considered equal to each other and less than non-empty optionals.
 template <typename T, typename U>
-bool operator==(const optional<T>& x, const optional<U>& y) {
-    return static_cast<bool>(x) != static_cast<bool>(y)
-        ? false : static_cast<bool>(x) == false ? true : *x == *y;
-}
+bool operator==(const optional<T>& x, const optional<U>& y) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename U>
-bool operator!=(const optional<T>& x, const optional<U>& y) {
-    return !(x == y);
-}
+bool operator!=(const optional<T>& x, const optional<U>& y) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename U>
-bool operator<=(const optional<T>& x, const optional<U>& y) {
-    return !x ? true : !y ? false : *x <= *y;
-}
+bool operator<=(const optional<T>& x, const optional<U>& y) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename U>
-bool operator>=(const optional<T>& x, const optional<U>& y) {
-    return !y ? true : !x ? false : *x >= *y;
-}
+bool operator>=(const optional<T>& x, const optional<U>& y) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename U>
-bool operator<(const optional<T>& x, const optional<U>& y) {
-    return !(x >= y);
-}
+bool operator<(const optional<T>& x, const optional<U>& y) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename U>
-bool operator>(const optional<T>& x, const optional<U>& y) {
-    return !(x <= y);
-}
+bool operator>(const optional<T>& x, const optional<U>& y) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-bool operator==(const optional<T>& x, nullopt_t) { return !x; }
+bool operator==(const optional<T>& x, nullopt_t) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-bool operator==(nullopt_t, const optional<T>& x) { return !x; }
+bool operator==(nullopt_t, const optional<T>& x) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-bool operator!=(const optional<T>& x, nullopt_t) { return static_cast<bool>(x); }
+bool operator!=(const optional<T>& x, nullopt_t) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-bool operator!=(nullopt_t, const optional<T>& x) { return static_cast<bool>(x);}
+bool operator!=(nullopt_t, const optional<T>& x) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-bool operator<(const optional<T>&, nullopt_t) { return false; }
+bool operator<(const optional<T>&, nullopt_t) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-bool operator<(nullopt_t, const optional<T>& x) { return static_cast<bool>(x); }
+bool operator<(nullopt_t, const optional<T>& x) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-bool operator<=(const optional<T>& x, nullopt_t) { return !x; }
+bool operator<=(const optional<T>& x, nullopt_t) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-bool operator<=(nullopt_t, const optional<T>&) { return true; }
+bool operator<=(nullopt_t, const optional<T>&) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-bool operator>(const optional<T>& x, nullopt_t) { return static_cast<bool>(x); }
+bool operator>(const optional<T>& x, nullopt_t) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-bool operator>(nullopt_t, const optional<T>&) { return false; }
+bool operator>(nullopt_t, const optional<T>&) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-bool operator>=(const optional<T>&, nullopt_t) { return true; }
+bool operator>=(const optional<T>&, nullopt_t) { __builtin_trap() /* STUB: not implemented */; }
 template <typename T>
-bool operator>=(nullopt_t, const optional<T>& x) { return !x; }
+bool operator>=(nullopt_t, const optional<T>& x) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename U>
-bool operator==(const optional<T>& x, const U& v) {
-    return x ? *x == v : false;
-}
+bool operator==(const optional<T>& x, const U& v) { __builtin_trap() /* STUB: not implemented */; }
 template <typename T, typename U>
-bool operator==(const U& v, const optional<T>& x) {
-    return x == v;
-}
+bool operator==(const U& v, const optional<T>& x) { __builtin_trap() /* STUB: not implemented */; }
 template <typename T, typename U>
-bool operator!=(const optional<T>& x, const U& v) {
-    return x ? *x != v : true;
-}
+bool operator!=(const optional<T>& x, const U& v) { __builtin_trap() /* STUB: not implemented */; }
 template <typename T, typename U>
-bool operator!=(const U& v, const optional<T>& x) {
-    return x != v;
-}
+bool operator!=(const U& v, const optional<T>& x) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename U>
-bool operator<=(const optional<T>& x, const U& v) {
-    return x ? *x <= v : true;
-}
+bool operator<=(const optional<T>& x, const U& v) { __builtin_trap() /* STUB: not implemented */; }
 template <typename T, typename U>
-bool operator<=(const U& v, const optional<T>& x) {
-    return x ? v <= *x : false;
-}
+bool operator<=(const U& v, const optional<T>& x) { __builtin_trap() /* STUB: not implemented */; }
 template <typename T, typename U>
-bool operator<(const optional<T>& x, const U& v) {
-    return !(x >= v);
-}
+bool operator<(const optional<T>& x, const U& v) { __builtin_trap() /* STUB: not implemented */; }
 template <typename T, typename U>
-bool operator<(const U& v, const optional<T>& x) {
-    return !(v >= x);
-}
+bool operator<(const U& v, const optional<T>& x) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename U>
-bool operator>=(const optional<T>& x, const U& v) {
-    return x ? *x >= v : false;
-}
+bool operator>=(const optional<T>& x, const U& v) { __builtin_trap() /* STUB: not implemented */; }
 template <typename T, typename U>
-bool operator>=(const U& v, const optional<T>& x) {
-    return x ? v >= *x : true;
-}
+bool operator>=(const U& v, const optional<T>& x) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename U>
-bool operator>(const optional<T>& x, const U& v) {
-    return !(x <= v);
-}
+bool operator>(const optional<T>& x, const U& v) { __builtin_trap() /* STUB: not implemented */; }
 template <typename T, typename U>
-bool operator>(const U& v, const optional<T>& x) {
-    return !(v <= x);
-}
+bool operator>(const U& v, const optional<T>& x) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace butil
 
 namespace std {
 template <typename T>
 struct hash<butil::optional<T>> {
-    std::size_t operator()(const butil::optional<T>& opt) const {
-        return hash<T>()(opt.value_or(T()));
-    }
+    std::size_t operator()(const butil::optional<T>& opt) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 }  // namespace std

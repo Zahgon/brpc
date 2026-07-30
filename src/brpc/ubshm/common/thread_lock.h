@@ -29,13 +29,7 @@ extern "C" {
 #endif
 
 static inline void UnlockMutex(pthread_mutex_t **mtx)
-{
-    if (LIKELY(mtx != NULL && *mtx != NULL)) {
-        pthread_mutex_unlock(*mtx);
-    } else {
-        LOG(ERROR) << "Invalid input for mtx.";
-    }
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 #define LOCK_GUARD(mtx_ptr)                                             \
     pthread_mutex_t *__attribute__((cleanup(UnlockMutex))) _mtx_ptr = ({ \

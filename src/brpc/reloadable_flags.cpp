@@ -19,68 +19,32 @@
 
 namespace brpc {
 
-bool PassValidate(const char*, bool) {
-    return true;
-}
-bool PassValidate(const char*, int32_t) {
-    return true;
-}
-bool PassValidate(const char*, uint32_t) {
-    return true;
-}
-bool PassValidate(const char*, int64_t) {
-    return true;
-}
-bool PassValidate(const char*, uint64_t) {
-    return true;
-}
-bool PassValidate(const char*, double) {
-    return true;
-}
+bool PassValidate(const char*, bool) { __builtin_trap() /* STUB: not implemented */; }
+bool PassValidate(const char*, int32_t) { __builtin_trap() /* STUB: not implemented */; }
+bool PassValidate(const char*, uint32_t) { __builtin_trap() /* STUB: not implemented */; }
+bool PassValidate(const char*, int64_t) { __builtin_trap() /* STUB: not implemented */; }
+bool PassValidate(const char*, uint64_t) { __builtin_trap() /* STUB: not implemented */; }
+bool PassValidate(const char*, double) { __builtin_trap() /* STUB: not implemented */; }
 
-bool PositiveInteger(const char*, int32_t val) {
-    return val > 0;
-}
-bool PositiveInteger(const char*, uint32_t val) {
-    return val > 0;
-}
-bool PositiveInteger(const char*, int64_t val) {
-    return val > 0;
-}
-bool PositiveInteger(const char*, uint64_t val) {
-    return val > 0;
-}
+bool PositiveInteger(const char*, int32_t val) { __builtin_trap() /* STUB: not implemented */; }
+bool PositiveInteger(const char*, uint32_t val) { __builtin_trap() /* STUB: not implemented */; }
+bool PositiveInteger(const char*, int64_t val) { __builtin_trap() /* STUB: not implemented */; }
+bool PositiveInteger(const char*, uint64_t val) { __builtin_trap() /* STUB: not implemented */; }
 
-bool NonNegativeInteger(const char*, int32_t val) {
-    return val >= 0;
-}
-bool NonNegativeInteger(const char*, int64_t val) {
-    return val >= 0;
-}
+bool NonNegativeInteger(const char*, int32_t val) { __builtin_trap() /* STUB: not implemented */; }
+bool NonNegativeInteger(const char*, int64_t val) { __builtin_trap() /* STUB: not implemented */; }
 
 bool RegisterFlagValidatorOrDie(const bool* flag,
-                                bool (*validate_fn)(const char*, bool)) {
-    return butil::RegisterFlagValidatorOrDieImpl(flag, validate_fn);
-}
+                                bool (*validate_fn)(const char*, bool)) { __builtin_trap() /* STUB: not implemented */; }
 bool RegisterFlagValidatorOrDie(const int32_t* flag,
-                                bool (*validate_fn)(const char*, int32_t)) {
-    return butil::RegisterFlagValidatorOrDieImpl(flag, validate_fn);
-}
+                                bool (*validate_fn)(const char*, int32_t)) { __builtin_trap() /* STUB: not implemented */; }
 bool RegisterFlagValidatorOrDie(const uint32_t* flag,
-                                bool (*validate_fn)(const char*, uint32_t)) {
-    return butil::RegisterFlagValidatorOrDieImpl(flag, validate_fn);
-}
+                                bool (*validate_fn)(const char*, uint32_t)) { __builtin_trap() /* STUB: not implemented */; }
 bool RegisterFlagValidatorOrDie(const int64_t* flag,
-                                bool (*validate_fn)(const char*, int64_t)) {
-    return butil::RegisterFlagValidatorOrDieImpl(flag, validate_fn);
-}
+                                bool (*validate_fn)(const char*, int64_t)) { __builtin_trap() /* STUB: not implemented */; }
 bool RegisterFlagValidatorOrDie(const uint64_t* flag,
-                                bool (*validate_fn)(const char*, uint64_t)) {
-    return butil::RegisterFlagValidatorOrDieImpl(flag, validate_fn);
-}
+                                bool (*validate_fn)(const char*, uint64_t)) { __builtin_trap() /* STUB: not implemented */; }
 bool RegisterFlagValidatorOrDie(const double* flag,
-                                bool (*validate_fn)(const char*, double)) {
-    return butil::RegisterFlagValidatorOrDieImpl(flag, validate_fn);
-}
+                                bool (*validate_fn)(const char*, double)) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

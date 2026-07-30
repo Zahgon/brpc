@@ -48,7 +48,7 @@ public:
     RedisReply(butil::Arena* arena);
 
     // Type of the reply.
-    RedisReplyType type() const { return _type; }
+    RedisReplyType type() const { __builtin_trap() /* STUB: not implemented */; }
     
     bool is_nil() const;     // True if the reply is a (redis) nil.
     bool is_integer() const; // True if the reply is an integer.
@@ -167,169 +167,52 @@ private:
 
 // =========== inline impl. ==============
 
-inline std::ostream& operator<<(std::ostream& os, const RedisReply& r) {
-    r.Print(os);
-    return os;
-}
+inline std::ostream& operator<<(std::ostream& os, const RedisReply& r) { __builtin_trap() /* STUB: not implemented */; }
 
-inline void RedisReply::Reset() {
-    _type = REDIS_REPLY_NIL;
-    _length = 0;
-    _data.array.last_index = -1;
-    _data.array.replies = NULL;
-    // _arena should not be reset because further memory allocation needs it.
-}
+inline void RedisReply::Reset() { __builtin_trap() /* STUB: not implemented */; }
 
 inline RedisReply::RedisReply(butil::Arena* arena)
-    : _arena(arena) {
-    Reset();
-}
+    : _arena(arena) { __builtin_trap() /* STUB: not implemented */; }
 
-inline bool RedisReply::is_nil() const {
-    return (_type == REDIS_REPLY_NIL || _length == npos);
-}
-inline bool RedisReply::is_error() const { return _type == REDIS_REPLY_ERROR; }
-inline bool RedisReply::is_integer() const { return _type == REDIS_REPLY_INTEGER; }
+inline bool RedisReply::is_nil() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool RedisReply::is_error() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool RedisReply::is_integer() const { __builtin_trap() /* STUB: not implemented */; }
 inline bool RedisReply::is_string() const
-{ return _type == REDIS_REPLY_STRING || _type == REDIS_REPLY_STATUS; }
-inline bool RedisReply::is_array() const { return _type == REDIS_REPLY_ARRAY; }
+{ __builtin_trap() /* STUB: not implemented */; }
+inline bool RedisReply::is_array() const { __builtin_trap() /* STUB: not implemented */; }
 
-inline int64_t RedisReply::integer() const {
-    if (is_integer()) {
-        return _data.integer;
-    }
-    CHECK(false) << "The reply is " << RedisReplyTypeToString(_type)
-                 << ", not an integer";
-    return 0;
-}
+inline int64_t RedisReply::integer() const { __builtin_trap() /* STUB: not implemented */; }
 
-inline void RedisReply::SetNullArray() {
-    if (_type != REDIS_REPLY_NIL) {
-        Reset();
-    }
-    _type = REDIS_REPLY_ARRAY;
-    _length = npos;
-}
+inline void RedisReply::SetNullArray() { __builtin_trap() /* STUB: not implemented */; }
 
-inline void RedisReply::SetNullString() {
-    if (_type != REDIS_REPLY_NIL) {
-        Reset();
-    }
-    _type = REDIS_REPLY_STRING;
-    _length = npos;
-}
+inline void RedisReply::SetNullString() { __builtin_trap() /* STUB: not implemented */; }
 
-inline void RedisReply::SetStatus(const butil::StringPiece& str) {
-    return SetStringImpl(str, REDIS_REPLY_STATUS);
-}
-inline void RedisReply::FormatStatus(const char* fmt, ...) {
-    va_list ap;
-    va_start(ap, fmt);
-    FormatStringImpl(fmt, ap, REDIS_REPLY_STATUS);
-    va_end(ap);
-}
+inline void RedisReply::SetStatus(const butil::StringPiece& str) { __builtin_trap() /* STUB: not implemented */; }
+inline void RedisReply::FormatStatus(const char* fmt, ...) { __builtin_trap() /* STUB: not implemented */; }
 
-inline void RedisReply::SetError(const butil::StringPiece& str) {
-    return SetStringImpl(str, REDIS_REPLY_ERROR);
-}
-inline void RedisReply::FormatError(const char* fmt, ...) {
-    va_list ap;
-    va_start(ap, fmt);
-    FormatStringImpl(fmt, ap, REDIS_REPLY_ERROR);
-    va_end(ap);
-}
+inline void RedisReply::SetError(const butil::StringPiece& str) { __builtin_trap() /* STUB: not implemented */; }
+inline void RedisReply::FormatError(const char* fmt, ...) { __builtin_trap() /* STUB: not implemented */; }
 
-inline void RedisReply::SetInteger(int64_t value) {
-    if (_type != REDIS_REPLY_NIL) {
-        Reset();
-    }
-    _type = REDIS_REPLY_INTEGER;
-    _length = 0;
-    _data.integer = value;
-}
+inline void RedisReply::SetInteger(int64_t value) { __builtin_trap() /* STUB: not implemented */; }
 
-inline void RedisReply::SetString(const butil::StringPiece& str) {
-    return SetStringImpl(str, REDIS_REPLY_STRING);
-}
-inline void RedisReply::FormatString(const char* fmt, ...) {
-    va_list ap;
-    va_start(ap, fmt);
-    FormatStringImpl(fmt, ap, REDIS_REPLY_STRING);
-    va_end(ap);
-}
+inline void RedisReply::SetString(const butil::StringPiece& str) { __builtin_trap() /* STUB: not implemented */; }
+inline void RedisReply::FormatString(const char* fmt, ...) { __builtin_trap() /* STUB: not implemented */; }
 
-inline const char* RedisReply::c_str() const {
-    if (is_string()) {
-        if (_length < (int)sizeof(_data.short_str)) { // SSO
-            return _data.short_str;
-        } else {
-            return _data.long_str;
-        }
-    }
-    CHECK(false) << "The reply is " << RedisReplyTypeToString(_type)
-                 << ", not a string";
-    return "";
-}
+inline const char* RedisReply::c_str() const { __builtin_trap() /* STUB: not implemented */; }
 
-inline butil::StringPiece RedisReply::data() const {
-    if (is_string()) {
-        if (_length < (int)sizeof(_data.short_str)) { // SSO
-            return butil::StringPiece(_data.short_str, _length);
-        } else {
-            return butil::StringPiece(_data.long_str, _length);
-        }
-    }
-    CHECK(false) << "The reply is " << RedisReplyTypeToString(_type)
-                 << ", not a string";
-    return butil::StringPiece();
-}
+inline butil::StringPiece RedisReply::data() const { __builtin_trap() /* STUB: not implemented */; }
 
-inline const char* RedisReply::error_message() const {
-    if (is_error()) {
-        if (_length < (int)sizeof(_data.short_str)) { // SSO
-            return _data.short_str;
-        } else {
-            return _data.long_str;
-        }
-    }
-    CHECK(false) << "The reply is " << RedisReplyTypeToString(_type)
-                 << ", not an error";
-    return "";
-}
+inline const char* RedisReply::error_message() const { __builtin_trap() /* STUB: not implemented */; }
 
-inline size_t RedisReply::size() const {
-    return _length;
-}
+inline size_t RedisReply::size() const { __builtin_trap() /* STUB: not implemented */; }
 
-inline RedisReply& RedisReply::operator[](size_t index) {
-    return const_cast<RedisReply&>(
-            const_cast<const RedisReply*>(this)->operator[](index));
-}
+inline RedisReply& RedisReply::operator[](size_t index) { __builtin_trap() /* STUB: not implemented */; }
 
-inline const RedisReply& RedisReply::operator[](size_t index) const {
-    if (is_array() && index < (size_t)_length) {
-        return _data.array.replies[index];
-    }
-    static RedisReply redis_nil(NULL);
-    return redis_nil;
-}
+inline const RedisReply& RedisReply::operator[](size_t index) const { __builtin_trap() /* STUB: not implemented */; }
 
-inline void RedisReply::Swap(RedisReply& other) {
-    std::swap(_type, other._type);
-    std::swap(_length, other._length);
-    std::swap(_data.padding[0], other._data.padding[0]);
-    std::swap(_data.padding[1], other._data.padding[1]);
-    // reply _arena should not be swapped because _arena point to address in redisresponse.
-    // std::swap(_arena, other._arena);
-}
+inline void RedisReply::Swap(RedisReply& other) { __builtin_trap() /* STUB: not implemented */; }
 
-inline void RedisReply::CopyFromSameArena(const RedisReply& other) {
-    _type = other._type;
-    _length = other._length;
-    _data.padding[0] = other._data.padding[0];
-    _data.padding[1] = other._data.padding[1];
-    _arena = other._arena;
-}
+inline void RedisReply::CopyFromSameArena(const RedisReply& other) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc
 

@@ -121,46 +121,14 @@ using BUTIL_HASH_NAMESPACE::hash_multiset;
 using BUTIL_HASH_NAMESPACE::hash_set;
 
 // Implement hashing for pairs of at-most 32 bit integer values.
-inline std::size_t HashInts32(uint32_t value1, uint32_t value2) {
-  uint64_t value1_64 = value1;
-  uint64_t hash64 = (value1_64 << 32) | value2;
-  return static_cast<size_t>(fmix64(hash64));
-}
+inline std::size_t HashInts32(uint32_t value1, uint32_t value2) { __builtin_trap() /* STUB: not implemented */; }
 
 // Implement hashing for pairs of up-to 64-bit integer values.
 // We use the compound integer hash method to produce a 64-bit hash code, by
 // breaking the two 64-bit inputs into 4 32-bit values:
 // http://opendatastructures.org/versions/edition-0.1d/ods-java/node33.html#SECTION00832000000000000000
 // Then we reduce our result to 32 bits if required, similar to above.
-inline std::size_t HashInts64(uint64_t value1, uint64_t value2) {
-  uint32_t short_random1 = 842304669U;
-  uint32_t short_random2 = 619063811U;
-  uint32_t short_random3 = 937041849U;
-  uint32_t short_random4 = 3309708029U;
-
-  uint32_t value1a = static_cast<uint32_t>(value1 & 0xffffffff);
-  uint32_t value1b = static_cast<uint32_t>((value1 >> 32) & 0xffffffff);
-  uint32_t value2a = static_cast<uint32_t>(value2 & 0xffffffff);
-  uint32_t value2b = static_cast<uint32_t>((value2 >> 32) & 0xffffffff);
-
-  uint64_t product1 = static_cast<uint64_t>(value1a) * short_random1;
-  uint64_t product2 = static_cast<uint64_t>(value1b) * short_random2;
-  uint64_t product3 = static_cast<uint64_t>(value2a) * short_random3;
-  uint64_t product4 = static_cast<uint64_t>(value2b) * short_random4;
-
-  uint64_t hash64 = product1 + product2 + product3 + product4;
-
-  if (sizeof(std::size_t) >= sizeof(uint64_t))
-    return static_cast<std::size_t>(hash64);
-
-  uint64_t odd_random = 1578233944LL << 32 | 194370989LL;
-  uint32_t shift_random = 20591U << 16;
-
-  hash64 = hash64 * odd_random + shift_random;
-  std::size_t high_bits = static_cast<std::size_t>(
-      hash64 >> (8 * (sizeof(uint64_t) - sizeof(std::size_t))));
-  return high_bits;
-}
+inline std::size_t HashInts64(uint64_t value1, uint64_t value2) { __builtin_trap() /* STUB: not implemented */; }
 
 #define DEFINE_32BIT_PAIR_HASH(Type1, Type2) \
 inline std::size_t HashPair(Type1 value1, Type2 value2) { \
@@ -226,26 +194,18 @@ namespace BUTIL_HASH_NAMESPACE {
 #if defined(COMPILER_MSVC)
 
 template<typename Type1, typename Type2>
-inline std::size_t hash_value(const std::pair<Type1, Type2>& value) {
-  return butil::HashPair(value.first, value.second);
-}
+inline std::size_t hash_value(const std::pair<Type1, Type2>& value) { __builtin_trap() /* STUB: not implemented */; }
 template<typename Type>
-inline std::size_t hash_value(Type* ptr) {
-  return (uintptr_t)ptr;
-}
+inline std::size_t hash_value(Type* ptr) { __builtin_trap() /* STUB: not implemented */; }
 
 #elif defined(COMPILER_GCC)
 template<typename Type1, typename Type2>
 struct hash<std::pair<Type1, Type2> > {
-  std::size_t operator()(std::pair<Type1, Type2> value) const {
-    return butil::HashPair(value.first, value.second);
-  }
+  std::size_t operator()(std::pair<Type1, Type2> value) const { __builtin_trap() /* STUB: not implemented */; }
 };
 template<typename Type>
 struct hash<Type*> {
-  std::size_t operator()(Type* ptr) const {
-    return (uintptr_t)ptr;
-  }
+  std::size_t operator()(Type* ptr) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 #else

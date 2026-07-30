@@ -59,7 +59,7 @@ public:
     int save_bin(const void *buf, size_t count);
     
     // Get name of the temporary file.
-    const char *fname() const { return _fname; }
+    const char *fname() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     // TempFile is associated with file, copying makes no sense.

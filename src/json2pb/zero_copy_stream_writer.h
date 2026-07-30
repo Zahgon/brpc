@@ -43,65 +43,24 @@ public:
     typedef char Ch;
     ZeroCopyStreamWriter(google::protobuf::io::ZeroCopyOutputStream *stream)
         : _stream(stream), _data(NULL), 
-          _cursor(NULL), _data_size(0) {
-    }
-    ~ZeroCopyStreamWriter() {
-        if (_stream && _data) {
-            _stream->BackUp(RemainSize());
-        }
-        _stream = NULL;
-    }
+          _cursor(NULL), _data_size(0) { __builtin_trap() /* STUB: not implemented */; }
+    ~ZeroCopyStreamWriter() { __builtin_trap() /* STUB: not implemented */; }
 
-    void Put(char c) {
-        if (__builtin_expect(AcquireNextBuf(), 1)) {
-            *_cursor = c;
-            ++_cursor;
-        }
-    }
-    void PutN(char c, size_t n) {
-        while (AcquireNextBuf() && n > 0) {
-            size_t remain_size = RemainSize();
-            size_t to_write = n > remain_size ? remain_size : n;
-            memset(_cursor, c, to_write);
-            _cursor += to_write;
-            n -= to_write;
-        }
-    }
-    void Puts(const char* str, size_t length) {
-        while (AcquireNextBuf() && length > 0) {
-            size_t remain_size = RemainSize();
-            size_t to_write = length > remain_size ? remain_size : length;
-            memcpy(_cursor, str, to_write);
-            _cursor += to_write;
-            str += to_write;
-            length -= to_write;
-        }
-    }
+    void Put(char c) { __builtin_trap() /* STUB: not implemented */; }
+    void PutN(char c, size_t n) { __builtin_trap() /* STUB: not implemented */; }
+    void Puts(const char* str, size_t length) { __builtin_trap() /* STUB: not implemented */; }
 
-    void Flush() {}
+    void Flush() { __builtin_trap() /* STUB: not implemented */; }
 
     // TODO: Add BIADU_CHECK
-    char Peek() { return 0; }
-    char Take() { return 0; }
-    size_t Tell() { return 0; }
-    char *PutBegin() { return NULL; }
-    size_t PutEnd(char *) { return 0; }
+    char Peek() { __builtin_trap() /* STUB: not implemented */; }
+    char Take() { __builtin_trap() /* STUB: not implemented */; }
+    size_t Tell() { __builtin_trap() /* STUB: not implemented */; }
+    char *PutBegin() { __builtin_trap() /* STUB: not implemented */; }
+    size_t PutEnd(char *) { __builtin_trap() /* STUB: not implemented */; }
 private:
-    bool AcquireNextBuf() {
-        if (__builtin_expect(!_stream, 0)) {
-            return false;
-        }
-        if (_data == NULL || _cursor == _data + _data_size) {
-            if (!_stream->Next((void **)&_data, &_data_size)) {
-                return false;
-            } 
-            _cursor = _data;
-        }
-        return true;
-    }
-    size_t RemainSize() {
-        return _data_size - (_cursor - _data);
-    }
+    bool AcquireNextBuf() { __builtin_trap() /* STUB: not implemented */; }
+    size_t RemainSize() { __builtin_trap() /* STUB: not implemented */; }
 
     google::protobuf::io::ZeroCopyOutputStream *_stream;
     char *_data;

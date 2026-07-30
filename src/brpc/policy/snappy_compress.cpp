@@ -25,61 +25,13 @@
 namespace brpc {
 namespace policy {
 
-bool SnappyCompress(const google::protobuf::Message& msg, butil::IOBuf* buf) {
-    butil::IOBuf serialized_pb;
-    butil::IOBufAsZeroCopyOutputStream wrapper(&serialized_pb);
-    bool ok;
-    if (msg.GetDescriptor() == Serializer::descriptor()) {
-        ok = ((const Serializer&)msg).SerializeTo(&wrapper);
-    } else {
-        ok = msg.SerializeToZeroCopyStream(&wrapper);
-    }
-    if (!ok) {
-        LOG(WARNING) << "Fail to serialize input pb="
-                     << msg.GetDescriptor()->full_name();
-        return false;
-    }
+bool SnappyCompress(const google::protobuf::Message& msg, butil::IOBuf* buf) { __builtin_trap() /* STUB: not implemented */; }
 
-    ok = SnappyCompress(serialized_pb, buf);
-    if (!ok) {
-        LOG(WARNING) << "Fail to snappy::Compress, size="
-                     << serialized_pb.size();
-    }
-    return ok;
-}
+bool SnappyDecompress(const butil::IOBuf& data, google::protobuf::Message* msg) { __builtin_trap() /* STUB: not implemented */; }
 
-bool SnappyDecompress(const butil::IOBuf& data, google::protobuf::Message* msg) {
-    butil::IOBuf binary_pb;
-    if (!SnappyDecompress(data, &binary_pb)) {
-        LOG(WARNING) << "Fail to snappy::Uncompress, size=" << data.size();
-        return false;
-    }
+bool SnappyCompress(const butil::IOBuf& in, butil::IOBuf* out) { __builtin_trap() /* STUB: not implemented */; }
 
-    bool ok;
-    butil::IOBufAsZeroCopyInputStream stream(binary_pb);
-    if (msg->GetDescriptor() == Deserializer::descriptor()) {
-        ok = ((Deserializer*)msg)->DeserializeFrom(&stream);
-    } else {
-        ok = msg->ParseFromZeroCopyStream(&stream);
-    }
-    if (!ok) {
-        LOG(WARNING) << "Fail to eserialize input message="
-                     << msg->GetDescriptor()->full_name();
-    }
-    return ok;
-}
-
-bool SnappyCompress(const butil::IOBuf& in, butil::IOBuf* out) {
-    butil::IOBufAsSnappySource source(in);
-    butil::IOBufAsSnappySink sink(*out);
-    return butil::snappy::Compress(&source, &sink);
-}
-
-bool SnappyDecompress(const butil::IOBuf& in, butil::IOBuf* out) {
-    butil::IOBufAsSnappySource source(in);
-    butil::IOBufAsSnappySink sink(*out);
-    return butil::snappy::Uncompress(&source, &sink);
-}
+bool SnappyDecompress(const butil::IOBuf& in, butil::IOBuf* out) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace policy
 } // namespace brpc

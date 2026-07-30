@@ -66,8 +66,8 @@ static const adopt_lock_t adopt_lock = {};
 
 template <typename Mutex> class lock_guard {
 public:
-    explicit lock_guard(Mutex & mutex) : _pmutex(&mutex) { _pmutex->lock(); }
-    ~lock_guard() { _pmutex->unlock(); }
+    explicit lock_guard(Mutex & mutex) : _pmutex(&mutex) { __builtin_trap() /* STUB: not implemented */; }
+    ~lock_guard() { __builtin_trap() /* STUB: not implemented */; }
 private:
     DISALLOW_COPY_AND_ASSIGN(lock_guard);
     Mutex* _pmutex;
@@ -77,69 +77,34 @@ template <typename Mutex> class unique_lock {
     DISALLOW_COPY_AND_ASSIGN(unique_lock);
 public:
     typedef Mutex mutex_type;
-    unique_lock() : _mutex(NULL), _owns_lock(false) {}
+    unique_lock() : _mutex(NULL), _owns_lock(false) { __builtin_trap() /* STUB: not implemented */; }
     explicit unique_lock(mutex_type& mutex)
-        : _mutex(&mutex), _owns_lock(true) {
-        mutex.lock();
-    }
+        : _mutex(&mutex), _owns_lock(true) { __builtin_trap() /* STUB: not implemented */; }
     unique_lock(mutex_type& mutex, defer_lock_t)
         : _mutex(&mutex), _owns_lock(false)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
     unique_lock(mutex_type& mutex, try_to_lock_t) 
         : _mutex(&mutex), _owns_lock(mutex.try_lock())
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
     unique_lock(mutex_type& mutex, adopt_lock_t) 
         : _mutex(&mutex), _owns_lock(true)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    ~unique_lock() {
-        if (_owns_lock) {
-            _mutex->unlock();
-        }
-    }
+    ~unique_lock() { __builtin_trap() /* STUB: not implemented */; }
 
-    void lock() {
-        if (_owns_lock) {
-            CHECK(false) << "Detected deadlock issue";     
-            return;
-        }
-        _owns_lock = true;
-        _mutex->lock();
-    }
+    void lock() { __builtin_trap() /* STUB: not implemented */; }
 
-    bool try_lock() {
-        if (_owns_lock) {
-            CHECK(false) << "Detected deadlock issue";     
-            return false;
-        }
-        _owns_lock = _mutex->try_lock();
-        return _owns_lock;
-    }
+    bool try_lock() { __builtin_trap() /* STUB: not implemented */; }
 
-    void unlock() {
-        if (!_owns_lock) {
-            CHECK(false) << "Invalid operation";
-            return;
-        }
-        _mutex->unlock();
-        _owns_lock = false;
-    }
+    void unlock() { __builtin_trap() /* STUB: not implemented */; }
 
-    void swap(unique_lock& rhs) {
-        std::swap(_mutex, rhs._mutex);
-        std::swap(_owns_lock, rhs._owns_lock);
-    }
+    void swap(unique_lock& rhs) { __builtin_trap() /* STUB: not implemented */; }
 
-    mutex_type* release() {
-        mutex_type* saved_mutex = _mutex;
-        _mutex = NULL;
-        _owns_lock = false;
-        return saved_mutex;
-    }
+    mutex_type* release() { __builtin_trap() /* STUB: not implemented */; }
 
-    mutex_type* mutex() { return _mutex; }
-    bool owns_lock() const { return _owns_lock; }
-    operator bool() const { return owns_lock(); }
+    mutex_type* mutex() { __builtin_trap() /* STUB: not implemented */; }
+    bool owns_lock() const { __builtin_trap() /* STUB: not implemented */; }
+    operator bool() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     mutex_type*                     _mutex;
@@ -152,27 +117,9 @@ private:
 
 template<> class lock_guard<pthread_mutex_t> {
 public:
-    explicit lock_guard(pthread_mutex_t & mutex) : _pmutex(&mutex) {
-#if !defined(NDEBUG)
-        const int rc = pthread_mutex_lock(_pmutex);
-        if (rc) {
-            LOG(FATAL) << "Fail to lock pthread_mutex_t=" << _pmutex << ", " << berror(rc);
-            _pmutex = NULL;
-        }
-#else
-        pthread_mutex_lock(_pmutex);
-#endif  // NDEBUG
-    }
+    explicit lock_guard(pthread_mutex_t & mutex) : _pmutex(&mutex) { __builtin_trap() /* STUB: not implemented */; }
     
-    ~lock_guard() {
-#ifndef NDEBUG
-        if (_pmutex) {
-            pthread_mutex_unlock(_pmutex);
-        }
-#else
-        pthread_mutex_unlock(_pmutex);
-#endif
-    }
+    ~lock_guard() { __builtin_trap() /* STUB: not implemented */; }
     
 private:
     DISALLOW_COPY_AND_ASSIGN(lock_guard);
@@ -181,27 +128,9 @@ private:
 
 template<> class lock_guard<pthread_spinlock_t> {
 public:
-    explicit lock_guard(pthread_spinlock_t & spin) : _pspin(&spin) {
-#if !defined(NDEBUG)
-        const int rc = pthread_spin_lock(_pspin);
-        if (rc) {
-            LOG(FATAL) << "Fail to lock pthread_spinlock_t=" << _pspin << ", " << berror(rc);
-            _pspin = NULL;
-        }
-#else
-        pthread_spin_lock(_pspin);
-#endif  // NDEBUG
-    }
+    explicit lock_guard(pthread_spinlock_t & spin) : _pspin(&spin) { __builtin_trap() /* STUB: not implemented */; }
     
-    ~lock_guard() {
-#ifndef NDEBUG
-        if (_pspin) {
-            pthread_spin_unlock(_pspin);
-        }
-#else
-        pthread_spin_unlock(_pspin);
-#endif
-    }
+    ~lock_guard() { __builtin_trap() /* STUB: not implemented */; }
     
 private:
     DISALLOW_COPY_AND_ASSIGN(lock_guard);
@@ -212,78 +141,34 @@ template<> class unique_lock<pthread_mutex_t> {
     DISALLOW_COPY_AND_ASSIGN(unique_lock);
 public:
     typedef pthread_mutex_t         mutex_type;
-    unique_lock() : _mutex(NULL), _owns_lock(false) {}
+    unique_lock() : _mutex(NULL), _owns_lock(false) { __builtin_trap() /* STUB: not implemented */; }
     explicit unique_lock(mutex_type& mutex)
-        : _mutex(&mutex), _owns_lock(true) {
-        pthread_mutex_lock(_mutex);
-    }
+        : _mutex(&mutex), _owns_lock(true) { __builtin_trap() /* STUB: not implemented */; }
     unique_lock(mutex_type& mutex, defer_lock_t)
         : _mutex(&mutex), _owns_lock(false)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
     unique_lock(mutex_type& mutex, try_to_lock_t) 
         : _mutex(&mutex), _owns_lock(pthread_mutex_trylock(&mutex) == 0)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
     unique_lock(mutex_type& mutex, adopt_lock_t) 
         : _mutex(&mutex), _owns_lock(true)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    ~unique_lock() {
-        if (_owns_lock) {
-            pthread_mutex_unlock(_mutex);
-        }
-    }
+    ~unique_lock() { __builtin_trap() /* STUB: not implemented */; }
 
-    void lock() {
-        if (_owns_lock) {
-            CHECK(false) << "Detected deadlock issue";     
-            return;
-        }
-#if !defined(NDEBUG)
-        const int rc = pthread_mutex_lock(_mutex);
-        if (rc) {
-            LOG(FATAL) << "Fail to lock pthread_mutex=" << _mutex << ", " << berror(rc);
-            return;
-        }
-        _owns_lock = true;
-#else
-        _owns_lock = true;
-        pthread_mutex_lock(_mutex);
-#endif  // NDEBUG
-    }
+    void lock() { __builtin_trap() /* STUB: not implemented */; }
 
-    bool try_lock() {
-        if (_owns_lock) {
-            CHECK(false) << "Detected deadlock issue";     
-            return false;
-        }
-        _owns_lock = !pthread_mutex_trylock(_mutex);
-        return _owns_lock;
-    }
+    bool try_lock() { __builtin_trap() /* STUB: not implemented */; }
 
-    void unlock() {
-        if (!_owns_lock) {
-            CHECK(false) << "Invalid operation";
-            return;
-        }
-        pthread_mutex_unlock(_mutex);
-        _owns_lock = false;
-    }
+    void unlock() { __builtin_trap() /* STUB: not implemented */; }
 
-    void swap(unique_lock& rhs) {
-        std::swap(_mutex, rhs._mutex);
-        std::swap(_owns_lock, rhs._owns_lock);
-    }
+    void swap(unique_lock& rhs) { __builtin_trap() /* STUB: not implemented */; }
 
-    mutex_type* release() {
-        mutex_type* saved_mutex = _mutex;
-        _mutex = NULL;
-        _owns_lock = false;
-        return saved_mutex;
-    }
+    mutex_type* release() { __builtin_trap() /* STUB: not implemented */; }
 
-    mutex_type* mutex() { return _mutex; }
-    bool owns_lock() const { return _owns_lock; }
-    operator bool() const { return owns_lock(); }
+    mutex_type* mutex() { __builtin_trap() /* STUB: not implemented */; }
+    bool owns_lock() const { __builtin_trap() /* STUB: not implemented */; }
+    operator bool() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     mutex_type*                     _mutex;
@@ -294,78 +179,34 @@ template<> class unique_lock<pthread_spinlock_t> {
     DISALLOW_COPY_AND_ASSIGN(unique_lock);
 public:
     typedef pthread_spinlock_t  mutex_type;
-    unique_lock() : _mutex(NULL), _owns_lock(false) {}
+    unique_lock() : _mutex(NULL), _owns_lock(false) { __builtin_trap() /* STUB: not implemented */; }
     explicit unique_lock(mutex_type& mutex)
-        : _mutex(&mutex), _owns_lock(true) {
-        pthread_spin_lock(_mutex);
-    }
+        : _mutex(&mutex), _owns_lock(true) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~unique_lock() {
-        if (_owns_lock) {
-            pthread_spin_unlock(_mutex);
-        }
-    }
+    ~unique_lock() { __builtin_trap() /* STUB: not implemented */; }
     unique_lock(mutex_type& mutex, defer_lock_t)
         : _mutex(&mutex), _owns_lock(false)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
     unique_lock(mutex_type& mutex, try_to_lock_t) 
         : _mutex(&mutex), _owns_lock(pthread_spin_trylock(&mutex) == 0)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
     unique_lock(mutex_type& mutex, adopt_lock_t) 
         : _mutex(&mutex), _owns_lock(true)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    void lock() {
-        if (_owns_lock) {
-            CHECK(false) << "Detected deadlock issue";     
-            return;
-        }
-#if !defined(NDEBUG)
-        const int rc = pthread_spin_lock(_mutex);
-        if (rc) {
-            LOG(FATAL) << "Fail to lock pthread_spinlock=" << _mutex << ", " << berror(rc);
-            return;
-        }
-        _owns_lock = true;
-#else
-        _owns_lock = true;
-        pthread_spin_lock(_mutex);
-#endif  // NDEBUG
-    }
+    void lock() { __builtin_trap() /* STUB: not implemented */; }
 
-    bool try_lock() {
-        if (_owns_lock) {
-            CHECK(false) << "Detected deadlock issue";     
-            return false;
-        }
-        _owns_lock = !pthread_spin_trylock(_mutex);
-        return _owns_lock;
-    }
+    bool try_lock() { __builtin_trap() /* STUB: not implemented */; }
 
-    void unlock() {
-        if (!_owns_lock) {
-            CHECK(false) << "Invalid operation";
-            return;
-        }
-        pthread_spin_unlock(_mutex);
-        _owns_lock = false;
-    }
+    void unlock() { __builtin_trap() /* STUB: not implemented */; }
 
-    void swap(unique_lock& rhs) {
-        std::swap(_mutex, rhs._mutex);
-        std::swap(_owns_lock, rhs._owns_lock);
-    }
+    void swap(unique_lock& rhs) { __builtin_trap() /* STUB: not implemented */; }
 
-    mutex_type* release() {
-        mutex_type* saved_mutex = _mutex;
-        _mutex = NULL;
-        _owns_lock = false;
-        return saved_mutex;
-    }
+    mutex_type* release() { __builtin_trap() /* STUB: not implemented */; }
 
-    mutex_type* mutex() { return _mutex; }
-    bool owns_lock() const { return _owns_lock; }
-    operator bool() const { return owns_lock(); }
+    mutex_type* mutex() { __builtin_trap() /* STUB: not implemented */; }
+    bool owns_lock() const { __builtin_trap() /* STUB: not implemented */; }
+    operator bool() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     mutex_type*                     _mutex;
@@ -380,20 +221,7 @@ namespace butil {
 
 // Lock both lck1 and lck2 without the deadlock issue.
 template <typename Mutex1, typename Mutex2>
-void double_lock(std::unique_lock<Mutex1> &lck1, std::unique_lock<Mutex2> &lck2) {
-    DCHECK(!lck1.owns_lock());
-    DCHECK(!lck2.owns_lock());
-    volatile void* const ptr1 = lck1.mutex();
-    volatile void* const ptr2 = lck2.mutex();
-    DCHECK_NE(ptr1, ptr2);
-    if (ptr1 < ptr2) {
-        lck1.lock();
-        lck2.lock();
-    } else {
-        lck2.lock();
-        lck1.lock();
-    }
-}
+void double_lock(std::unique_lock<Mutex1> &lck1, std::unique_lock<Mutex2> &lck2) { __builtin_trap() /* STUB: not implemented */; }
 
 };
 

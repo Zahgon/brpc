@@ -44,37 +44,19 @@ namespace butil {
 class RawPacker {
 public:
     // Notice: User must guarantee `stream' is as long as the packed data.
-    explicit RawPacker(void* stream) : _stream((char*)stream) {}
+    explicit RawPacker(void* stream) : _stream((char*)stream) { __builtin_trap() /* STUB: not implemented */; }
 
     // Not using operator<< because some values may be packed differently from
     // its type.
-    RawPacker& pack16(uint16_t host_value) {
-        *(uint16_t*)_stream = HostToNet16(host_value);
-        _stream += 2;
-        return *this;
-    }
+    RawPacker& pack16(uint16_t host_value) { __builtin_trap() /* STUB: not implemented */; }
 
 
-    RawPacker& pack32(uint32_t host_value) {
-        *(uint32_t*)_stream = HostToNet32(host_value);
-        _stream += 4;
-        return *this;
-    }
+    RawPacker& pack32(uint32_t host_value) { __builtin_trap() /* STUB: not implemented */; }
 
-    RawPacker& pack64(uint64_t host_value) {
-        uint32_t *p = (uint32_t*)_stream;
-        p[0] = HostToNet32(host_value >> 32);
-        p[1] = HostToNet32(host_value & 0xFFFFFFFF);
-        _stream += 8;
-        return *this;
-    }
+    RawPacker& pack64(uint64_t host_value) { __builtin_trap() /* STUB: not implemented */; }
 
     // Pack `n' raw bytes from `data' as-is (no byte order conversion).
-    RawPacker& pack_bytes(const void* data, size_t n) {
-        memcpy(_stream, data, n);
-        _stream += n;
-        return *this;
-    }
+    RawPacker& pack_bytes(const void* data, size_t n) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     char* _stream;
@@ -84,33 +66,16 @@ private:
 // packed by RawPacker.
 class RawUnpacker {
 public:
-    explicit RawUnpacker(const void* stream) : _stream((const char*)stream) {}
+    explicit RawUnpacker(const void* stream) : _stream((const char*)stream) { __builtin_trap() /* STUB: not implemented */; }
 
-    RawUnpacker& unpack16(uint16_t& host_value) {
-        host_value = NetToHost16(*(const uint16_t*)_stream);
-        _stream += 2;
-        return *this;
-    }
+    RawUnpacker& unpack16(uint16_t& host_value) { __builtin_trap() /* STUB: not implemented */; }
 
-    RawUnpacker& unpack32(uint32_t& host_value) {
-        host_value = NetToHost32(*(const uint32_t*)_stream);
-        _stream += 4;
-        return *this;
-    }
+    RawUnpacker& unpack32(uint32_t& host_value) { __builtin_trap() /* STUB: not implemented */; }
 
-    RawUnpacker& unpack64(uint64_t& host_value) {
-        const uint32_t *p = (const uint32_t*)_stream;
-        host_value = (((uint64_t)NetToHost32(p[0])) << 32) | NetToHost32(p[1]);
-        _stream += 8;
-        return *this;
-    }
+    RawUnpacker& unpack64(uint64_t& host_value) { __builtin_trap() /* STUB: not implemented */; }
 
     // Unpack `n' raw bytes into `data' as-is (no byte order conversion).
-    RawUnpacker& unpack_bytes(void* data, size_t n) {
-        memcpy(data, _stream, n);
-        _stream += n;
-        return *this;
-    }
+    RawUnpacker& unpack_bytes(void* data, size_t n) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     const char* _stream;

@@ -33,13 +33,13 @@ public:
     static const size_t DEFAULT_MAX_LENGTH = 64;
     
     ToPrintable(const IOBuf& b, size_t max_length = DEFAULT_MAX_LENGTH)
-        : _iobuf(&b), _max_length(max_length) {}
+        : _iobuf(&b), _max_length(max_length) { __builtin_trap() /* STUB: not implemented */; }
 
     ToPrintable(const StringPiece& str, size_t max_length = DEFAULT_MAX_LENGTH)
-        : _iobuf(NULL), _str(str), _max_length(max_length) {}
+        : _iobuf(NULL), _str(str), _max_length(max_length) { __builtin_trap() /* STUB: not implemented */; }
 
     ToPrintable(const void* data, size_t n, size_t max_length = DEFAULT_MAX_LENGTH)
-        : _iobuf(NULL), _str((const char*)data, n), _max_length(max_length) {}
+        : _iobuf(NULL), _str((const char*)data, n), _max_length(max_length) { __builtin_trap() /* STUB: not implemented */; }
     
     void Print(std::ostream& os) const;
 
@@ -52,10 +52,7 @@ private:
 // Keep old name for compatibility.
 typedef ToPrintable PrintedAsBinary;
 
-inline std::ostream& operator<<(std::ostream& os, const ToPrintable& p) {
-    p.Print(os);
-    return os;
-}
+inline std::ostream& operator<<(std::ostream& os, const ToPrintable& p) { __builtin_trap() /* STUB: not implemented */; }
 
 // Convert binary data to a printable string.
 std::string ToPrintableString(const IOBuf& data,

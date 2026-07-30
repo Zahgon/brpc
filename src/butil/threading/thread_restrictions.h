@@ -166,12 +166,12 @@ class BUTIL_EXPORT ThreadRestrictions {
 #else
   // Inline the empty definitions of these functions so that they can be
   // compiled out.
-  static bool SetIOAllowed(bool) { return true; }
-  static void AssertIOAllowed() {}
-  static bool SetSingletonAllowed(bool) { return true; }
-  static void AssertSingletonAllowed() {}
-  static void DisallowWaiting() {}
-  static void AssertWaitAllowed() {}
+  static bool SetIOAllowed(bool) { __builtin_trap() /* STUB: not implemented */; }
+  static void AssertIOAllowed() { __builtin_trap() /* STUB: not implemented */; }
+  static bool SetSingletonAllowed(bool) { __builtin_trap() /* STUB: not implemented */; }
+  static void AssertSingletonAllowed() { __builtin_trap() /* STUB: not implemented */; }
+  static void DisallowWaiting() { __builtin_trap() /* STUB: not implemented */; }
+  static void AssertWaitAllowed() { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
  private:
@@ -224,7 +224,7 @@ class BUTIL_EXPORT ThreadRestrictions {
 #if ENABLE_THREAD_RESTRICTIONS
   static bool SetWaitAllowed(bool allowed);
 #else
-  static bool SetWaitAllowed(bool) { return true; }
+  static bool SetWaitAllowed(bool) { __builtin_trap() /* STUB: not implemented */; }
 #endif
   
   // FIXME(gejun): ScopedAllowWait can't be accessed by SequencedWorkerPool::Inner

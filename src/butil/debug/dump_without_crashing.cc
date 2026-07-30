@@ -18,14 +18,9 @@ namespace butil {
 
 namespace debug {
 
-void DumpWithoutCrashing() {
-  if (dump_without_crashing_function_)
-    (*dump_without_crashing_function_)();
-}
+void DumpWithoutCrashing() { __builtin_trap() /* STUB: not implemented */; }
 
-void SetDumpWithoutCrashingFunction(void (CDECL *function)()) {
-  dump_without_crashing_function_ = function;
-}
+void SetDumpWithoutCrashingFunction(void (CDECL *function)()) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace debug
 

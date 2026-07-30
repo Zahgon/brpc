@@ -22,57 +22,19 @@
 
 namespace brpc {
 
-bool RpcRetryPolicy::DoRetry(const Controller* controller) const {
-    const int error_code = controller->ErrorCode();
-    if (!error_code) {
-        return false;
-    }
-    return (EFAILEDSOCKET == error_code
-            || EEOF == error_code
-            || EHOSTDOWN == error_code
-            || ELOGOFF == error_code
-            || ETIMEDOUT == error_code // This is not timeout of RPC.
-            || ELIMIT == error_code
-            || ENOENT == error_code
-            || EPIPE == error_code
-            || ECONNREFUSED == error_code
-            || ECONNRESET == error_code
-            || ENODATA == error_code
-            || EOVERCROWDED == error_code
-            || EH2RUNOUTSTREAMS == error_code);
-}
+bool RpcRetryPolicy::DoRetry(const Controller* controller) const { __builtin_trap() /* STUB: not implemented */; }
 
 // NOTE(gejun): g_default_policy can't be deleted on process's exit because
 // client-side may still retry and use the policy at exit
 static pthread_once_t g_default_policy_once = PTHREAD_ONCE_INIT;
 static RpcRetryPolicy* g_default_policy = NULL;
-static void init_default_policy() {
-    g_default_policy = new RpcRetryPolicy;
-}
-const RetryPolicy* DefaultRetryPolicy() {
-    pthread_once(&g_default_policy_once, init_default_policy);
-    return g_default_policy;
-}
+static void init_default_policy() { __builtin_trap() /* STUB: not implemented */; }
+const RetryPolicy* DefaultRetryPolicy() { __builtin_trap() /* STUB: not implemented */; }
 
 int32_t RpcRetryPolicyWithFixedBackoff::GetBackoffTimeMs(
-    const Controller* controller) const {
-    int64_t remaining_rpc_time_ms =
-        (controller->deadline_us() - butil::gettimeofday_us()) / 1000;
-    if (remaining_rpc_time_ms < _no_backoff_remaining_rpc_time_ms) {
-        return 0;
-    }
-    return _backoff_time_ms;
-}
+    const Controller* controller) const { __builtin_trap() /* STUB: not implemented */; }
 
 int32_t RpcRetryPolicyWithJitteredBackoff::GetBackoffTimeMs(
-    const Controller* controller) const {
-    int64_t remaining_rpc_time_ms =
-        (controller->deadline_us() - butil::gettimeofday_us()) / 1000;
-    if (remaining_rpc_time_ms < _no_backoff_remaining_rpc_time_ms) {
-        return 0;
-    }
-    return butil::fast_rand_in(_min_backoff_time_ms,
-                               _max_backoff_time_ms);
-}
+    const Controller* controller) const { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

@@ -25,17 +25,7 @@ namespace brpc {
     void GrpcHealthCheckService::Check(::google::protobuf::RpcController* cntl_base,
                                   const grpc::health::v1::HealthCheckRequest* request,
                                   grpc::health::v1::HealthCheckResponse* response,
-                                  ::google::protobuf::Closure* done) {
-        ClosureGuard done_guard(done);
-        Controller *cntl = static_cast<Controller*>(cntl_base);
-        const Server* server = cntl->server();
-        if (server->options().health_reporter) {
-            server->options().health_reporter->GenerateReport(
-                    cntl, done_guard.release());
-        } else {
-            response->set_status(grpc::health::v1::HealthCheckResponse_ServingStatus_SERVING);
-        }
-    }
+                                  ::google::protobuf::Closure* done) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc
 

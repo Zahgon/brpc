@@ -67,7 +67,7 @@ inline HPackOptions::HPackOptions()
     : index_policy(HPACK_INDEX_HEADER)
     , encode_name(false)
     , encode_value(false)
-{}
+{ __builtin_trap() /* STUB: not implemented */; }
 
 class IndexTable;
 
@@ -88,10 +88,10 @@ public:
         std::string name;
         std::string value;
 
-        Header() {}
-        explicit Header(const std::string& name2) : name(name2) {}
+        Header() { __builtin_trap() /* STUB: not implemented */; }
+        explicit Header(const std::string& name2) : name(name2) { __builtin_trap() /* STUB: not implemented */; }
         Header(const std::string& name2, const std::string& value2)
-            : name(name2), value(value2) {}
+            : name(name2), value(value2) { __builtin_trap() /* STUB: not implemented */; }
     };
 
     HPacker();
@@ -106,7 +106,7 @@ public:
     void Encode(butil::IOBufAppender* out, const Header& header,
                 const HPackOptions& options);
     void Encode(butil::IOBufAppender* out, const Header& header)
-    { return Encode(out, header, HPackOptions()); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // Try to decode at most one Header from source and erase corresponding
     // buffer.
@@ -137,14 +137,7 @@ private:
 // Lowercase the input string, a fast implementation.
 void tolower(std::string* s);
 
-inline ssize_t HPacker::Decode(butil::IOBuf* source, Header* h) {
-    butil::IOBufBytesIterator iter(*source);
-    const ssize_t nc = Decode(iter, h);
-    if (nc > 0) {
-        source->pop_front(nc);
-    }
-    return nc;
-}
+inline ssize_t HPacker::Decode(butil::IOBuf* source, Header* h) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc
 

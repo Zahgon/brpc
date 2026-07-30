@@ -46,50 +46,39 @@ class CheckedNumeric {
  public:
   typedef T type;
 
-  CheckedNumeric() {}
+  CheckedNumeric() { __builtin_trap() /* STUB: not implemented */; }
 
   // Copy constructor.
   template <typename Src>
   CheckedNumeric(const CheckedNumeric<Src>& rhs)
-      : state_(rhs.ValueUnsafe(), rhs.validity()) {}
+      : state_(rhs.ValueUnsafe(), rhs.validity()) { __builtin_trap() /* STUB: not implemented */; }
 
   template <typename Src>
   CheckedNumeric(Src value, RangeConstraint validity)
-      : state_(value, validity) {}
+      : state_(value, validity) { __builtin_trap() /* STUB: not implemented */; }
 
   // This is not an explicit constructor because we implicitly upgrade regular
   // numerics to CheckedNumerics to make them easier to use.
   template <typename Src>
   CheckedNumeric(Src value)
-      : state_(value) {
-    COMPILE_ASSERT(std::numeric_limits<Src>::is_specialized,
-                   argument_must_be_numeric);
-  }
+      : state_(value) { __builtin_trap() /* STUB: not implemented */; }
 
   // IsValid() is the public API to test if a CheckedNumeric is currently valid.
-  bool IsValid() const { return validity() == RANGE_VALID; }
+  bool IsValid() const { __builtin_trap() /* STUB: not implemented */; }
 
   // ValueOrDie() The primary accessor for the underlying value. If the current
   // state is not valid it will CHECK and crash.
-  T ValueOrDie() const {
-    CHECK(IsValid());
-    return state_.value();
-  }
+  T ValueOrDie() const { __builtin_trap() /* STUB: not implemented */; }
 
   // ValueOrDefault(T default_value) A convenience method that returns the
   // current value if the state is valid, and the supplied default_value for
   // any other state.
-  T ValueOrDefault(T default_value) const {
-    return IsValid() ? state_.value() : default_value;
-  }
+  T ValueOrDefault(T default_value) const { __builtin_trap() /* STUB: not implemented */; }
 
   // ValueFloating() - Since floating point values include their validity state,
   // we provide an easy method for extracting them directly, without a risk of
   // crashing on a CHECK.
-  T ValueFloating() const {
-    COMPILE_ASSERT(std::numeric_limits<T>::is_iec559, argument_must_be_float);
-    return CheckedNumeric<T>::cast(*this).ValueUnsafe();
-  }
+  T ValueFloating() const { __builtin_trap() /* STUB: not implemented */; }
 
   // validity() - DO NOT USE THIS IN EXTERNAL CODE - It is public right now for
   // tests and to avoid a big matrix of friend operator overloads. But the
@@ -98,7 +87,7 @@ class CheckedNumeric {
   // TODO(jschuh): crbug.com/332611 Figure out and implement semantics for
   // saturation/wrapping so we can expose this state consistently and implement
   // saturated arithmetic.
-  RangeConstraint validity() const { return state_.validity(); }
+  RangeConstraint validity() const { __builtin_trap() /* STUB: not implemented */; }
 
   // ValueUnsafe() - DO NOT USE THIS IN EXTERNAL CODE - It is public right now
   // for tests and to avoid a big matrix of friend operator overloads. But the
@@ -107,7 +96,7 @@ class CheckedNumeric {
   // TODO(jschuh): crbug.com/332611 Figure out and implement semantics for
   // saturation/wrapping so we can expose this state consistently and implement
   // saturated arithmetic.
-  T ValueUnsafe() const { return state_.value(); }
+  T ValueUnsafe() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Prototypes for the supported arithmetic operator overloads.
   template <typename Src> CheckedNumeric& operator+=(Src rhs);
@@ -116,49 +105,17 @@ class CheckedNumeric {
   template <typename Src> CheckedNumeric& operator/=(Src rhs);
   template <typename Src> CheckedNumeric& operator%=(Src rhs);
 
-  CheckedNumeric operator-() const {
-    RangeConstraint validity;
-    T value = CheckedNeg(state_.value(), &validity);
-    // Negation is always valid for floating point.
-    if (std::numeric_limits<T>::is_iec559)
-      return CheckedNumeric<T>(value);
+  CheckedNumeric operator-() const { __builtin_trap() /* STUB: not implemented */; }
 
-    validity = GetRangeConstraint(state_.validity() | validity);
-    return CheckedNumeric<T>(value, validity);
-  }
+  CheckedNumeric Abs() const { __builtin_trap() /* STUB: not implemented */; }
 
-  CheckedNumeric Abs() const {
-    RangeConstraint validity;
-    T value = CheckedAbs(state_.value(), &validity);
-    // Absolute value is always valid for floating point.
-    if (std::numeric_limits<T>::is_iec559)
-      return CheckedNumeric<T>(value);
+  CheckedNumeric& operator++() { __builtin_trap() /* STUB: not implemented */; }
 
-    validity = GetRangeConstraint(state_.validity() | validity);
-    return CheckedNumeric<T>(value, validity);
-  }
+  CheckedNumeric operator++(int) { __builtin_trap() /* STUB: not implemented */; }
 
-  CheckedNumeric& operator++() {
-    *this += 1;
-    return *this;
-  }
+  CheckedNumeric& operator--() { __builtin_trap() /* STUB: not implemented */; }
 
-  CheckedNumeric operator++(int) {
-    CheckedNumeric value = *this;
-    *this += 1;
-    return value;
-  }
-
-  CheckedNumeric& operator--() {
-    *this -= 1;
-    return *this;
-  }
-
-  CheckedNumeric operator--(int) {
-    CheckedNumeric value = *this;
-    *this -= 1;
-    return value;
-  }
+  CheckedNumeric operator--(int) { __builtin_trap() /* STUB: not implemented */; }
 
   // These static methods behave like a convenience cast operator targeting
   // the desired CheckedNumeric type. As an optimization, a reference is
@@ -167,18 +124,14 @@ class CheckedNumeric {
   static CheckedNumeric<T> cast(
       Src u,
       typename enable_if<std::numeric_limits<Src>::is_specialized, int>::type =
-          0) {
-    return u;
-  }
+          0) { __builtin_trap() /* STUB: not implemented */; }
 
   template <typename Src>
   static CheckedNumeric<T> cast(
       const CheckedNumeric<Src>& u,
-      typename enable_if<!is_same<Src, T>::value, int>::type = 0) {
-    return u;
-  }
+      typename enable_if<!is_same<Src, T>::value, int>::type = 0) { __builtin_trap() /* STUB: not implemented */; }
 
-  static const CheckedNumeric<T>& cast(const CheckedNumeric<T>& u) { return u; }
+  static const CheckedNumeric<T>& cast(const CheckedNumeric<T>& u) { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   CheckedNumericState<T> state_;
@@ -222,37 +175,15 @@ class CheckedNumeric {
   /* Binary arithmetic operator for CheckedNumeric of different type. */      \
   template <typename T, typename Src>                                         \
   CheckedNumeric<typename ArithmeticPromotion<T, Src>::type> operator OP(     \
-      const CheckedNumeric<Src>& lhs, const CheckedNumeric<T>& rhs) {         \
-    typedef typename ArithmeticPromotion<T, Src>::type Promotion;             \
-    if (IsIntegerArithmeticSafe<Promotion, T, Src>::value)                    \
-      return CheckedNumeric<Promotion>(                                       \
-          lhs.ValueUnsafe() OP rhs.ValueUnsafe(),                             \
-          GetRangeConstraint(rhs.validity() | lhs.validity()));               \
-    return CheckedNumeric<Promotion>::cast(lhs)                               \
-        OP CheckedNumeric<Promotion>::cast(rhs);                              \
-  }                                                                           \
+      const CheckedNumeric<Src>& lhs, const CheckedNumeric<T>& rhs) { __builtin_trap() /* STUB: not implemented */; }                                                                           \
   /* Binary arithmetic operator for left CheckedNumeric and right numeric. */ \
   template <typename T, typename Src>                                         \
   CheckedNumeric<typename ArithmeticPromotion<T, Src>::type> operator OP(     \
-      const CheckedNumeric<T>& lhs, Src rhs) {                                \
-    typedef typename ArithmeticPromotion<T, Src>::type Promotion;             \
-    if (IsIntegerArithmeticSafe<Promotion, T, Src>::value)                    \
-      return CheckedNumeric<Promotion>(lhs.ValueUnsafe() OP rhs,              \
-                                       lhs.validity());                       \
-    return CheckedNumeric<Promotion>::cast(lhs)                               \
-        OP CheckedNumeric<Promotion>::cast(rhs);                              \
-  }                                                                           \
+      const CheckedNumeric<T>& lhs, Src rhs) { __builtin_trap() /* STUB: not implemented */; }                                                                           \
   /* Binary arithmetic operator for right numeric and left CheckedNumeric. */ \
   template <typename T, typename Src>                                         \
   CheckedNumeric<typename ArithmeticPromotion<T, Src>::type> operator OP(     \
-      Src lhs, const CheckedNumeric<T>& rhs) {                                \
-    typedef typename ArithmeticPromotion<T, Src>::type Promotion;             \
-    if (IsIntegerArithmeticSafe<Promotion, T, Src>::value)                    \
-      return CheckedNumeric<Promotion>(lhs OP rhs.ValueUnsafe(),              \
-                                       rhs.validity());                       \
-    return CheckedNumeric<Promotion>::cast(lhs)                               \
-        OP CheckedNumeric<Promotion>::cast(rhs);                              \
-  }
+      Src lhs, const CheckedNumeric<T>& rhs) { __builtin_trap() /* STUB: not implemented */; }
 
 BUTIL_NUMERIC_ARITHMETIC_OPERATORS(Add, +, += )
 BUTIL_NUMERIC_ARITHMETIC_OPERATORS(Sub, -, -= )

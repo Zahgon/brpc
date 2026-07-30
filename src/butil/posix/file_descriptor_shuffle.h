@@ -42,7 +42,7 @@ class InjectionDelegate {
   virtual void Close(int fd) = 0;
 
  protected:
-  virtual ~InjectionDelegate() {}
+  virtual ~InjectionDelegate() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // An implementation of the InjectionDelegate interface using the file
@@ -58,8 +58,7 @@ struct InjectionArc {
   InjectionArc(int in_source, int in_dest, bool in_close)
       : source(in_source),
         dest(in_dest),
-        close(in_close) {
-  }
+        close(in_close) { __builtin_trap() /* STUB: not implemented */; }
 
   int source;
   int dest;
@@ -77,10 +76,7 @@ BUTIL_EXPORT bool PerformInjectiveMultimapDestructive(
     InjectionDelegate* delegate);
 
 // This function will not call malloc but will mutate |map|
-static inline bool ShuffleFileDescriptors(InjectiveMultimap* map) {
-  FileDescriptorTableInjection delegate;
-  return PerformInjectiveMultimapDestructive(map, &delegate);
-}
+static inline bool ShuffleFileDescriptors(InjectiveMultimap* map) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil
 

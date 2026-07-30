@@ -28,17 +28,17 @@ namespace brpc {
 // custom mongo context. derive this and implement your own functionalities.
 class MongoContext : public SharedObject {
 public:
-    virtual ~MongoContext() {}
+    virtual ~MongoContext() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // a container of custom mongo context. created by ParseMongoRequest when the first msg comes over
 // a socket. it lives as long as the socket.
 class MongoContextMessage : public InputMessageBase {
 public:
-    MongoContextMessage(MongoContext *context) : _context(context) {}
+    MongoContextMessage(MongoContext *context) : _context(context) { __builtin_trap() /* STUB: not implemented */; }
     // @InputMessageBase
-    void DestroyImpl() { delete this; }
-    MongoContext* context() { return _context.get(); }
+    void DestroyImpl() { __builtin_trap() /* STUB: not implemented */; }
+    MongoContext* context() { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     butil::intrusive_ptr<MongoContext> _context;

@@ -26,7 +26,7 @@ class CircuitBreaker {
 public:
     CircuitBreaker();
 
-    ~CircuitBreaker() {}
+    ~CircuitBreaker() { __builtin_trap() /* STUB: not implemented */; }
 
     // Sampling the current rpc. Returns false if a node needs to
     // be isolated. Otherwise return true.
@@ -48,15 +48,11 @@ public:
     void MarkAsBroken();
 
     // Number of times marked as broken
-    int isolated_times() const {
-        return _isolated_times.load(butil::memory_order_relaxed);
-    }
+    int isolated_times() const { __builtin_trap() /* STUB: not implemented */; }
 
     // The duration that should be isolated when the socket fails in milliseconds.
     // The higher the frequency of socket errors, the longer the duration.
-    int isolation_duration_ms() const {
-        return _isolation_duration_ms.load(butil::memory_order_relaxed);
-    }
+    int isolation_duration_ms() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     void UpdateIsolationDuration();

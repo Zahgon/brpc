@@ -43,39 +43,23 @@ namespace bvar {
 template <typename T, typename Enabler = void>
 class Status : public Variable {
 public:
-    Status() {}
-    Status(const T& value) : _value(value) {}
-    Status(const butil::StringPiece& name, const T& value) : _value(value) {
-        this->expose(name);
-    }
+    Status() { __builtin_trap() /* STUB: not implemented */; }
+    Status(const T& value) : _value(value) { __builtin_trap() /* STUB: not implemented */; }
+    Status(const butil::StringPiece& name, const T& value) : _value(value) { __builtin_trap() /* STUB: not implemented */; }
     Status(const butil::StringPiece& prefix,
-           const butil::StringPiece& name, const T& value) : _value(value) {
-        this->expose_as(prefix, name);
-    }
+           const butil::StringPiece& name, const T& value) : _value(value) { __builtin_trap() /* STUB: not implemented */; }
     // Calling hide() manually is a MUST required by Variable.
-    ~Status() { hide(); }
+    ~Status() { __builtin_trap() /* STUB: not implemented */; }
 
-    void describe(std::ostream& os, bool /*quote_string*/) const override {
-        os << get_value();
-    }
+    void describe(std::ostream& os, bool /*quote_string*/) const override { __builtin_trap() /* STUB: not implemented */; }
     
 #ifdef BAIDU_INTERNAL
-    void get_value(boost::any* value) const override {
-        butil::AutoLock guard(_lock);
-        *value = _value;
-    }
+    void get_value(boost::any* value) const override { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
-    T get_value() const {
-        butil::AutoLock guard(_lock);
-        const T res = _value;
-        return res;
-    }
+    T get_value() const { __builtin_trap() /* STUB: not implemented */; }
 
-    void set_value(const T& value) {
-        butil::AutoLock guard(_lock);
-        _value = value;
-    }
+    void set_value(const T& value) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     T _value;
@@ -89,82 +73,47 @@ class Status<T, typename butil::enable_if<detail::is_atomical<T>::value>::type>
     : public Variable {
 public:
     struct PlaceHolderOp {
-        void operator()(T&, const T&) const {}
+        void operator()(T&, const T&) const { __builtin_trap() /* STUB: not implemented */; }
     };
     class SeriesSampler : public detail::Sampler {
     public:
         typedef typename butil::conditional<
         true, detail::AddTo<T>, PlaceHolderOp>::type Op;
         explicit SeriesSampler(Status* owner)
-            : _owner(owner), _series(Op()) {}
-        void take_sample() { _series.append(_owner->get_value()); }
-        void describe(std::ostream& os) { _series.describe(os, nullptr); }
+            : _owner(owner), _series(Op()) { __builtin_trap() /* STUB: not implemented */; }
+        void take_sample() { __builtin_trap() /* STUB: not implemented */; }
+        void describe(std::ostream& os) { __builtin_trap() /* STUB: not implemented */; }
     private:
         Status* _owner;
         detail::Series<T, Op> _series;
     };
 
 public:
-    Status() : _series_sampler(nullptr) {}
-    Status(const T& value) : _value(value), _series_sampler(nullptr) { }
+    Status() : _series_sampler(nullptr) { __builtin_trap() /* STUB: not implemented */; }
+    Status(const T& value) : _value(value), _series_sampler(nullptr) { __builtin_trap() /* STUB: not implemented */; }
     Status(const butil::StringPiece& name, const T& value)
-        : _value(value), _series_sampler(nullptr) {
-        this->expose(name);
-    }
+        : _value(value), _series_sampler(nullptr) { __builtin_trap() /* STUB: not implemented */; }
     Status(const butil::StringPiece& prefix,
            const butil::StringPiece& name, const T& value)
-        : _value(value), _series_sampler(nullptr) {
-        this->expose_as(prefix, name);
-    }
-    ~Status() {
-        hide();
-        if (_series_sampler) {
-            _series_sampler->destroy();
-            _series_sampler = nullptr;
-        }
-    }
+        : _value(value), _series_sampler(nullptr) { __builtin_trap() /* STUB: not implemented */; }
+    ~Status() { __builtin_trap() /* STUB: not implemented */; }
 
-    void describe(std::ostream& os, bool /*quote_string*/) const override {
-        os << get_value();
-    }
+    void describe(std::ostream& os, bool /*quote_string*/) const override { __builtin_trap() /* STUB: not implemented */; }
     
 #ifdef BAIDU_INTERNAL
-    void get_value(boost::any* value) const override {
-        *value = get_value();
-    }
+    void get_value(boost::any* value) const override { __builtin_trap() /* STUB: not implemented */; }
 #endif
     
-    T get_value() const {
-        return _value.load(butil::memory_order_relaxed);
-    }
+    T get_value() const { __builtin_trap() /* STUB: not implemented */; }
     
-    void set_value(const T& value) {
-        _value.store(value, butil::memory_order_relaxed);
-    }
+    void set_value(const T& value) { __builtin_trap() /* STUB: not implemented */; }
 
-    int describe_series(std::ostream& os, const SeriesOptions& options) const override {
-        if (_series_sampler == nullptr) {
-            return 1;
-        }
-        if (!options.test_only) {
-            _series_sampler->describe(os);
-        }
-        return 0;
-    }
+    int describe_series(std::ostream& os, const SeriesOptions& options) const override { __builtin_trap() /* STUB: not implemented */; }
 
 protected:
     int expose_impl(const butil::StringPiece& prefix,
                     const butil::StringPiece& name,
-                    DisplayFilter display_filter) override {
-        const int rc = Variable::expose_impl(prefix, name, display_filter);
-        if (rc == 0 &&
-            _series_sampler == nullptr &&
-            FLAGS_save_series) {
-            _series_sampler = new SeriesSampler(this);
-            _series_sampler->schedule();
-        }
-        return rc;
-    }
+                    DisplayFilter display_filter) override { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     butil::atomic<T> _value;
@@ -175,62 +124,24 @@ private:
 template <>
 class Status<std::string, void> : public Variable {
 public:
-    Status() {}
-    Status(const butil::StringPiece& name, const char* fmt, ...) {
-        if (fmt) {
-            va_list ap;
-            va_start(ap, fmt);
-            butil::string_vprintf(&_value, fmt, ap);
-            va_end(ap);
-        }
-        expose(name);
-    }
+    Status() { __builtin_trap() /* STUB: not implemented */; }
+    Status(const butil::StringPiece& name, const char* fmt, ...) { __builtin_trap() /* STUB: not implemented */; }
     Status(const butil::StringPiece& prefix,
-           const butil::StringPiece& name, const char* fmt, ...) {
-        if (fmt) {
-            va_list ap;
-            va_start(ap, fmt);
-            butil::string_vprintf(&_value, fmt, ap);
-            va_end(ap);
-        }
-        expose_as(prefix, name);
-    }
+           const butil::StringPiece& name, const char* fmt, ...) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~Status() { hide(); }
+    ~Status() { __builtin_trap() /* STUB: not implemented */; }
 
-    void describe(std::ostream& os, bool quote_string) const override {
-        if (quote_string) {
-            os << '"' << get_value() << '"';
-        } else {
-            os << get_value();
-        }
-    }
+    void describe(std::ostream& os, bool quote_string) const override { __builtin_trap() /* STUB: not implemented */; }
 
-    std::string get_value() const {
-        butil::AutoLock guard(_lock);
-        return _value;
-    }
+    std::string get_value() const { __builtin_trap() /* STUB: not implemented */; }
 
 #ifdef BAIDU_INTERNAL
-    void get_value(boost::any* value) const override {
-        *value = get_value();
-    }
+    void get_value(boost::any* value) const override { __builtin_trap() /* STUB: not implemented */; }
 #endif
     
-    void set_value(const char* fmt, ...) {
-        va_list ap;
-        va_start(ap, fmt);
-        {
-            butil::AutoLock guard(_lock);
-            butil::string_vprintf(&_value, fmt, ap);
-        }
-        va_end(ap);
-    }
+    void set_value(const char* fmt, ...) { __builtin_trap() /* STUB: not implemented */; }
 
-    void set_value(const std::string& s) {
-        butil::AutoLock guard(_lock);
-        _value = s;
-    }
+    void set_value(const std::string& s) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     std::string _value;

@@ -8,16 +8,10 @@
 
 namespace butil {
 
-bool NonThreadSafeImpl::CalledOnValidThread() const {
-  return thread_checker_.CalledOnValidThread();
-}
+bool NonThreadSafeImpl::CalledOnValidThread() const { __builtin_trap() /* STUB: not implemented */; }
 
-NonThreadSafeImpl::~NonThreadSafeImpl() {
-  DCHECK(CalledOnValidThread());
-}
+NonThreadSafeImpl::~NonThreadSafeImpl() { __builtin_trap() /* STUB: not implemented */; }
 
-void NonThreadSafeImpl::DetachFromThread() {
-  thread_checker_.DetachFromThread();
-}
+void NonThreadSafeImpl::DetachFromThread() { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil

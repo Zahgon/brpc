@@ -34,7 +34,7 @@ enum MysqlIsolationLevel {
 // mysql transaction options
 struct MysqlTransactionOptions {
     // if is readonly transaction
-    MysqlTransactionOptions() : readonly(false), isolation_level(MysqlIsoRepeatableRead) {}
+    MysqlTransactionOptions() : readonly(false), isolation_level(MysqlIsoRepeatableRead) { __builtin_trap() /* STUB: not implemented */; }
     bool readonly;
     MysqlIsolationLevel isolation_level;
 };
@@ -68,21 +68,13 @@ private:
 inline MysqlTransaction::MysqlTransaction(Channel& channel,
                                           SocketUniquePtr& socket,
                                           ConnectionType connection_type)
-    : _channel(channel), _connection_type(connection_type) {
-    _socket.reset(socket.release());
-}
+    : _channel(channel), _connection_type(connection_type) { __builtin_trap() /* STUB: not implemented */; }
 
-inline MysqlTransaction::~MysqlTransaction() {
-    CHECK(rollback()) << "rollback failed";
-}
+inline MysqlTransaction::~MysqlTransaction() { __builtin_trap() /* STUB: not implemented */; }
 
-inline bool MysqlTransaction::commit() {
-    return DoneTransaction("COMMIT");
-}
+inline bool MysqlTransaction::commit() { __builtin_trap() /* STUB: not implemented */; }
 
-inline bool MysqlTransaction::rollback() {
-    return DoneTransaction("ROLLBACK");
-}
+inline bool MysqlTransaction::rollback() { __builtin_trap() /* STUB: not implemented */; }
 
 MysqlTransactionUniquePtr NewMysqlTransaction(
     Channel& channel, const MysqlTransactionOptions& opts = MysqlTransactionOptions());

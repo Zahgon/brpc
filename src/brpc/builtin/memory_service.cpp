@@ -30,64 +30,15 @@ BRPC_VALIDATE_GFLAG(max_tc_stats_buf_len, PositiveInteger);
 
 static inline void get_tcmalloc_num_prop(MallocExtension* malloc_ext,
                                          const char* prop_name,
-                                         butil::IOBufBuilder& os) {
-    size_t value;
-    if (malloc_ext->GetNumericProperty(prop_name, &value)) {
-        os << prop_name << ": " << value << "\n";
-    }
-}
+                                         butil::IOBufBuilder& os) { __builtin_trap() /* STUB: not implemented */; }
 
-static void get_tcmalloc_memory_info(butil::IOBuf& out) {
-    MallocExtension* malloc_ext = MallocExtension::instance();
-    butil::IOBufBuilder os;
-    os << "------------------------------------------------\n";
-    get_tcmalloc_num_prop(malloc_ext, "generic.total_physical_bytes", os);
-    get_tcmalloc_num_prop(malloc_ext, "generic.current_allocated_bytes", os);
-    get_tcmalloc_num_prop(malloc_ext, "generic.heap_size", os);
-    get_tcmalloc_num_prop(malloc_ext, "tcmalloc.current_total_thread_cache_bytes", os);
-    get_tcmalloc_num_prop(malloc_ext, "tcmalloc.central_cache_free_bytes", os);
-    get_tcmalloc_num_prop(malloc_ext, "tcmalloc.transfer_cache_free_bytes", os);
-    get_tcmalloc_num_prop(malloc_ext, "tcmalloc.thread_cache_free_bytes", os);
-    get_tcmalloc_num_prop(malloc_ext, "tcmalloc.pageheap_free_bytes", os);
-    get_tcmalloc_num_prop(malloc_ext, "tcmalloc.pageheap_unmapped_bytes", os);
+static void get_tcmalloc_memory_info(butil::IOBuf& out) { __builtin_trap() /* STUB: not implemented */; }
 
-    int32_t len = FLAGS_max_tc_stats_buf_len;
-    std::unique_ptr<char[]> buf(new char[len]);
-    malloc_ext->GetStats(buf.get(), len);
-    os << buf.get();
-
-    os.move_to(out);
-}
-
-static void get_jemalloc_memory_info(Controller* cntl) {
-    const brpc::URI& uri = cntl->http_request().uri();
-    cntl->http_response().set_content_type("text/plain");
-    
-    const std::string* uri_opts = uri.GetQuery("opts");
-    std::string opts = !uri_opts || uri_opts->empty() ? "Ja" : *uri_opts;
-    cntl->response_attachment().append(StatsPrint(opts));
-}
+static void get_jemalloc_memory_info(Controller* cntl) { __builtin_trap() /* STUB: not implemented */; }
 
 void MemoryService::default_method(::google::protobuf::RpcController* cntl_base,
                                     const ::brpc::MemoryRequest*,
                                     ::brpc::MemoryResponse*,
-                                    ::google::protobuf::Closure* done) {
-    ClosureGuard done_guard(done);
-    auto cntl = static_cast<Controller*>(cntl_base);
-    cntl->http_response().set_content_type("text/plain");
-    butil::IOBuf& resp = cntl->response_attachment();
-
-    if (IsTCMallocEnabled()) {
-        butil::IOBufBuilder os;
-        get_tcmalloc_memory_info(resp);
-    } else if (HasJemalloc()) {
-        // support ip:port/memory?opts=Ja
-        get_jemalloc_memory_info(cntl);
-    } else {
-        resp.append("tcmalloc or jemalloc is not enabled");
-        cntl->http_response().set_status_code(HTTP_STATUS_FORBIDDEN);
-        return;
-    }
-}
+                                    ::google::protobuf::Closure* done) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

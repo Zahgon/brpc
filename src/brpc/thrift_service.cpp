@@ -22,31 +22,13 @@
 
 namespace brpc {
 
-ThriftService::ThriftService() {
-    _status = new MethodStatus;
-}
+ThriftService::ThriftService() { __builtin_trap() /* STUB: not implemented */; }
 
-ThriftService::~ThriftService() {
-    delete _status;
-    _status = NULL;
-}
+ThriftService::~ThriftService() { __builtin_trap() /* STUB: not implemented */; }
 
-void ThriftService::Describe(std::ostream &os, const DescribeOptions&) const {
-    os << butil::class_name_str(*this);
-}
+void ThriftService::Describe(std::ostream &os, const DescribeOptions&) const { __builtin_trap() /* STUB: not implemented */; }
 
-void ThriftService::Expose(const butil::StringPiece& prefix) {
-    if (_status == NULL) {
-        return;
-    }
-    std::string s;
-    const std::string& cached_name = butil::class_name_str(*this);
-    s.reserve(prefix.size() + 1 + cached_name.size());
-    s.append(prefix.data(), prefix.size());
-    s.push_back('_');
-    s.append(cached_name);
-    _status->Expose(s);
-}
+void ThriftService::Expose(const butil::StringPiece& prefix) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc
 

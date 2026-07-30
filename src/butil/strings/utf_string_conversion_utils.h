@@ -12,21 +12,9 @@
 
 namespace butil {
 
-inline bool IsValidCodepoint(uint32_t code_point) {
-  // Excludes the surrogate code points ([0xD800, 0xDFFF]) and
-  // codepoints larger than 0x10FFFF (the highest codepoint allowed).
-  // Non-characters and unassigned codepoints are allowed.
-  return code_point < 0xD800u ||
-         (code_point >= 0xE000u && code_point <= 0x10FFFFu);
-}
+inline bool IsValidCodepoint(uint32_t code_point) { __builtin_trap() /* STUB: not implemented */; }
 
-inline bool IsValidCharacter(uint32_t code_point) {
-  // Excludes non-characters (U+FDD0..U+FDEF, and all codepoints ending in
-  // 0xFFFE or 0xFFFF) from the set of valid code points.
-  return code_point < 0xD800u || (code_point >= 0xE000u &&
-      code_point < 0xFDD0u) || (code_point > 0xFDEFu &&
-      code_point <= 0x10FFFFu && (code_point & 0xFFFEu) != 0xFFFEu);
-}
+inline bool IsValidCharacter(uint32_t code_point) { __builtin_trap() /* STUB: not implemented */; }
 
 // ReadUnicodeCharacter --------------------------------------------------------
 
@@ -71,11 +59,7 @@ BUTIL_EXPORT size_t WriteUnicodeCharacter(uint32_t code_point, string16* output)
 #if defined(WCHAR_T_IS_UTF32)
 // Appends the given UTF-32 character to the given 32-bit string.  Returns the
 // number of 32-bit values written.
-inline size_t WriteUnicodeCharacter(uint32_t code_point, std::wstring* output) {
-  // This is the easy case, just append the character.
-  output->push_back(code_point);
-  return 1;
-}
+inline size_t WriteUnicodeCharacter(uint32_t code_point, std::wstring* output) { __builtin_trap() /* STUB: not implemented */; }
 #endif  // defined(WCHAR_T_IS_UTF32)
 
 // Generalized Unicode converter -----------------------------------------------

@@ -30,41 +30,13 @@ class BUTIL_EXPORT RefCountedBase {
       {
   }
 
-  ~RefCountedBase() {
-  #ifndef NDEBUG
-    DCHECK(in_dtor_) << "RefCounted object deleted without calling Release()";
-  #endif
-  }
+  ~RefCountedBase() { __builtin_trap() /* STUB: not implemented */; }
 
 
-  void AddRef() const {
-    // TODO(maruel): Add back once it doesn't assert 500 times/sec.
-    // Current thread books the critical section "AddRelease"
-    // without release it.
-    // DFAKE_SCOPED_LOCK_THREAD_LOCKED(add_release_);
-  #ifndef NDEBUG
-    DCHECK(!in_dtor_);
-  #endif
-    ++ref_count_;
-  }
+  void AddRef() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Returns true if the object should self-delete.
-  bool Release() const {
-    // TODO(maruel): Add back once it doesn't assert 500 times/sec.
-    // Current thread books the critical section "AddRelease"
-    // without release it.
-    // DFAKE_SCOPED_LOCK_THREAD_LOCKED(add_release_);
-  #ifndef NDEBUG
-    DCHECK(!in_dtor_);
-  #endif
-    if (--ref_count_ == 0) {
-  #ifndef NDEBUG
-      in_dtor_ = true;
-  #endif
-      return true;
-    }
-    return false;
-  }
+  bool Release() const { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   mutable int ref_count_;
@@ -121,20 +93,14 @@ class BUTIL_EXPORT RefCountedThreadSafeBase {
 template <class T>
 class RefCounted : public subtle::RefCountedBase {
  public:
-  RefCounted() {}
+  RefCounted() { __builtin_trap() /* STUB: not implemented */; }
 
-  void AddRef() const {
-    subtle::RefCountedBase::AddRef();
-  }
+  void AddRef() const { __builtin_trap() /* STUB: not implemented */; }
 
-  void Release() const {
-    if (subtle::RefCountedBase::Release()) {
-      delete static_cast<const T*>(this);
-    }
-  }
+  void Release() const { __builtin_trap() /* STUB: not implemented */; }
 
  protected:
-  ~RefCounted() {}
+  ~RefCounted() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   DISALLOW_COPY_AND_ASSIGN(RefCounted);
@@ -147,13 +113,7 @@ template <class T, typename Traits> class RefCountedThreadSafe;
 // count reaches 0.  Overload to delete it on a different thread etc.
 template<typename T>
 struct DefaultRefCountedThreadSafeTraits {
-  static void Destruct(const T* x) {
-    // Delete through RefCountedThreadSafe to make child classes only need to be
-    // friend with RefCountedThreadSafe instead of this struct, which is an
-    // implementation detail.
-    RefCountedThreadSafe<T,
-                         DefaultRefCountedThreadSafeTraits>::DeleteInternal(x);
-  }
+  static void Destruct(const T* x) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -171,24 +131,18 @@ struct DefaultRefCountedThreadSafeTraits {
 template <class T, typename Traits = DefaultRefCountedThreadSafeTraits<T> >
 class RefCountedThreadSafe : public subtle::RefCountedThreadSafeBase {
  public:
-  RefCountedThreadSafe() {}
+  RefCountedThreadSafe() { __builtin_trap() /* STUB: not implemented */; }
 
-  void AddRef() const {
-    subtle::RefCountedThreadSafeBase::AddRef();
-  }
+  void AddRef() const { __builtin_trap() /* STUB: not implemented */; }
 
-  void Release() const {
-    if (subtle::RefCountedThreadSafeBase::Release()) {
-      Traits::Destruct(static_cast<const T*>(this));
-    }
-  }
+  void Release() const { __builtin_trap() /* STUB: not implemented */; }
 
  protected:
-  ~RefCountedThreadSafe() {}
+  ~RefCountedThreadSafe() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   friend struct DefaultRefCountedThreadSafeTraits<T>;
-  static void DeleteInternal(const T* x) { delete x; }
+  static void DeleteInternal(const T* x) { __builtin_trap() /* STUB: not implemented */; }
 
   DISALLOW_COPY_AND_ASSIGN(RefCountedThreadSafe);
 };
@@ -201,14 +155,14 @@ template<typename T>
 class RefCountedData
     : public butil::RefCountedThreadSafe< butil::RefCountedData<T> > {
  public:
-  RefCountedData() : data() {}
-  RefCountedData(const T& in_value) : data(in_value) {}
+  RefCountedData() : data() { __builtin_trap() /* STUB: not implemented */; }
+  RefCountedData(const T& in_value) : data(in_value) { __builtin_trap() /* STUB: not implemented */; }
 
   T data;
 
  private:
   friend class butil::RefCountedThreadSafe<butil::RefCountedData<T> >;
-  ~RefCountedData() {}
+  ~RefCountedData() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 }  // namespace butil
@@ -266,88 +220,43 @@ class scoped_refptr {
  public:
   typedef T element_type;
 
-  scoped_refptr() : ptr_(NULL) {
-  }
+  scoped_refptr() : ptr_(NULL) { __builtin_trap() /* STUB: not implemented */; }
 
-  scoped_refptr(T* p) : ptr_(p) {
-    if (ptr_)
-      ptr_->AddRef();
-  }
+  scoped_refptr(T* p) : ptr_(p) { __builtin_trap() /* STUB: not implemented */; }
 
-  scoped_refptr(const scoped_refptr<T>& r) : ptr_(r.ptr_) {
-    if (ptr_)
-      ptr_->AddRef();
-  }
+  scoped_refptr(const scoped_refptr<T>& r) : ptr_(r.ptr_) { __builtin_trap() /* STUB: not implemented */; }
 
   template <typename U>
-  scoped_refptr(const scoped_refptr<U>& r) : ptr_(r.get()) {
-    if (ptr_)
-      ptr_->AddRef();
-  }
+  scoped_refptr(const scoped_refptr<U>& r) : ptr_(r.get()) { __builtin_trap() /* STUB: not implemented */; }
 
-  scoped_refptr(scoped_refptr<T>&& r) noexcept {
-    ptr_ = r.ptr_;
-    r.ptr_ = nullptr;
-  }
+  scoped_refptr(scoped_refptr<T>&& r) noexcept { __builtin_trap() /* STUB: not implemented */; }
 
   template <typename U>
-  scoped_refptr(scoped_refptr<U>&& r) noexcept {
-    ptr_ = r.ptr_;
-    r.ptr_ = nullptr;
-  }
+  scoped_refptr(scoped_refptr<U>&& r) noexcept { __builtin_trap() /* STUB: not implemented */; }
 
-  ~scoped_refptr() {
-    if (ptr_)
-      ptr_->Release();
-  }
+  ~scoped_refptr() { __builtin_trap() /* STUB: not implemented */; }
 
-  T* get() const { return ptr_; }
+  T* get() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Allow scoped_refptr<C> to be used in boolean expression
   // and comparison operations.
-  operator T*() const { return ptr_; }
+  operator T*() const { __builtin_trap() /* STUB: not implemented */; }
 
-  T* operator->() const {
-    assert(ptr_ != NULL);
-    return ptr_;
-  }
+  T* operator->() const { __builtin_trap() /* STUB: not implemented */; }
 
-  scoped_refptr<T>& operator=(T* p) {
-    // AddRef first so that self assignment should work
-    if (p)
-      p->AddRef();
-    T* old_ptr = ptr_;
-    ptr_ = p;
-    if (old_ptr)
-      old_ptr->Release();
-    return *this;
-  }
+  scoped_refptr<T>& operator=(T* p) { __builtin_trap() /* STUB: not implemented */; }
 
-  scoped_refptr<T>& operator=(const scoped_refptr<T>& r) {
-    return *this = r.ptr_;
-  }
+  scoped_refptr<T>& operator=(const scoped_refptr<T>& r) { __builtin_trap() /* STUB: not implemented */; }
 
   template <typename U>
-  scoped_refptr<T>& operator=(const scoped_refptr<U>& r) {
-    return *this = r.get();
-  }
+  scoped_refptr<T>& operator=(const scoped_refptr<U>& r) { __builtin_trap() /* STUB: not implemented */; }
 
-  void swap(T** pp) {
-    T* p = ptr_;
-    ptr_ = *pp;
-    *pp = p;
-  }
+  void swap(T** pp) { __builtin_trap() /* STUB: not implemented */; }
 
-  void swap(scoped_refptr<T>& r) {
-    swap(&r.ptr_);
-  }
+  void swap(scoped_refptr<T>& r) { __builtin_trap() /* STUB: not implemented */; }
 
   // Release ownership of ptr_, keeping its reference counter unchanged.
-  T* release() WARN_UNUSED_RESULT {
-      T* saved_ptr = NULL;
-      swap(&saved_ptr);
-      return saved_ptr;
-  }
+  T* release() WARN_UNUSED_RESULT { __builtin_trap() /* STUB: not implemented */; }
 
  protected:
   T* ptr_;
@@ -356,8 +265,6 @@ class scoped_refptr {
 // Handy utility for creating a scoped_refptr<T> out of a T* explicitly without
 // having to retype all the template arguments
 template <typename T>
-scoped_refptr<T> make_scoped_refptr(T* t) {
-  return scoped_refptr<T>(t);
-}
+scoped_refptr<T> make_scoped_refptr(T* t) { __builtin_trap() /* STUB: not implemented */; }
 
 #endif  // BUTIL_MEMORY_REF_COUNTED_H_

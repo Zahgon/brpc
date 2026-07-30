@@ -71,7 +71,7 @@ public:
     void restore(Timestamp timestamp);
     
     // Get path of watched file
-    const char* filepath() const { return _file_path.c_str(); }
+    const char* filepath() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     Change check(Timestamp* new_timestamp) const;

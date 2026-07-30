@@ -37,19 +37,7 @@ enum MongoOpCode {
     MONGO_OPCODE_KILL_CURSORS  = 2007,
 };
 
-inline bool is_mongo_opcode(int32_t op_code) {
-    switch (op_code) {
-    case MONGO_OPCODE_REPLY:         return true;
-    case MONGO_OPCODE_MSG:           return true;
-    case MONGO_OPCODE_UPDATE:        return true; 
-    case MONGO_OPCODE_INSERT:        return true; 
-    case MONGO_OPCODE_QUERY:         return true; 
-    case MONGO_OPCODE_GET_MORE:      return true; 
-    case MONGO_OPCODE_DELETE:        return true; 
-    case MONGO_OPCODE_KILL_CURSORS : return true;
-    }
-    return false;
-}
+inline bool is_mongo_opcode(int32_t op_code) { __builtin_trap() /* STUB: not implemented */; }
 
 // All data of mongo protocol is little-endian.
 // https://docs.mongodb.org/manual/reference/mongodb-wire-protocol/#byte-ordering
@@ -61,14 +49,7 @@ struct mongo_head_t {
                              // (used in responses from db)
     int32_t op_code;         // request type, see MongoOpCode.
 
-    void make_host_endian() {
-        if (!ARCH_CPU_LITTLE_ENDIAN) {
-            message_length = butil::ByteSwap((uint32_t)message_length);
-            request_id = butil::ByteSwap((uint32_t)request_id);
-            response_to = butil::ByteSwap((uint32_t)response_to);
-            op_code = butil::ByteSwap((uint32_t)op_code);
-        }
-    }
+    void make_host_endian() { __builtin_trap() /* STUB: not implemented */; }
 };
 #pragma pack()
 

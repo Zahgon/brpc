@@ -35,10 +35,7 @@ namespace brpc {
 class ChannelBase : public google::protobuf::RpcChannel/*non-copyable*/,
                     public Describable {
 public:
-    virtual int Weight() {
-        CHECK(false) << "Not implemented";
-        abort();
-    };
+    virtual int Weight() { __builtin_trap() /* STUB: not implemented */; };
 
     virtual int CheckHealth() = 0;
 };

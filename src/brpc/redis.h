@@ -49,10 +49,7 @@ public:
     RedisRequest();
     ~RedisRequest() override;
     RedisRequest(const RedisRequest& from);
-    inline RedisRequest& operator=(const RedisRequest& from) {
-        CopyFrom(from);
-        return *this;
-    }
+    inline RedisRequest& operator=(const RedisRequest& from) { __builtin_trap() /* STUB: not implemented */; }
     void Swap(RedisRequest* other);
 
     // Add a command with a va_list to this request. The conversion
@@ -74,33 +71,33 @@ public:
 
     template <typename A1>
     bool AddCommand(const char* format, A1 a1)
-    { return AddCommandWithArgs(format, a1); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename A1, typename A2>
     bool AddCommand(const char* format, A1 a1, A2 a2)
-    { return AddCommandWithArgs(format, a1, a2); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename A1, typename A2, typename A3>
     bool AddCommand(const char* format, A1 a1, A2 a2, A3 a3)
-    { return AddCommandWithArgs(format, a1, a2, a3); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename A1, typename A2, typename A3, typename A4>
     bool AddCommand(const char* format, A1 a1, A2 a2, A3 a3, A4 a4)
-    { return AddCommandWithArgs(format, a1, a2, a3, a4); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename A1, typename A2, typename A3, typename A4, typename A5>
     bool AddCommand(const char* format, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5)
-    { return AddCommandWithArgs(format, a1, a2, a3, a4, a5); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6>
     bool AddCommand(const char* format, A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6)
-    { return AddCommandWithArgs(format, a1, a2, a3, a4, a5, a6); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // Number of successfully added commands
-    int command_size() const { return _ncommand; }
+    int command_size() const { __builtin_trap() /* STUB: not implemented */; }
 
     // True if previous AddCommand[V] failed.
-    bool has_error() const { return _has_error; }
+    bool has_error() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Serialize the request into `buf'. Return true on success.
     bool SerializeTo(butil::IOBuf* buf) const;
@@ -111,7 +108,7 @@ public:
     bool IsInitialized() const PB_527_OVERRIDE;
 
     size_t ByteSizeLong() const override;
-    int GetCachedSize() const PB_425_OVERRIDE { return _cached_size_; }
+    int GetCachedSize() const PB_425_OVERRIDE { __builtin_trap() /* STUB: not implemented */; }
 
     void Print(std::ostream&) const;
 
@@ -137,24 +134,15 @@ public:
     RedisResponse();
     ~RedisResponse() override;
     RedisResponse(const RedisResponse& from);
-    inline RedisResponse& operator=(const RedisResponse& from) {
-        CopyFrom(from);
-        return *this;
-    }
+    inline RedisResponse& operator=(const RedisResponse& from) { __builtin_trap() /* STUB: not implemented */; }
     void Swap(RedisResponse* other);
 
     // Number of replies in this response.
     // (May have more than one reply due to pipeline)
-    int reply_size() const { return _nreply; }
+    int reply_size() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get index-th reply. If index is out-of-bound, nil reply is returned.
-    const RedisReply& reply(int index) const {
-        if (index < reply_size()) {
-            return (index == 0 ? _first_reply : _other_replies[index - 1]);
-        }
-        static RedisReply redis_nil(NULL);
-        return redis_nil;
-    }
+    const RedisReply& reply(int index) const { __builtin_trap() /* STUB: not implemented */; }
 
     // Parse and consume intact replies from the buf.
     // Returns PARSE_OK on success.
@@ -168,7 +156,7 @@ public:
     bool IsInitialized() const PB_527_OVERRIDE;
   
     size_t ByteSizeLong() const override;
-    int GetCachedSize() const PB_425_OVERRIDE { return _cached_size_; }
+    int GetCachedSize() const PB_425_OVERRIDE { __builtin_trap() /* STUB: not implemented */; }
 
     ::google::protobuf::Metadata GetMetadata() const PB_527_OVERRIDE;
 
@@ -193,7 +181,7 @@ class RedisCommandHandler;
 // Assign an instance to ServerOption.redis_service to enable redis support. 
 class RedisService {
 public:
-    virtual ~RedisService() {}
+    virtual ~RedisService() { __builtin_trap() /* STUB: not implemented */; }
     
     // Call this function to register `handler` that can handle command `name`.
     bool AddCommandHandler(const std::string& name, RedisCommandHandler* handler);
@@ -224,7 +212,7 @@ public:
     void Destroy() override;
     void reset_session(Destroyable* s);
 
-    Destroyable* get_session() { return session; }
+    Destroyable* get_session() { __builtin_trap() /* STUB: not implemented */; }
 
     const RedisService* redis_service;
     // If user starts a transaction, transaction_handler indicates the
@@ -245,7 +233,7 @@ private:
 // The Command handler for a redis request. User should impletement Run().
 class RedisCommandHandler {
 public:
-    virtual ~RedisCommandHandler() {}
+    virtual ~RedisCommandHandler() { __builtin_trap() /* STUB: not implemented */; }
 
     // Once Server receives commands, it will first find the corresponding handlers and
     // call them sequentially(one by one) according to the order that requests arrive,
@@ -267,15 +255,11 @@ public:
     // it returns REDIS_CMD_HANDLED. Read the comment below.
     virtual RedisCommandHandlerResult Run(const std::vector<butil::StringPiece>& args,
                                           brpc::RedisReply* output,
-                                          bool flush_batched) {
-        return REDIS_CMD_HANDLED;                                    
-    };
+                                          bool flush_batched) { __builtin_trap() /* STUB: not implemented */; };
     virtual RedisCommandHandlerResult Run(RedisConnContext* ctx, 
                                           const std::vector<butil::StringPiece>& args,
                                           brpc::RedisReply* output,
-                                          bool flush_batched) {
-        return Run(args, output, flush_batched);
-    }
+                                          bool flush_batched) { __builtin_trap() /* STUB: not implemented */; }
     // The Run() returns CONTINUE for "multi", which makes brpc call this method to
     // create a transaction_handler to process following commands until transaction_handler
     // returns OK. For example, for command "multi; set k1 v1; set k2 v2; set k3 v3;

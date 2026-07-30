@@ -30,8 +30,8 @@ void __lsan_ignore_object(const void *p);
 
 class ScopedLeakSanitizerDisabler {
 public:
-  ScopedLeakSanitizerDisabler() { __lsan_disable(); }
-  ~ScopedLeakSanitizerDisabler() { __lsan_enable(); }
+  ScopedLeakSanitizerDisabler() { __builtin_trap() /* STUB: not implemented */; }
+  ~ScopedLeakSanitizerDisabler() { __builtin_trap() /* STUB: not implemented */; }
 
   DISALLOW_COPY_AND_ASSIGN(ScopedLeakSanitizerDisabler);
 };

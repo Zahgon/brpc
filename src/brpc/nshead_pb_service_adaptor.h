@@ -40,8 +40,8 @@ extern const size_t SendNsheadPbResponseSize;
 class NsheadPbServiceAdaptor : public NsheadService {
 public:
     NsheadPbServiceAdaptor() : NsheadService(
-        NsheadServiceOptions(false, SendNsheadPbResponseSize)) {}
-    virtual ~NsheadPbServiceAdaptor() {}
+        NsheadServiceOptions(false, SendNsheadPbResponseSize)) { __builtin_trap() /* STUB: not implemented */; }
+    virtual ~NsheadPbServiceAdaptor() { __builtin_trap() /* STUB: not implemented */; }
 
     // Fetch meta from `nshead_req' into `meta'.
     // Params:

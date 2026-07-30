@@ -30,15 +30,15 @@ struct ServerNode {
 
     ServerNode() = default;
     
-    explicit ServerNode(const butil::EndPoint& pt) : addr(pt) {}
+    explicit ServerNode(const butil::EndPoint& pt) : addr(pt) { __builtin_trap() /* STUB: not implemented */; }
 
     ServerNode(butil::ip_t ip, int port, const std::string& tag2)
-        : addr(ip, port), tag(tag2) {}
+        : addr(ip, port), tag(tag2) { __builtin_trap() /* STUB: not implemented */; }
 
     ServerNode(const butil::EndPoint& pt, const std::string& tag2)
-        : addr(pt), tag(tag2) {}
+        : addr(pt), tag(tag2) { __builtin_trap() /* STUB: not implemented */; }
 
-    ServerNode(butil::ip_t ip, int port) : addr(ip, port) {}
+    ServerNode(butil::ip_t ip, int port) : addr(ip, port) { __builtin_trap() /* STUB: not implemented */; }
 
     butil::EndPoint addr;
     std::string tag;
@@ -46,21 +46,15 @@ struct ServerNode {
 };
 
 inline bool operator<(const ServerNode& n1, const ServerNode& n2)
-{ return n1.addr != n2.addr ? (n1.addr < n2.addr) : (n1.tag < n2.tag); }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline bool operator==(const ServerNode& n1, const ServerNode& n2)
-{ return n1.addr == n2.addr && n1.tag == n2.tag; }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 inline bool operator!=(const ServerNode& n1, const ServerNode& n2)
-{ return !(n1 == n2); }
+{ __builtin_trap() /* STUB: not implemented */; }
 
-inline std::ostream& operator<<(std::ostream& os, const ServerNode& n) {
-    os << n.addr;
-    if (!n.tag.empty()) {
-        os << "(tag=" << n.tag << ')';
-    }
-    return os;
-}
+inline std::ostream& operator<<(std::ostream& os, const ServerNode& n) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc
 

@@ -28,25 +28,15 @@ namespace brpc {
 class BitStream {
 public:
     BitStream(const void* data, size_t len)
-        : _data(data), _data_end((const char*)data + len), _shift(7) {}
-    ~BitStream() {}
+        : _data(data), _data_end((const char*)data + len), _shift(7) { __builtin_trap() /* STUB: not implemented */; }
+    ~BitStream() { __builtin_trap() /* STUB: not implemented */; }
     
     // True if no bits any more.
-    bool empty() { return _data == _data_end; }
+    bool empty() { __builtin_trap() /* STUB: not implemented */; }
 
     // Read one bit from the data. empty() must be checked before calling
     // this function, otherwise the behavior is undefined.
-    int8_t read_bit() {
-        const int8_t* p = (const int8_t*)_data;
-        int8_t result = (*p >> _shift) & 0x1;
-        if (_shift == 0) {
-            _shift = 7;
-            _data = p + 1;
-        } else {
-            --_shift;
-        }
-        return result;
-    }
+    int8_t read_bit() { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     const void* _data;

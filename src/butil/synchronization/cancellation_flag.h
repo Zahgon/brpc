@@ -23,7 +23,7 @@ class BUTIL_EXPORT CancellationFlag {
     set_on_ = PlatformThread::CurrentId();
 #endif
   }
-  ~CancellationFlag() {}
+  ~CancellationFlag() { __builtin_trap() /* STUB: not implemented */; }
 
   // Set the flag. May only be called on the thread which owns the object.
   void Set();

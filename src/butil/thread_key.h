@@ -40,17 +40,13 @@ public:
     static constexpr size_t InvalidID = std::numeric_limits<size_t>::max();
     static constexpr size_t InitSeq = 0;
 
-    constexpr ThreadKey() : _id(InvalidID), _seq(InitSeq) {}
+    constexpr ThreadKey() : _id(InvalidID), _seq(InitSeq) { }
 
-    ~ThreadKey() {
-        Reset();
-    }
+    ~ThreadKey() { __builtin_trap() /* STUB: not implemented */; }
 
     ThreadKey(ThreadKey&& other) noexcept
         : _id(other._id)
-        , _seq(other._seq) {
-        other.Reset();
-    }
+        , _seq(other._seq) { __builtin_trap() /* STUB: not implemented */; }
 
     ThreadKey& operator=(ThreadKey&& other) noexcept;
 
@@ -59,10 +55,7 @@ public:
 
     bool Valid() const;
 
-    void Reset() {
-        _id = InvalidID;
-        _seq = InitSeq;
-    }
+    void Reset() { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     size_t _id; // Key id.
@@ -71,14 +64,14 @@ private:
 };
 
 struct ThreadKeyInfo {
-    ThreadKeyInfo() : seq(0), dtor(NULL) {}
+    ThreadKeyInfo() : seq(0), dtor(NULL) { __builtin_trap() /* STUB: not implemented */; }
 
     size_t seq; // Already allocated?
     DtorFunction dtor; // Destruction routine.
 };
 
 struct ThreadKeyTLS {
-    ThreadKeyTLS() : seq(0), data(NULL) {}
+    ThreadKeyTLS() : seq(0), data(NULL) { __builtin_trap() /* STUB: not implemented */; }
 
     // Sequence number form ThreadKey,
     // set in `thread_setspecific',
@@ -97,7 +90,7 @@ void* thread_getspecific(ThreadKey& thread_key);
 template <typename T>
 class ThreadLocal {
 public:
-    ThreadLocal() : ThreadLocal(false) {}
+    ThreadLocal() : ThreadLocal(false) { __builtin_trap() /* STUB: not implemented */; }
 
     explicit ThreadLocal(bool delete_on_thread_exit);
 
@@ -109,36 +102,22 @@ public:
 
     T* get();
 
-    T* operator->() { return get(); }
+    T* operator->() { __builtin_trap() /* STUB: not implemented */; }
 
-    T& operator*() { return *get(); }
+    T& operator*() { __builtin_trap() /* STUB: not implemented */; }
 
     // Iterate through all thread local objects.
     // Callback, which must accept Args params and return void,
     // will be called under a thread lock.
     template <typename Callback>
-    void for_each(Callback&& callback) {
-        BAIDU_CASSERT(
-            (is_result_void<Callback, T*>::value),
-            "Callback must accept Args params and return void");
-        BAIDU_SCOPED_LOCK(_mutex);
-        for (auto ptr : ptrs) {
-            callback(ptr);
-        }
-    }
+    void for_each(Callback&& callback) { __builtin_trap() /* STUB: not implemented */; }
 
     void reset(T* ptr);
 
-    void reset() {
-        reset(NULL);
-    }
+    void reset() { __builtin_trap() /* STUB: not implemented */; }
 
 private:
-    static void DefaultDtor(void* ptr) {
-        if (ptr) {
-            delete static_cast<T*>(ptr);
-        }
-    }
+    static void DefaultDtor(void* ptr) { __builtin_trap() /* STUB: not implemented */; }
 
     ThreadKey _key;
     pthread_mutex_t _mutex;
@@ -151,69 +130,17 @@ private:
 template <typename T>
 ThreadLocal<T>::ThreadLocal(bool delete_on_thread_exit)
         : _mutex(PTHREAD_MUTEX_INITIALIZER)
-        , _delete_on_thread_exit(delete_on_thread_exit) {
-    DtorFunction dtor = _delete_on_thread_exit ? DefaultDtor : NULL;
-    thread_key_create(_key, dtor);
-}
+        , _delete_on_thread_exit(delete_on_thread_exit) { __builtin_trap() /* STUB: not implemented */; }
 
 
 template <typename T>
-ThreadLocal<T>::~ThreadLocal() {
-    thread_key_delete(_key);
-    if (!_delete_on_thread_exit) {
-        BAIDU_SCOPED_LOCK(_mutex);
-        for (auto ptr : ptrs) {
-            DefaultDtor(ptr);
-        }
-    }
-    pthread_mutex_destroy(&_mutex);
-}
+ThreadLocal<T>::~ThreadLocal() { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-T* ThreadLocal<T>::get() {
-    T* ptr = static_cast<T*>(thread_getspecific(_key));
-    if (!ptr) {
-        ptr = new (std::nothrow) T;
-        if (!ptr) {
-            return NULL;
-        }
-        int rc = thread_setspecific(_key, ptr);
-        if (rc != 0) {
-            DefaultDtor(ptr);
-            return NULL;
-        }
-        {
-            BAIDU_SCOPED_LOCK(_mutex);
-            ptrs.push_back(ptr);
-        }
-    }
-    return ptr;
-}
+T* ThreadLocal<T>::get() { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
-void ThreadLocal<T>::reset(T* ptr) {
-    T* old_ptr = get();
-    if (ptr == old_ptr) {
-        return;
-    }
-    if (thread_setspecific(_key, ptr) != 0) {
-        return;
-    }
-    {
-        BAIDU_SCOPED_LOCK(_mutex);
-        if (ptr) {
-            ptrs.push_back(ptr);
-        }
-        // Remove and delete old_ptr.
-        if (old_ptr) {
-            auto iter = std::remove(ptrs.begin(), ptrs.end(), old_ptr);
-            if (iter != ptrs.end()) {
-                ptrs.erase(iter, ptrs.end());
-            }
-            DefaultDtor(old_ptr);
-        }
-    }
-}
+void ThreadLocal<T>::reset(T* ptr) { __builtin_trap() /* STUB: not implemented */; }
 
 }
 

@@ -81,9 +81,7 @@ enum FieldType {
 // Get description of the type.
 const char* type2str(FieldType type);
 
-inline const char* type2str(uint8_t type) {
-    return type2str((FieldType)type);
-}
+inline const char* type2str(uint8_t type) { __builtin_trap() /* STUB: not implemented */; }
 
 // Masks of types.
 // String <= 254 or BinaryData <= 255 may have this bit set to save 3 bytes.
@@ -121,29 +119,17 @@ enum PrimitiveFieldType {
 static const PrimitiveFieldType PRIMITIVE_FIELD_UNKNOWN =
     (PrimitiveFieldType)FIELD_UNKNOWN;
 
-inline const char* type2str(PrimitiveFieldType type) {
-    return type2str((FieldType)type);
-}
+inline const char* type2str(PrimitiveFieldType type) { __builtin_trap() /* STUB: not implemented */; }
 
-inline bool is_primitive(FieldType type) {
-    return type & 0xF;
-}
+inline bool is_primitive(FieldType type) { __builtin_trap() /* STUB: not implemented */; }
 
-inline bool is_integral(PrimitiveFieldType type) {
-    return (type & 0xF0) < 0x40;
-}
+inline bool is_integral(PrimitiveFieldType type) { __builtin_trap() /* STUB: not implemented */; }
 
-inline bool is_floating_point(PrimitiveFieldType type) {
-    return (type & 0xF0) == 0x40;
-}
+inline bool is_floating_point(PrimitiveFieldType type) { __builtin_trap() /* STUB: not implemented */; }
 
-inline size_t get_primitive_type_size(PrimitiveFieldType type) {
-    return (type & 0xF);
-}
+inline size_t get_primitive_type_size(PrimitiveFieldType type) { __builtin_trap() /* STUB: not implemented */; }
 
-inline size_t get_primitive_type_size(FieldType type) {
-    return (type & 0xF);
-}
+inline size_t get_primitive_type_size(FieldType type) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace mcpack2pb
 

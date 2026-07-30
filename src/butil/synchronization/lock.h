@@ -136,18 +136,11 @@ class AutoLock {
 public:
     struct AlreadyAcquired {};
 
-    explicit AutoLock(Lock& lock) : lock_(lock) {
-        lock_.Acquire();
-    }
+    explicit AutoLock(Lock& lock) : lock_(lock) { __builtin_trap() /* STUB: not implemented */; }
 
-    AutoLock(Lock& lock, const AlreadyAcquired&) : lock_(lock) {
-        lock_.AssertAcquired();
-    }
+    AutoLock(Lock& lock, const AlreadyAcquired&) : lock_(lock) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~AutoLock() {
-        lock_.AssertAcquired();
-        lock_.Release();
-    }
+    ~AutoLock() { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     Lock& lock_;
@@ -158,15 +151,9 @@ private:
 // constructor, and re-Acquire() it in the destructor.
 class AutoUnlock {
 public:
-    explicit AutoUnlock(Lock& lock) : lock_(lock) {
-        // We require our caller to have the lock.
-        lock_.AssertAcquired();
-        lock_.Release();
-    }
+    explicit AutoUnlock(Lock& lock) : lock_(lock) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~AutoUnlock() {
-        lock_.Acquire();
-    }
+    ~AutoUnlock() { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     Lock& lock_;

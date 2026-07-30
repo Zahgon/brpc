@@ -45,7 +45,7 @@ struct Partition {
 // in NamingServices.
 class PartitionParser {
 public:
-    virtual ~PartitionParser() {}
+    virtual ~PartitionParser() { __builtin_trap() /* STUB: not implemented */; }
 
     // Implement this method to get partition `out' from string `tag'.
     // Returns true on success.
@@ -116,7 +116,7 @@ public:
     int partition_count() const;
 
 private:
-    bool initialized() const { return _parser != NULL; }
+    bool initialized() const { __builtin_trap() /* STUB: not implemented */; }
 
     int CheckHealth();
 
@@ -154,11 +154,9 @@ public:
                     google::protobuf::Closure* done);
 
 private:
-    bool initialized() const { return _parser != NULL; }
+    bool initialized() const { __builtin_trap() /* STUB: not implemented */; }
 
-    int CheckHealth() {
-        return static_cast<ChannelBase*>(&_schan)->CheckHealth();
-    }
+    int CheckHealth() { __builtin_trap() /* STUB: not implemented */; }
 
     class Partitioner;
 

@@ -35,9 +35,7 @@ ClearCrashKeyValueFuncT g_clear_key_func_ = NULL;
 
 // For a given |length|, computes the number of chunks a value of that size
 // will occupy.
-size_t NumChunksForLength(size_t length) {
-    return (size_t)std::ceil(length / static_cast<double>(g_chunk_max_length_));
-}
+size_t NumChunksForLength(size_t length) { __builtin_trap() /* STUB: not implemented */; }
 
 // The longest max_length allowed by the system.
 const size_t kLargestValueAllowed = 1024;
@@ -45,158 +43,37 @@ const size_t kLargestValueAllowed = 1024;
 }  // namespace
 
 void SetCrashKeyValue(const butil::StringPiece& key,
-                      const butil::StringPiece& value) {
-  if (!g_set_key_func_ || !g_crash_keys_)
-    return;
+                      const butil::StringPiece& value) { __builtin_trap() /* STUB: not implemented */; }
 
-  const CrashKey* crash_key = LookupCrashKey(key);
-
-  DCHECK(crash_key) << "All crash keys must be registered before use "
-                    << "(key = " << key << ")";
-
-  // Handle the un-chunked case.
-  if (!crash_key || crash_key->max_length <= g_chunk_max_length_) {
-    g_set_key_func_(key, value);
-    return;
-  }
-
-  // Unset the unused chunks.
-  std::vector<std::string> chunks =
-      ChunkCrashKeyValue(*crash_key, value, g_chunk_max_length_);
-  for (size_t i = chunks.size();
-       i < NumChunksForLength(crash_key->max_length);
-       ++i) {
-    g_clear_key_func_(butil::StringPrintf(kChunkFormatString, key.data(), i+1));
-  }
-
-  // Set the chunked keys.
-  for (size_t i = 0; i < chunks.size(); ++i) {
-    g_set_key_func_(butil::StringPrintf(kChunkFormatString, key.data(), i+1),
-                    chunks[i]);
-  }
-}
-
-void ClearCrashKey(const butil::StringPiece& key) {
-  if (!g_clear_key_func_ || !g_crash_keys_)
-    return;
-
-  const CrashKey* crash_key = LookupCrashKey(key);
-
-  // Handle the un-chunked case.
-  if (!crash_key || crash_key->max_length <= g_chunk_max_length_) {
-    g_clear_key_func_(key);
-    return;
-  }
-
-  for (size_t i = 0; i < NumChunksForLength(crash_key->max_length); ++i) {
-    g_clear_key_func_(butil::StringPrintf(kChunkFormatString, key.data(), i+1));
-  }
-}
+void ClearCrashKey(const butil::StringPiece& key) { __builtin_trap() /* STUB: not implemented */; }
 
 void SetCrashKeyToStackTrace(const butil::StringPiece& key,
-                             const StackTrace& trace) {
-  size_t count = 0;
-  const void* const* addresses = trace.Addresses(&count);
-  SetCrashKeyFromAddresses(key, addresses, count);
-}
+                             const StackTrace& trace) { __builtin_trap() /* STUB: not implemented */; }
 
 void SetCrashKeyFromAddresses(const butil::StringPiece& key,
                               const void* const* addresses,
-                              size_t count) {
-  std::string value = "<null>";
-  if (addresses && count) {
-    const size_t kBreakpadValueMax = 255;
-
-    std::vector<std::string> hex_backtrace;
-    size_t length = 0;
-
-    for (size_t i = 0; i < count; ++i) {
-      std::string s = butil::StringPrintf("%p", addresses[i]);
-      length += s.length() + 1;
-      if (length > kBreakpadValueMax)
-        break;
-      hex_backtrace.push_back(s);
-    }
-
-    value = JoinString(hex_backtrace, ' ');
-
-    // Warn if this exceeds the breakpad limits.
-    DCHECK_LE(value.length(), kBreakpadValueMax);
-  }
-
-  SetCrashKeyValue(key, value);
-}
+                              size_t count) { __builtin_trap() /* STUB: not implemented */; }
 
 ScopedCrashKey::ScopedCrashKey(const butil::StringPiece& key,
                                const butil::StringPiece& value)
-    : key_(key.as_string()) {
-  SetCrashKeyValue(key, value);
-}
+    : key_(key.as_string()) { __builtin_trap() /* STUB: not implemented */; }
 
-ScopedCrashKey::~ScopedCrashKey() {
-  ClearCrashKey(key_);
-}
+ScopedCrashKey::~ScopedCrashKey() { __builtin_trap() /* STUB: not implemented */; }
 
 size_t InitCrashKeys(const CrashKey* const keys, size_t count,
-                     size_t chunk_max_length) {
-  DCHECK(!g_crash_keys_) << "Crash logging may only be initialized once";
-  if (!keys) {
-    delete g_crash_keys_;
-    g_crash_keys_ = NULL;
-    return 0;
-  }
+                     size_t chunk_max_length) { __builtin_trap() /* STUB: not implemented */; }
 
-  g_crash_keys_ = new CrashKeyMap;
-  g_chunk_max_length_ = chunk_max_length;
-
-  size_t total_keys = 0;
-  for (size_t i = 0; i < count; ++i) {
-    g_crash_keys_->emplace(keys[i].key_name, keys[i]);
-    total_keys += NumChunksForLength(keys[i].max_length);
-    DCHECK_LT(keys[i].max_length, kLargestValueAllowed);
-  }
-  DCHECK_EQ(count, g_crash_keys_->size())
-      << "Duplicate crash keys were registered";
-
-  return total_keys;
-}
-
-const CrashKey* LookupCrashKey(const butil::StringPiece& key) {
-  if (!g_crash_keys_)
-    return NULL;
-  CrashKeyMap::const_iterator it = g_crash_keys_->find(key.as_string());
-  if (it == g_crash_keys_->end())
-    return NULL;
-  return &(it->second);
-}
+const CrashKey* LookupCrashKey(const butil::StringPiece& key) { __builtin_trap() /* STUB: not implemented */; }
 
 void SetCrashKeyReportingFunctions(
     SetCrashKeyValueFuncT set_key_func,
-    ClearCrashKeyValueFuncT clear_key_func) {
-  g_set_key_func_ = set_key_func;
-  g_clear_key_func_ = clear_key_func;
-}
+    ClearCrashKeyValueFuncT clear_key_func) { __builtin_trap() /* STUB: not implemented */; }
 
 std::vector<std::string> ChunkCrashKeyValue(const CrashKey& crash_key,
                                             const butil::StringPiece& value,
-                                            size_t chunk_max_length) {
-  std::string value_string = value.substr(0, crash_key.max_length).as_string();
-  std::vector<std::string> chunks;
-  for (size_t offset = 0; offset < value_string.length(); ) {
-    std::string chunk = value_string.substr(offset, chunk_max_length);
-    chunks.push_back(chunk);
-    offset += chunk.length();
-  }
-  return chunks;
-}
+                                            size_t chunk_max_length) { __builtin_trap() /* STUB: not implemented */; }
 
-void ResetCrashLoggingForTesting() {
-  delete g_crash_keys_;
-  g_crash_keys_ = NULL;
-  g_chunk_max_length_ = 0;
-  g_set_key_func_ = NULL;
-  g_clear_key_func_ = NULL;
-}
+void ResetCrashLoggingForTesting() { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace debug
 }  // namespace butil

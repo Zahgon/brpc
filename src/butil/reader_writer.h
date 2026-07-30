@@ -28,7 +28,7 @@ namespace butil {
 // The simplest implementation is to embed a file descriptor and read from it.
 class IReader {
 public:
-    virtual ~IReader() {}
+    virtual ~IReader() { __builtin_trap() /* STUB: not implemented */; }
 
     // Semantics of parameters and return value are same as readv(2) except that
     // there's no `fd'.
@@ -39,7 +39,7 @@ public:
 // The simplest implementation is to embed a file descriptor and writev into it.
 class IWriter {
 public:
-    virtual ~IWriter() {}
+    virtual ~IWriter() { __builtin_trap() /* STUB: not implemented */; }
 
     // Semantics of parameters and return value are same as writev(2) except that
     // there's no `fd'.

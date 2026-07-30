@@ -146,16 +146,8 @@ friend struct DefaultSingletonTraits<ComlogSink>;
 
 class ComlogInitializer {
 public:
-    ComlogInitializer() {
-        if (com_logstatus() != LOG_NOT_DEFINED) {
-            com_openlog_r();
-        }
-    }
-    ~ComlogInitializer() {
-        if (com_logstatus() != LOG_NOT_DEFINED) {
-            com_closelog_r();
-        }
-    }
+    ComlogInitializer() { __builtin_trap() /* STUB: not implemented */; }
+    ~ComlogInitializer() { __builtin_trap() /* STUB: not implemented */; }
     
 private:
     DISALLOW_COPY_AND_ASSIGN(ComlogInitializer);

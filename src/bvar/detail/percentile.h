@@ -40,12 +40,7 @@ namespace bvar {
 namespace detail {
 
 // Round of expectation of a rational number |a/b| to a natural number.
-inline unsigned long round_of_expectation(unsigned long a, unsigned long b) {
-    if (BAIDU_UNLIKELY(b == 0)) {
-        return 0;
-    }
-    return a / b + (butil::fast_rand_less_than(b) < a % b);
-}
+inline unsigned long round_of_expectation(unsigned long a, unsigned long b) { __builtin_trap() /* STUB: not implemented */; }
 
 // Storing latencies inside a interval.
 template <size_t SAMPLE_SIZE>
@@ -54,26 +49,10 @@ public:
     PercentileInterval()
         : _num_added(0)
         , _sorted(false)
-        , _num_samples(0) {
-    }
+        , _num_samples(0) { __builtin_trap() /* STUB: not implemented */; }
 
     // Get index-th sample in ascending order.
-    uint32_t get_sample_at(size_t index) {
-        const size_t saved_num = _num_samples;
-        if (index >= saved_num) {
-            if (saved_num == 0) {
-                return 0;
-            }
-            index = saved_num - 1;
-        }
-        if (!_sorted) {
-            std::sort(_samples, _samples + saved_num);
-            _sorted = true;
-        }
-        CHECK_EQ(saved_num, _num_samples) << "You must call get_number() on"
-            " a unchanging PercentileInterval";
-        return _samples[index];
-    }
+    uint32_t get_sample_at(size_t index) { __builtin_trap() /* STUB: not implemented */; }
 
     // Add samples of another interval. This function tries to make each
     // sample in merged _samples has (approximately) equal probability to
@@ -81,66 +60,7 @@ public:
     // This method is invoked when merging ThreadLocalPercentileSamples in to
     // GlobalPercentileSamples
     template <size_t size2>
-    void merge(const PercentileInterval<size2> &rhs) {
-        if (rhs._num_added == 0) {
-            return;
-        }
-        BAIDU_CASSERT(SAMPLE_SIZE >= size2,
-                      must_merge_small_interval_into_larger_one_currently);
-        CHECK_EQ(rhs._num_samples, rhs._num_added);
-        // Assume that the probability of each sample in |this| is a0/b0 and
-        // the probability of each sample in |rhs| is a1/b1.
-        // We are going to randomly pick some samples from |this| and |rhs| to
-        // satisfy the constraint that each sample stands for the probability
-        // of 
-        //     * 1 (SAMPLE_SIZE >= |b0 + b1|), which indicates that no sample
-        //       has been dropped 
-        //     * SAMPLE_SIZE / |b0 + b1| (SAMPLE_SIZE < |b0 + b1|)
-        // So we should keep |b0*SAMPLE_SIZE/(b0+b1)| from |this|
-        // |b1*SAMPLE_SIZE/(b0+b1)| from |rhs|.
-        if (_num_added + rhs._num_added <= SAMPLE_SIZE) {
-            // No sample should be dropped
-            CHECK_EQ(_num_samples, _num_added)
-                << "_num_added=" << _num_added
-                << " rhs._num_added=" << rhs._num_added
-                << " _num_samples=" << _num_samples
-                << " rhs._num_samples=" << rhs._num_samples
-                << " SAMPLE_SIZE=" << SAMPLE_SIZE
-                << " size2=" << size2;
-            memcpy(_samples + _num_samples, rhs._samples, 
-                   sizeof(_samples[0]) * rhs._num_samples);
-            _num_samples += rhs._num_samples;
-        } else {
-            // |num_remain| must be less than _num_samples:
-            // if _num_added = _num_samples:
-            //    SAMPLE_SIZE / (_num_added + rhs._num_added) < 1 so that
-            //    num_remain < _num_added = _num_samples
-            // otherwise:
-            //    _num_samples = SAMPLE_SIZE;
-            //    _num_added / (_num_added + rhs._num_added) < 1 so that
-            //    num_remain < SAMPLE_SIZE = _num_added
-            size_t num_remain = round_of_expectation(
-                    _num_added * SAMPLE_SIZE, _num_added + rhs._num_added);
-            CHECK_LE(num_remain, _num_samples);
-            // Randomly drop samples of this
-            for (size_t i = _num_samples; i > num_remain; --i) {
-                _samples[butil::fast_rand_less_than(i)] = _samples[i - 1];
-            }
-            const size_t num_remain_from_rhs = SAMPLE_SIZE - num_remain;
-            CHECK_LE(num_remain_from_rhs, rhs._num_samples);
-            // Have to copy data from rhs to shuffle since it's const
-            DEFINE_SMALL_ARRAY(uint32_t, tmp, rhs._num_samples, 64);
-            memcpy(tmp, rhs._samples, sizeof(uint32_t) * rhs._num_samples);
-            for (size_t i = 0; i < num_remain_from_rhs; ++i) {
-                const int index = butil::fast_rand_less_than(rhs._num_samples - i);
-                _samples[num_remain++] = tmp[index];
-                tmp[index] = tmp[rhs._num_samples - i - 1];
-            }
-            _num_samples = num_remain;
-            CHECK_EQ(_num_samples, SAMPLE_SIZE);
-        }
-        _num_added += rhs._num_added;
-    }
+    void merge(const PercentileInterval<size2> &rhs) { __builtin_trap() /* STUB: not implemented */; }
 
 #if WITH_BABYLON_COUNTER
     size_t merge(const babylon::ConcurrentSampler::SampleBucket& bucket) {
@@ -285,43 +205,17 @@ friend class AddLatency;
 
     static const size_t SAMPLE_SIZE = SAMPLE_SIZE_IN;
     
-    PercentileSamples() {
-        memset(this, 0, sizeof(*this));
-    }
+    PercentileSamples() { __builtin_trap() /* STUB: not implemented */; }
 
-    ~PercentileSamples() {
-        for (size_t i = 0; i < NUM_INTERVALS; ++i) {
-            if (_intervals[i]) {
-                delete _intervals[i];
-            }
-        }
-    }
+    ~PercentileSamples() { __builtin_trap() /* STUB: not implemented */; }
 
     // Copy-construct from another PercentileSamples.
     // Copy/assigning happen at per-second scale. should be OK.
-    PercentileSamples(const PercentileSamples& rhs) {
-        _num_added = rhs._num_added;
-        for (size_t i = 0; i < NUM_INTERVALS; ++i) {
-            if (rhs._intervals[i] && !rhs._intervals[i]->empty()) {
-                _intervals[i] = new PercentileInterval<SAMPLE_SIZE>(*rhs._intervals[i]);
-            } else {
-                _intervals[i] = nullptr;
-            }
-        }
-    }
+    PercentileSamples(const PercentileSamples& rhs) { __builtin_trap() /* STUB: not implemented */; }
 
     // Assign from another PercentileSamples.
     // Notice that we keep empty _intervals to avoid future allocations.
-    void operator=(const PercentileSamples& rhs) {
-        _num_added = rhs._num_added;
-        for (size_t i = 0; i < NUM_INTERVALS; ++i) {
-            if (rhs._intervals[i] && !rhs._intervals[i]->empty()) {
-                get_interval_at(i) = *rhs._intervals[i];
-            } else if (_intervals[i]) {
-                _intervals[i]->clear();
-            }
-        }
-    }
+    void operator=(const PercentileSamples& rhs) { __builtin_trap() /* STUB: not implemented */; }
     
     // Get the `ratio'-ile value. E.g. 0.99 means 99%-ile value.
     // Since we store samples in different intervals internally. We first
@@ -332,140 +226,31 @@ friend class AddLatency;
     // stable as current impl. CDF plotted by the method changes dramatically
     // from seconds to seconds. It seems that separating intervals probably
     // keep more long-tail values.
-    uint32_t get_number(double ratio) {
-        size_t n = (size_t)ceil(ratio * _num_added);
-        if (n > _num_added) {
-            n = _num_added;
-        } else if (n == 0) {
-            return 0;
-        }
-        for (size_t i = 0; i < NUM_INTERVALS; ++i) {
-            if (_intervals[i] == nullptr) {
-                continue;
-            }
-            PercentileInterval<SAMPLE_SIZE>& invl = *_intervals[i];
-            if (n <= invl.added_count()) {
-                size_t sample_n = n * invl.sample_count() / invl.added_count();
-                size_t sample_index = (sample_n ? sample_n - 1 : 0);
-                return invl.get_sample_at(sample_index);
-            }
-            n -= invl.added_count();
-        }
-        CHECK(false) << "Can't reach here";
-        return std::numeric_limits<uint32_t>::max();
-    }
+    uint32_t get_number(double ratio) { __builtin_trap() /* STUB: not implemented */; }
 
     // Add samples in another PercentileSamples.
     template <size_t size2>
-    void merge(const PercentileSamples<size2> &rhs) {
-        _num_added += rhs._num_added;
-        for (size_t i = 0; i < NUM_INTERVALS; ++i) {
-            if (rhs._intervals[i] && !rhs._intervals[i]->empty()) {
-                get_interval_at(i).merge(*rhs._intervals[i]);
-            }
-        }
-    }
+    void merge(const PercentileSamples<size2> &rhs) { __builtin_trap() /* STUB: not implemented */; }
 
 #if WITH_BABYLON_COUNTER
-    void merge(const babylon::ConcurrentSampler::SampleBucket& bucket, size_t index) {
-        _num_added += get_interval_at(index).merge(bucket);
-    }
+    void merge(const babylon::ConcurrentSampler::SampleBucket& bucket, size_t index) { __builtin_trap() /* STUB: not implemented */; }
 #endif // WITH_BABYLON_COUNTER
 
     // Combine multiple into a single PercentileSamples
     template <typename Iterator>
-    void combine_of(const Iterator& begin, const Iterator& end) {
-        if (_num_added) {
-            // Very unlikely
-            for (size_t i = 0; i < NUM_INTERVALS; ++i) {
-                if (_intervals[i]) {
-                    _intervals[i]->clear();
-                }
-            }
-            _num_added = 0;
-        }
-
-        for (Iterator iter = begin; iter != end; ++iter) {
-            _num_added += iter->_num_added;
-        }
-
-        // Calculate probabilities for each interval
-        for (size_t i = 0; i < NUM_INTERVALS; ++i) {
-            size_t total = 0;
-            size_t total_sample=0;
-            for (Iterator iter = begin; iter != end; ++iter) {
-                if (iter->_intervals[i]) {
-                    total += iter->_intervals[i]->added_count();
-                    total_sample += iter->_intervals[i]->sample_count();
-                }
-            }
-            if (total == 0) {
-                // Empty interval
-                continue;
-            }
-
-
-            // Consider that sub interval took |a| samples out of |b| totally,
-            // each sample won the probability of |a/b| according to the
-            // algorithm of add32(), now we should pick some samples into the
-            // combined interval that satisfied each sample has the
-            // probability of |SAMPLE_SIZE/total|, so each sample has the
-            // probability of |(SAMPLE_SIZE*b)/(a*total) to remain and the
-            // expected number of samples in this interval is
-            // |(SAMPLE_SIZE*b)/total|
-            for (Iterator iter = begin; iter != end; ++iter) {
-                if (!iter->_intervals[i] || iter->_intervals[i]->empty()) {
-                    continue;
-                }
-                typename butil::add_reference<BAIDU_TYPEOF(*(iter->_intervals[i]))>::type
-                        invl = *(iter->_intervals[i]);
-                if (total <= SAMPLE_SIZE) {
-                    get_interval_at(i).merge_with_expectation(
-                            invl, invl.sample_count());
-                    continue;
-                }
-                // Each 
-                const size_t b = invl.added_count();
-                const size_t remain = std::min(
-                        round_of_expectation(b * SAMPLE_SIZE, total),
-                        (size_t)invl.sample_count());
-                get_interval_at(i).merge_with_expectation(invl, remain);
-            }
-        }
-    }
+    void combine_of(const Iterator& begin, const Iterator& end) { __builtin_trap() /* STUB: not implemented */; }
 
    // For debuggin.
-    void describe(std::ostream &os) const {
-        os << this << "{num_added=" << _num_added;
-        for (size_t i = 0; i < NUM_INTERVALS; ++i) {
-            if (_intervals[i] && !_intervals[i]->empty()) {
-                os << " interval[" << i << "]=";
-                _intervals[i]->describe(os);
-            }
-        }
-        os << '}';
-    }
+    void describe(std::ostream &os) const { __builtin_trap() /* STUB: not implemented */; }
 
     // True if intervals of two PercentileSamples are exactly same.
-    bool operator==(const PercentileSamples& rhs) const {
-        for (size_t i = 0; i < NUM_INTERVALS; ++i) {
-            if (_intervals != rhs._intervals[i]) {
-                return false;
-            }
-        }
-        return true;
-    }
+    bool operator==(const PercentileSamples& rhs) const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
 template <size_t size1> friend class PercentileSamples;
 
     // Get/create interval on-demand.
-    PercentileInterval<SAMPLE_SIZE>& get_interval_at(size_t index) {
-        if (_intervals[index] == nullptr) {
-            _intervals[index] = new PercentileInterval<SAMPLE_SIZE>;
-        }
-        return *_intervals[index];
-    }
+    PercentileInterval<SAMPLE_SIZE>& get_interval_at(size_t index) { __builtin_trap() /* STUB: not implemented */; }
     // sum of _num_added of all intervals. we update this value after any
     // changes to intervals inside to make it O(1)-time accessible.
     size_t _num_added;
@@ -475,16 +260,10 @@ template <size_t size1> friend class PercentileSamples;
 template <size_t sz> const size_t PercentileSamples<sz>::SAMPLE_SIZE;
 
 template <size_t size>
-std::ostream &operator<<(std::ostream &os, const PercentileInterval<size> &p) {
-    p.describe(os);
-    return os;
-}
+std::ostream &operator<<(std::ostream &os, const PercentileInterval<size> &p) { __builtin_trap() /* STUB: not implemented */; }
 
 template <size_t size>
-std::ostream &operator<<(std::ostream &os, const PercentileSamples<size> &p) {
-    p.describe(os);
-    return os;
-}
+std::ostream &operator<<(std::ostream &os, const PercentileSamples<size> &p) { __builtin_trap() /* STUB: not implemented */; }
 
 // NOTE: we intentionally minus 2 uint32_t from sample-size to make the struct
 // size be power of 2 and more friendly to memory allocators.
@@ -518,19 +297,11 @@ public:
     Percentile();
     ~Percentile();
 
-    detail::AddPercentileSamples op() const {
-        return detail::AddPercentileSamples();
-    }
-    VoidOp inv_op() const { return VoidOp(); }
+    detail::AddPercentileSamples op() const { __builtin_trap() /* STUB: not implemented */; }
+    VoidOp inv_op() const { __builtin_trap() /* STUB: not implemented */; }
 
     // The sampler for windows over percentile.
-    sampler_type* get_sampler() {
-        if (nullptr == _sampler) {
-            _sampler = new sampler_type(this);
-            _sampler->schedule();
-        }
-        return _sampler;
-    }
+    sampler_type* get_sampler() { __builtin_trap() /* STUB: not implemented */; }
     
     value_type reset();
     
@@ -538,12 +309,10 @@ public:
     
     Percentile& operator<<(int64_t latency);
 
-    bool valid() const { return _combiner != nullptr && _combiner->valid(); }
+    bool valid() const { __builtin_trap() /* STUB: not implemented */; }
     
     // This name is useful for warning negative latencies in operator<<
-    void set_debug_name(const butil::StringPiece& name) {
-        _debug_name.assign(name.data(), name.size());
-    }
+    void set_debug_name(const butil::StringPiece& name) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     DISALLOW_COPY_AND_ASSIGN(Percentile);
@@ -561,56 +330,26 @@ public:
     typedef VoidOp InvOp;
     typedef ReducerSampler<Percentile, value_type, Op, InvOp> sampler_type;
 
-    Percentile() {
-        // babylon::ConcurrentSampler defaults every per-value-range
-        // bucket to capacity 30 (see _bucket_capacity[32] in
-        // babylon/concurrent/counter.h) and only grows it inside
-        // Percentile::reset() after observing how many samples
-        // arrived. That means the *first* collection round always
-        // observes badly under-sampled buckets, which destabilises
-        // mid-quantile estimates (e.g. p60/p70 on a uniform 1..10000
-        // stream can land at ~5482/~6284 instead of ~6000/~7000 and
-        // make PercentileTest.add fail). Pre-size every bucket to the
-        // full SAMPLE_SIZE on construction so the very first reset()
-        // already sees representative samples.
-        for (size_t i = 0; i < NUM_INTERVALS; ++i) {
-            _concurrent_sampler.set_bucket_capacity(i, value_type::SAMPLE_SIZE);
-        }
-    }
+    Percentile() { __builtin_trap() /* STUB: not implemented */; }
 
     DISALLOW_COPY_AND_MOVE(Percentile);
-    ~Percentile() noexcept {
-        if (nullptr != _sampler) {
-            _sampler->destroy();
-        }
-    }
+    ~Percentile() noexcept { __builtin_trap() /* STUB: not implemented */; }
 
-    Op op() const { return Op(); }
-    InvOp inv_op() const { return InvOp(); }
+    Op op() const { __builtin_trap() /* STUB: not implemented */; }
+    InvOp inv_op() const { __builtin_trap() /* STUB: not implemented */; }
 
-    sampler_type* get_sampler() {
-        if (nullptr == _sampler) {
-            _sampler = new sampler_type(this);
-            _sampler->schedule();
-        }
-        return _sampler;
-    }
+    sampler_type* get_sampler() { __builtin_trap() /* STUB: not implemented */; }
 
     value_type reset();
 
-    value_type get_value() const {
-        LOG_EVERY_SECOND(ERROR) << "Percentile should never call this get_value()";
-        return value_type();
-    }
+    value_type get_value() const { __builtin_trap() /* STUB: not implemented */; }
 
     Percentile& operator<<(int64_t value);
 
-    bool valid() const { return true; }
+    bool valid() const { __builtin_trap() /* STUB: not implemented */; }
 
     // This name is useful for warning negative latencies in operator<<
-    void set_debug_name(const butil::StringPiece& name) {
-        _debug_name.assign(name.data(), name.size());
-    }
+    void set_debug_name(const butil::StringPiece& name) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     babylon::ConcurrentSampler _concurrent_sampler;

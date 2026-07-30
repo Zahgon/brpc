@@ -49,33 +49,23 @@ public:
     // When the worker is jumping stack from a bthread to another,
     static void WaitForTracing(TaskMeta* m);
 
-    int get_trace_signal() const {
-        return _signal_num;
-    }
+    int get_trace_signal() const { __builtin_trap() /* STUB: not implemented */; }
 private:
     // Error number guard used in signal handler.
     class ErrnoGuard {
     public:
-        ErrnoGuard() : _errno(errno) {}
-        ~ErrnoGuard() { errno = _errno; }
+        ErrnoGuard() : _errno(errno) { __builtin_trap() /* STUB: not implemented */; }
+        ~ErrnoGuard() { __builtin_trap() /* STUB: not implemented */; }
     private:
         int _errno;
     };
 
     struct Result {
         template<typename... Args>
-        static Result MakeErrorResult(const char* fmt, Args&&... args) {
-            Result result;
-            result.SetError(fmt, std::forward<Args>(args)...);
-            return result;
-        }
+        static Result MakeErrorResult(const char* fmt, Args&&... args) { __builtin_trap() /* STUB: not implemented */; }
 
         template<typename... Args>
-        void SetError(const char* fmt, Args&&... args) {
-            error = true;
-            butil::ignore_result(butil::strings::SafeSPrintf(
-                err_msg, fmt, std::forward<Args>(args)...));
-        }
+        void SetError(const char* fmt, Args&&... args) { __builtin_trap() /* STUB: not implemented */; }
 
         std::string OutputToString() const;
         void OutputToStream(std::ostream& os) const;

@@ -28,38 +28,25 @@ namespace brpc {
 // RAII: Call Run() of the closure on destruction.
 class ClosureGuard {
 public:
-    ClosureGuard() : _done(NULL) {}
+    ClosureGuard() : _done(NULL) { __builtin_trap() /* STUB: not implemented */; }
 
     // Constructed with a closure which will be Run() inside dtor.
-    explicit ClosureGuard(google::protobuf::Closure* done) : _done(done) {}
+    explicit ClosureGuard(google::protobuf::Closure* done) : _done(done) { __builtin_trap() /* STUB: not implemented */; }
     
     // Run internal closure if it's not NULL.
-    ~ClosureGuard() {
-        if (_done) {
-            _done->Run();
-        }
-    }
+    ~ClosureGuard() { __builtin_trap() /* STUB: not implemented */; }
 
     // Run internal closure if it's not NULL and set it to `done'.
-    void reset(google::protobuf::Closure* done) {
-        if (_done) {
-            _done->Run();
-        }
-        _done = done;
-    }
+    void reset(google::protobuf::Closure* done) { __builtin_trap() /* STUB: not implemented */; }
 
     // Return and set internal closure to NULL.
-    google::protobuf::Closure* release() {
-        google::protobuf::Closure* const prev_done = _done;
-        _done = NULL;
-        return prev_done;
-    }
+    google::protobuf::Closure* release() { __builtin_trap() /* STUB: not implemented */; }
 
     // True if no closure inside.
-    bool empty() const { return _done == NULL; }
+    bool empty() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Exchange closure with another guard.
-    void swap(ClosureGuard& other) { std::swap(_done, other._done); }
+    void swap(ClosureGuard& other) { __builtin_trap() /* STUB: not implemented */; }
     
 private:
     // Copying this object makes no sense.

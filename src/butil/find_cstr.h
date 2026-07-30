@@ -48,114 +48,54 @@ struct StringMapThreadLocalTemp {
     bool initialized;
     char buf[sizeof(std::string)];
 
-    static void delete_tls(void* buf) {
-        StringMapThreadLocalTemp* temp = (StringMapThreadLocalTemp*)buf;
-        if (temp->initialized) {
-            temp->initialized = false;
-            std::string* temp_string = (std::string*)temp->buf;
-            temp_string->~basic_string();
-        }
-    }
+    static void delete_tls(void* buf) { __builtin_trap() /* STUB: not implemented */; }
 
-    inline std::string* get_string(const char* key) {
-        // This thread-local string (and any buffer it reallocates) is reclaimed
-        // via thread_atexit when the thread exits. If a thread is still alive at
-        // leak-check time the allocation would be reported; it is a thread-local
-        // cache, so mark its allocations as intentional non-leaks.
-        ANNOTATE_SCOPED_MEMORY_LEAK;
-        if (!initialized) {
-            initialized = true;
-            std::string* tmp = new (buf) std::string(key);
-            thread_atexit(delete_tls, this);
-            return tmp;
-        } else {
-            std::string* tmp = (std::string*)buf;
-            tmp->assign(key);
-            return tmp;
-        }
-    }
+    inline std::string* get_string(const char* key) { __builtin_trap() /* STUB: not implemented */; }
 
-    inline std::string* get_string(const char* key, size_t length) {
-        // See the note in the other get_string overload.
-        ANNOTATE_SCOPED_MEMORY_LEAK;
-        if (!initialized) {
-            initialized = true;
-            std::string* tmp = new (buf) std::string(key, length);
-            thread_atexit(delete_tls, this);
-            return tmp;
-        } else {
-            std::string* tmp = (std::string*)buf;
-            tmp->assign(key, length);
-            return tmp;
-        }
-    }
+    inline std::string* get_string(const char* key, size_t length) { __builtin_trap() /* STUB: not implemented */; }
 
-    inline std::string* get_lowered_string(const char* key) {
-        std::string* tmp = get_string(key);
-        std::transform(tmp->begin(), tmp->end(), tmp->begin(), ::tolower);
-        return tmp;
-    }
+    inline std::string* get_lowered_string(const char* key) { __builtin_trap() /* STUB: not implemented */; }
     
-    inline std::string* get_lowered_string(const char* key, size_t length) {
-        std::string* tmp = get_string(key, length);
-        std::transform(tmp->begin(), tmp->end(), tmp->begin(), ::tolower);
-        return tmp;
-    }
+    inline std::string* get_lowered_string(const char* key, size_t length) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 extern thread_local StringMapThreadLocalTemp tls_stringmap_temp;
 
 template <typename T, typename C, typename A>
 typename std::map<std::string, T, C, A>::const_iterator
-find_cstr(const std::map<std::string, T, C, A>& m, const char* key) {
-    return m.find(*tls_stringmap_temp.get_string(key));
-}
+find_cstr(const std::map<std::string, T, C, A>& m, const char* key) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename C, typename A>
 typename std::map<std::string, T, C, A>::iterator
-find_cstr(std::map<std::string, T, C, A>& m, const char* key) {
-    return m.find(*tls_stringmap_temp.get_string(key));
-}
+find_cstr(std::map<std::string, T, C, A>& m, const char* key) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename C, typename A>
 typename std::map<std::string, T, C, A>::const_iterator
 find_cstr(const std::map<std::string, T, C, A>& m,
-          const char* key, size_t length) {
-    return m.find(*tls_stringmap_temp.get_string(key, length));
-}
+          const char* key, size_t length) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename C, typename A>
 typename std::map<std::string, T, C, A>::iterator
 find_cstr(std::map<std::string, T, C, A>& m,
-          const char* key, size_t length) {
-    return m.find(*tls_stringmap_temp.get_string(key, length));
-}
+          const char* key, size_t length) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename C, typename A>
 typename std::map<std::string, T, C, A>::const_iterator
-find_lowered_cstr(const std::map<std::string, T, C, A>& m, const char* key) {
-    return m.find(*tls_stringmap_temp.get_lowered_string(key));
-}
+find_lowered_cstr(const std::map<std::string, T, C, A>& m, const char* key) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename C, typename A>
 typename std::map<std::string, T, C, A>::iterator
-find_lowered_cstr(std::map<std::string, T, C, A>& m, const char* key) {
-    return m.find(*tls_stringmap_temp.get_lowered_string(key));
-}
+find_lowered_cstr(std::map<std::string, T, C, A>& m, const char* key) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename C, typename A>
 typename std::map<std::string, T, C, A>::const_iterator
 find_lowered_cstr(const std::map<std::string, T, C, A>& m,
-                  const char* key, size_t length) {
-    return m.find(*tls_stringmap_temp.get_lowered_string(key, length));
-}
+                  const char* key, size_t length) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename C, typename A>
 typename std::map<std::string, T, C, A>::iterator
 find_lowered_cstr(std::map<std::string, T, C, A>& m,
-                  const char* key, size_t length) {
-    return m.find(*tls_stringmap_temp.get_lowered_string(key, length));
-}
+                  const char* key, size_t length) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil
 

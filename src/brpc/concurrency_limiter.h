@@ -28,7 +28,7 @@ namespace brpc {
 
 class ConcurrencyLimiter {
 public:
-    virtual ~ConcurrencyLimiter() {}
+    virtual ~ConcurrencyLimiter() { __builtin_trap() /* STUB: not implemented */; }
 
     // This method should be called each time a request comes in. It returns
     // false when the concurrency reaches the upper limit, otherwise it 
@@ -55,9 +55,7 @@ public:
     virtual ConcurrencyLimiter* New(const AdaptiveMaxConcurrency& amc) const = 0;
 };
 
-inline Extension<const ConcurrencyLimiter>* ConcurrencyLimiterExtension() {
-    return Extension<const ConcurrencyLimiter>::instance();
-}
+inline Extension<const ConcurrencyLimiter>* ConcurrencyLimiterExtension() { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace brpc
 

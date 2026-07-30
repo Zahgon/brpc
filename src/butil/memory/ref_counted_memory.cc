@@ -11,90 +11,54 @@
 namespace butil {
 
 bool RefCountedMemory::Equals(
-    const scoped_refptr<RefCountedMemory>& other) const {
-  return other.get() &&
-         size() == other->size() &&
-         (memcmp(front(), other->front(), size()) == 0);
-}
+    const scoped_refptr<RefCountedMemory>& other) const { __builtin_trap() /* STUB: not implemented */; }
 
-RefCountedMemory::RefCountedMemory() {}
+RefCountedMemory::RefCountedMemory() { __builtin_trap() /* STUB: not implemented */; }
 
-RefCountedMemory::~RefCountedMemory() {}
+RefCountedMemory::~RefCountedMemory() { __builtin_trap() /* STUB: not implemented */; }
 
-const unsigned char* RefCountedStaticMemory::front() const {
-  return data_;
-}
+const unsigned char* RefCountedStaticMemory::front() const { __builtin_trap() /* STUB: not implemented */; }
 
-size_t RefCountedStaticMemory::size() const {
-  return length_;
-}
+size_t RefCountedStaticMemory::size() const { __builtin_trap() /* STUB: not implemented */; }
 
-RefCountedStaticMemory::~RefCountedStaticMemory() {}
+RefCountedStaticMemory::~RefCountedStaticMemory() { __builtin_trap() /* STUB: not implemented */; }
 
-RefCountedBytes::RefCountedBytes() {}
+RefCountedBytes::RefCountedBytes() { __builtin_trap() /* STUB: not implemented */; }
 
 RefCountedBytes::RefCountedBytes(const std::vector<unsigned char>& initializer)
-    : data_(initializer) {
-}
+    : data_(initializer) { __builtin_trap() /* STUB: not implemented */; }
 
 RefCountedBytes::RefCountedBytes(const unsigned char* p, size_t size)
-    : data_(p, p + size) {}
+    : data_(p, p + size) { __builtin_trap() /* STUB: not implemented */; }
 
 RefCountedBytes* RefCountedBytes::TakeVector(
-    std::vector<unsigned char>* to_destroy) {
-  RefCountedBytes* bytes = new RefCountedBytes;
-  bytes->data_.swap(*to_destroy);
-  return bytes;
-}
+    std::vector<unsigned char>* to_destroy) { __builtin_trap() /* STUB: not implemented */; }
 
-const unsigned char* RefCountedBytes::front() const {
-  // STL will assert if we do front() on an empty vector, but calling code
-  // expects a NULL.
-  return size() ? &data_.front() : NULL;
-}
+const unsigned char* RefCountedBytes::front() const { __builtin_trap() /* STUB: not implemented */; }
 
-size_t RefCountedBytes::size() const {
-  return data_.size();
-}
+size_t RefCountedBytes::size() const { __builtin_trap() /* STUB: not implemented */; }
 
-RefCountedBytes::~RefCountedBytes() {}
+RefCountedBytes::~RefCountedBytes() { __builtin_trap() /* STUB: not implemented */; }
 
-RefCountedString::RefCountedString() {}
+RefCountedString::RefCountedString() { __builtin_trap() /* STUB: not implemented */; }
 
-RefCountedString::~RefCountedString() {}
+RefCountedString::~RefCountedString() { __builtin_trap() /* STUB: not implemented */; }
 
 // static
-RefCountedString* RefCountedString::TakeString(std::string* to_destroy) {
-  RefCountedString* self = new RefCountedString;
-  to_destroy->swap(self->data_);
-  return self;
-}
+RefCountedString* RefCountedString::TakeString(std::string* to_destroy) { __builtin_trap() /* STUB: not implemented */; }
 
-const unsigned char* RefCountedString::front() const {
-  return data_.empty() ? NULL :
-         reinterpret_cast<const unsigned char*>(data_.data());
-}
+const unsigned char* RefCountedString::front() const { __builtin_trap() /* STUB: not implemented */; }
 
-size_t RefCountedString::size() const {
-  return data_.size();
-}
+size_t RefCountedString::size() const { __builtin_trap() /* STUB: not implemented */; }
 
 RefCountedMallocedMemory::RefCountedMallocedMemory(
     void* data, size_t length)
-    : data_(reinterpret_cast<unsigned char*>(data)), length_(length) {
-  DCHECK(data || length == 0);
-}
+    : data_(reinterpret_cast<unsigned char*>(data)), length_(length) { __builtin_trap() /* STUB: not implemented */; }
 
-const unsigned char* RefCountedMallocedMemory::front() const {
-  return length_ ? data_ : NULL;
-}
+const unsigned char* RefCountedMallocedMemory::front() const { __builtin_trap() /* STUB: not implemented */; }
 
-size_t RefCountedMallocedMemory::size() const {
-  return length_;
-}
+size_t RefCountedMallocedMemory::size() const { __builtin_trap() /* STUB: not implemented */; }
 
-RefCountedMallocedMemory::~RefCountedMallocedMemory() {
-  free(data_);
-}
+RefCountedMallocedMemory::~RefCountedMallocedMemory() { __builtin_trap() /* STUB: not implemented */; }
 
 }  //  namespace butil

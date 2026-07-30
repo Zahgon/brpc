@@ -85,71 +85,34 @@ template <typename T>
 class LinkNode {
  public:
   // LinkNode are self-referential as default.
-  LinkNode() : previous_(this), next_(this) {}
+  LinkNode() : previous_(this), next_(this) { __builtin_trap() /* STUB: not implemented */; }
     
   LinkNode(LinkNode<T>* previous, LinkNode<T>* next)
-      : previous_(previous), next_(next) {}
+      : previous_(previous), next_(next) { __builtin_trap() /* STUB: not implemented */; }
 
   // Insert |this| into the linked list, before |e|.
-  void InsertBefore(LinkNode<T>* e) {
-    this->next_ = e;
-    this->previous_ = e->previous_;
-    e->previous_->next_ = this;
-    e->previous_ = this;
-  }
+  void InsertBefore(LinkNode<T>* e) { __builtin_trap() /* STUB: not implemented */; }
 
   // Insert |this| as a circular linked list into the linked list, before |e|.
-  void InsertBeforeAsList(LinkNode<T>* e) {
-    LinkNode<T>* prev = this->previous_;
-    prev->next_ = e;
-    this->previous_ = e->previous_;
-    e->previous_->next_ = this;
-    e->previous_ = prev;
-  }
+  void InsertBeforeAsList(LinkNode<T>* e) { __builtin_trap() /* STUB: not implemented */; }
     
   // Insert |this| into the linked list, after |e|.
-  void InsertAfter(LinkNode<T>* e) {
-    this->next_ = e->next_;
-    this->previous_ = e;
-    e->next_->previous_ = this;
-    e->next_ = this;
-  }
+  void InsertAfter(LinkNode<T>* e) { __builtin_trap() /* STUB: not implemented */; }
 
   // Insert |this| as a circular list into the linked list, after |e|.
-  void InsertAfterAsList(LinkNode<T>* e) {
-    LinkNode<T>* prev = this->previous_;
-    prev->next_ = e->next_;
-    this->previous_ = e;
-    e->next_->previous_ = prev;
-    e->next_ = this;
-  }
+  void InsertAfterAsList(LinkNode<T>* e) { __builtin_trap() /* STUB: not implemented */; }
 
   // Remove |this| from the linked list.
-  void RemoveFromList() {
-    this->previous_->next_ = this->next_;
-    this->next_->previous_ = this->previous_;
-    // next() and previous() return non-NULL if and only this node is not in any
-    // list.
-    this->next_ = this;
-    this->previous_ = this;
-  }
+  void RemoveFromList() { __builtin_trap() /* STUB: not implemented */; }
 
-  LinkNode<T>* previous() const {
-    return previous_;
-  }
+  LinkNode<T>* previous() const { __builtin_trap() /* STUB: not implemented */; }
 
-  LinkNode<T>* next() const {
-    return next_;
-  }
+  LinkNode<T>* next() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Cast from the node-type to the value type.
-  const T* value() const {
-    return static_cast<const T*>(this);
-  }
+  const T* value() const { __builtin_trap() /* STUB: not implemented */; }
 
-  T* value() {
-    return static_cast<T*>(this);
-  }
+  T* value() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   LinkNode<T>* previous_;
@@ -164,31 +127,21 @@ class LinkedList {
   // The "root" node is self-referential, and forms the basis of a circular
   // list (root_.next() will point back to the start of the list,
   // and root_->previous() wraps around to the end of the list).
-  LinkedList() {}
+  LinkedList() { __builtin_trap() /* STUB: not implemented */; }
 
   // Appends |e| to the end of the linked list.
-  void Append(LinkNode<T>* e) {
-    e->InsertBefore(&root_);
-  }
+  void Append(LinkNode<T>* e) { __builtin_trap() /* STUB: not implemented */; }
 
   // Prepend |e| to the head of the linked list.
-  void Prepend(LinkNode<T>* e) {
-    e->InsertAfter(&root_);
-  }
+  void Prepend(LinkNode<T>* e) { __builtin_trap() /* STUB: not implemented */; }
 
-  LinkNode<T>* head() const {
-    return root_.next();
-  }
+  LinkNode<T>* head() const { __builtin_trap() /* STUB: not implemented */; }
 
-  LinkNode<T>* tail() const {
-    return root_.previous();
-  }
+  LinkNode<T>* tail() const { __builtin_trap() /* STUB: not implemented */; }
 
-  const LinkNode<T>* end() const {
-    return &root_;
-  }
+  const LinkNode<T>* end() const { __builtin_trap() /* STUB: not implemented */; }
 
-  bool empty() const { return head() == end(); }
+  bool empty() const { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   LinkNode<T> root_;

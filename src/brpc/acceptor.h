@@ -67,7 +67,7 @@ public:
     void Join();
 
     // The parameter to StartAccept. Negative when acceptor is stopped.
-    int listened_fd() const { return _listened_fd; }
+    int listened_fd() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get number of existing connections.
     size_t ConnectionCount() const;
@@ -78,7 +78,7 @@ public:
     // Clear `conn_list' and append all most `max_copied' connections into it.
     void ListConnections(std::vector<SocketId>* conn_list, size_t max_copied);
 
-    Status status() const { return _status; }
+    Status status() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     // Accept connections.

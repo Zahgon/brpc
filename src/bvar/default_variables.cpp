@@ -73,74 +73,14 @@ struct ProcStat {
     long num_threads;
 };
 
-static bool read_proc_status(ProcStat &stat) {
-    stat = ProcStat();
-    errno = 0;
-#if defined(OS_LINUX)
-    // Read status from /proc/self/stat. Information from `man proc' is out of date,
-    // see http://man7.org/linux/man-pages/man5/proc.5.html
-    butil::ScopedFILE fp("/proc/self/stat", "r");
-    if (nullptr == fp) {
-        static bool ever_printed_stat_err = false;
-        if (!ever_printed_stat_err) {
-            fprintf(stderr, "WARNING: Fail to open /proc/self/stat, errno=%d. "
-                            "Process status related bvars will be unavailable.\n", errno);
-            ever_printed_stat_err = true;
-        }
-        return false;
-    }
-    if (fscanf(fp, "%d %*s %c "
-               "%d %d %d %d %d "
-               "%u %lu %lu %lu "
-               "%lu %lu %lu %lu %lu "
-               "%ld %ld %ld",
-               &stat.pid, &stat.state,
-               &stat.ppid, &stat.pgrp, &stat.session, &stat.tty_nr, &stat.tpgid,
-               &stat.flags, &stat.minflt, &stat.cminflt, &stat.majflt,
-               &stat.cmajflt, &stat.utime, &stat.stime, &stat.cutime, &stat.cstime,
-               &stat.priority, &stat.nice, &stat.num_threads) != 19) {
-        fprintf(stderr, "WARNING: Fail to fscanf /proc/self/stat, errno=%d. "
-                        "Process status related bvars will be unavailable.\n", errno);
-        return false;
-    }
-    return true;
-#elif defined(OS_MACOSX)
-    // TODO(zhujiashun): get remaining state in MacOS.
-    memset(&stat, 0, sizeof(stat));
-    static pid_t pid = getpid();
-    std::ostringstream oss;
-    char cmdbuf[128];
-    snprintf(cmdbuf, sizeof(cmdbuf),
-            "ps -p %ld -o pid,ppid,pgid,sess"
-            ",tpgid,flags,pri,nice | tail -n1", (long)pid);
-    if (butil::read_command_output(oss, cmdbuf) != 0) {
-        LOG(ERROR) << "Fail to read stat";
-        return false;
-    }
-    const std::string& result = oss.str();
-    if (sscanf(result.c_str(), "%d %d %d %d"
-                              "%d %u %ld %ld",
-               &stat.pid, &stat.ppid, &stat.pgrp, &stat.session,
-               &stat.tpgid, &stat.flags, &stat.priority, &stat.nice) != 8) {
-        PLOG(WARNING) << "Fail to sscanf";
-        return false;
-    }
-    return true;
-#else
-    return false;
-#endif
-}
+static bool read_proc_status(ProcStat &stat) { __builtin_trap() /* STUB: not implemented */; }
 
 // Reduce pressures to functions to get system metrics.
 template <typename T>
 class CachedReader {
 public:
-    CachedReader() : _mtime_us(0), _cached{} {
-        CHECK_EQ(0, pthread_mutex_init(&_mutex, nullptr));
-    }
-    ~CachedReader() {
-        pthread_mutex_destroy(&_mutex);
-    }
+    CachedReader() : _mtime_us(0), _cached{} { __builtin_trap() /* STUB: not implemented */; }
+    ~CachedReader() { __builtin_trap() /* STUB: not implemented */; }
 
     // NOTE: may return a volatile value that may be overwritten at any time.
     // This is acceptable right now. Both 32-bit and 64-bit numbers are atomic
@@ -148,28 +88,7 @@ public:
     // this .cpp utilizing this class generally return a struct with 32-bit
     // and 64-bit numbers.
     template <typename ReadFn>
-    static const T& get_value(const ReadFn& fn) {
-        CachedReader* p = butil::get_leaky_singleton<CachedReader>();
-        const int64_t now = butil::cpuwide_time_us();
-        if (now > p->_mtime_us + CACHED_INTERVAL_US) {
-            pthread_mutex_lock(&p->_mutex);
-            if (now > p->_mtime_us + CACHED_INTERVAL_US) {
-                p->_mtime_us = now;
-                pthread_mutex_unlock(&p->_mutex);
-                // don't run fn inside lock otherwise a slow fn may
-                // block all concurrent bvar dumppers. (e.g. /vars)
-                T result{};
-                if (fn(&result)) {
-                    pthread_mutex_lock(&p->_mutex);
-                    p->_cached = result;
-                } else {
-                    pthread_mutex_lock(&p->_mutex);
-                }
-            }
-            pthread_mutex_unlock(&p->_mutex);
-        }
-        return p->_cached;
-    }
+    static const T& get_value(const ReadFn& fn) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     int64_t _mtime_us;
@@ -179,14 +98,9 @@ private:
 
 class ProcStatReader {
 public:
-    bool operator()(ProcStat* stat) const {
-        return read_proc_status(*stat);
-    }
+    bool operator()(ProcStat* stat) const { __builtin_trap() /* STUB: not implemented */; }
     template <typename T, size_t offset>
-    static T get_field(void*) {
-        return *(T*)((char*)&CachedReader<ProcStat>::get_value(
-                         ProcStatReader()) + offset);
-    }
+    static T get_field(void*) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 #define BVAR_DEFINE_PROC_STAT_FIELD(field)                              \
@@ -212,59 +126,13 @@ struct ProcMemory {
     long dt;        // dirty pages
 };
 
-static bool read_proc_memory(ProcMemory &m) {
-    m = ProcMemory();
-    errno = 0;
-#if defined(OS_LINUX)
-    butil::ScopedFILE fp("/proc/self/statm", "r");
-    if (nullptr == fp) {
-        PLOG_ONCE(WARNING) << "Fail to open /proc/self/statm";
-        return false;
-    }
-    if (fscanf(fp, "%ld %ld %ld %ld %ld %ld %ld",
-               &m.size, &m.resident, &m.share,
-               &m.trs, &m.lrs, &m.drs, &m.dt) != 7) {
-        PLOG(WARNING) << "Fail to fscanf /proc/self/statm";
-        return false;
-    }
-    return true;
-#elif defined(OS_MACOSX)
-    // TODO(zhujiashun): get remaining memory info in MacOS.
-    memset(&m, 0, sizeof(m));
-    static pid_t pid = getpid();
-    static int64_t pagesize = getpagesize();
-    std::ostringstream oss;
-    char cmdbuf[128];
-    snprintf(cmdbuf, sizeof(cmdbuf), "ps -p %ld -o rss=,vsz=", (long)pid);
-    if (butil::read_command_output(oss, cmdbuf) != 0) {
-        LOG(ERROR) << "Fail to read memory state";
-        return false;
-    }
-    const std::string& result = oss.str();
-    if (sscanf(result.c_str(), "%ld %ld", &m.resident, &m.size) != 2) {
-        PLOG(WARNING) << "Fail to sscanf";
-        return false;
-    }
-    // resident and size in Kbytes
-    m.resident = m.resident * 1024 / pagesize;
-    m.size = m.size * 1024 / pagesize;
-    return true;
-#else
-    return false;
-#endif
-}
+static bool read_proc_memory(ProcMemory &m) { __builtin_trap() /* STUB: not implemented */; }
 
 class ProcMemoryReader {
 public:
-    bool operator()(ProcMemory* stat) const {
-        return read_proc_memory(*stat);
-    };
+    bool operator()(ProcMemory* stat) const { __builtin_trap() /* STUB: not implemented */; };
     template <typename T, size_t offset>
-    static T get_field(void*) {
-        static int64_t pagesize = getpagesize();
-        return *(T*)((char*)&CachedReader<ProcMemory>::get_value(
-                         ProcMemoryReader()) + offset) * pagesize;
-    }
+    static T get_field(void*) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 #define BVAR_DEFINE_PROC_MEMORY_FIELD(field, name)                      \
@@ -281,50 +149,13 @@ struct LoadAverage {
     double loadavg_15m;
 };
 
-static bool read_load_average(LoadAverage &m) {
-#if defined(OS_LINUX)
-    butil::ScopedFILE fp("/proc/loadavg", "r");
-    if (nullptr == fp) {
-        PLOG_ONCE(WARNING) << "Fail to open /proc/loadavg";
-        return false;
-    }
-    m = LoadAverage();
-    errno = 0;
-    if (fscanf(fp, "%lf %lf %lf",
-               &m.loadavg_1m, &m.loadavg_5m, &m.loadavg_15m) != 3) {
-        PLOG(WARNING) << "Fail to fscanf";
-        return false;
-    }
-    return true;
-#elif defined(OS_MACOSX)
-    std::ostringstream oss;
-    if (butil::read_command_output(oss, "sysctl -n vm.loadavg") != 0) {
-        LOG(ERROR) << "Fail to read loadavg";
-        return false;
-    }
-    const std::string& result = oss.str();
-    if (sscanf(result.c_str(), "{ %lf %lf %lf }",
-               &m.loadavg_1m, &m.loadavg_5m, &m.loadavg_15m) != 3) {
-        PLOG(WARNING) << "Fail to sscanf";
-        return false;
-    }
-    return true;
-
-#else
-    return false;
-#endif
-}
+static bool read_load_average(LoadAverage &m) { __builtin_trap() /* STUB: not implemented */; }
 
 class LoadAverageReader {
 public:
-    bool operator()(LoadAverage* stat) const {
-        return read_load_average(*stat);
-    };
+    bool operator()(LoadAverage* stat) const { __builtin_trap() /* STUB: not implemented */; };
     template <typename T, size_t offset>
-    static T get_field(void*) {
-        return *(T*)((char*)&CachedReader<LoadAverage>::get_value(
-                         LoadAverageReader()) + offset);
-    }
+    static T get_field(void*) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 #define BVAR_DEFINE_LOAD_AVERAGE_FIELD(field, name)                     \
@@ -335,46 +166,7 @@ public:
 
 // ==================================================
 
-static int get_fd_count(int limit) {
-#if defined(OS_LINUX)
-    butil::DirReaderPosix dr("/proc/self/fd");
-    int count = 0;
-    if (!dr.IsValid()) {
-        PLOG(WARNING) << "Fail to open /proc/self/fd";
-        return -1;
-    }
-    // Have to limit the scaning which consumes a lot of CPU when #fd
-    // are huge (100k+)
-    for (; dr.Next() && count <= limit + 3; ++count) {}
-    return count - 3 /* skipped ., .. and the fd in dr*/;
-#elif defined(OS_MACOSX)
-    // TODO(zhujiashun): following code will cause core dump with some 
-    // probability under mac when program exits. Fix it.
-    /* 
-    static pid_t pid = getpid();
-    std::ostringstream oss;
-    char cmdbuf[128];
-    snprintf(cmdbuf, sizeof(cmdbuf),
-            "lsof -p %ld | grep -v \"txt\" | wc -l", (long)pid);
-    if (butil::read_command_output(oss, cmdbuf) != 0) {
-        LOG(ERROR) << "Fail to read open files";
-        return -1;
-    }
-    const std::string& result = oss.str();
-    int count = 0;
-    if (sscanf(result.c_str(), "%d", &count) != 1) {
-        PLOG(WARNING) << "Fail to sscanf";
-        return -1;
-    }
-    // skipped . and first column line
-    count = count - 2;
-    return std::min(count, limit);
-    */
-    return 0;
-#else
-    return 0;
-#endif
-}
+static int get_fd_count(int limit) { __builtin_trap() /* STUB: not implemented */; }
 
 extern PassiveStatus<int> g_fd_num;
 
@@ -382,30 +174,10 @@ const int MAX_FD_SCAN_COUNT = 10003;
 static butil::static_atomic<bool> s_ever_reached_fd_scan_limit = BUTIL_STATIC_ATOMIC_INIT(false);
 class FdReader {
 public:
-    bool operator()(int* stat) const {
-        if (s_ever_reached_fd_scan_limit.load(butil::memory_order_relaxed)) {
-            // Never update the count again.
-            return false;
-        }
-        const int count = get_fd_count(MAX_FD_SCAN_COUNT);
-        if (count < 0) {
-            return false;
-        }
-        if (count == MAX_FD_SCAN_COUNT - 2 
-                && s_ever_reached_fd_scan_limit.exchange(
-                        true, butil::memory_order_relaxed) == false) {
-            // Rename the bvar to notify user.
-            g_fd_num.hide();
-            g_fd_num.expose("process_fd_num_too_many");
-        }
-        *stat = count;
-        return true;
-    }
+    bool operator()(int* stat) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
-static int print_fd_count(void*) {
-    return CachedReader<int>::get_value(FdReader());
-}
+static int print_fd_count(void*) { __builtin_trap() /* STUB: not implemented */; }
 
 // ==================================================
 struct ProcIO {
@@ -434,55 +206,13 @@ struct ProcIO {
     size_t cancelled_write_bytes;
 };
 
-static bool read_proc_io(ProcIO* s) {
-#if defined(OS_LINUX)
-    butil::ScopedFILE fp("/proc/self/io", "r");
-    if (nullptr == fp) {
-        static bool ever_printed_io_err = false;
-        if (!ever_printed_io_err) {
-            fprintf(stderr, "WARNING: Fail to open /proc/self/io, errno=%d. "
-                            "I/O related bvars will be unavailable.\n", errno);
-            ever_printed_io_err = true;
-        }
-        return false;
-    }
-    errno = 0;
-    if (fscanf(fp, "%*s %lu %*s %lu %*s %lu %*s %lu %*s %lu %*s %lu %*s %lu",
-               &s->rchar, &s->wchar, &s->syscr, &s->syscw,
-               &s->read_bytes, &s->write_bytes, &s->cancelled_write_bytes)
-        != 7) {
-        PLOG(WARNING) << "Fail to fscanf";
-        return false;
-    }
-    return true;
-#elif defined(OS_MACOSX)
-    // TODO(zhujiashun): get rchar, wchar, syscr, syscw, cancelled_write_bytes
-    // in MacOS.
-    memset(s, 0, sizeof(ProcIO));
-    static pid_t pid = getpid();
-    rusage_info_current rusage;
-    if (proc_pid_rusage(pid, RUSAGE_INFO_CURRENT, (void**)&rusage) != 0) {
-        PLOG(WARNING) << "Fail to proc_pid_rusage";
-        return false;
-    }
-    s->read_bytes = rusage.ri_diskio_bytesread;
-    s->write_bytes = rusage.ri_diskio_byteswritten;
-    return true;
-#else 
-    return false;
-#endif
-}
+static bool read_proc_io(ProcIO* s) { __builtin_trap() /* STUB: not implemented */; }
 
 class ProcIOReader {
 public:
-    bool operator()(ProcIO* stat) const {
-        return read_proc_io(stat);
-    }
+    bool operator()(ProcIO* stat) const { __builtin_trap() /* STUB: not implemented */; }
     template <typename T, size_t offset>
-    static T get_field(void*) {
-        return *(T*)((char*)&CachedReader<ProcIO>::get_value(
-                         ProcIOReader()) + offset);
-    }
+    static T get_field(void*) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 #define BVAR_DEFINE_PROC_IO_FIELD(field)                                \
@@ -547,52 +277,13 @@ struct DiskStat {
     long long weighted_time_spent_io_ms;
 };
 
-static bool read_disk_stat(DiskStat* s) {
-#if defined(OS_LINUX)
-    butil::ScopedFILE fp("/proc/diskstats", "r");
-    if (nullptr == fp) {
-        PLOG_ONCE(WARNING) << "Fail to open /proc/diskstats";
-        return false;
-    }
-    errno = 0;
-    if (fscanf(fp, "%lld %lld %s %lld %lld %lld %lld %lld %lld %lld "
-               "%lld %lld %lld %lld",
-               &s->major_number,
-               &s->minor_mumber,
-               s->device_name,
-               &s->reads_completed,
-               &s->reads_merged,
-               &s->sectors_read,
-               &s->time_spent_reading_ms,
-               &s->writes_completed,
-               &s->writes_merged,
-               &s->sectors_written,
-               &s->time_spent_writing_ms,
-               &s->io_in_progress,
-               &s->time_spent_io_ms,
-               &s->weighted_time_spent_io_ms) != 14) {
-        PLOG(WARNING) << "Fail to fscanf";
-        return false;
-    }
-    return true;
-#elif defined(OS_MACOSX)
-    // TODO(zhujiashun)
-    return false;
-#else
-    return false;
-#endif
-}
+static bool read_disk_stat(DiskStat* s) { __builtin_trap() /* STUB: not implemented */; }
 
 class DiskStatReader {
 public:
-    bool operator()(DiskStat* stat) const {
-        return read_disk_stat(stat);
-    }
+    bool operator()(DiskStat* stat) const { __builtin_trap() /* STUB: not implemented */; }
     template <typename T, size_t offset>
-    static T get_field(void*) {
-        return *(T*)((char*)&CachedReader<DiskStat>::get_value(
-                         DiskStatReader()) + offset);
-    }
+    static T get_field(void*) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 #define BVAR_DEFINE_DISK_STAT_FIELD(field)                              \
@@ -604,60 +295,29 @@ public:
 
 struct ReadSelfCmdline {
     std::string content;
-    ReadSelfCmdline() {
-        char buf[1024];
-        const ssize_t nr = butil::ReadCommandLine(buf, sizeof(buf), true);
-        content.append(buf, nr);
-    }
+    ReadSelfCmdline() { __builtin_trap() /* STUB: not implemented */; }
 };
-static void get_cmdline(std::ostream& os, void*) {
-    os << butil::get_leaky_singleton<ReadSelfCmdline>()->content;
-}
+static void get_cmdline(std::ostream& os, void*) { __builtin_trap() /* STUB: not implemented */; }
 
 struct ReadVersion {
     std::string content;
-    ReadVersion() {
-        std::ostringstream oss;
-        if (butil::read_command_output(oss, "uname -ap") != 0) {
-            LOG(ERROR) << "Fail to read kernel version";
-            return;
-        }
-        content.append(oss.str());
-    }
+    ReadVersion() { __builtin_trap() /* STUB: not implemented */; }
 };
-static void get_kernel_version(std::ostream& os, void*) {
-    os << butil::get_leaky_singleton<ReadVersion>()->content;
-}
+static void get_kernel_version(std::ostream& os, void*) { __builtin_trap() /* STUB: not implemented */; }
 
 // ======================================
 
 static int64_t g_starting_time = butil::cpuwide_time_us();
 
-static timeval get_uptime(void*) {
-    int64_t uptime_us = butil::cpuwide_time_us() - g_starting_time;
-    timeval tm;
-    tm.tv_sec = uptime_us / 1000000L;
-    tm.tv_usec = uptime_us - tm.tv_sec * 1000000L;
-    return tm;
-}
+static timeval get_uptime(void*) { __builtin_trap() /* STUB: not implemented */; }
 
 // ======================================
 
 class RUsageReader {
 public:
-    bool operator()(rusage* stat) const {
-        const int rc = getrusage(RUSAGE_SELF, stat);
-        if (rc < 0) {
-            PLOG(WARNING) << "Fail to getrusage";
-            return false;
-        }
-        return true;
-    }
+    bool operator()(rusage* stat) const { __builtin_trap() /* STUB: not implemented */; }
     template <typename T, size_t offset>
-    static T get_field(void*) {
-        return *(T*)((char*)&CachedReader<rusage>::get_value(
-                         RUsageReader()) + offset);
-    }
+    static T get_field(void*) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 #define BVAR_DEFINE_RUSAGE_FIELD(field)                                 \
@@ -677,15 +337,7 @@ BVAR_DEFINE_PROC_STAT_FIELD2(pid, "pid");
 BVAR_DEFINE_PROC_STAT_FIELD2(ppid, "ppid");
 BVAR_DEFINE_PROC_STAT_FIELD2(pgrp, "pgrp");
 
-static void get_username(std::ostream& os, void*) {
-    char buf[32];
-    if (getlogin_r(buf, sizeof(buf)) == 0) {
-        buf[sizeof(buf)-1] = '\0';
-        os << buf;
-    } else {
-        os << "unknown (" << berror() << ')' ;
-    }
-}
+static void get_username(std::ostream& os, void*) { __builtin_trap() /* STUB: not implemented */; }
 
 PassiveStatus<std::string> g_username(
     "process_username", get_username, nullptr);
@@ -736,57 +388,29 @@ BVAR_DEFINE_RUSAGE_FIELD(ru_utime);
 BVAR_DEFINE_RUSAGE_FIELD(ru_stime);
 PassiveStatus<timeval> g_uptime("process_uptime", get_uptime, nullptr);
 
-static int get_core_num(void*) {
-    return sysconf(_SC_NPROCESSORS_ONLN);
-}
+static int get_core_num(void*) { __builtin_trap() /* STUB: not implemented */; }
 PassiveStatus<int> g_core_num("system_core_count", get_core_num, nullptr);
 
 struct TimePercent {
     int64_t time_us;
     int64_t real_time_us;
 
-    void operator-=(const TimePercent& rhs) {
-        time_us -= rhs.time_us;
-        real_time_us -= rhs.real_time_us;
-    }
-    void operator+=(const TimePercent& rhs) {
-        time_us += rhs.time_us;
-        real_time_us += rhs.real_time_us;
-    }
+    void operator-=(const TimePercent& rhs) { __builtin_trap() /* STUB: not implemented */; }
+    void operator+=(const TimePercent& rhs) { __builtin_trap() /* STUB: not implemented */; }
 };
-inline std::ostream& operator<<(std::ostream& os, const TimePercent& tp) {
-    if (tp.real_time_us <= 0) {
-        return os << "0";
-    } else {
-        return os << std::fixed << std::setprecision(3)
-                  << (double)tp.time_us / tp.real_time_us;
-    }
-}
+inline std::ostream& operator<<(std::ostream& os, const TimePercent& tp) { __builtin_trap() /* STUB: not implemented */; }
 
-static TimePercent get_cputime_percent(void*) {
-    TimePercent tp = { butil::timeval_to_microseconds(g_ru_stime.get_value()) +
-                       butil::timeval_to_microseconds(g_ru_utime.get_value()),
-                       butil::timeval_to_microseconds(g_uptime.get_value()) };
-    return tp;
-}
+static TimePercent get_cputime_percent(void*) { __builtin_trap() /* STUB: not implemented */; }
 PassiveStatus<TimePercent> g_cputime_percent(get_cputime_percent, nullptr);
 Window<PassiveStatus<TimePercent>, SERIES_IN_SECOND> g_cputime_percent_second(
     "process_cpu_usage", &g_cputime_percent, FLAGS_bvar_dump_interval);
 
-static TimePercent get_stime_percent(void*) {
-    TimePercent tp = { butil::timeval_to_microseconds(g_ru_stime.get_value()),
-                       butil::timeval_to_microseconds(g_uptime.get_value()) };
-    return tp;
-}
+static TimePercent get_stime_percent(void*) { __builtin_trap() /* STUB: not implemented */; }
 PassiveStatus<TimePercent> g_stime_percent(get_stime_percent, nullptr);
 Window<PassiveStatus<TimePercent>, SERIES_IN_SECOND> g_stime_percent_second(
     "process_cpu_usage_system", &g_stime_percent, FLAGS_bvar_dump_interval);
 
-static TimePercent get_utime_percent(void*) {
-    TimePercent tp = { butil::timeval_to_microseconds(g_ru_utime.get_value()),
-                       butil::timeval_to_microseconds(g_uptime.get_value()) };
-    return tp;
-}
+static TimePercent get_utime_percent(void*) { __builtin_trap() /* STUB: not implemented */; }
 PassiveStatus<TimePercent> g_utime_percent(get_utime_percent, nullptr);
 Window<PassiveStatus<TimePercent>, SERIES_IN_SECOND> g_utime_percent_second(
     "process_cpu_usage_user", &g_utime_percent, FLAGS_bvar_dump_interval);
@@ -818,62 +442,14 @@ PassiveStatus<std::string> g_kernel_version(
 static std::string* s_gcc_version = nullptr;
 pthread_once_t g_gen_gcc_version_once = PTHREAD_ONCE_INIT;
 
-void gen_gcc_version() {
+void gen_gcc_version() { __builtin_trap() /* STUB: not implemented */; }
 
-#if defined(__GNUC__)
-    const int gcc_major = __GNUC__;
-#else 
-    const int gcc_major = -1;
-#endif
-
-#if defined(__GNUC_MINOR__)
-    const int gcc_minor = __GNUC_MINOR__;
-#else
-    const int gcc_minor = -1;
-#endif
-
-#if defined(__GNUC_PATCHLEVEL__)
-    const int gcc_patchlevel = __GNUC_PATCHLEVEL__;
-#else
-    const int gcc_patchlevel = -1;
-#endif
-
-    s_gcc_version = new std::string;
-
-    if (gcc_major == -1) {
-        *s_gcc_version = "unknown";
-        return;
-    }
-    std::ostringstream oss;
-    oss << gcc_major;
-    if (gcc_minor == -1) {
-        return;
-    }
-    oss << '.' << gcc_minor;
-
-    if (gcc_patchlevel == -1) {
-        return;
-    }
-    oss << '.' << gcc_patchlevel;
-
-    *s_gcc_version = oss.str();
-
-}
-
-void get_gcc_version(std::ostream& os, void*) {
-    pthread_once(&g_gen_gcc_version_once, gen_gcc_version);
-    os << *s_gcc_version;
-}
+void get_gcc_version(std::ostream& os, void*) { __builtin_trap() /* STUB: not implemented */; }
 
 // =============================================
 PassiveStatus<std::string> g_gcc_version("gcc_version", get_gcc_version, nullptr);
 
-void get_work_dir(std::ostream& os, void*) {
-    butil::FilePath path;
-    const bool rc = butil::GetCurrentDirectory(&path);
-    LOG_IF(WARNING, !rc) << "Fail to GetCurrentDirectory";
-    os << path.value();
-}
+void get_work_dir(std::ostream& os, void*) { __builtin_trap() /* STUB: not implemented */; }
 PassiveStatus<std::string> g_work_dir("process_work_dir", get_work_dir, nullptr);
 
 #undef BVAR_MEMBER_TYPE
@@ -886,6 +462,4 @@ PassiveStatus<std::string> g_work_dir("process_work_dir", get_work_dir, nullptr)
 }  // namespace bvar
 
 // In the same scope where timeval is defined. Required by clang.
-inline std::ostream& operator<<(std::ostream& os, const timeval& tm) {
-    return os << tm.tv_sec << '.' << std::setw(6) << std::setfill('0') << tm.tv_usec;
-}
+inline std::ostream& operator<<(std::ostream& os, const timeval& tm) { __builtin_trap() /* STUB: not implemented */; }

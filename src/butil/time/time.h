@@ -218,9 +218,7 @@ class BUTIL_EXPORT TimeDelta {
   int64_t delta_;
 };
 
-inline TimeDelta operator*(int64_t a, TimeDelta td) {
-  return TimeDelta(a * td.delta_);
-}
+inline TimeDelta operator*(int64_t a, TimeDelta td) { __builtin_trap() /* STUB: not implemented */; }
 
 // Time -----------------------------------------------------------------------
 
@@ -524,80 +522,33 @@ class BUTIL_EXPORT Time {
 // Inline the TimeDelta factory methods, for fast TimeDelta construction.
 
 // static
-inline TimeDelta TimeDelta::FromDays(int days) {
-  // Preserve max to prevent overflow.
-  if (days == std::numeric_limits<int>::max())
-    return Max();
-  return TimeDelta(days * Time::kMicrosecondsPerDay);
-}
+inline TimeDelta TimeDelta::FromDays(int days) { __builtin_trap() /* STUB: not implemented */; }
 
 // static
-inline TimeDelta TimeDelta::FromHours(int hours) {
-  // Preserve max to prevent overflow.
-  if (hours == std::numeric_limits<int>::max())
-    return Max();
-  return TimeDelta(hours * Time::kMicrosecondsPerHour);
-}
+inline TimeDelta TimeDelta::FromHours(int hours) { __builtin_trap() /* STUB: not implemented */; }
 
 // static
-inline TimeDelta TimeDelta::FromMinutes(int minutes) {
-  // Preserve max to prevent overflow.
-  if (minutes == std::numeric_limits<int>::max())
-    return Max();
-  return TimeDelta(minutes * Time::kMicrosecondsPerMinute);
-}
+inline TimeDelta TimeDelta::FromMinutes(int minutes) { __builtin_trap() /* STUB: not implemented */; }
 
 // static
-inline TimeDelta TimeDelta::FromSeconds(int64_t secs) {
-  // Preserve max to prevent overflow.
-  if (secs == std::numeric_limits<int64_t>::max())
-    return Max();
-  return TimeDelta(secs * Time::kMicrosecondsPerSecond);
-}
+inline TimeDelta TimeDelta::FromSeconds(int64_t secs) { __builtin_trap() /* STUB: not implemented */; }
 
 // static
-inline TimeDelta TimeDelta::FromMilliseconds(int64_t ms) {
-  // Preserve max to prevent overflow.
-  if (ms == std::numeric_limits<int64_t>::max())
-    return Max();
-  return TimeDelta(ms * Time::kMicrosecondsPerMillisecond);
-}
+inline TimeDelta TimeDelta::FromMilliseconds(int64_t ms) { __builtin_trap() /* STUB: not implemented */; }
 
 // static
-inline TimeDelta TimeDelta::FromSecondsD(double secs) {
-  // Preserve max to prevent overflow.
-  if (secs == std::numeric_limits<double>::infinity())
-    return Max();
-  return TimeDelta((int64_t)(secs * Time::kMicrosecondsPerSecond));
-}
+inline TimeDelta TimeDelta::FromSecondsD(double secs) { __builtin_trap() /* STUB: not implemented */; }
 
 // static
-inline TimeDelta TimeDelta::FromMillisecondsD(double ms) {
-  // Preserve max to prevent overflow.
-  if (ms == std::numeric_limits<double>::infinity())
-    return Max();
-  return TimeDelta((int64_t)(ms * Time::kMicrosecondsPerMillisecond));
-}
+inline TimeDelta TimeDelta::FromMillisecondsD(double ms) { __builtin_trap() /* STUB: not implemented */; }
 
 // static
-inline TimeDelta TimeDelta::FromMicroseconds(int64_t us) {
-  // Preserve max to prevent overflow.
-  if (us == std::numeric_limits<int64_t>::max())
-    return Max();
-  return TimeDelta(us);
-}
+inline TimeDelta TimeDelta::FromMicroseconds(int64_t us) { __builtin_trap() /* STUB: not implemented */; }
 
 // static
-inline TimeDelta TimeDelta::FromMicrosecondsD(double us) {
-  // Preserve max to prevent overflow.
-  if (us == std::numeric_limits<double>::infinity())
-    return Max();
-  return TimeDelta((int64_t)us);
-}
+inline TimeDelta TimeDelta::FromMicrosecondsD(double us) { __builtin_trap() /* STUB: not implemented */; }
 
-inline Time TimeDelta::operator+(Time t) const {
-  return Time(t.us_ + delta_);
-}
+inline Time TimeDelta::operator+(Time t) const { __builtin_trap() /* STUB: not implemented */; }
 
 // TimeTicks ------------------------------------------------------------------
 
@@ -765,9 +716,7 @@ class BUTIL_EXPORT TimeTicks {
 #endif
 };
 
-inline TimeTicks TimeDelta::operator+(TimeTicks t) const {
-  return TimeTicks(t.ticks_ + delta_);
-}
+inline TimeTicks TimeDelta::operator+(TimeTicks t) const { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil
 

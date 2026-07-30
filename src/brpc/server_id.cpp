@@ -21,53 +21,18 @@
 
 namespace brpc {
 
-ServerId2SocketIdMapper::ServerId2SocketIdMapper() {
-    _tmp.reserve(128);
-    if (_nref_map.init(128) != 0) {
-        LOG(WARNING) << "Fail to init _nref_map";
-    }
-}
+ServerId2SocketIdMapper::ServerId2SocketIdMapper() { __builtin_trap() /* STUB: not implemented */; }
 
-ServerId2SocketIdMapper::~ServerId2SocketIdMapper() {
-}
+ServerId2SocketIdMapper::~ServerId2SocketIdMapper() { __builtin_trap() /* STUB: not implemented */; }
 
-bool ServerId2SocketIdMapper::AddServer(const ServerId& server) {
-    return (++_nref_map[server.id] == 1);
-}
+bool ServerId2SocketIdMapper::AddServer(const ServerId& server) { __builtin_trap() /* STUB: not implemented */; }
 
-bool ServerId2SocketIdMapper::RemoveServer(const ServerId& server) {
-    int* nref = _nref_map.seek(server.id);
-    if (nref == NULL) {
-        LOG(ERROR) << "Unexist SocketId=" << server.id;
-        return false;
-    }
-    if (--*nref <= 0) {
-        _nref_map.erase(server.id);
-        return true;
-    }
-    return false;
-}
+bool ServerId2SocketIdMapper::RemoveServer(const ServerId& server) { __builtin_trap() /* STUB: not implemented */; }
 
 std::vector<SocketId>& ServerId2SocketIdMapper::AddServers(
-    const std::vector<ServerId>& servers) {
-    _tmp.clear();
-    for (size_t i = 0; i < servers.size(); ++i) {
-        if (AddServer(servers[i])) {
-            _tmp.push_back(servers[i].id);
-        }
-    }
-    return _tmp;
-}
+    const std::vector<ServerId>& servers) { __builtin_trap() /* STUB: not implemented */; }
 
 std::vector<SocketId>& ServerId2SocketIdMapper::RemoveServers(
-    const std::vector<ServerId>& servers) {
-    _tmp.clear();
-    for (size_t i = 0; i < servers.size(); ++i) {
-        if (RemoveServer(servers[i])) {
-            _tmp.push_back(servers[i].id);
-        }
-    }
-    return _tmp;
-}
+    const std::vector<ServerId>& servers) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

@@ -24,79 +24,36 @@ Location::Location(const char* function_name,
     : function_name_(function_name),
       file_name_(file_name),
       line_number_(line_number),
-      program_counter_(program_counter) {
-}
+      program_counter_(program_counter) { __builtin_trap() /* STUB: not implemented */; }
 
 Location::Location()
     : function_name_("Unknown"),
       file_name_("Unknown"),
       line_number_(-1),
-      program_counter_(NULL) {
-}
+      program_counter_(NULL) { __builtin_trap() /* STUB: not implemented */; }
 
-std::string Location::ToString() const {
-  return std::string(function_name_) + "@" + file_name_ + ":" +
-      butil::IntToString(line_number_);
-}
+std::string Location::ToString() const { __builtin_trap() /* STUB: not implemented */; }
 
 void Location::Write(bool display_filename, bool display_function_name,
-                     std::string* output) const {
-  butil::StringAppendF(output, "%s[%d] ",
-      display_filename ? file_name_ : "line",
-      line_number_);
+                     std::string* output) const { __builtin_trap() /* STUB: not implemented */; }
 
-  if (display_function_name) {
-    WriteFunctionName(output);
-    output->push_back(' ');
-  }
-}
-
-void Location::WriteFunctionName(std::string* output) const {
-  // Translate "<" to "&lt;" for HTML safety.
-  // TODO(jar): Support ASCII or html for logging in ASCII.
-  for (const char *p = function_name_; *p; p++) {
-    switch (*p) {
-      case '<':
-        output->append("&lt;");
-        break;
-
-      case '>':
-        output->append("&gt;");
-        break;
-
-      default:
-        output->push_back(*p);
-        break;
-    }
-  }
-}
+void Location::WriteFunctionName(std::string* output) const { __builtin_trap() /* STUB: not implemented */; }
 
 //------------------------------------------------------------------------------
-LocationSnapshot::LocationSnapshot() : line_number(-1) {
-}
+LocationSnapshot::LocationSnapshot() : line_number(-1) { __builtin_trap() /* STUB: not implemented */; }
 
 LocationSnapshot::LocationSnapshot(
     const tracked_objects::Location& location)
     : file_name(location.file_name()),
       function_name(location.function_name()),
-      line_number(location.line_number()) {
-}
+      line_number(location.line_number()) { __builtin_trap() /* STUB: not implemented */; }
 
-LocationSnapshot::~LocationSnapshot() {
-}
+LocationSnapshot::~LocationSnapshot() { __builtin_trap() /* STUB: not implemented */; }
 
 //------------------------------------------------------------------------------
 #if defined(COMPILER_MSVC)
 __declspec(noinline)
 #endif
-BUTIL_EXPORT const void* GetProgramCounter() {
-#if defined(COMPILER_MSVC)
-  return _ReturnAddress();
-#elif defined(COMPILER_GCC) && !defined(OS_NACL)
-  return __builtin_extract_return_addr(__builtin_return_address(0));
-#else
-  return NULL;
-#endif
-}
+BUTIL_EXPORT const void* GetProgramCounter() { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace tracked_objects

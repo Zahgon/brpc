@@ -32,7 +32,7 @@ private:
                          NamingServiceActions* actions) override;
 
     // We don't need a dedicated bthread to run this static NS.
-    bool RunNamingServiceReturnsQuickly() override { return true; }
+    bool RunNamingServiceReturnsQuickly() override { __builtin_trap() /* STUB: not implemented */; }
     
     int GetServers(const char *service_name,
                    std::vector<ServerNode>* servers);

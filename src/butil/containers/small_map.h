@@ -102,9 +102,7 @@ namespace internal {
 template <typename NormalMap>
 class SmallMapDefaultInit {
  public:
-  void operator()(ManualConstructor<NormalMap>* map) const {
-    map->Init();
-  }
+  void operator()(ManualConstructor<NormalMap>* map) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // has_key_equal<M>::value is true iff there exists a type M::key_equal. This is
@@ -135,11 +133,7 @@ template <typename M, bool has_key_equal_value>
 struct select_equal_key {
   struct equal_key {
     bool operator()(const typename M::key_type& left,
-                    const typename M::key_type& right) {
-      // Implements equality in terms of a strict weak ordering comparator.
-      typename M::key_compare comp;
-      return !comp(left, right) && !comp(right, left);
-    }
+                    const typename M::key_type& right) { __builtin_trap() /* STUB: not implemented */; }
   };
 };
 
@@ -152,17 +146,13 @@ struct select_equal_key {
 template <typename KeyType, typename ValueType>
 struct select_equal_key< std::map<KeyType, ValueType>, false> {
   struct equal_key {
-    bool operator()(const KeyType& left, const KeyType& right) {
-      return left == right;
-    }
+    bool operator()(const KeyType& left, const KeyType& right) { __builtin_trap() /* STUB: not implemented */; }
   };
 };
 template <typename KeyType, typename ValueType>
 struct select_equal_key< butil::hash_map<KeyType, ValueType>, false> {
   struct equal_key {
-    bool operator()(const KeyType& left, const KeyType& right) {
-      return left == right;
-    }
+    bool operator()(const KeyType& left, const KeyType& right) { __builtin_trap() /* STUB: not implemented */; }
   };
 };
 
@@ -196,28 +186,14 @@ class SmallMap {
   typedef typename NormalMap::value_type value_type;
   typedef EqualKey key_equal;
 
-  SmallMap() : size_(0), functor_(MapInit()) {}
+  SmallMap() : size_(0), functor_(MapInit()) { __builtin_trap() /* STUB: not implemented */; }
 
-  explicit SmallMap(const MapInit& functor) : size_(0), functor_(functor) {}
+  explicit SmallMap(const MapInit& functor) : size_(0), functor_(functor) { __builtin_trap() /* STUB: not implemented */; }
 
   // Allow copy-constructor and assignment, since STL allows them too.
-  SmallMap(const SmallMap& src) {
-    // size_ and functor_ are initted in InitFrom()
-    InitFrom(src);
-  }
-  void operator=(const SmallMap& src) {
-    if (&src == this) return;
-
-    // This is not optimal. If src and dest are both using the small
-    // array, we could skip the teardown and reconstruct. One problem
-    // to be resolved is that the value_type itself is pair<const K,
-    // V>, and const K is not assignable.
-    Destroy();
-    InitFrom(src);
-  }
-  ~SmallMap() {
-    Destroy();
-  }
+  SmallMap(const SmallMap& src) { __builtin_trap() /* STUB: not implemented */; }
+  void operator=(const SmallMap& src) { __builtin_trap() /* STUB: not implemented */; }
+  ~SmallMap() { __builtin_trap() /* STUB: not implemented */; }
 
   class const_iterator;
 
@@ -229,61 +205,19 @@ class SmallMap {
     typedef typename NormalMap::iterator::pointer pointer;
     typedef typename NormalMap::iterator::reference reference;
 
-    inline iterator(): array_iter_(NULL) {}
+    inline iterator(): array_iter_(NULL) { __builtin_trap() /* STUB: not implemented */; }
 
-    inline iterator& operator++() {
-      if (array_iter_ != NULL) {
-        ++array_iter_;
-      } else {
-        ++hash_iter_;
-      }
-      return *this;
-    }
-    inline iterator operator++(int /*unused*/) {
-      iterator result(*this);
-      ++(*this);
-      return result;
-    }
-    inline iterator& operator--() {
-      if (array_iter_ != NULL) {
-        --array_iter_;
-      } else {
-        --hash_iter_;
-      }
-      return *this;
-    }
-    inline iterator operator--(int /*unused*/) {
-      iterator result(*this);
-      --(*this);
-      return result;
-    }
-    inline value_type* operator->() const {
-      if (array_iter_ != NULL) {
-        return array_iter_->get();
-      } else {
-        return hash_iter_.operator->();
-      }
-    }
+    inline iterator& operator++() { __builtin_trap() /* STUB: not implemented */; }
+    inline iterator operator++(int /*unused*/) { __builtin_trap() /* STUB: not implemented */; }
+    inline iterator& operator--() { __builtin_trap() /* STUB: not implemented */; }
+    inline iterator operator--(int /*unused*/) { __builtin_trap() /* STUB: not implemented */; }
+    inline value_type* operator->() const { __builtin_trap() /* STUB: not implemented */; }
 
-    inline value_type& operator*() const {
-      if (array_iter_ != NULL) {
-        return *array_iter_->get();
-      } else {
-        return *hash_iter_;
-      }
-    }
+    inline value_type& operator*() const { __builtin_trap() /* STUB: not implemented */; }
 
-    inline bool operator==(const iterator& other) const {
-      if (array_iter_ != NULL) {
-        return array_iter_ == other.array_iter_;
-      } else {
-        return other.array_iter_ == NULL && hash_iter_ == other.hash_iter_;
-      }
-    }
+    inline bool operator==(const iterator& other) const { __builtin_trap() /* STUB: not implemented */; }
 
-    inline bool operator!=(const iterator& other) const {
-      return !(*this == other);
-    }
+    inline bool operator!=(const iterator& other) const { __builtin_trap() /* STUB: not implemented */; }
 
     bool operator==(const const_iterator& other) const;
     bool operator!=(const const_iterator& other) const;
@@ -292,9 +226,9 @@ class SmallMap {
     friend class SmallMap;
     friend class const_iterator;
     inline explicit iterator(ManualConstructor<value_type>* init)
-      : array_iter_(init) {}
+      : array_iter_(init) { __builtin_trap() /* STUB: not implemented */; }
     inline explicit iterator(const typename NormalMap::iterator& init)
-      : array_iter_(NULL), hash_iter_(init) {}
+      : array_iter_(NULL), hash_iter_(init) { __builtin_trap() /* STUB: not implemented */; }
 
     ManualConstructor<value_type>* array_iter_;
     typename NormalMap::iterator hash_iter_;
@@ -309,262 +243,77 @@ class SmallMap {
     typedef typename NormalMap::const_iterator::pointer pointer;
     typedef typename NormalMap::const_iterator::reference reference;
 
-    inline const_iterator(): array_iter_(NULL) {}
+    inline const_iterator(): array_iter_(NULL) { __builtin_trap() /* STUB: not implemented */; }
     // Non-explicit ctor lets us convert regular iterators to const iterators
     inline const_iterator(const iterator& other)
-      : array_iter_(other.array_iter_), hash_iter_(other.hash_iter_) {}
+      : array_iter_(other.array_iter_), hash_iter_(other.hash_iter_) { __builtin_trap() /* STUB: not implemented */; }
 
-    inline const_iterator& operator++() {
-      if (array_iter_ != NULL) {
-        ++array_iter_;
-      } else {
-        ++hash_iter_;
-      }
-      return *this;
-    }
-    inline const_iterator operator++(int /*unused*/) {
-      const_iterator result(*this);
-      ++(*this);
-      return result;
-    }
+    inline const_iterator& operator++() { __builtin_trap() /* STUB: not implemented */; }
+    inline const_iterator operator++(int /*unused*/) { __builtin_trap() /* STUB: not implemented */; }
 
-    inline const_iterator& operator--() {
-      if (array_iter_ != NULL) {
-        --array_iter_;
-      } else {
-        --hash_iter_;
-      }
-      return *this;
-    }
-    inline const_iterator operator--(int /*unused*/) {
-      const_iterator result(*this);
-      --(*this);
-      return result;
-    }
+    inline const_iterator& operator--() { __builtin_trap() /* STUB: not implemented */; }
+    inline const_iterator operator--(int /*unused*/) { __builtin_trap() /* STUB: not implemented */; }
 
-    inline const value_type* operator->() const {
-      if (array_iter_ != NULL) {
-        return array_iter_->get();
-      } else {
-        return hash_iter_.operator->();
-      }
-    }
+    inline const value_type* operator->() const { __builtin_trap() /* STUB: not implemented */; }
 
-    inline const value_type& operator*() const {
-      if (array_iter_ != NULL) {
-        return *array_iter_->get();
-      } else {
-        return *hash_iter_;
-      }
-    }
+    inline const value_type& operator*() const { __builtin_trap() /* STUB: not implemented */; }
 
-    inline bool operator==(const const_iterator& other) const {
-      if (array_iter_ != NULL) {
-        return array_iter_ == other.array_iter_;
-      } else {
-        return other.array_iter_ == NULL && hash_iter_ == other.hash_iter_;
-      }
-    }
+    inline bool operator==(const const_iterator& other) const { __builtin_trap() /* STUB: not implemented */; }
 
-    inline bool operator!=(const const_iterator& other) const {
-      return !(*this == other);
-    }
+    inline bool operator!=(const const_iterator& other) const { __builtin_trap() /* STUB: not implemented */; }
 
    private:
     friend class SmallMap;
     inline explicit const_iterator(
         const ManualConstructor<value_type>* init)
-      : array_iter_(init) {}
+      : array_iter_(init) { __builtin_trap() /* STUB: not implemented */; }
     inline explicit const_iterator(
         const typename NormalMap::const_iterator& init)
-      : array_iter_(NULL), hash_iter_(init) {}
+      : array_iter_(NULL), hash_iter_(init) { __builtin_trap() /* STUB: not implemented */; }
 
     const ManualConstructor<value_type>* array_iter_;
     typename NormalMap::const_iterator hash_iter_;
   };
 
-  iterator find(const key_type& key) {
-    key_equal compare;
-    if (size_ >= 0) {
-      for (int i = 0; i < size_; i++) {
-        if (compare(array_[i]->first, key)) {
-          return iterator(array_ + i);
-        }
-      }
-      return iterator(array_ + size_);
-    } else {
-      return iterator(map()->find(key));
-    }
-  }
+  iterator find(const key_type& key) { __builtin_trap() /* STUB: not implemented */; }
 
-  const_iterator find(const key_type& key) const {
-    key_equal compare;
-    if (size_ >= 0) {
-      for (int i = 0; i < size_; i++) {
-        if (compare(array_[i]->first, key)) {
-          return const_iterator(array_ + i);
-        }
-      }
-      return const_iterator(array_ + size_);
-    } else {
-      return const_iterator(map()->find(key));
-    }
-  }
+  const_iterator find(const key_type& key) const { __builtin_trap() /* STUB: not implemented */; }
 
   // Invalidates iterators.
-  data_type& operator[](const key_type& key) {
-    key_equal compare;
-
-    if (size_ >= 0) {
-      // operator[] searches backwards, favoring recently-added
-      // elements.
-      for (int i = size_-1; i >= 0; --i) {
-        if (compare(array_[i]->first, key)) {
-          return array_[i]->second;
-        }
-      }
-      if (size_ == kArraySize) {
-        ConvertToRealMap();
-        return (*map_)[key];
-      } else {
-        array_[size_].Init(key, data_type());
-        return array_[size_++]->second;
-      }
-    } else {
-      return (*map_)[key];
-    }
-  }
+  data_type& operator[](const key_type& key) { __builtin_trap() /* STUB: not implemented */; }
 
   // Invalidates iterators.
-  std::pair<iterator, bool> insert(const value_type& x) {
-    key_equal compare;
-
-    if (size_ >= 0) {
-      for (int i = 0; i < size_; i++) {
-        if (compare(array_[i]->first, x.first)) {
-          return std::make_pair(iterator(array_ + i), false);
-        }
-      }
-      if (size_ == kArraySize) {
-        ConvertToRealMap();  // Invalidates all iterators!
-        std::pair<typename NormalMap::iterator, bool> ret = map_->insert(x);
-        return std::make_pair(iterator(ret.first), ret.second);
-      } else {
-        array_[size_].Init(x);
-        return std::make_pair(iterator(array_ + size_++), true);
-      }
-    } else {
-      std::pair<typename NormalMap::iterator, bool> ret = map_->insert(x);
-      return std::make_pair(iterator(ret.first), ret.second);
-    }
-  }
+  std::pair<iterator, bool> insert(const value_type& x) { __builtin_trap() /* STUB: not implemented */; }
 
   // Invalidates iterators.
   template <class InputIterator>
-  void insert(InputIterator f, InputIterator l) {
-    while (f != l) {
-      insert(*f);
-      ++f;
-    }
-  }
+  void insert(InputIterator f, InputIterator l) { __builtin_trap() /* STUB: not implemented */; }
 
-  iterator begin() {
-    if (size_ >= 0) {
-      return iterator(array_);
-    } else {
-      return iterator(map_->begin());
-    }
-  }
-  const_iterator begin() const {
-    if (size_ >= 0) {
-      return const_iterator(array_);
-    } else {
-      return const_iterator(map_->begin());
-    }
-  }
+  iterator begin() { __builtin_trap() /* STUB: not implemented */; }
+  const_iterator begin() const { __builtin_trap() /* STUB: not implemented */; }
 
-  iterator end() {
-    if (size_ >= 0) {
-      return iterator(array_ + size_);
-    } else {
-      return iterator(map_->end());
-    }
-  }
-  const_iterator end() const {
-    if (size_ >= 0) {
-      return const_iterator(array_ + size_);
-    } else {
-      return const_iterator(map_->end());
-    }
-  }
+  iterator end() { __builtin_trap() /* STUB: not implemented */; }
+  const_iterator end() const { __builtin_trap() /* STUB: not implemented */; }
 
-  void clear() {
-    if (size_ >= 0) {
-      for (int i = 0; i < size_; i++) {
-        array_[i].Destroy();
-      }
-    } else {
-      map_.Destroy();
-    }
-    size_ = 0;
-  }
+  void clear() { __builtin_trap() /* STUB: not implemented */; }
 
   // Invalidates iterators.
-  void erase(const iterator& position) {
-    if (size_ >= 0) {
-      int i = position.array_iter_ - array_;
-      array_[i].Destroy();
-      --size_;
-      if (i != size_) {
-        array_[i].Init(*array_[size_]);
-        array_[size_].Destroy();
-      }
-    } else {
-      map_->erase(position.hash_iter_);
-    }
-  }
+  void erase(const iterator& position) { __builtin_trap() /* STUB: not implemented */; }
 
-  size_t erase(const key_type& key) {
-    iterator iter = find(key);
-    if (iter == end()) return 0u;
-    erase(iter);
-    return 1u;
-  }
+  size_t erase(const key_type& key) { __builtin_trap() /* STUB: not implemented */; }
 
-  size_t count(const key_type& key) const {
-    return (find(key) == end()) ? 0 : 1;
-  }
+  size_t count(const key_type& key) const { __builtin_trap() /* STUB: not implemented */; }
 
-  size_t size() const {
-    if (size_ >= 0) {
-      return static_cast<size_t>(size_);
-    } else {
-      return map_->size();
-    }
-  }
+  size_t size() const { __builtin_trap() /* STUB: not implemented */; }
 
-  bool empty() const {
-    if (size_ >= 0) {
-      return (size_ == 0);
-    } else {
-      return map_->empty();
-    }
-  }
+  bool empty() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Returns true if we have fallen back to using the underlying map
   // representation.
-  bool UsingFullMap() const {
-    return size_ < 0;
-  }
+  bool UsingFullMap() const { __builtin_trap() /* STUB: not implemented */; }
 
-  inline NormalMap* map() {
-    CHECK(UsingFullMap());
-    return map_.get();
-  }
-  inline const NormalMap* map() const {
-    CHECK(UsingFullMap());
-    return map_.get();
-  }
+  inline NormalMap* map() { __builtin_trap() /* STUB: not implemented */; }
+  inline const NormalMap* map() const { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   int size_;  // negative = using hash_map
@@ -588,64 +337,23 @@ class SmallMap {
     ManualConstructor<NormalMap> map_;
   };
 
-  void ConvertToRealMap() {
-    // Move the current elements into a temporary array.
-    ManualConstructor<value_type> temp_array[kArraySize];
-
-    for (int i = 0; i < kArraySize; i++) {
-      temp_array[i].Init(*array_[i]);
-      array_[i].Destroy();
-    }
-
-    // Initialize the map.
-    size_ = -1;
-    functor_(&map_);
-
-    // Insert elements into it.
-    for (int i = 0; i < kArraySize; i++) {
-      map_->insert(*temp_array[i]);
-      temp_array[i].Destroy();
-    }
-  }
+  void ConvertToRealMap() { __builtin_trap() /* STUB: not implemented */; }
 
   // Helpers for constructors and destructors.
-  void InitFrom(const SmallMap& src) {
-    functor_ = src.functor_;
-    size_ = src.size_;
-    if (src.size_ >= 0) {
-      for (int i = 0; i < size_; i++) {
-        array_[i].Init(*src.array_[i]);
-      }
-    } else {
-      functor_(&map_);
-      (*map_.get()) = (*src.map_.get());
-    }
-  }
-  void Destroy() {
-    if (size_ >= 0) {
-      for (int i = 0; i < size_; i++) {
-        array_[i].Destroy();
-      }
-    } else {
-      map_.Destroy();
-    }
-  }
+  void InitFrom(const SmallMap& src) { __builtin_trap() /* STUB: not implemented */; }
+  void Destroy() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <typename NormalMap, int kArraySize, typename EqualKey,
           typename Functor>
 inline bool SmallMap<NormalMap, kArraySize, EqualKey,
                      Functor>::iterator::operator==(
-    const const_iterator& other) const {
-  return other == *this;
-}
+    const const_iterator& other) const { __builtin_trap() /* STUB: not implemented */; }
 template <typename NormalMap, int kArraySize, typename EqualKey,
           typename Functor>
 inline bool SmallMap<NormalMap, kArraySize, EqualKey,
                      Functor>::iterator::operator!=(
-    const const_iterator& other) const {
-  return other != *this;
-}
+    const const_iterator& other) const { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil
 

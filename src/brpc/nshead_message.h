@@ -38,10 +38,7 @@ public:
 
     NsheadMessage(const NsheadMessage& from);
 
-    inline NsheadMessage& operator=(const NsheadMessage& from) {
-        CopyFrom(from);
-        return *this;
-    }
+    inline NsheadMessage& operator=(const NsheadMessage& from) { __builtin_trap() /* STUB: not implemented */; }
 
     void Swap(NsheadMessage* other);
 
@@ -51,7 +48,7 @@ public:
     void Clear() override;
 
     size_t ByteSizeLong() const override;
-    int GetCachedSize() const PB_425_OVERRIDE { return ByteSize(); }
+    int GetCachedSize() const PB_425_OVERRIDE { __builtin_trap() /* STUB: not implemented */; }
 
     ::google::protobuf::Metadata GetMetadata() const PB_527_OVERRIDE;
 

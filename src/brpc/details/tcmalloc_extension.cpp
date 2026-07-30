@@ -25,10 +25,7 @@ namespace {
 typedef MallocExtension* (*GetInstanceFn)();
 static pthread_once_t g_get_instance_fn_once = PTHREAD_ONCE_INIT;
 static GetInstanceFn g_get_instance_fn = NULL;
-static void InitGetInstanceFn() {
-    g_get_instance_fn = (GetInstanceFn)dlsym(
-        RTLD_NEXT, "_ZN15MallocExtension8instanceEv");
-}
+static void InitGetInstanceFn() { __builtin_trap() /* STUB: not implemented */; }
 } // namespace
 
 MallocExtension* BAIDU_WEAK MallocExtension::instance() {
@@ -46,25 +43,10 @@ MallocExtension* BAIDU_WEAK MallocExtension::instance() {
     return NULL;
 }
 
-bool IsHeapProfilerEnabled() {
-    return MallocExtension::instance() != NULL;
-}
+bool IsHeapProfilerEnabled() { __builtin_trap() /* STUB: not implemented */; }
 
-bool IsTCMallocEnabled() {
-    return IsHeapProfilerEnabled();
-}
+bool IsTCMallocEnabled() { __builtin_trap() /* STUB: not implemented */; }
 
-static bool check_TCMALLOC_SAMPLE_PARAMETER() {
-    char* str = getenv("TCMALLOC_SAMPLE_PARAMETER");
-    if (str == NULL) {
-        return false;
-    }
-    char* endptr;
-    int val = strtol(str, &endptr, 10);
-    return (*endptr == '\0' && val > 0);
-}
+static bool check_TCMALLOC_SAMPLE_PARAMETER() { __builtin_trap() /* STUB: not implemented */; }
 
-bool has_TCMALLOC_SAMPLE_PARAMETER() {
-    static bool val = check_TCMALLOC_SAMPLE_PARAMETER();
-    return val;
-}
+bool has_TCMALLOC_SAMPLE_PARAMETER() { __builtin_trap() /* STUB: not implemented */; }

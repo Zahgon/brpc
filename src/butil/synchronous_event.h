@@ -62,121 +62,43 @@ public:
     typedef detail::EventObserver<_A1, _A2, _A3> Observer;
     typedef std::vector<Observer*> ObserverSet;
     
-    SynchronousEvent() : _n(0) {}
+    SynchronousEvent() : _n(0) { __builtin_trap() /* STUB: not implemented */; }
 
     // Add an observer, callable inside on_event() and added observers
     // will be called with the same event in the same run.
     // Returns 0 when successful, -1 when the obsever is NULL or already added. 
-    int subscribe(Observer* ob) {
-        if (NULL == ob) {
-            LOG(ERROR) << "Observer is NULL";
-            return -1;
-        }
-        if (std::find(_obs.begin(), _obs.end(), ob) != _obs.end()) {
-            return -1;
-        }
-        _obs.push_back(ob);
-        ++_n;
-        return 0;
-    }
+    int subscribe(Observer* ob) { __builtin_trap() /* STUB: not implemented */; }
 
     // Remove an observer, callable inside on_event().
     // Users are responsible for removing observers before destroying them.
     // Returns 0 when successful, -1 when the observer is NULL or already removed.
-    int unsubscribe(Observer* ob) {
-        if (NULL == ob) {
-            LOG(ERROR) << "Observer is NULL";
-            return -1;
-        }
-        typename ObserverSet::iterator
-            it = std::find(_obs.begin(), _obs.end(), ob);
-        if (it == _obs.end()) {
-            return -1;
-        }
-        *it = NULL;
-        --_n;
-        return 0;
-    }
+    int unsubscribe(Observer* ob) { __builtin_trap() /* STUB: not implemented */; }
 
     // Remove all observers, callable inside on_event()
-    void clear() {
-        for (typename ObserverSet::iterator
-                 it = _obs.begin(); it != _obs.end(); ++it) {
-            *it = NULL;
-        }
-        _n = 0;
-    }
+    void clear() { __builtin_trap() /* STUB: not implemented */; }
 
     // Get number of observers
-    size_t size() const { return _n; }
+    size_t size() const { __builtin_trap() /* STUB: not implemented */; }
 
     // No observers or not
-    bool empty() const { return size() == 0UL; }
+    bool empty() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Notify observers without parameter, errno will not be changed
-    void notify() {
-        const int saved_errno = errno;
-        for (size_t i = 0; i < _obs.size(); ++i) {
-            if (_obs[i]) {
-                _obs[i]->on_event();
-            }
-        }
-        _shrink();
-        errno = saved_errno;
-    }
+    void notify() { __builtin_trap() /* STUB: not implemented */; }
 
     // Notify observers with 1 parameter, errno will not be changed
-    template <typename _B1> void notify(const _B1& b1) {
-        const int saved_errno = errno;
-        for (size_t i = 0; i < _obs.size(); ++i) {
-            if (_obs[i]) {
-                _obs[i]->on_event(b1);
-            }
-        }
-        _shrink();
-        errno = saved_errno;
-    }
+    template <typename _B1> void notify(const _B1& b1) { __builtin_trap() /* STUB: not implemented */; }
 
     // Notify observers with 2 parameters, errno will not be changed
     template <typename _B1, typename _B2>
-    void notify(const _B1& b1, const _B2& b2) {
-        const int saved_errno = errno;
-        for (size_t i = 0; i < _obs.size(); ++i) {
-            if (_obs[i]) {
-                _obs[i]->on_event(b1, b2);
-            }
-        }
-        _shrink();
-        errno = saved_errno;
-    }
+    void notify(const _B1& b1, const _B2& b2) { __builtin_trap() /* STUB: not implemented */; }
 
     // Notify observers with 3 parameters, errno will not be changed
     template <typename _B1, typename _B2, typename _B3>
-    void notify(const _B1& b1, const _B2& b2, const _B3& b3) {
-        const int saved_errno = errno;
-        for (size_t i = 0; i < _obs.size(); ++i) {
-            if (_obs[i]) {
-                _obs[i]->on_event(b1, b2, b3);
-            }
-        }
-        _shrink();
-        errno = saved_errno;
-    }
+    void notify(const _B1& b1, const _B2& b2, const _B3& b3) { __builtin_trap() /* STUB: not implemented */; }
         
 private:
-    void _shrink() {
-        if (_n == _obs.size()) {
-            return;
-        }
-        for (typename ObserverSet::iterator
-                 it1 = _obs.begin(),
-                 it2 = _obs.begin(); it2 != _obs.end(); ++it2) {
-            if (*it2) {
-                *it1++ = *it2;
-            }
-        }
-        _obs.resize(_n);
-    }
+    void _shrink() { __builtin_trap() /* STUB: not implemented */; }
     
     size_t _n;
     ObserverSet _obs;
@@ -203,26 +125,26 @@ struct AddConstRef : public if_c<(sizeof(T)<=sizeof(void*)),
 
 template <> class EventObserver<void, void, void> {
 public:
-    virtual ~EventObserver() {}
+    virtual ~EventObserver() { __builtin_trap() /* STUB: not implemented */; }
     virtual void on_event() = 0;
 };
 
 template <typename _A1> class EventObserver<_A1, void, void> {
 public:
-    virtual ~EventObserver() {}
+    virtual ~EventObserver() { __builtin_trap() /* STUB: not implemented */; }
     virtual void on_event(typename AddConstRef<_A1>::type) = 0;
 };
 
 template <typename _A1, typename _A2> class EventObserver<_A1, _A2, void> {
 public:
-    virtual ~EventObserver() {}
+    virtual ~EventObserver() { __builtin_trap() /* STUB: not implemented */; }
     virtual void on_event(typename AddConstRef<_A1>::type,
                           typename AddConstRef<_A2>::type) = 0;
 };
 
 template <typename _A1, typename _A2, typename _A3> class EventObserver {
 public:
-    virtual ~EventObserver() {}
+    virtual ~EventObserver() { __builtin_trap() /* STUB: not implemented */; }
     virtual void on_event(typename AddConstRef<_A1>::type,
                           typename AddConstRef<_A2>::type,
                           typename AddConstRef<_A3>::type) = 0;

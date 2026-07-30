@@ -45,10 +45,7 @@ typedef struct BAIDU_CACHELINE_ALIGNMENT TagUbrMsgFormat {
 } UbrMsgFormat;
 
 static inline uint32_t CalcUbrMsgChunkCnt(uint32_t buf_len)
-{
-    uint32_t msg_chunk_num = (buf_len + UBR_MSG_PAYLOAD_LEN - 1) / UBR_MSG_PAYLOAD_LEN;
-    return msg_chunk_num;
-}
+{ __builtin_trap() /* STUB: not implemented */; }
 }
 }
 #endif //BRPC_UBR_MSG_H

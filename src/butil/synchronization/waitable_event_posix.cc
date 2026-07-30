@@ -39,42 +39,15 @@ namespace butil {
 // This is just an abstract base class for waking the two types of waiters
 // -----------------------------------------------------------------------------
 WaitableEvent::WaitableEvent(bool manual_reset, bool initially_signaled)
-    : kernel_(new WaitableEventKernel(manual_reset, initially_signaled)) {
-}
+    : kernel_(new WaitableEventKernel(manual_reset, initially_signaled)) { __builtin_trap() /* STUB: not implemented */; }
 
-WaitableEvent::~WaitableEvent() {
-}
+WaitableEvent::~WaitableEvent() { __builtin_trap() /* STUB: not implemented */; }
 
-void WaitableEvent::Reset() {
-  butil::AutoLock locked(kernel_->lock_);
-  kernel_->signaled_ = false;
-}
+void WaitableEvent::Reset() { __builtin_trap() /* STUB: not implemented */; }
 
-void WaitableEvent::Signal() {
-  butil::AutoLock locked(kernel_->lock_);
+void WaitableEvent::Signal() { __builtin_trap() /* STUB: not implemented */; }
 
-  if (kernel_->signaled_)
-    return;
-
-  if (kernel_->manual_reset_) {
-    SignalAll();
-    kernel_->signaled_ = true;
-  } else {
-    // In the case of auto reset, if no waiters were woken, we remain
-    // signaled.
-    if (!SignalOne())
-      kernel_->signaled_ = true;
-  }
-}
-
-bool WaitableEvent::IsSignaled() {
-  butil::AutoLock locked(kernel_->lock_);
-
-  const bool result = kernel_->signaled_;
-  if (result && !kernel_->manual_reset_)
-    kernel_->signaled_ = false;
-  return result;
-}
+bool WaitableEvent::IsSignaled() { __builtin_trap() /* STUB: not implemented */; }
 
 // -----------------------------------------------------------------------------
 // Synchronous waits
@@ -89,62 +62,33 @@ class SyncWaiter : public WaitableEvent::Waiter {
       : fired_(false),
         signaling_event_(NULL),
         lock_(),
-        cv_(&lock_) {
-  }
+        cv_(&lock_) { __builtin_trap() /* STUB: not implemented */; }
 
-  virtual bool Fire(WaitableEvent* signaling_event) OVERRIDE {
-    butil::AutoLock locked(lock_);
+  virtual bool Fire(WaitableEvent* signaling_event) OVERRIDE { __builtin_trap() /* STUB: not implemented */; }
 
-    if (fired_)
-      return false;
-
-    fired_ = true;
-    signaling_event_ = signaling_event;
-
-    cv_.Broadcast();
-
-    // Unlike AsyncWaiter objects, SyncWaiter objects are stack-allocated on
-    // the blocking thread's stack.  There is no |delete this;| in Fire.  The
-    // SyncWaiter object is destroyed when it goes out of scope.
-
-    return true;
-  }
-
-  WaitableEvent* signaling_event() const {
-    return signaling_event_;
-  }
+  WaitableEvent* signaling_event() const { __builtin_trap() /* STUB: not implemented */; }
 
   // ---------------------------------------------------------------------------
   // These waiters are always stack allocated and don't delete themselves. Thus
   // there's no problem and the ABA tag is the same as the object pointer.
   // ---------------------------------------------------------------------------
-  virtual bool Compare(void* tag) OVERRIDE {
-    return this == tag;
-  }
+  virtual bool Compare(void* tag) OVERRIDE { __builtin_trap() /* STUB: not implemented */; }
 
   // ---------------------------------------------------------------------------
   // Called with lock held.
   // ---------------------------------------------------------------------------
-  bool fired() const {
-    return fired_;
-  }
+  bool fired() const { __builtin_trap() /* STUB: not implemented */; }
 
   // ---------------------------------------------------------------------------
   // During a TimedWait, we need a way to make sure that an auto-reset
   // WaitableEvent doesn't think that this event has been signaled between
   // unlocking it and removing it from the wait-list. Called with lock held.
   // ---------------------------------------------------------------------------
-  void Disable() {
-    fired_ = true;
-  }
+  void Disable() { __builtin_trap() /* STUB: not implemented */; }
 
-  butil::Lock* lock() {
-    return &lock_;
-  }
+  butil::Lock* lock() { __builtin_trap() /* STUB: not implemented */; }
 
-  butil::ConditionVariable* cv() {
-    return &cv_;
-  }
+  butil::ConditionVariable* cv() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   bool fired_;
@@ -153,150 +97,20 @@ class SyncWaiter : public WaitableEvent::Waiter {
   butil::ConditionVariable cv_;
 };
 
-void WaitableEvent::Wait() {
-  bool result = TimedWait(TimeDelta::FromSeconds(-1));
-  DCHECK(result) << "TimedWait() should never fail with infinite timeout";
-}
+void WaitableEvent::Wait() { __builtin_trap() /* STUB: not implemented */; }
 
-bool WaitableEvent::TimedWait(const TimeDelta& max_time) {
-  butil::ThreadRestrictions::AssertWaitAllowed();
-  const TimeTicks end_time(TimeTicks::Now() + max_time);
-  const bool finite_time = max_time.ToInternalValue() >= 0;
-
-  kernel_->lock_.Acquire();
-  if (kernel_->signaled_) {
-    if (!kernel_->manual_reset_) {
-      // In this case we were signaled when we had no waiters. Now that
-      // someone has waited upon us, we can automatically reset.
-      kernel_->signaled_ = false;
-    }
-
-    kernel_->lock_.Release();
-    return true;
-  }
-
-  SyncWaiter sw;
-  sw.lock()->Acquire();
-
-  Enqueue(&sw);
-  kernel_->lock_.Release();
-  // We are violating locking order here by holding the SyncWaiter lock but not
-  // the WaitableEvent lock. However, this is safe because we don't lock @lock_
-  // again before unlocking it.
-
-  for (;;) {
-    const TimeTicks current_time(TimeTicks::Now());
-
-    if (sw.fired() || (finite_time && current_time >= end_time)) {
-      const bool return_value = sw.fired();
-
-      // We can't acquire @lock_ before releasing the SyncWaiter lock (because
-      // of locking order), however, in between the two a signal could be fired
-      // and @sw would accept it, however we will still return false, so the
-      // signal would be lost on an auto-reset WaitableEvent. Thus we call
-      // Disable which makes sw::Fire return false.
-      sw.Disable();
-      sw.lock()->Release();
-
-      kernel_->lock_.Acquire();
-      kernel_->Dequeue(&sw, &sw);
-      kernel_->lock_.Release();
-
-      return return_value;
-    }
-
-    if (finite_time) {
-      const TimeDelta max_wait(end_time - current_time);
-      sw.cv()->TimedWait(max_wait);
-    } else {
-      sw.cv()->Wait();
-    }
-  }
-}
+bool WaitableEvent::TimedWait(const TimeDelta& max_time) { __builtin_trap() /* STUB: not implemented */; }
 
 // -----------------------------------------------------------------------------
 // Synchronous waiting on multiple objects.
 
 static bool  // StrictWeakOrdering
 cmp_fst_addr(const std::pair<WaitableEvent*, unsigned> &a,
-             const std::pair<WaitableEvent*, unsigned> &b) {
-  return a.first < b.first;
-}
+             const std::pair<WaitableEvent*, unsigned> &b) { __builtin_trap() /* STUB: not implemented */; }
 
 // static
 size_t WaitableEvent::WaitMany(WaitableEvent** raw_waitables,
-                               size_t count) {
-  butil::ThreadRestrictions::AssertWaitAllowed();
-  DCHECK(count) << "Cannot wait on no events";
-
-  // We need to acquire the locks in a globally consistent order. Thus we sort
-  // the array of waitables by address. We actually sort a pairs so that we can
-  // map back to the original index values later.
-  std::vector<std::pair<WaitableEvent*, size_t> > waitables;
-  waitables.reserve(count);
-  for (size_t i = 0; i < count; ++i)
-    waitables.emplace_back(raw_waitables[i], i);
-
-  DCHECK_EQ(count, waitables.size());
-
-  sort(waitables.begin(), waitables.end(), cmp_fst_addr);
-
-  // The set of waitables must be distinct. Since we have just sorted by
-  // address, we can check this cheaply by comparing pairs of consecutive
-  // elements.
-  for (size_t i = 0; i < waitables.size() - 1; ++i) {
-    DCHECK(waitables[i].first != waitables[i+1].first);
-  }
-
-  SyncWaiter sw;
-
-  const size_t r = EnqueueMany(&waitables[0], count, &sw);
-  if (r) {
-    // One of the events is already signaled. The SyncWaiter has not been
-    // enqueued anywhere. EnqueueMany returns the count of remaining waitables
-    // when the signaled one was seen, so the index of the signaled event is
-    // @count - @r.
-    return waitables[count - r].second;
-  }
-
-  // At this point, we hold the locks on all the WaitableEvents and we have
-  // enqueued our waiter in them all.
-  sw.lock()->Acquire();
-    // Release the WaitableEvent locks in the reverse order
-    for (size_t i = 0; i < count; ++i) {
-      waitables[count - (1 + i)].first->kernel_->lock_.Release();
-    }
-
-    for (;;) {
-      if (sw.fired())
-        break;
-
-      sw.cv()->Wait();
-    }
-  sw.lock()->Release();
-
-  // The address of the WaitableEvent which fired is stored in the SyncWaiter.
-  WaitableEvent *const signaled_event = sw.signaling_event();
-  // This will store the index of the raw_waitables which fired.
-  size_t signaled_index = 0;
-
-  // Take the locks of each WaitableEvent in turn (except the signaled one) and
-  // remove our SyncWaiter from the wait-list
-  for (size_t i = 0; i < count; ++i) {
-    if (raw_waitables[i] != signaled_event) {
-      raw_waitables[i]->kernel_->lock_.Acquire();
-        // There's no possible ABA issue with the address of the SyncWaiter here
-        // because it lives on the stack. Thus the tag value is just the pointer
-        // value again.
-        raw_waitables[i]->kernel_->Dequeue(&sw, &sw);
-      raw_waitables[i]->kernel_->lock_.Release();
-    } else {
-      signaled_index = i;
-    }
-  }
-
-  return signaled_index;
-}
+                               size_t count) { __builtin_trap() /* STUB: not implemented */; }
 
 // -----------------------------------------------------------------------------
 // If return value == 0:
@@ -311,27 +125,7 @@ size_t WaitableEvent::WaitMany(WaitableEvent** raw_waitables,
 // static
 size_t WaitableEvent::EnqueueMany
     (std::pair<WaitableEvent*, size_t>* waitables,
-     size_t count, Waiter* waiter) {
-  if (!count)
-    return 0;
-
-  waitables[0].first->kernel_->lock_.Acquire();
-    if (waitables[0].first->kernel_->signaled_) {
-      if (!waitables[0].first->kernel_->manual_reset_)
-        waitables[0].first->kernel_->signaled_ = false;
-      waitables[0].first->kernel_->lock_.Release();
-      return count;
-    }
-
-    const size_t r = EnqueueMany(waitables + 1, count - 1, waiter);
-    if (r) {
-      waitables[0].first->kernel_->lock_.Release();
-    } else {
-      waitables[0].first->Enqueue(waiter);
-    }
-
-    return r;
-}
+     size_t count, Waiter* waiter) { __builtin_trap() /* STUB: not implemented */; }
 
 // -----------------------------------------------------------------------------
 
@@ -342,66 +136,31 @@ size_t WaitableEvent::EnqueueMany
 WaitableEvent::WaitableEventKernel::WaitableEventKernel(bool manual_reset,
                                                         bool initially_signaled)
     : manual_reset_(manual_reset),
-      signaled_(initially_signaled) {
-}
+      signaled_(initially_signaled) { __builtin_trap() /* STUB: not implemented */; }
 
-WaitableEvent::WaitableEventKernel::~WaitableEventKernel() {
-}
+WaitableEvent::WaitableEventKernel::~WaitableEventKernel() { __builtin_trap() /* STUB: not implemented */; }
 
 // -----------------------------------------------------------------------------
 // Wake all waiting waiters. Called with lock held.
 // -----------------------------------------------------------------------------
-bool WaitableEvent::SignalAll() {
-  bool signaled_at_least_one = false;
-
-  for (std::list<Waiter*>::iterator
-       i = kernel_->waiters_.begin(); i != kernel_->waiters_.end(); ++i) {
-    if ((*i)->Fire(this))
-      signaled_at_least_one = true;
-  }
-
-  kernel_->waiters_.clear();
-  return signaled_at_least_one;
-}
+bool WaitableEvent::SignalAll() { __builtin_trap() /* STUB: not implemented */; }
 
 // ---------------------------------------------------------------------------
 // Try to wake a single waiter. Return true if one was woken. Called with lock
 // held.
 // ---------------------------------------------------------------------------
-bool WaitableEvent::SignalOne() {
-  for (;;) {
-    if (kernel_->waiters_.empty())
-      return false;
-
-    const bool r = (*kernel_->waiters_.begin())->Fire(this);
-    kernel_->waiters_.pop_front();
-    if (r)
-      return true;
-  }
-}
+bool WaitableEvent::SignalOne() { __builtin_trap() /* STUB: not implemented */; }
 
 // -----------------------------------------------------------------------------
 // Add a waiter to the list of those waiting. Called with lock held.
 // -----------------------------------------------------------------------------
-void WaitableEvent::Enqueue(Waiter* waiter) {
-  kernel_->waiters_.push_back(waiter);
-}
+void WaitableEvent::Enqueue(Waiter* waiter) { __builtin_trap() /* STUB: not implemented */; }
 
 // -----------------------------------------------------------------------------
 // Remove a waiter from the list of those waiting. Return true if the waiter was
 // actually removed. Called with lock held.
 // -----------------------------------------------------------------------------
-bool WaitableEvent::WaitableEventKernel::Dequeue(Waiter* waiter, void* tag) {
-  for (std::list<Waiter*>::iterator
-       i = waiters_.begin(); i != waiters_.end(); ++i) {
-    if (*i == waiter && (*i)->Compare(tag)) {
-      waiters_.erase(i);
-      return true;
-    }
-  }
-
-  return false;
-}
+bool WaitableEvent::WaitableEventKernel::Dequeue(Waiter* waiter, void* tag) { __builtin_trap() /* STUB: not implemented */; }
 
 // -----------------------------------------------------------------------------
 

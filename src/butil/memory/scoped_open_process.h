@@ -13,31 +13,19 @@ namespace butil {
 // instance goes out of scope.
 class ScopedOpenProcess {
  public:
-  ScopedOpenProcess() : handle_(kNullProcessHandle) {
-  }
+  ScopedOpenProcess() : handle_(kNullProcessHandle) { __builtin_trap() /* STUB: not implemented */; }
 
   // Automatically close the process.
-  ~ScopedOpenProcess() {
-    Close();
-  }
+  ~ScopedOpenProcess() { __builtin_trap() /* STUB: not implemented */; }
 
   // Open a new process by pid. Closes any previously opened process (even if
   // opening the new one fails).
-  bool Open(ProcessId pid) {
-    Close();
-    return OpenProcessHandle(pid, &handle_);
-  }
+  bool Open(ProcessId pid) { __builtin_trap() /* STUB: not implemented */; }
 
   // Close the previously opened process.
-  void Close() {
-    if (handle_ == kNullProcessHandle)
-      return;
+  void Close() { __builtin_trap() /* STUB: not implemented */; }
 
-    CloseProcessHandle(handle_);
-    handle_ = kNullProcessHandle;
-  }
-
-  ProcessHandle handle() const { return handle_; }
+  ProcessHandle handle() const { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   ProcessHandle handle_;

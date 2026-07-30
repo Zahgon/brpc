@@ -41,17 +41,11 @@ public:
 
     DISALLOW_COPY_AND_ASSIGN(BaiduMasterService);
 
-    AdaptiveMaxConcurrency& MaxConcurrency() {
-        return _max_concurrency;
-    }
+    AdaptiveMaxConcurrency& MaxConcurrency() { __builtin_trap() /* STUB: not implemented */; }
 
-    bool ignore_eovercrowded() {
-        return _ignore_eovercrowded;
-    }
+    bool ignore_eovercrowded() { __builtin_trap() /* STUB: not implemented */; }
 
-    void set_ignore_eovercrowded(bool ignore_eovercrowded) {
-        _ignore_eovercrowded = ignore_eovercrowded;
-    }
+    void set_ignore_eovercrowded(bool ignore_eovercrowded) { __builtin_trap() /* STUB: not implemented */; }
 
     virtual void ProcessRpcRequest(Controller* cntl,
                                    const SerializedRequest* request,
@@ -68,25 +62,15 @@ public:
                     ::google::protobuf::RpcController* controller,
                     const ::google::protobuf::Message* request,
                     ::google::protobuf::Message* response,
-                    ::google::protobuf::Closure* done) override {
-        ProcessRpcRequest((Controller*)controller,
-                          (const SerializedRequest*)request,
-                          (SerializedResponse*)response, done);
-    }
+                    ::google::protobuf::Closure* done) override { __builtin_trap() /* STUB: not implemented */; }
 
-    const ::google::protobuf::ServiceDescriptor* GetDescriptor() override {
-        return BaiduMasterServiceBase::descriptor();
-    }
+    const ::google::protobuf::ServiceDescriptor* GetDescriptor() override { __builtin_trap() /* STUB: not implemented */; }
 
     const ::google::protobuf::Message& GetRequestPrototype(
-        const ::google::protobuf::MethodDescriptor*) const override {
-        return _default_request;
-    }
+        const ::google::protobuf::MethodDescriptor*) const override { __builtin_trap() /* STUB: not implemented */; }
 
     const ::google::protobuf::Message& GetResponsePrototype(
-        const ::google::protobuf::MethodDescriptor*) const override {
-        return _default_response;
-    }
+        const ::google::protobuf::MethodDescriptor*) const override { __builtin_trap() /* STUB: not implemented */; }
 
 private:
 friend void policy::ProcessRpcRequest(InputMessageBase* msg_base);

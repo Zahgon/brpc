@@ -30,9 +30,7 @@ namespace bvar {
 
 static const size_t INVALID_SAMPLING_RANGE = 0;
 
-inline bool is_sampling_range_valid(size_t sampling_range) {
-    return sampling_range > 0;
-}
+inline bool is_sampling_range_valid(size_t sampling_range) { __builtin_trap() /* STUB: not implemented */; }
 
 // Containing the context for limiting sampling speed.
 struct CollectorSpeedLimit {
@@ -63,7 +61,7 @@ public:
 //  3. submit() the instance.
 class Collected : public butil::LinkNode<Collected> {
 public:
-    virtual ~Collected() {}
+    virtual ~Collected() { __builtin_trap() /* STUB: not implemented */; }
     
     // Sumbit the sample for later dumping, a sample can only be submitted once.
     // submit() is implemented as writing a value to bvar::Reducer which does
@@ -76,7 +74,7 @@ public:
     // the thread is not scheduled by OS in time), this sample is directly
     // destroy()-ed to avoid memory explosion.
     void submit(int64_t cpuwide_us);
-    void submit() { submit(butil::cpuwide_time_us()); }
+    void submit() { __builtin_trap() /* STUB: not implemented */; }
 
     // Implement this method to dump the sample into files and destroy it.
     // This method is called in a separate thread and can be blocked
@@ -107,7 +105,7 @@ public:
     // All instances of a subclass of Collected should return a same instance
     // of CollectorPreprocessor. The instance should remain valid during
     // lifetime of program.
-    virtual CollectorPreprocessor* preprocessor() { return nullptr; }
+    virtual CollectorPreprocessor* preprocessor() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // To know if an instance should be sampled.
@@ -116,20 +114,7 @@ public:
 // COLLECTOR_SAMPLING_BASE, it varies from seconds to seconds being adjusted
 // by collecting thread to control the samples collected per second.
 // This function should cost less than 10ns in most cases.
-inline size_t is_collectable(CollectorSpeedLimit* speed_limit) {
-    if (speed_limit->ever_grabbed) { // most common case
-        const size_t sampling_range = speed_limit->sampling_range;
-        // fast_rand is faster than fast_rand_in
-        if ((butil::fast_rand() & (COLLECTOR_SAMPLING_BASE - 1)) >= sampling_range) {
-            return INVALID_SAMPLING_RANGE;
-        }
-        return sampling_range;
-    }
-    // Slower, only runs before -bvar_collector_expected_per_second samples are
-    // collected to calculate a more reasonable sampling_range for the type.
-    extern size_t is_collectable_before_first_time_grabbed(CollectorSpeedLimit*);
-    return is_collectable_before_first_time_grabbed(speed_limit);
-}
+inline size_t is_collectable(CollectorSpeedLimit* speed_limit) { __builtin_trap() /* STUB: not implemented */; }
 
 // An utility for displaying current sampling ratio according to speed limit.
 class DisplaySamplingRatio {

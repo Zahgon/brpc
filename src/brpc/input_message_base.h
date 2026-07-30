@@ -39,14 +39,14 @@ public:
     Socket* ReleaseSocket();
 
     // Get the socket where this message is from.
-    Socket* socket() const { return _socket.get(); }
+    Socket* socket() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Arg of the InputMessageHandler which parses this message successfully.
-    const void* arg() const { return _arg; }
+    const void* arg() const { __builtin_trap() /* STUB: not implemented */; }
 
     // [Internal]
-    int64_t received_us() const { return _received_us; }
-    int64_t base_real_us() const { return _base_real_us; }
+    int64_t received_us() const { __builtin_trap() /* STUB: not implemented */; }
+    int64_t base_real_us() const { __builtin_trap() /* STUB: not implemented */; }
 
 protected:
     virtual ~InputMessageBase();

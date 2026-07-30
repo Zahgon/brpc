@@ -17,35 +17,19 @@ namespace butil {
 // ntohs(*(uint16_t*)ptr) which is potentially unaligned.
 // This would cause SIGBUS on ARMv5 or earlier and ARMv6-M.
 template<typename T>
-inline void ReadBigEndian(const char buf[], T* out) {
-  *out = buf[0];
-  for (size_t i = 1; i < sizeof(T); ++i) {
-    *out <<= 8;
-    // Must cast to uint8_t to avoid clobbering by sign extension.
-    *out |= static_cast<uint8_t>(buf[i]);
-  }
-}
+inline void ReadBigEndian(const char buf[], T* out) { __builtin_trap() /* STUB: not implemented */; }
 
 // Write an integer (signed or unsigned) |val| to |buf| in Big Endian order.
 // Note: this loop is unrolled with -O1 and above.
 template<typename T>
-inline void WriteBigEndian(char buf[], T val) {
-  for (size_t i = 0; i < sizeof(T); ++i) {
-    buf[sizeof(T)-i-1] = static_cast<char>(val & 0xFF);
-    val >>= 8;
-  }
-}
+inline void WriteBigEndian(char buf[], T val) { __builtin_trap() /* STUB: not implemented */; }
 
 // Specializations to make clang happy about the (dead code) shifts above.
 template<>
-inline void ReadBigEndian<uint8_t>(const char buf[], uint8_t* out) {
-  *out = buf[0];
-}
+inline void ReadBigEndian<uint8_t>(const char buf[], uint8_t* out) { __builtin_trap() /* STUB: not implemented */; }
 
 template<>
-inline void WriteBigEndian<uint8_t>(char buf[], uint8_t val) {
-  buf[0] = static_cast<char>(val);
-}
+inline void WriteBigEndian<uint8_t>(char buf[], uint8_t val) { __builtin_trap() /* STUB: not implemented */; }
 
 // Allows reading integers in network order (big endian) while iterating over
 // an underlying buffer. All the reading functions advance the internal pointer.

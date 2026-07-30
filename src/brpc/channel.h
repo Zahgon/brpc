@@ -102,8 +102,8 @@ struct ChannelOptions {
     bool log_succeed_without_server;
 
     // SSL related options. Refer to `ChannelSSLOptions' for details
-    bool has_ssl_options() const { return _ssl_options != NULL; }
-    const ChannelSSLOptions& ssl_options() const { return *_ssl_options; }
+    bool has_ssl_options() const { __builtin_trap() /* STUB: not implemented */; }
+    const ChannelSSLOptions& ssl_options() const { __builtin_trap() /* STUB: not implemented */; }
     ChannelSSLOptions* mutable_ssl_options();
 
     // Let this channel Choose to use a certain socket: 0 SOCKET_MODE_TCP, 1 SOCKET_MODE_RDMA.
@@ -225,7 +225,7 @@ public:
                     google::protobuf::Closure* done);
 
     // Get current options.
-    const ChannelOptions& options() const { return _options; }
+    const ChannelOptions& options() const { __builtin_trap() /* STUB: not implemented */; }
 
     void Describe(std::ostream&, const DescribeOptions&) const;
 
@@ -235,7 +235,7 @@ public:
     int CheckHealth();
 
 protected:
-    bool SingleServer() const { return _lb.get() == NULL; }
+    bool SingleServer() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Pick a server using `lb' and then send RPC. Wait for response when 
     // sending synchronous RPC.

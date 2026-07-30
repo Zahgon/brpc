@@ -44,64 +44,17 @@ static bvar::LatencyRecorder* g_edisp_read_lantency = NULL;
 static bvar::LatencyRecorder* g_edisp_write_lantency = NULL;
 static pthread_once_t g_edisp_once = PTHREAD_ONCE_INIT;
 
-bool EventDispatcherUnsched() {
-    return FLAGS_event_dispatcher_edisp_unsched;
-}
+bool EventDispatcherUnsched() { __builtin_trap() /* STUB: not implemented */; }
 
-static void StopAndJoinGlobalDispatchers() {
-    for (int i = 0; i < FLAGS_task_group_ntags; ++i) {
-        for (int j = 0; j < FLAGS_event_dispatcher_num; ++j) {
-            g_edisp[i * FLAGS_event_dispatcher_num + j].Stop();
-            g_edisp[i * FLAGS_event_dispatcher_num + j].Join();
-        }
-    }
-}
+static void StopAndJoinGlobalDispatchers() { __builtin_trap() /* STUB: not implemented */; }
 
-void InitializeGlobalDispatchers() {
-    g_edisp_read_lantency = new bvar::LatencyRecorder("event_dispatcher_read");
-    g_edisp_write_lantency = new bvar::LatencyRecorder("event_dispatcher_write");
+void InitializeGlobalDispatchers() { __builtin_trap() /* STUB: not implemented */; }
 
-    g_edisp = new EventDispatcher[FLAGS_task_group_ntags * FLAGS_event_dispatcher_num];
-    for (int i = 0; i < FLAGS_task_group_ntags; ++i) {
-        for (int j = 0; j < FLAGS_event_dispatcher_num; ++j) {
-            bthread_attr_t attr =
-                FLAGS_usercode_in_pthread ? BTHREAD_ATTR_PTHREAD : BTHREAD_ATTR_NORMAL;
-            attr.tag = (BTHREAD_TAG_DEFAULT + i) % FLAGS_task_group_ntags;
-            g_edisp[i * FLAGS_event_dispatcher_num + j].set_priority_index(j);
-            CHECK_EQ(0, g_edisp[i * FLAGS_event_dispatcher_num + j].Start(&attr));
-        }
-    }
-    // This atexit is will be run before g_task_control.stop() because above
-    // Start() initializes g_task_control by creating bthread (to run epoll/kqueue).
-    CHECK_EQ(0, atexit(StopAndJoinGlobalDispatchers));
-}
+EventDispatcher& GetGlobalEventDispatcher(int fd, bthread_tag_t tag) { __builtin_trap() /* STUB: not implemented */; }
 
-EventDispatcher& GetGlobalEventDispatcher(int fd, bthread_tag_t tag) {
-    pthread_once(&g_edisp_once, InitializeGlobalDispatchers);
-    if (FLAGS_task_group_ntags == 1 && FLAGS_event_dispatcher_num == 1) {
-        return g_edisp[0];
-    }
-    int index = butil::fmix32(fd) % FLAGS_event_dispatcher_num;
-    return g_edisp[tag * FLAGS_event_dispatcher_num + index];
-}
+int IOEventData::OnCreated(const IOEventDataOptions& options) { __builtin_trap() /* STUB: not implemented */; }
 
-int IOEventData::OnCreated(const IOEventDataOptions& options) {
-    if (!options.input_cb) {
-        LOG(ERROR) << "Invalid input_cb=NULL";
-        return -1;
-    }
-    if (!options.output_cb) {
-        LOG(ERROR) << "Invalid output_cb=NULL";
-        return -1;
-    }
-
-    _options = options;
-    return 0;
-}
-
-void IOEventData::BeforeRecycled() {
-    _options = { NULL, NULL, NULL };
-}
+void IOEventData::BeforeRecycled() { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc
 

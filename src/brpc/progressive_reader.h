@@ -51,7 +51,7 @@ public:
     virtual void OnEndOfMessage(const butil::Status& status) = 0;
     
 protected:
-    virtual ~ProgressiveReader() {}
+    virtual ~ProgressiveReader() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // [Implement by protocol handlers]

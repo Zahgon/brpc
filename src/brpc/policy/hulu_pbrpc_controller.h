@@ -32,15 +32,9 @@ public:
     HuluController()
         : _request_source_addr(0)
         , _response_source_addr(0)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    void Reset() {
-        _request_source_addr = 0;
-        _response_source_addr = 0;
-        _request_user_data.clear();
-        _response_user_data.clear();
-        Controller::Reset();
-    }
+    void Reset() { __builtin_trap() /* STUB: not implemented */; }
 
 
     // ------------------------------------------------------------------
@@ -51,15 +45,15 @@ public:
    
     // Send the address that the client listens as a server to the remote
     // side.
-    int64_t request_source_addr() const { return _request_source_addr; }
+    int64_t request_source_addr() const { __builtin_trap() /* STUB: not implemented */; }
     void set_request_source_addr(int64_t request_source_addr)
-    { _request_source_addr = request_source_addr; }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // Send a raw data along with the Hulu rpc meta instead of carrying it with
     // the request.
-    const std::string& request_user_data() const { return _request_user_data; }
+    const std::string& request_user_data() const { __builtin_trap() /* STUB: not implemented */; }
     void set_request_user_data(const std::string& request_user_data)
-    { _request_user_data = request_user_data; }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // ------------------------------------------------------------------------
     //                      Server-side methods.
@@ -68,15 +62,15 @@ public:
     // ------------------------------------------------------------------------
     
     // Send the address that the server listens to the remote side.
-    int64_t response_source_addr() const { return _response_source_addr; }
+    int64_t response_source_addr() const { __builtin_trap() /* STUB: not implemented */; }
     void set_response_source_addr(int64_t response_source_addr)
-    { _response_source_addr = response_source_addr; }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // Send a raw data along with the Hulu rpc meta instead of carrying it with
     // the response.
-    const std::string& response_user_data() const { return _response_user_data; }
+    const std::string& response_user_data() const { __builtin_trap() /* STUB: not implemented */; }
     void set_response_user_data(const std::string& response_user_data)
-    { _response_user_data = response_user_data; }
+    { __builtin_trap() /* STUB: not implemented */; }
     
 
 private:

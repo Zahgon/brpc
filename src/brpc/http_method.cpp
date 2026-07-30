@@ -64,79 +64,13 @@ static pthread_once_t g_init_maps_once = PTHREAD_ONCE_INIT;
 static uint8_t g_first_char_index[26] = { 0 };
 
 struct LessThanByName {
-    bool operator()(const HttpMethodPair& p1, const HttpMethodPair& p2) const {
-        return strcasecmp(p1.str, p2.str) < 0;
-    }
+    bool operator()(const HttpMethodPair& p1, const HttpMethodPair& p2) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
-static void BuildHttpMethodMaps() {
-    for (size_t i = 0; i < ARRAY_SIZE(g_method_pairs); ++i) {
-        const int method = (int)g_method_pairs[i].method;
-        RELEASE_ASSERT(method >= 0 &&
-                       method <= (int)ARRAY_SIZE(g_method2str_map));
-        g_method2str_map[method] = g_method_pairs[i].str;
-     }
-    std::sort(g_method_pairs, g_method_pairs + ARRAY_SIZE(g_method_pairs),
-              LessThanByName());
-    char last_fc = '\0';
-    for (size_t i = 0; i < ARRAY_SIZE(g_method_pairs); ++i) {
-        char fc = g_method_pairs[i].str[0];
-        RELEASE_ASSERT_VERBOSE(fc >= 'A' && fc <= 'Z',
-                               "Invalid method_name=%s",
-                               g_method_pairs[i].str);
-        if (fc != last_fc) {
-            last_fc = fc;
-            g_first_char_index[fc - 'A'] = (uint8_t)(i + 1);
-        }
-    }
-}
+static void BuildHttpMethodMaps() { __builtin_trap() /* STUB: not implemented */; }
 
-const char *HttpMethod2Str(HttpMethod method) {
-    pthread_once(&g_init_maps_once, BuildHttpMethodMaps);
-    if ((int)method < 0 ||
-        (int)method >= (int)ARRAY_SIZE(g_method2str_map)) {
-        return "UNKNOWN";
-    }
-    const char* s = g_method2str_map[method];
-    return s ? s : "UNKNOWN";
-}
+const char *HttpMethod2Str(HttpMethod method) { __builtin_trap() /* STUB: not implemented */; }
 
-bool Str2HttpMethod(const char* method_str, HttpMethod* method) {
-    const char fc = ::toupper(static_cast<unsigned char>(*method_str));
-    if (fc == 'G') {
-        if (strcasecmp(method_str + 1, /*G*/"ET") == 0) {
-            *method = HTTP_METHOD_GET;
-            return true;
-        }
-    } else if (fc == 'P') {
-        if (strcasecmp(method_str + 1, /*P*/"OST") == 0) {
-            *method = HTTP_METHOD_POST;
-            return true;
-        } else if (strcasecmp(method_str + 1, /*P*/"UT") == 0) {
-            *method = HTTP_METHOD_PUT;
-            return true;
-        }
-    }
-    pthread_once(&g_init_maps_once, BuildHttpMethodMaps);
-    if (fc < 'A' || fc > 'Z') {
-        return false;
-    }
-    size_t index = g_first_char_index[fc - 'A'];
-    if (index == 0) {
-        return false;
-    }
-    --index;
-    for (; index < ARRAY_SIZE(g_method_pairs); ++index) {
-        const HttpMethodPair& p = g_method_pairs[index];
-        if (strcasecmp(method_str, p.str) == 0) {
-            *method = p.method;
-            return true;
-        }
-        if (p.str[0] != fc) {
-            return false;
-        }
-    }
-    return false;
-}
+bool Str2HttpMethod(const char* method_str, HttpMethod* method) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

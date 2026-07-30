@@ -31,13 +31,9 @@ namespace brpc {
 
 class CheckParsed {
 public:
-    CheckParsed() : _is_parsed(false) {}
-    bool is_parsed() const {
-        return _is_parsed;
-    }
-    void set_parsed() {
-        _is_parsed = true;
-    }
+    CheckParsed() : _is_parsed(false) { __builtin_trap() /* STUB: not implemented */; }
+    bool is_parsed() const { __builtin_trap() /* STUB: not implemented */; }
+    void set_parsed() { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     bool _is_parsed;
@@ -151,7 +147,7 @@ public:
 
         class Header : private CheckParsed {
         public:
-            Header() : _stmt_id(0), _column_count(0), _param_count(0), _warning(0) {}
+            Header() : _stmt_id(0), _column_count(0), _param_count(0), _warning(0) { __builtin_trap() /* STUB: not implemented */; }
             uint32_t _stmt_id;
             uint16_t _column_count;
             uint16_t _param_count;
@@ -364,7 +360,7 @@ public:
 private:
     // Mysql result set header
     struct ResultSetHeader : private CheckParsed {
-        ResultSetHeader() : _column_count(0), _extra_msg(0) {}
+        ResultSetHeader() : _column_count(0), _extra_msg(0) { __builtin_trap() /* STUB: not implemented */; }
         ParseError Parse(butil::IOBuf& buf);
         uint64_t _column_count;
         uint64_t _extra_msg;
@@ -374,9 +370,7 @@ private:
     };
     // Mysql result set
     struct ResultSet : private CheckParsed {
-        ResultSet() : _columns(NULL), _row_count(0) {
-            _cur = _first = _last = &_dummy;
-        }
+        ResultSet() : _columns(NULL), _row_count(0) { __builtin_trap() /* STUB: not implemented */; }
         ParseError Parse(butil::IOBuf& buf, butil::Arena* arena, bool binary);
         ResultSetHeader _header;
         Column* _columns;
@@ -410,134 +404,27 @@ private:
 };
 
 // mysql reply
-inline MysqlReply::MysqlReply() {
-    _type = MYSQL_RSP_UNKNOWN;
-    _data.padding = 0;
-}
-inline void MysqlReply::Swap(MysqlReply& other) {
-    std::swap(_type, other._type);
-    std::swap(_data.padding, other._data.padding);
-}
-inline std::ostream& operator<<(std::ostream& os, const MysqlReply& r) {
-    r.Print(os);
-    return os;
-}
-inline MysqlRspType MysqlReply::type() const {
-    return _type;
-}
-inline const MysqlReply::Auth& MysqlReply::auth() const {
-    if (is_auth()) {
-        return *_data.auth;
-    }
-    CHECK(false) << "The reply is " << MysqlRspTypeToString(_type) << ", not an auth";
-    static Auth auth_nil;
-    return auth_nil;
-}
-inline const MysqlReply::AuthMoreData& MysqlReply::auth_more_data() const {
-    if (is_auth_more_data()) {
-        return *_data.auth_more_data;
-    }
-    CHECK(false) << "The reply is " << MysqlRspTypeToString(_type) << ", not an auth_more_data";
-    static AuthMoreData auth_more_data_nil;
-    return auth_more_data_nil;
-}
-inline const MysqlReply::PrepareOk& MysqlReply::prepare_ok() const {
-    if (is_prepare_ok()) {
-        return *_data.prepare_ok;
-    }
-    CHECK(false) << "The reply is " << MysqlRspTypeToString(_type) << ", not an ok";
-    static PrepareOk prepare_ok_nil;
-    return prepare_ok_nil;
-}
-inline const MysqlReply::Ok& MysqlReply::ok() const {
-    if (is_ok()) {
-        return *_data.ok;
-    }
-    CHECK(false) << "The reply is " << MysqlRspTypeToString(_type) << ", not an ok";
-    static Ok ok_nil;
-    return ok_nil;
-}
-inline const MysqlReply::Error& MysqlReply::error() const {
-    if (is_error()) {
-        return *_data.error;
-    }
-    CHECK(false) << "The reply is " << MysqlRspTypeToString(_type) << ", not an error";
-    static Error error_nil;
-    return error_nil;
-}
-inline const MysqlReply::Eof& MysqlReply::eof() const {
-    if (is_eof()) {
-        return *_data.eof;
-    }
-    CHECK(false) << "The reply is " << MysqlRspTypeToString(_type) << ", not an eof";
-    static Eof eof_nil;
-    return eof_nil;
-}
-inline uint64_t MysqlReply::column_count() const {
-    if (is_resultset()) {
-        return _data.result_set->_header._column_count;
-    }
-    CHECK(false) << "The reply is " << MysqlRspTypeToString(_type) << ", not an resultset";
-    return 0;
-}
-inline const MysqlReply::Column& MysqlReply::column(const uint64_t index) const {
-    static Column column_nil;
-    if (is_resultset()) {
-        if (index < _data.result_set->_header._column_count) {
-            return _data.result_set->_columns[index];
-        }
-        CHECK(false) << "index " << index << " out of bound [0,"
-                     << _data.result_set->_header._column_count << ")";
-        return column_nil;
-    }
-    CHECK(false) << "The reply is " << MysqlRspTypeToString(_type) << ", not an resultset";
-    return column_nil;
-}
-inline uint64_t MysqlReply::row_count() const {
-    if (is_resultset()) {
-        return _data.result_set->_row_count;
-    }
-    CHECK(false) << "The reply is " << MysqlRspTypeToString(_type) << ", not an resultset";
-    return 0;
-}
-inline const MysqlReply::Row& MysqlReply::next() const {
-    static Row row_nil;
-    if (is_resultset()) {
-        if (_data.result_set->_row_count == 0) {
-            CHECK(false) << "there are 0 rows returned";
-            return row_nil;
-        }
-        if (_data.result_set->_cur == _data.result_set->_last->_next) {
-            _data.result_set->_cur = _data.result_set->_first->_next;
-        } else {
-            _data.result_set->_cur = _data.result_set->_cur->_next;
-        }
-        return *_data.result_set->_cur;
-    }
-    CHECK(false) << "The reply is " << MysqlRspTypeToString(_type) << ", not an resultset";
-    return row_nil;
-}
-inline bool MysqlReply::is_auth() const {
-    return _type == MYSQL_RSP_AUTH;
-}
-inline bool MysqlReply::is_auth_more_data() const {
-    return _type == MYSQL_RSP_AUTH_MORE_DATA;
-}
-inline bool MysqlReply::is_prepare_ok() const {
-    return _type == MYSQL_RSP_PREPARE_OK;
-}
-inline bool MysqlReply::is_ok() const {
-    return _type == MYSQL_RSP_OK;
-}
-inline bool MysqlReply::is_error() const {
-    return _type == MYSQL_RSP_ERROR;
-}
-inline bool MysqlReply::is_eof() const {
-    return _type == MYSQL_RSP_EOF;
-}
-inline bool MysqlReply::is_resultset() const {
-    return _type == MYSQL_RSP_RESULTSET;
-}
+inline MysqlReply::MysqlReply() { __builtin_trap() /* STUB: not implemented */; }
+inline void MysqlReply::Swap(MysqlReply& other) { __builtin_trap() /* STUB: not implemented */; }
+inline std::ostream& operator<<(std::ostream& os, const MysqlReply& r) { __builtin_trap() /* STUB: not implemented */; }
+inline MysqlRspType MysqlReply::type() const { __builtin_trap() /* STUB: not implemented */; }
+inline const MysqlReply::Auth& MysqlReply::auth() const { __builtin_trap() /* STUB: not implemented */; }
+inline const MysqlReply::AuthMoreData& MysqlReply::auth_more_data() const { __builtin_trap() /* STUB: not implemented */; }
+inline const MysqlReply::PrepareOk& MysqlReply::prepare_ok() const { __builtin_trap() /* STUB: not implemented */; }
+inline const MysqlReply::Ok& MysqlReply::ok() const { __builtin_trap() /* STUB: not implemented */; }
+inline const MysqlReply::Error& MysqlReply::error() const { __builtin_trap() /* STUB: not implemented */; }
+inline const MysqlReply::Eof& MysqlReply::eof() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint64_t MysqlReply::column_count() const { __builtin_trap() /* STUB: not implemented */; }
+inline const MysqlReply::Column& MysqlReply::column(const uint64_t index) const { __builtin_trap() /* STUB: not implemented */; }
+inline uint64_t MysqlReply::row_count() const { __builtin_trap() /* STUB: not implemented */; }
+inline const MysqlReply::Row& MysqlReply::next() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool MysqlReply::is_auth() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool MysqlReply::is_auth_more_data() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool MysqlReply::is_prepare_ok() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool MysqlReply::is_ok() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool MysqlReply::is_error() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool MysqlReply::is_eof() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool MysqlReply::is_resultset() const { __builtin_trap() /* STUB: not implemented */; }
 // mysql auth
 inline MysqlReply::Auth::Auth()
     : _protocol(0),
@@ -546,304 +433,89 @@ inline MysqlReply::Auth::Auth()
       _collation(0),
       _status(0),
       _extended_capability(0),
-      _auth_plugin_length(0) {}
-inline uint8_t MysqlReply::Auth::protocol() const {
-    return _protocol;
-}
-inline butil::StringPiece MysqlReply::Auth::version() const {
-    return _version;
-}
-inline uint32_t MysqlReply::Auth::thread_id() const {
-    return _thread_id;
-}
-inline butil::StringPiece MysqlReply::Auth::salt() const {
-    return _salt;
-}
-inline uint16_t MysqlReply::Auth::capability() const {
-    return _capability;
-}
-inline uint8_t MysqlReply::Auth::collation() const {
-    return _collation;
-}
-inline uint16_t MysqlReply::Auth::status() const {
-    return _status;
-}
-inline uint16_t MysqlReply::Auth::extended_capability() const {
-    return _extended_capability;
-}
-inline uint8_t MysqlReply::Auth::auth_plugin_length() const {
-    return _auth_plugin_length;
-}
-inline butil::StringPiece MysqlReply::Auth::salt2() const {
-    return _salt2;
-}
-inline butil::StringPiece MysqlReply::Auth::auth_plugin() const {
-    return _auth_plugin;
-}
+      _auth_plugin_length(0) { __builtin_trap() /* STUB: not implemented */; }
+inline uint8_t MysqlReply::Auth::protocol() const { __builtin_trap() /* STUB: not implemented */; }
+inline butil::StringPiece MysqlReply::Auth::version() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint32_t MysqlReply::Auth::thread_id() const { __builtin_trap() /* STUB: not implemented */; }
+inline butil::StringPiece MysqlReply::Auth::salt() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint16_t MysqlReply::Auth::capability() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint8_t MysqlReply::Auth::collation() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint16_t MysqlReply::Auth::status() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint16_t MysqlReply::Auth::extended_capability() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint8_t MysqlReply::Auth::auth_plugin_length() const { __builtin_trap() /* STUB: not implemented */; }
+inline butil::StringPiece MysqlReply::Auth::salt2() const { __builtin_trap() /* STUB: not implemented */; }
+inline butil::StringPiece MysqlReply::Auth::auth_plugin() const { __builtin_trap() /* STUB: not implemented */; }
 // mysql auth-more-data
-inline MysqlReply::AuthMoreData::AuthMoreData() : _seq(0) {}
-inline butil::StringPiece MysqlReply::AuthMoreData::data() const {
-    return _data;
-}
-inline uint8_t MysqlReply::AuthMoreData::seq() const {
-    return _seq;
-}
+inline MysqlReply::AuthMoreData::AuthMoreData() : _seq(0) { __builtin_trap() /* STUB: not implemented */; }
+inline butil::StringPiece MysqlReply::AuthMoreData::data() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint8_t MysqlReply::AuthMoreData::seq() const { __builtin_trap() /* STUB: not implemented */; }
 // mysql prepared statement ok
-inline MysqlReply::PrepareOk::PrepareOk() : _params(NULL), _columns(NULL) {}
-inline uint32_t MysqlReply::PrepareOk::stmt_id() const {
-    CHECK(_header._stmt_id > 0) << "stmt id is wrong";
-    return _header._stmt_id;
-}
-inline uint16_t MysqlReply::PrepareOk::column_count() const {
-    return _header._column_count;
-}
-inline uint16_t MysqlReply::PrepareOk::param_count() const {
-    return _header._param_count;
-}
-inline uint16_t MysqlReply::PrepareOk::warning() const {
-    return _header._warning;
-}
-inline const MysqlReply::Column& MysqlReply::PrepareOk::param(uint16_t index) const {
-    if (index < _header._param_count) {
-        return _params[index];
-    }
-    static Column column_nil;
-    CHECK(false) << "index " << index << " out of bound [0," << _header._param_count << ")";
-    return column_nil;
-}
-inline const MysqlReply::Column& MysqlReply::PrepareOk::column(uint16_t index) const {
-    if (index < _header._column_count) {
-        return _columns[index];
-    }
-    CHECK(false) << "index " << index << " out of bound [0," << _header._column_count << ")";
-    static Column column_nil;
-    return column_nil;
-}
+inline MysqlReply::PrepareOk::PrepareOk() : _params(NULL), _columns(NULL) { __builtin_trap() /* STUB: not implemented */; }
+inline uint32_t MysqlReply::PrepareOk::stmt_id() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint16_t MysqlReply::PrepareOk::column_count() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint16_t MysqlReply::PrepareOk::param_count() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint16_t MysqlReply::PrepareOk::warning() const { __builtin_trap() /* STUB: not implemented */; }
+inline const MysqlReply::Column& MysqlReply::PrepareOk::param(uint16_t index) const { __builtin_trap() /* STUB: not implemented */; }
+inline const MysqlReply::Column& MysqlReply::PrepareOk::column(uint16_t index) const { __builtin_trap() /* STUB: not implemented */; }
 // mysql reply ok
-inline MysqlReply::Ok::Ok() : _affect_row(0), _index(0), _status(0), _warning(0) {}
-inline uint64_t MysqlReply::Ok::affect_row() const {
-    return _affect_row;
-}
-inline uint64_t MysqlReply::Ok::index() const {
-    return _index;
-}
-inline uint16_t MysqlReply::Ok::status() const {
-    return _status;
-}
-inline uint16_t MysqlReply::Ok::warning() const {
-    return _warning;
-}
-inline butil::StringPiece MysqlReply::Ok::msg() const {
-    return _msg;
-}
+inline MysqlReply::Ok::Ok() : _affect_row(0), _index(0), _status(0), _warning(0) { __builtin_trap() /* STUB: not implemented */; }
+inline uint64_t MysqlReply::Ok::affect_row() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint64_t MysqlReply::Ok::index() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint16_t MysqlReply::Ok::status() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint16_t MysqlReply::Ok::warning() const { __builtin_trap() /* STUB: not implemented */; }
+inline butil::StringPiece MysqlReply::Ok::msg() const { __builtin_trap() /* STUB: not implemented */; }
 // mysql reply error
-inline MysqlReply::Error::Error() : _errcode(0) {}
-inline uint16_t MysqlReply::Error::errcode() const {
-    return _errcode;
-}
-inline butil::StringPiece MysqlReply::Error::status() const {
-    return _status;
-}
-inline butil::StringPiece MysqlReply::Error::msg() const {
-    return _msg;
-}
+inline MysqlReply::Error::Error() : _errcode(0) { __builtin_trap() /* STUB: not implemented */; }
+inline uint16_t MysqlReply::Error::errcode() const { __builtin_trap() /* STUB: not implemented */; }
+inline butil::StringPiece MysqlReply::Error::status() const { __builtin_trap() /* STUB: not implemented */; }
+inline butil::StringPiece MysqlReply::Error::msg() const { __builtin_trap() /* STUB: not implemented */; }
 // mysql reply eof
-inline MysqlReply::Eof::Eof() : _warning(0), _status(0) {}
-inline uint16_t MysqlReply::Eof::warning() const {
-    return _warning;
-}
-inline uint16_t MysqlReply::Eof::status() const {
-    return _status;
-}
+inline MysqlReply::Eof::Eof() : _warning(0), _status(0) { __builtin_trap() /* STUB: not implemented */; }
+inline uint16_t MysqlReply::Eof::warning() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint16_t MysqlReply::Eof::status() const { __builtin_trap() /* STUB: not implemented */; }
 // mysql reply column
-inline MysqlReply::Column::Column() : _length(0), _type(MYSQL_FIELD_TYPE_NULL), _decimal(0) {}
-inline butil::StringPiece MysqlReply::Column::catalog() const {
-    return _catalog;
-}
-inline butil::StringPiece MysqlReply::Column::database() const {
-    return _database;
-}
-inline butil::StringPiece MysqlReply::Column::table() const {
-    return _table;
-}
-inline butil::StringPiece MysqlReply::Column::origin_table() const {
-    return _origin_table;
-}
-inline butil::StringPiece MysqlReply::Column::name() const {
-    return _name;
-}
-inline butil::StringPiece MysqlReply::Column::origin_name() const {
-    return _origin_name;
-}
-inline uint16_t MysqlReply::Column::charset() const {
-    return _charset;
-}
-inline uint32_t MysqlReply::Column::length() const {
-    return _length;
-}
-inline MysqlFieldType MysqlReply::Column::type() const {
-    return _type;
-}
-inline MysqlFieldFlag MysqlReply::Column::flag() const {
-    return _flag;
-}
-inline uint8_t MysqlReply::Column::decimal() const {
-    return _decimal;
-}
+inline MysqlReply::Column::Column() : _length(0), _type(MYSQL_FIELD_TYPE_NULL), _decimal(0) { __builtin_trap() /* STUB: not implemented */; }
+inline butil::StringPiece MysqlReply::Column::catalog() const { __builtin_trap() /* STUB: not implemented */; }
+inline butil::StringPiece MysqlReply::Column::database() const { __builtin_trap() /* STUB: not implemented */; }
+inline butil::StringPiece MysqlReply::Column::table() const { __builtin_trap() /* STUB: not implemented */; }
+inline butil::StringPiece MysqlReply::Column::origin_table() const { __builtin_trap() /* STUB: not implemented */; }
+inline butil::StringPiece MysqlReply::Column::name() const { __builtin_trap() /* STUB: not implemented */; }
+inline butil::StringPiece MysqlReply::Column::origin_name() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint16_t MysqlReply::Column::charset() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint32_t MysqlReply::Column::length() const { __builtin_trap() /* STUB: not implemented */; }
+inline MysqlFieldType MysqlReply::Column::type() const { __builtin_trap() /* STUB: not implemented */; }
+inline MysqlFieldFlag MysqlReply::Column::flag() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint8_t MysqlReply::Column::decimal() const { __builtin_trap() /* STUB: not implemented */; }
 // mysql reply row
-inline MysqlReply::Row::Row() : _fields(NULL), _field_count(0), _next(NULL) {}
-inline uint64_t MysqlReply::Row::field_count() const {
-    return _field_count;
-}
-inline const MysqlReply::Field& MysqlReply::Row::field(const uint64_t index) const {
-    if (index < _field_count) {
-        return _fields[index];
-    }
-    CHECK(false) << "index " << index << " out of bound [0," << _field_count << ")";
-    static Field field_nil;
-    return field_nil;
-}
+inline MysqlReply::Row::Row() : _fields(NULL), _field_count(0), _next(NULL) { __builtin_trap() /* STUB: not implemented */; }
+inline uint64_t MysqlReply::Row::field_count() const { __builtin_trap() /* STUB: not implemented */; }
+inline const MysqlReply::Field& MysqlReply::Row::field(const uint64_t index) const { __builtin_trap() /* STUB: not implemented */; }
 // mysql reply field
 inline MysqlReply::Field::Field()
-    : _type(MYSQL_FIELD_TYPE_NULL), _unsigned(false), _is_nil(false) {}
-inline int8_t MysqlReply::Field::stiny() const {
-    if (is_stiny()) {
-        return _data.stiny;
-    }
-    CHECK(false) << "The reply is " << MysqlFieldTypeToString(_type) << " and "
-                 << (_is_nil ? "NULL" : "NOT NULL") << ", not an stiny";
-    return 0;
-}
-inline uint8_t MysqlReply::Field::tiny() const {
-    if (is_tiny()) {
-        return _data.tiny;
-    }
-    CHECK(false) << "The reply is " << MysqlFieldTypeToString(_type) << " and "
-                 << (_is_nil ? "NULL" : "NOT NULL") << ", not an tiny";
-    return 0;
-}
-inline int16_t MysqlReply::Field::ssmall() const {
-    if (is_ssmall()) {
-        return _data.ssmall;
-    }
-    CHECK(false) << "The reply is " << MysqlFieldTypeToString(_type) << " and "
-                 << (_is_nil ? "NULL" : "NOT NULL") << ", not an ssmall";
-    return 0;
-}
-inline uint16_t MysqlReply::Field::small() const {
-    if (is_small()) {
-        return _data.small;
-    }
-    CHECK(false) << "The reply is " << MysqlFieldTypeToString(_type) << " and "
-                 << (_is_nil ? "NULL" : "NOT NULL") << ", not an small";
-    return 0;
-}
-inline int32_t MysqlReply::Field::sinteger() const {
-    if (is_sinteger()) {
-        return _data.sinteger;
-    }
-    CHECK(false) << "The reply is " << MysqlFieldTypeToString(_type) << " and "
-                 << (_is_nil ? "NULL" : "NOT NULL") << ", not an sinteger";
-    return 0;
-}
-inline uint32_t MysqlReply::Field::integer() const {
-    if (is_integer()) {
-        return _data.integer;
-    }
-    CHECK(false) << "The reply is " << MysqlFieldTypeToString(_type) << " and "
-                 << (_is_nil ? "NULL" : "NOT NULL") << ", not an integer";
-    return 0;
-}
-inline int64_t MysqlReply::Field::sbigint() const {
-    if (is_sbigint()) {
-        return _data.sbigint;
-    }
-    CHECK(false) << "The reply is " << MysqlFieldTypeToString(_type) << " and "
-                 << (_is_nil ? "NULL" : "NOT NULL") << ", not an sbigint";
-    return 0;
-}
-inline uint64_t MysqlReply::Field::bigint() const {
-    if (is_bigint()) {
-        return _data.bigint;
-    }
-    CHECK(false) << "The reply is " << MysqlFieldTypeToString(_type) << " and "
-                 << (_is_nil ? "NULL" : "NOT NULL") << ", not an bigint";
-    return 0;
-}
-inline float MysqlReply::Field::float32() const {
-    if (is_float32()) {
-        return _data.float32;
-    }
-    CHECK(false) << "The reply is " << MysqlFieldTypeToString(_type) << " and "
-                 << (_is_nil ? "NULL" : "NOT NULL") << ", not an float32";
-    return 0;
-}
-inline double MysqlReply::Field::float64() const {
-    if (is_float64()) {
-        return _data.float64;
-    }
-    CHECK(false) << "The reply is " << MysqlFieldTypeToString(_type) << " and "
-                 << (_is_nil ? "NULL" : "NOT NULL") << ", not an float64";
-    return 0;
-}
-inline butil::StringPiece MysqlReply::Field::string() const {
-    if (is_string()) {
-        return _data.str;
-    }
-    CHECK(false) << "The reply is " << MysqlFieldTypeToString(_type) << " and "
-                 << (_is_nil ? "NULL" : "NOT NULL") << ", not an string";
-    return butil::StringPiece();
-}
-inline bool MysqlReply::Field::is_stiny() const {
-    return _type == MYSQL_FIELD_TYPE_TINY && !_unsigned && !_is_nil;
-}
-inline bool MysqlReply::Field::is_tiny() const {
-    return _type == MYSQL_FIELD_TYPE_TINY && _unsigned && !_is_nil;
-}
-inline bool MysqlReply::Field::is_ssmall() const {
-    return (_type == MYSQL_FIELD_TYPE_SHORT || _type == MYSQL_FIELD_TYPE_YEAR) && !_unsigned &&
-        !_is_nil;
-}
-inline bool MysqlReply::Field::is_small() const {
-    return (_type == MYSQL_FIELD_TYPE_SHORT || _type == MYSQL_FIELD_TYPE_YEAR) && _unsigned &&
-        !_is_nil;
-}
-inline bool MysqlReply::Field::is_sinteger() const {
-    return (_type == MYSQL_FIELD_TYPE_INT24 || _type == MYSQL_FIELD_TYPE_LONG) && !_unsigned &&
-        !_is_nil;
-}
-inline bool MysqlReply::Field::is_integer() const {
-    return (_type == MYSQL_FIELD_TYPE_INT24 || _type == MYSQL_FIELD_TYPE_LONG) && _unsigned &&
-        !_is_nil;
-}
-inline bool MysqlReply::Field::is_sbigint() const {
-    return _type == MYSQL_FIELD_TYPE_LONGLONG && !_unsigned && !_is_nil;
-}
-inline bool MysqlReply::Field::is_bigint() const {
-    return _type == MYSQL_FIELD_TYPE_LONGLONG && _unsigned && !_is_nil;
-}
-inline bool MysqlReply::Field::is_float32() const {
-    return _type == MYSQL_FIELD_TYPE_FLOAT && !_is_nil;
-}
-inline bool MysqlReply::Field::is_float64() const {
-    return _type == MYSQL_FIELD_TYPE_DOUBLE && !_is_nil;
-}
-inline bool MysqlReply::Field::is_string() const {
-    return (_type == MYSQL_FIELD_TYPE_DECIMAL || _type == MYSQL_FIELD_TYPE_NEWDECIMAL ||
-            _type == MYSQL_FIELD_TYPE_VARCHAR || _type == MYSQL_FIELD_TYPE_BIT ||
-            _type == MYSQL_FIELD_TYPE_ENUM || _type == MYSQL_FIELD_TYPE_SET ||
-            _type == MYSQL_FIELD_TYPE_TINY_BLOB || _type == MYSQL_FIELD_TYPE_MEDIUM_BLOB ||
-            _type == MYSQL_FIELD_TYPE_LONG_BLOB || _type == MYSQL_FIELD_TYPE_BLOB ||
-            _type == MYSQL_FIELD_TYPE_VAR_STRING || _type == MYSQL_FIELD_TYPE_STRING ||
-            _type == MYSQL_FIELD_TYPE_GEOMETRY || _type == MYSQL_FIELD_TYPE_JSON ||
-            _type == MYSQL_FIELD_TYPE_TIME || _type == MYSQL_FIELD_TYPE_DATE ||
-            _type == MYSQL_FIELD_TYPE_NEWDATE || _type == MYSQL_FIELD_TYPE_TIMESTAMP ||
-            _type == MYSQL_FIELD_TYPE_DATETIME) &&
-        !_is_nil;
-}
-inline bool MysqlReply::Field::is_nil() const {
-    return _is_nil;
-}
+    : _type(MYSQL_FIELD_TYPE_NULL), _unsigned(false), _is_nil(false) { __builtin_trap() /* STUB: not implemented */; }
+inline int8_t MysqlReply::Field::stiny() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint8_t MysqlReply::Field::tiny() const { __builtin_trap() /* STUB: not implemented */; }
+inline int16_t MysqlReply::Field::ssmall() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint16_t MysqlReply::Field::small() const { __builtin_trap() /* STUB: not implemented */; }
+inline int32_t MysqlReply::Field::sinteger() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint32_t MysqlReply::Field::integer() const { __builtin_trap() /* STUB: not implemented */; }
+inline int64_t MysqlReply::Field::sbigint() const { __builtin_trap() /* STUB: not implemented */; }
+inline uint64_t MysqlReply::Field::bigint() const { __builtin_trap() /* STUB: not implemented */; }
+inline float MysqlReply::Field::float32() const { __builtin_trap() /* STUB: not implemented */; }
+inline double MysqlReply::Field::float64() const { __builtin_trap() /* STUB: not implemented */; }
+inline butil::StringPiece MysqlReply::Field::string() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool MysqlReply::Field::is_stiny() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool MysqlReply::Field::is_tiny() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool MysqlReply::Field::is_ssmall() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool MysqlReply::Field::is_small() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool MysqlReply::Field::is_sinteger() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool MysqlReply::Field::is_integer() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool MysqlReply::Field::is_sbigint() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool MysqlReply::Field::is_bigint() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool MysqlReply::Field::is_float32() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool MysqlReply::Field::is_float64() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool MysqlReply::Field::is_string() const { __builtin_trap() /* STUB: not implemented */; }
+inline bool MysqlReply::Field::is_nil() const { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace brpc
 

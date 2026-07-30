@@ -38,33 +38,18 @@ namespace butil {
 //    }
 class fd_guard {
 public:
-    fd_guard() : _fd(-1) {}
-    explicit fd_guard(int fd) : _fd(fd) {}
+    fd_guard() : _fd(-1) { __builtin_trap() /* STUB: not implemented */; }
+    explicit fd_guard(int fd) : _fd(fd) { __builtin_trap() /* STUB: not implemented */; }
     
-    ~fd_guard() {
-        if (_fd >= 0) {
-            ::close(_fd);
-            _fd = -1;
-        }
-    }
+    ~fd_guard() { __builtin_trap() /* STUB: not implemented */; }
 
     // Close current fd and replace with another fd
-    void reset(int fd) {
-        if (_fd >= 0) {
-            ::close(_fd);
-            _fd = -1;
-        }
-        _fd = fd;
-    }
+    void reset(int fd) { __builtin_trap() /* STUB: not implemented */; }
 
     // Set internal fd to -1 and return the value before set.
-    int release() {
-        const int prev_fd = _fd;
-        _fd = -1;
-        return prev_fd;
-    }
+    int release() { __builtin_trap() /* STUB: not implemented */; }
     
-    operator int() const { return _fd; }
+    operator int() const { __builtin_trap() /* STUB: not implemented */; }
     
 private:
     // Copying this makes no sense.

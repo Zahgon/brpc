@@ -111,12 +111,9 @@ BUTIL_EXPORT std::string UTF16ToUTF8AndAdjustOffsets(
 template <typename T>
 struct LimitOffset {
   explicit LimitOffset(size_t limit)
-    : limit_(limit) {}
+    : limit_(limit) { __builtin_trap() /* STUB: not implemented */; }
 
-  void operator()(size_t& offset) {
-    if (offset > limit_)
-      offset = T::npos;
-  }
+  void operator()(size_t& offset) { __builtin_trap() /* STUB: not implemented */; }
 
   size_t limit_;
 };

@@ -18,25 +18,18 @@ namespace butil {
 // above the template specialisation for this structure.
 // -----------------------------------------------------------------------------
 struct FileDescriptor {
-  FileDescriptor() : fd(-1), auto_close(false) {}
+  FileDescriptor() : fd(-1), auto_close(false) { __builtin_trap() /* STUB: not implemented */; }
 
-  FileDescriptor(int ifd, bool iauto_close) : fd(ifd), auto_close(iauto_close) {
-  }
+  FileDescriptor(int ifd, bool iauto_close) : fd(ifd), auto_close(iauto_close) { __builtin_trap() /* STUB: not implemented */; }
 
-  FileDescriptor(File file) : fd(file.TakePlatformFile()), auto_close(true) {}
+  FileDescriptor(File file) : fd(file.TakePlatformFile()), auto_close(true) { __builtin_trap() /* STUB: not implemented */; }
 
-  bool operator==(const FileDescriptor& other) const {
-    return (fd == other.fd && auto_close == other.auto_close);
-  }
+  bool operator==(const FileDescriptor& other) const { __builtin_trap() /* STUB: not implemented */; }
 
-  bool operator!=(const FileDescriptor& other) const {
-    return !operator==(other);
-  }
+  bool operator!=(const FileDescriptor& other) const { __builtin_trap() /* STUB: not implemented */; }
 
   // A comparison operator so that we can use these as keys in a std::map.
-  bool operator<(const FileDescriptor& other) const {
-    return other.fd < fd;
-  }
+  bool operator<(const FileDescriptor& other) const { __builtin_trap() /* STUB: not implemented */; }
 
   int fd;
   // If true, this file descriptor should be closed after it has been used. For

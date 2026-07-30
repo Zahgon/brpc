@@ -29,20 +29,17 @@ struct TabInfo {
     std::string tab_name;
     std::string path;
 
-    bool valid() const { return !tab_name.empty() && !path.empty(); }
+    bool valid() const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // For appending TabInfo
 class TabInfoList {
 public:
-    TabInfoList() {}
-    TabInfo* add() {
-        _list.push_back(TabInfo());
-        return &_list[_list.size() - 1];
-    }
-    size_t size() const { return _list.size(); }
-    const TabInfo& operator[](size_t i) const { return _list[i]; }
-    void resize(size_t newsize) { _list.resize(newsize); }
+    TabInfoList() { __builtin_trap() /* STUB: not implemented */; }
+    TabInfo* add() { __builtin_trap() /* STUB: not implemented */; }
+    size_t size() const { __builtin_trap() /* STUB: not implemented */; }
+    const TabInfo& operator[](size_t i) const { __builtin_trap() /* STUB: not implemented */; }
+    void resize(size_t newsize) { __builtin_trap() /* STUB: not implemented */; }
 private:
     TabInfoList(const TabInfoList&);
     void operator=(const TabInfoList&);

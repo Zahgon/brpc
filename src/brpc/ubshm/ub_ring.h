@@ -37,9 +37,7 @@ public:
     ~UBRing();
     DISALLOW_COPY_AND_ASSIGN(UBRing);
     
-    ssize_t ReadV(const iovec* iov, int iovcnt) override {
-        return UbrTrxReadv(iov, iovcnt);
-    }
+    ssize_t ReadV(const iovec* iov, int iovcnt) override { __builtin_trap() /* STUB: not implemented */; }
 
     RETURN_CODE UbrTrxMapShm(SHM *local_shm, SHM *remote_shm);
 
@@ -85,27 +83,10 @@ public:
     void PrewriteUbrRx(UbrRx *rx);
 
     static inline void UbrSetSleepTask(UbrTaskStep task_type)
-    {
-        if (task_type >= UBR_TASK_STEP_NUM || task_type < 0) {
-            return;
-        }
-        uint32_t type = (uint32_t)task_type;
-        sleep(g_sleep_time[type]);
-        return;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     static inline RETURN_CODE CheckTrxConnectParam(const char *listener_name, const char *local_name)
-    {
-        if (UNLIKELY(listener_name == NULL)) {
-            LOG(ERROR) << "The request listener name is null.";
-            return UBRING_ERR;
-        }
-        if (UNLIKELY(local_name == NULL)) {
-            LOG(ERROR) << "The request trx shared memory name is null.";
-            return UBRING_ERR;
-        }
-        return UBRING_OK;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     int UbrAllocateServerShm(SHM* remote_trx_shm, SHM* local_trx_shm);
 
@@ -116,75 +97,18 @@ public:
     RETURN_CODE UbrMapRemoteShmAddTimer(SHM *local_trx_shm, const char *local_name);
 
     static inline RETURN_CODE CheckTrxSendPreCheck(UbrTrx *trx)
-    {
-        if (UNLIKELY(trx->ubr_tx.trx_state != UBR_STATE_CONNECTED)) {
-            LOG(ERROR) << "Trx send failed, trx is not connected state.";
-            return UBRING_ERR;
-        }
-
-        return UBRING_OK;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
     static RETURN_CODE CheckTrxRecvParam(UbrTrx *trx, const void *buf, uint32_t buf_len)
-    {
-        if (UNLIKELY(trx == NULL)) {
-            LOG(ERROR) << "Trx recv failed, trx is null.";
-            return UBRING_ERR;
-        }
-
-        if (UNLIKELY((UbrEventQMsg *)trx->ubr_rx.local_rx_event_q.addr == NULL)) {
-            LOG(ERROR) << "Trx send failed, local_tx_event_q addr is NULL.";
-            return UBRING_ERR;
-        }
-
-        if (UNLIKELY(trx->ubr_rx.trx_state != UBR_STATE_CONNECTED)) {
-            LOG(ERROR) << "Trx recv failed, trx is not connected statep=" << trx->ubr_rx.trx_state;
-            return UBR_NOT_CONNECTED;
-        }
-        if (UNLIKELY(buf == NULL)) {
-            LOG(ERROR) << "Trx recv failed, buf is null.";
-            return UBRING_ERR;
-        }
-        if (UNLIKELY(buf_len == 0)) {
-            LOG(ERROR) << "Trx recv failed, buf_len is 0.";
-            return UBRING_ERR;
-        }
-        return UBRING_OK;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     static inline RETURN_CODE CheckTrxRecvPreCheck(UbrTrx *trx)
-    {
-        if (UNLIKELY(trx->ubr_rx.trx_state != UBR_STATE_CONNECTED)) {
-            LOG(ERROR) << "Trx recv failed, trx is not connected state.";
-            return UBRING_ERR;
-        }
-        return UBRING_OK;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     static inline void UpdateDataQTail(UbrTrx *trx)
-    {
-        ((UbrDataStatusQMsg *)trx->ubr_rx.remote_data_status_q.addr)->tail = trx->ubr_rx.read_pos;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     static RETURN_CODE UbrTrxCallbackCheck(UbrTrx *trx)
-    {
-        if (trx == NULL) {
-            LOG(ERROR) << "Trx close callback failed, trx is null.";
-            return UBRING_ERR;
-        }
-        if (UNLIKELY(trx->local_shm.addr == NULL)) {
-            LOG(ERROR) << "Trx close failed, local_shm addr is NULL.";
-            return UBRING_ERR;
-        }
-        if (UNLIKELY(trx->ubr_rx.local_rx_event_q.addr == NULL)) {
-            LOG(ERROR) << "Trx close failed, local_rx_event_q addr is NULL.";
-            return UBRING_ERR;
-        }
-        if (UNLIKELY(trx->ubr_tx.local_tx_event_q.addr == NULL)) {
-            LOG(ERROR) << "Trx close failed, local_tx_event_q addr is NULL.";
-            return UBRING_ERR;
-        }
-        return UBRING_OK;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     RETURN_CODE UbrTrxMapLocalShm(SHM *local_shm);

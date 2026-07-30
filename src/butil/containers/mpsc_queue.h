@@ -43,16 +43,16 @@ MPSCQueueNode<T>* const MPSCQueueNode<T>::UNCONNECTED = (MPSCQueueNode<T>*)(intp
 template <typename T>
 class DefaultAllocator {
 public:
-    void* Alloc() { return malloc(sizeof(MPSCQueueNode<T>)); }
-    void Free(void* p) { free(p); }
+    void* Alloc() { __builtin_trap() /* STUB: not implemented */; }
+    void Free(void* p) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // Allocator using ObjectPool for MPSCQueueNode.
 template <typename T>
 class ObjectPoolAllocator {
 public:
-    void* Alloc() { return get_object<MPSCQueueNode<T>>(); }
-    void Free(void* p) { return_object(static_cast<MPSCQueueNode<T>*>(p)); }
+    void* Alloc() { __builtin_trap() /* STUB: not implemented */; }
+    void Free(void* p) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 
@@ -62,7 +62,7 @@ public:
     MPSCQueue()
         : _head(NULL)
         , _cur_enqueue_node(NULL)
-        , _cur_dequeue_node(NULL) {}
+        , _cur_dequeue_node(NULL) { __builtin_trap() /* STUB: not implemented */; }
 
     ~MPSCQueue();
 
@@ -87,101 +87,25 @@ private:
 };
 
 template <typename T, typename Alloc>
-MPSCQueue<T, Alloc>::~MPSCQueue() {
-    while (DequeueImpl(NULL));
-}
+MPSCQueue<T, Alloc>::~MPSCQueue() { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename Alloc>
-void MPSCQueue<T, Alloc>::Enqueue(typename add_const_reference<T>::type data) {
-    auto node = (MPSCQueueNode<T>*)_alloc.Alloc();
-    node->next = MPSCQueueNode<T>::UNCONNECTED;
-    node->data_mem.Init(data);
-    EnqueueImpl(node);
-}
+void MPSCQueue<T, Alloc>::Enqueue(typename add_const_reference<T>::type data) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename Alloc>
-void MPSCQueue<T, Alloc>::Enqueue(T&& data) {
-    auto node = (MPSCQueueNode<T>*)_alloc.Alloc();
-    node->next = MPSCQueueNode<T>::UNCONNECTED;
-    node->data_mem.Init(data);
-    EnqueueImpl(node);
-}
+void MPSCQueue<T, Alloc>::Enqueue(T&& data) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename Alloc>
-void MPSCQueue<T, Alloc>::EnqueueImpl(MPSCQueueNode<T>* node) {
-    MPSCQueueNode<T>* prev = _head.exchange(node, memory_order_release);
-    if (prev) {
-        node->next = prev;
-        return;
-    }
-    node->next = NULL;
-    _cur_enqueue_node.store(node, memory_order_relaxed);
-}
+void MPSCQueue<T, Alloc>::EnqueueImpl(MPSCQueueNode<T>* node) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename Alloc>
-bool MPSCQueue<T, Alloc>::Dequeue(T& data) {
-    return DequeueImpl(&data);
-}
+bool MPSCQueue<T, Alloc>::Dequeue(T& data) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename Alloc>
-bool MPSCQueue<T, Alloc>::DequeueImpl(T* data) {
-    MPSCQueueNode<T>* node;
-    if (_cur_dequeue_node) {
-        node = _cur_dequeue_node;
-    } else {
-        node = _cur_enqueue_node.exchange(NULL, memory_order_relaxed);
-    }
-    if (!node) {
-        return false;
-    }
-
-    if (data) {
-        auto mem = (T* const)node->data_mem.get();
-        *data = std::move(*mem);
-    }
-    MPSCQueueNode<T>* old_node = node;
-    if (!node->next) {
-        ReverseList(node);
-    }
-    _cur_dequeue_node = node->next;
-    _alloc.Free(old_node);
-
-    return true;
-}
+bool MPSCQueue<T, Alloc>::DequeueImpl(T* data) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T, typename Alloc>
-void MPSCQueue<T, Alloc>::ReverseList(MPSCQueueNode<T>* old_head) {
-    // Try to set _write_head to NULL to mark that it is done.
-    MPSCQueueNode<T>* new_head = old_head;
-    MPSCQueueNode<T>* desired = NULL;
-    if (_head.compare_exchange_strong(
-        new_head, desired, memory_order_acquire)) {
-        // No one added new requests.
-        return;
-    }
-    CHECK_NE(new_head, old_head);
-    // Above acquire fence pairs release fence of exchange in Enqueue() to make
-    // sure that we see all fields of requests set.
-
-    // Someone added new requests.
-    // Reverse the list until old_head.
-    MPSCQueueNode<T>* tail = NULL;
-    MPSCQueueNode<T>* p = new_head;
-    do {
-        while (p->next == MPSCQueueNode<T>::UNCONNECTED) {
-            // TODO(gejun): elaborate this
-            sched_yield();
-        }
-        MPSCQueueNode<T>* const saved_next = p->next;
-        p->next = tail;
-        tail = p;
-        p = saved_next;
-        CHECK(p);
-    } while (p != old_head);
-
-    // Link old list with new list.
-    old_head->next = tail;
-}
+void MPSCQueue<T, Alloc>::ReverseList(MPSCQueueNode<T>* old_head) { __builtin_trap() /* STUB: not implemented */; }
 
 }
 

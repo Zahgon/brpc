@@ -55,13 +55,13 @@ public:
     butil::Status PackExecuteCommand(butil::IOBuf* outbuf, uint32_t stmt_id);
     // prepare statement null mask
     struct NullMask {
-        NullMask() : area(butil::IOBuf::INVALID_AREA) {}
+        NullMask() : area(butil::IOBuf::INVALID_AREA) { __builtin_trap() /* STUB: not implemented */; }
         std::vector<uint8_t> mask;
         butil::IOBuf::Area area;
     };
     // prepare statement param types
     struct ParamTypes {
-        ParamTypes() : area(butil::IOBuf::INVALID_AREA) {}
+        ParamTypes() : area(butil::IOBuf::INVALID_AREA) { __builtin_trap() /* STUB: not implemented */; }
         std::vector<uint8_t> types;
         butil::IOBuf::Area area;
     };
@@ -84,30 +84,17 @@ private:
     std::vector<LongData> _long_data;
 };
 
-inline MysqlStatementStub::MysqlStatementStub(MysqlStatement* stmt) : _stmt(stmt) {}
+inline MysqlStatementStub::MysqlStatementStub(MysqlStatement* stmt) : _stmt(stmt) { __builtin_trap() /* STUB: not implemented */; }
 
-inline MysqlStatement* MysqlStatementStub::stmt() {
-    return _stmt;
-}
+inline MysqlStatement* MysqlStatementStub::stmt() { __builtin_trap() /* STUB: not implemented */; }
 
-inline butil::IOBuf& MysqlStatementStub::execute_data() {
-    return _execute_data;
-}
+inline butil::IOBuf& MysqlStatementStub::execute_data() { __builtin_trap() /* STUB: not implemented */; }
 
-inline MysqlStatementStub::NullMask& MysqlStatementStub::null_mask() {
-    return _null_mask;
-}
+inline MysqlStatementStub::NullMask& MysqlStatementStub::null_mask() { __builtin_trap() /* STUB: not implemented */; }
 
-inline MysqlStatementStub::ParamTypes& MysqlStatementStub::param_types() {
-    return _param_types;
-}
+inline MysqlStatementStub::ParamTypes& MysqlStatementStub::param_types() { __builtin_trap() /* STUB: not implemented */; }
 
-inline void MysqlStatementStub::save_long_data(uint16_t param_id, const butil::StringPiece& value) {
-    LongData d;
-    d.param_id = param_id;
-    d.long_data.append(value.data(), value.size());
-    _long_data.push_back(d);
-}
+inline void MysqlStatementStub::save_long_data(uint16_t param_id, const butil::StringPiece& value) { __builtin_trap() /* STUB: not implemented */; }
 
 class MysqlRequest : public NonreflectableMessage<MysqlRequest> {
 public:
@@ -117,10 +104,7 @@ public:
     MysqlRequest(const MysqlTransaction* tx, MysqlStatement* stmt);
     ~MysqlRequest() override;
     MysqlRequest(const MysqlRequest& from);
-    inline MysqlRequest& operator=(const MysqlRequest& from) {
-        CopyFrom(from);
-        return *this;
-    }
+    inline MysqlRequest& operator=(const MysqlRequest& from) { __builtin_trap() /* STUB: not implemented */; }
     void Swap(MysqlRequest* other);
 
     // Serialize the request into `buf'. Return true on success.
@@ -131,9 +115,7 @@ public:
     void Clear() override;
 
     size_t ByteSizeLong() const override;
-    int GetCachedSize() const PB_425_OVERRIDE {
-        return _cached_size_;
-    }
+    int GetCachedSize() const PB_425_OVERRIDE { __builtin_trap() /* STUB: not implemented */; }
 
     // call query command
     bool Query(const butil::StringPiece& command);
@@ -151,17 +133,11 @@ public:
     bool AddParam(const butil::StringPiece& p);
 
     // True if previous command failed.
-    bool has_error() const {
-        return _has_error;
-    }
+    bool has_error() const { __builtin_trap() /* STUB: not implemented */; }
 
-    const MysqlTransaction* tx() const {
-        return _tx;
-    }
+    const MysqlTransaction* tx() const { __builtin_trap() /* STUB: not implemented */; }
 
-    MysqlStatementStub* stmt() const {
-        return _stmt;
-    }
+    MysqlStatementStub* stmt() const { __builtin_trap() /* STUB: not implemented */; }
 
     void Print(std::ostream&) const;
 
@@ -202,17 +178,9 @@ public:
 
     // Number of replies in this response.
     // (May have more than one reply due to pipeline)
-    size_t reply_size() const {
-        return _nreply;
-    }
+    size_t reply_size() const { __builtin_trap() /* STUB: not implemented */; }
 
-    const MysqlReply& reply(size_t index) const {
-        if (index < reply_size()) {
-            return (index == 0 ? _first_reply : *_other_replies[index - 1]);
-        }
-        static MysqlReply mysql_nil;
-        return mysql_nil;
-    }
+    const MysqlReply& reply(size_t index) const { __builtin_trap() /* STUB: not implemented */; }
     // implements Message ----------------------------------------------
 
     void MergeFrom(const MysqlResponse& from) override;
@@ -220,9 +188,7 @@ public:
     bool IsInitialized() const PB_527_OVERRIDE;
 
     size_t ByteSizeLong() const override;
-    int GetCachedSize() const PB_425_OVERRIDE {
-        return 0;
-    }
+    int GetCachedSize() const PB_425_OVERRIDE { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     void SharedCtor();

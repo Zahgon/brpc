@@ -33,82 +33,33 @@ class Vector {
 public:
     static const size_t WIDTH = N;
 
-    Vector() {
-        for (size_t i = 0; i < N; ++i) {
-            _data[i] = T();
-        }
-    }
+    Vector() { __builtin_trap() /* STUB: not implemented */; }
     
-    Vector(const T& initial_value) {
-        for (size_t i = 0; i < N; ++i) {
-            _data[i] = initial_value;
-        }
-    }
+    Vector(const T& initial_value) { __builtin_trap() /* STUB: not implemented */; }
     
-    void operator+=(const Vector& rhs) {
-        for (size_t i = 0; i < N; ++i) {
-            _data[i] += rhs._data[i];
-        }
-    }
+    void operator+=(const Vector& rhs) { __builtin_trap() /* STUB: not implemented */; }
     
-    void operator-=(const Vector& rhs) {
-        for (size_t i = 0; i < N; ++i) {
-            _data[i] -= rhs._data[i];
-        }
-    }
+    void operator-=(const Vector& rhs) { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename S>
-    void operator*=(const S& scalar) {
-        for (size_t i = 0; i < N; ++i) {
-            _data[i] *= scalar;
-        }
-    }
+    void operator*=(const S& scalar) { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename S>
-    void operator/=(const S& scalar) {
-        for (size_t i = 0; i < N; ++i) {
-            _data[i] /= scalar;
-        }
-    }
+    void operator/=(const S& scalar) { __builtin_trap() /* STUB: not implemented */; }
 
-    bool operator==(const Vector& rhs) const {
-        for (size_t i = 0; i < N; ++i) {
-            if (!(_data[i] == rhs._data[i])) {
-                return false;
-            }
-        }
-        return true;
-    }
+    bool operator==(const Vector& rhs) const { __builtin_trap() /* STUB: not implemented */; }
 
-    bool operator!=(const Vector& rhs) const {
-        return !operator==(rhs);
-    }
+    bool operator!=(const Vector& rhs) const { __builtin_trap() /* STUB: not implemented */; }
     
-    T& operator[](int index) { return _data[index]; }
-    const T& operator[](int index) const { return _data[index]; }
+    T& operator[](int index) { __builtin_trap() /* STUB: not implemented */; }
+    const T& operator[](int index) const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     T _data[N];
 };
 
 template <typename T, size_t N>
-std::ostream& operator<<(std::ostream& os, const Vector<T, N>& vec) {
-    if (FLAGS_quote_vector) {
-        os << '"';
-    }
-    os << '[';
-    if (N != 0) {
-        os << vec[0];
-        for (size_t i = 1; i < N; ++i) {
-            os << ',' << vec[i];
-        }
-    }
-    os << ']';
-    if (FLAGS_quote_vector) {
-        os << '"';
-    }
-    return os;
-}
+std::ostream& operator<<(std::ostream& os, const Vector<T, N>& vec) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 struct is_vector : public butil::false_type {};

@@ -9,45 +9,12 @@
 
 namespace butil {
 
-MemoryMappedFile::~MemoryMappedFile() {
-  CloseHandles();
-}
+MemoryMappedFile::~MemoryMappedFile() { __builtin_trap() /* STUB: not implemented */; }
 
-bool MemoryMappedFile::Initialize(const FilePath& file_name) {
-  if (IsValid())
-    return false;
+bool MemoryMappedFile::Initialize(const FilePath& file_name) { __builtin_trap() /* STUB: not implemented */; }
 
-  file_.Initialize(file_name, File::FLAG_OPEN | File::FLAG_READ);
+bool MemoryMappedFile::Initialize(File file) { __builtin_trap() /* STUB: not implemented */; }
 
-  if (!file_.IsValid()) {
-    DLOG(ERROR) << "Couldn't open " << file_name.AsUTF8Unsafe();
-    return false;
-  }
-
-  if (!MapFileToMemory()) {
-    CloseHandles();
-    return false;
-  }
-
-  return true;
-}
-
-bool MemoryMappedFile::Initialize(File file) {
-  if (IsValid())
-    return false;
-
-  file_ = file.Pass();
-
-  if (!MapFileToMemory()) {
-    CloseHandles();
-    return false;
-  }
-
-  return true;
-}
-
-bool MemoryMappedFile::IsValid() const {
-  return data_ != NULL;
-}
+bool MemoryMappedFile::IsValid() const { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil

@@ -187,215 +187,124 @@ template <typename STRING_TYPE> class BasicStringPiece {
   // We provide non-explicit singleton constructors so users can pass
   // in a "const char*" or a "string" wherever a "StringPiece" is
   // expected (likewise for char16, string16, StringPiece16).
-  BasicStringPiece() : ptr_(NULL), length_(0) {}
+  BasicStringPiece() : ptr_(NULL), length_(0) { __builtin_trap() /* STUB: not implemented */; }
   BasicStringPiece(const value_type* str)
       : ptr_(str),
-        length_((str == NULL) ? 0 : STRING_TYPE::traits_type::length(str)) {}
+        length_((str == NULL) ? 0 : STRING_TYPE::traits_type::length(str)) { __builtin_trap() /* STUB: not implemented */; }
 #if __cplusplus >= 201703L
   BasicStringPiece(
     const std::basic_string_view<value_type, typename STRING_TYPE::traits_type>& str)
-      : ptr_(str.data()), length_(str.size()) {}
+      : ptr_(str.data()), length_(str.size()) { __builtin_trap() /* STUB: not implemented */; }
 #endif // __cplusplus >= 201703L
   BasicStringPiece(const STRING_TYPE& str)
-      : ptr_(str.data()), length_(str.size()) {}
+      : ptr_(str.data()), length_(str.size()) { __builtin_trap() /* STUB: not implemented */; }
   BasicStringPiece(const value_type* offset, size_type len)
-      : ptr_(offset), length_(len) {}
+      : ptr_(offset), length_(len) { __builtin_trap() /* STUB: not implemented */; }
   BasicStringPiece(const BasicStringPiece& str, size_type pos, size_type len = npos)
-      : ptr_(str.data() + pos), length_(std::min(len, str.length() - pos)) {}
+      : ptr_(str.data() + pos), length_(std::min(len, str.length() - pos)) { __builtin_trap() /* STUB: not implemented */; }
   BasicStringPiece(const typename STRING_TYPE::const_iterator& begin,
                     const typename STRING_TYPE::const_iterator& end)
       : ptr_((end > begin) ? &(*begin) : NULL),
-        length_((end > begin) ? (size_type)(end - begin) : 0) {}
+        length_((end > begin) ? (size_type)(end - begin) : 0) { __builtin_trap() /* STUB: not implemented */; }
 
   // data() may return a pointer to a buffer with embedded NULs, and the
   // returned buffer may or may not be null terminated.  Therefore it is
   // typically a mistake to pass data() to a routine that expects a NUL
   // terminated string.
-  const value_type* data() const { return ptr_; }
-  size_type size() const { return length_; }
-  size_type length() const { return length_; }
-  bool empty() const { return length_ == 0; }
+  const value_type* data() const { __builtin_trap() /* STUB: not implemented */; }
+  size_type size() const { __builtin_trap() /* STUB: not implemented */; }
+  size_type length() const { __builtin_trap() /* STUB: not implemented */; }
+  bool empty() const { __builtin_trap() /* STUB: not implemented */; }
 
-  void clear() {
-    ptr_ = NULL;
-    length_ = 0;
-  }
-  BasicStringPiece& assign(const BasicStringPiece& str, size_type pos, size_type len = npos) {
-    ptr_ = str.data() + pos;
-    length_ = std::min(len, str.length() - pos);
-    return *this;
-  }
-  void set(const value_type* data, size_type len) {
-    ptr_ = data;
-    length_ = len;
-  }
-  void set(const value_type* str) {
-    ptr_ = str;
-    length_ = str ? STRING_TYPE::traits_type::length(str) : 0;
-  }
+  void clear() { __builtin_trap() /* STUB: not implemented */; }
+  BasicStringPiece& assign(const BasicStringPiece& str, size_type pos, size_type len = npos) { __builtin_trap() /* STUB: not implemented */; }
+  void set(const value_type* data, size_type len) { __builtin_trap() /* STUB: not implemented */; }
+  void set(const value_type* str) { __builtin_trap() /* STUB: not implemented */; }
 
-  value_type operator[](size_type i) const { return ptr_[i]; }
+  value_type operator[](size_type i) const { __builtin_trap() /* STUB: not implemented */; }
 
-  void remove_prefix(size_type n) {
-    ptr_ += n;
-    length_ -= n;
-  }
+  void remove_prefix(size_type n) { __builtin_trap() /* STUB: not implemented */; }
 
-  void remove_suffix(size_type n) {
-    length_ -= n;
-  }
+  void remove_suffix(size_type n) { __builtin_trap() /* STUB: not implemented */; }
 
   // Remove heading and trailing spaces.
-  void trim_spaces() {
-    size_t nsp = 0;
-    for (; nsp < size() && isspace(ptr_[nsp]); ++nsp) {}
-    remove_prefix(nsp);
-    nsp = 0;
-    for (; nsp < size() && isspace(ptr_[size()-1-nsp]); ++nsp) {}
-    remove_suffix(nsp);
-  }       
+  void trim_spaces() { __builtin_trap() /* STUB: not implemented */; }       
 
-  int compare(const BasicStringPiece<STRING_TYPE>& x) const {
-    int r = wordmemcmp(
-        ptr_, x.ptr_, (length_ < x.length_ ? length_ : x.length_));
-    if (r == 0) {
-      if (length_ < x.length_) r = -1;
-      else if (length_ > x.length_) r = +1;
-    }
-    return r;
-  }
+  int compare(const BasicStringPiece<STRING_TYPE>& x) const { __builtin_trap() /* STUB: not implemented */; }
 
-  STRING_TYPE as_string() const {
-    // std::string doesn't like to take a NULL pointer even with a 0 size.
-    return empty() ? STRING_TYPE() : STRING_TYPE(data(), size());
-  }
+  STRING_TYPE as_string() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Return the first/last character, UNDEFINED when StringPiece is empty.
-  char front() const { return *ptr_; }
-  char back() const { return *(ptr_ + length_ - 1); }
+  char front() const { __builtin_trap() /* STUB: not implemented */; }
+  char back() const { __builtin_trap() /* STUB: not implemented */; }
   // Return the first/last character, 0 when StringPiece is empty.
-  char front_or_0() const { return length_ ? *ptr_ : '\0'; }
-  char back_or_0() const { return length_ ? *(ptr_ + length_ - 1) : '\0'; }
+  char front_or_0() const { __builtin_trap() /* STUB: not implemented */; }
+  char back_or_0() const { __builtin_trap() /* STUB: not implemented */; }
 
-  const_iterator begin() const { return ptr_; }
-  const_iterator end() const { return ptr_ + length_; }
-  const_reverse_iterator rbegin() const {
-    return const_reverse_iterator(ptr_ + length_);
-  }
-  const_reverse_iterator rend() const {
-    return const_reverse_iterator(ptr_);
-  }
+  const_iterator begin() const { __builtin_trap() /* STUB: not implemented */; }
+  const_iterator end() const { __builtin_trap() /* STUB: not implemented */; }
+  const_reverse_iterator rbegin() const { __builtin_trap() /* STUB: not implemented */; }
+  const_reverse_iterator rend() const { __builtin_trap() /* STUB: not implemented */; }
 
-  size_type max_size() const { return length_; }
-  size_type capacity() const { return length_; }
+  size_type max_size() const { __builtin_trap() /* STUB: not implemented */; }
+  size_type capacity() const { __builtin_trap() /* STUB: not implemented */; }
 
   static int wordmemcmp(const value_type* p,
                         const value_type* p2,
-                        size_type N) {
-#if defined(__riscv) && defined(__riscv_vector)
-    if (sizeof(value_type) == 1 && N >= 16) {
-      return rvv_memcmp(p, p2, N);
-    }
-#endif
-    return STRING_TYPE::traits_type::compare(p, p2, N);
-  }
+                        size_type N) { __builtin_trap() /* STUB: not implemented */; }
 
   // Sets the value of the given string target type to be the current string.
   // This saves a temporary over doing |a = b.as_string()|
-  void CopyToString(STRING_TYPE* target) const {
-    internal::CopyToString(*this, target);
-  }
+  void CopyToString(STRING_TYPE* target) const { __builtin_trap() /* STUB: not implemented */; }
 
-  void AppendToString(STRING_TYPE* target) const {
-    internal::AppendToString(*this, target);
-  }
+  void AppendToString(STRING_TYPE* target) const { __builtin_trap() /* STUB: not implemented */; }
 
-  size_type copy(value_type* buf, size_type n, size_type pos = 0) const {
-    return internal::copy(*this, buf, n, pos);
-  }
+  size_type copy(value_type* buf, size_type n, size_type pos = 0) const { __builtin_trap() /* STUB: not implemented */; }
 
   // Does "this" start with "x"
-  bool starts_with(const BasicStringPiece& x) const {
-    return ((this->length_ >= x.length_) &&
-            (wordmemcmp(this->ptr_, x.ptr_, x.length_) == 0));
-  }
+  bool starts_with(const BasicStringPiece& x) const { __builtin_trap() /* STUB: not implemented */; }
 
   // Does "this" end with "x"
-  bool ends_with(const BasicStringPiece& x) const {
-    return ((this->length_ >= x.length_) &&
-            (wordmemcmp(this->ptr_ + (this->length_-x.length_),
-                        x.ptr_, x.length_) == 0));
-  }
+  bool ends_with(const BasicStringPiece& x) const { __builtin_trap() /* STUB: not implemented */; }
 
   // find: Search for a character or substring at a given offset.
   size_type find(const BasicStringPiece<STRING_TYPE>& s,
-                 size_type pos = 0) const {
-    return internal::find(*this, s, pos);
-  }
-  size_type find(value_type c, size_type pos = 0) const {
-    return internal::find(*this, c, pos);
-  }
+                 size_type pos = 0) const { __builtin_trap() /* STUB: not implemented */; }
+  size_type find(value_type c, size_type pos = 0) const { __builtin_trap() /* STUB: not implemented */; }
 
   // rfind: Reverse find.
   size_type rfind(const BasicStringPiece& s,
-                  size_type pos = BasicStringPiece::npos) const {
-    return internal::rfind(*this, s, pos);
-  }
-  size_type rfind(value_type c, size_type pos = BasicStringPiece::npos) const {
-    return internal::rfind(*this, c, pos);
-  }
+                  size_type pos = BasicStringPiece::npos) const { __builtin_trap() /* STUB: not implemented */; }
+  size_type rfind(value_type c, size_type pos = BasicStringPiece::npos) const { __builtin_trap() /* STUB: not implemented */; }
 
   // find_first_of: Find the first occurence of one of a set of characters.
   size_type find_first_of(const BasicStringPiece& s,
-                          size_type pos = 0) const {
-    return internal::find_first_of(*this, s, pos);
-  }
-  size_type find_first_of(value_type c, size_type pos = 0) const {
-    return find(c, pos);
-  }
+                          size_type pos = 0) const { __builtin_trap() /* STUB: not implemented */; }
+  size_type find_first_of(value_type c, size_type pos = 0) const { __builtin_trap() /* STUB: not implemented */; }
 
   // find_first_not_of: Find the first occurence not of a set of characters.
   size_type find_first_not_of(const BasicStringPiece& s,
-                              size_type pos = 0) const {
-    return internal::find_first_not_of(*this, s, pos);
-  }
-  size_type find_first_not_of(value_type c, size_type pos = 0) const {
-    return internal::find_first_not_of(*this, c, pos);
-  }
+                              size_type pos = 0) const { __builtin_trap() /* STUB: not implemented */; }
+  size_type find_first_not_of(value_type c, size_type pos = 0) const { __builtin_trap() /* STUB: not implemented */; }
 
   // find_last_of: Find the last occurence of one of a set of characters.
   size_type find_last_of(const BasicStringPiece& s,
-                         size_type pos = BasicStringPiece::npos) const {
-    return internal::find_last_of(*this, s, pos);
-  }
+                         size_type pos = BasicStringPiece::npos) const { __builtin_trap() /* STUB: not implemented */; }
   size_type find_last_of(value_type c,
-                         size_type pos = BasicStringPiece::npos) const {
-    return rfind(c, pos);
-  }
+                         size_type pos = BasicStringPiece::npos) const { __builtin_trap() /* STUB: not implemented */; }
 
   // find_last_not_of: Find the last occurence not of a set of characters.
   size_type find_last_not_of(const BasicStringPiece& s,
-                             size_type pos = BasicStringPiece::npos) const {
-    return internal::find_last_not_of(*this, s, pos);
-  }
+                             size_type pos = BasicStringPiece::npos) const { __builtin_trap() /* STUB: not implemented */; }
   size_type find_last_not_of(value_type c,
-                             size_type pos = BasicStringPiece::npos) const {
-    return internal::find_last_not_of(*this, c, pos);
-  }
+                             size_type pos = BasicStringPiece::npos) const { __builtin_trap() /* STUB: not implemented */; }
 
   // substr.
   BasicStringPiece substr(size_type pos,
-                          size_type n = BasicStringPiece::npos) const {
-    return internal::substr(*this, pos, n);
-  }
+                          size_type n = BasicStringPiece::npos) const { __builtin_trap() /* STUB: not implemented */; }
 
   // Converts to `std::basic_string`.
-  explicit operator STRING_TYPE() const {
-    if (NULL == data()) {
-      return {};
-    }
-    return STRING_TYPE(data(), size());
-  }
+  explicit operator STRING_TYPE() const { __builtin_trap() /* STUB: not implemented */; }
 
  protected:
   const value_type* ptr_;
@@ -417,69 +326,40 @@ extern template class BUTIL_EXPORT BasicStringPiece<string16>;
 
 BUTIL_EXPORT bool operator==(const StringPiece& x, const StringPiece& y);
 
-inline bool operator!=(const StringPiece& x, const StringPiece& y) {
-  return !(x == y);
-}
+inline bool operator!=(const StringPiece& x, const StringPiece& y) { __builtin_trap() /* STUB: not implemented */; }
 
-inline bool operator<(const StringPiece& x, const StringPiece& y) {
-  const int r = StringPiece::wordmemcmp(
-      x.data(), y.data(), (x.size() < y.size() ? x.size() : y.size()));
-  return ((r < 0) || ((r == 0) && (x.size() < y.size())));
-}
+inline bool operator<(const StringPiece& x, const StringPiece& y) { __builtin_trap() /* STUB: not implemented */; }
 
-inline bool operator>(const StringPiece& x, const StringPiece& y) {
-  return y < x;
-}
+inline bool operator>(const StringPiece& x, const StringPiece& y) { __builtin_trap() /* STUB: not implemented */; }
 
-inline bool operator<=(const StringPiece& x, const StringPiece& y) {
-  return !(x > y);
-}
+inline bool operator<=(const StringPiece& x, const StringPiece& y) { __builtin_trap() /* STUB: not implemented */; }
 
-inline bool operator>=(const StringPiece& x, const StringPiece& y) {
-  return !(x < y);
-}
+inline bool operator>=(const StringPiece& x, const StringPiece& y) { __builtin_trap() /* STUB: not implemented */; }
 
 // StringPiece16 operators -----------------------------------------------------
 
-inline bool operator==(const StringPiece16& x, const StringPiece16& y) {
-  if (x.size() != y.size())
-    return false;
+inline bool operator==(const StringPiece16& x, const StringPiece16& y) { __builtin_trap() /* STUB: not implemented */; }
 
-  return StringPiece16::wordmemcmp(x.data(), y.data(), x.size()) == 0;
-}
+inline bool operator!=(const StringPiece16& x, const StringPiece16& y) { __builtin_trap() /* STUB: not implemented */; }
 
-inline bool operator!=(const StringPiece16& x, const StringPiece16& y) {
-  return !(x == y);
-}
+inline bool operator<(const StringPiece16& x, const StringPiece16& y) { __builtin_trap() /* STUB: not implemented */; }
 
-inline bool operator<(const StringPiece16& x, const StringPiece16& y) {
-  const int r = StringPiece16::wordmemcmp(
-      x.data(), y.data(), (x.size() < y.size() ? x.size() : y.size()));
-  return ((r < 0) || ((r == 0) && (x.size() < y.size())));
-}
+inline bool operator>(const StringPiece16& x, const StringPiece16& y) { __builtin_trap() /* STUB: not implemented */; }
 
-inline bool operator>(const StringPiece16& x, const StringPiece16& y) {
-  return y < x;
-}
+inline bool operator<=(const StringPiece16& x, const StringPiece16& y) { __builtin_trap() /* STUB: not implemented */; }
 
-inline bool operator<=(const StringPiece16& x, const StringPiece16& y) {
-  return !(x > y);
-}
-
-inline bool operator>=(const StringPiece16& x, const StringPiece16& y) {
-  return !(x < y);
-}
+inline bool operator>=(const StringPiece16& x, const StringPiece16& y) { __builtin_trap() /* STUB: not implemented */; }
 
 BUTIL_EXPORT std::ostream& operator<<(std::ostream& o,
                                      const StringPiece& piece);
 
 // [ Ease getting first/last character of std::string before C++11 ]
 // return the first/last character, UNDEFINED when the string is empty.
-inline char front_char(const std::string& s) { return s[0]; }
-inline char back_char(const std::string& s) { return s[s.size() - 1]; }
+inline char front_char(const std::string& s) { __builtin_trap() /* STUB: not implemented */; }
+inline char back_char(const std::string& s) { __builtin_trap() /* STUB: not implemented */; }
 // return the first/last character, 0 when the string is empty.
-inline char front_char_or_0(const std::string& s) { return s.empty() ? '\0' : s[0]; }
-inline char back_char_or_0(const std::string& s) { return s.empty() ? '\0' : s[s.size() - 1]; }
+inline char front_char_or_0(const std::string& s) { __builtin_trap() /* STUB: not implemented */; }
+inline char back_char_or_0(const std::string& s) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil
 
@@ -503,25 +383,17 @@ namespace BUTIL_HASH_NAMESPACE {
 
 template<>
 struct hash<butil::StringPiece> {
-  std::size_t operator()(const butil::StringPiece& sp) const {
-    HASH_STRING_PIECE(butil::StringPiece, sp);
-  }
+  std::size_t operator()(const butil::StringPiece& sp) const { __builtin_trap() /* STUB: not implemented */; }
 };
 template<>
 struct hash<butil::StringPiece16> {
-  std::size_t operator()(const butil::StringPiece16& sp16) const {
-    HASH_STRING_PIECE(butil::StringPiece16, sp16);
-  }
+  std::size_t operator()(const butil::StringPiece16& sp16) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 #elif defined(COMPILER_MSVC)
 
-inline size_t hash_value(const butil::StringPiece& sp) {
-  HASH_STRING_PIECE(butil::StringPiece, sp);
-}
-inline size_t hash_value(const butil::StringPiece16& sp16) {
-  HASH_STRING_PIECE(butil::StringPiece16, sp16);
-}
+inline size_t hash_value(const butil::StringPiece& sp) { __builtin_trap() /* STUB: not implemented */; }
+inline size_t hash_value(const butil::StringPiece16& sp16) { __builtin_trap() /* STUB: not implemented */; }
 
 #endif  // COMPILER
 

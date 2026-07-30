@@ -77,98 +77,17 @@ CircuitBreaker::EmaErrorRecorder::EmaErrorRecorder(int window_size,
     , _sample_count_when_initializing(0)
     , _error_count_when_initializing(0)
     , _ema_error_cost(0)
-    , _ema_latency(0) {
-}
+    , _ema_latency(0) { __builtin_trap() /* STUB: not implemented */; }
 
 bool CircuitBreaker::EmaErrorRecorder::OnCallEnd(int error_code,
-                                                 int64_t latency) {
-    int64_t ema_latency = 0;
-    bool healthy = false;
-    if (error_code == 0) {
-        ema_latency = UpdateLatency(latency);
-        healthy = UpdateErrorCost(0, ema_latency);
-    } else {
-        ema_latency = _ema_latency.load(butil::memory_order_relaxed);
-        healthy = UpdateErrorCost(latency, ema_latency);
-    }
+                                                 int64_t latency) { __builtin_trap() /* STUB: not implemented */; }
 
-    // When the window is initializing, use error_rate to determine
-    // if it needs to be isolated.
-    if (_sample_count_when_initializing.load(butil::memory_order_relaxed) < _window_size &&
-        _sample_count_when_initializing.fetch_add(1, butil::memory_order_relaxed) < _window_size) {
-        if (error_code != 0) {
-            const int32_t error_count =
-                _error_count_when_initializing.fetch_add(1, butil::memory_order_relaxed);
-            return error_count < _window_size * _max_error_percent / 100;
-        }
-        // Because once OnCallEnd returned false, the node will be ioslated soon,
-        // so when error_code=0, we no longer check the error count.
-        return true;
-    }
+void CircuitBreaker::EmaErrorRecorder::Reset() { __builtin_trap() /* STUB: not implemented */; }
 
-    return healthy;
-}
-
-void CircuitBreaker::EmaErrorRecorder::Reset() {
-    if (_sample_count_when_initializing.load(butil::memory_order_relaxed) < _window_size) {
-        _sample_count_when_initializing.store(0, butil::memory_order_relaxed);
-        _error_count_when_initializing.store(0, butil::memory_order_relaxed);
-        _ema_latency.store(0, butil::memory_order_relaxed);
-    }
-    _ema_error_cost.store(0, butil::memory_order_relaxed);
-}
-
-int64_t CircuitBreaker::EmaErrorRecorder::UpdateLatency(int64_t latency) {
-    int64_t ema_latency = _ema_latency.load(butil::memory_order_relaxed);
-    do {
-        int64_t next_ema_latency = 0;
-        if (0 == ema_latency) {
-            next_ema_latency = latency;
-        } else {
-            next_ema_latency = ema_latency * _smooth + latency * (1 - _smooth);
-        }
-        if (_ema_latency.compare_exchange_weak(ema_latency, next_ema_latency)) {
-            return next_ema_latency;
-        }
-    } while(true);
-}
+int64_t CircuitBreaker::EmaErrorRecorder::UpdateLatency(int64_t latency) { __builtin_trap() /* STUB: not implemented */; }
 
 bool CircuitBreaker::EmaErrorRecorder::UpdateErrorCost(int64_t error_cost,
-                                                       int64_t ema_latency) {
-    const int max_mutiple = FLAGS_circuit_breaker_max_failed_latency_mutiple;
-    if (ema_latency != 0) {
-        error_cost = std::min(ema_latency * max_mutiple, error_cost);
-    }
-    // Errorous response
-    if (error_cost != 0) {
-        int64_t ema_error_cost =
-            _ema_error_cost.fetch_add(error_cost, butil::memory_order_relaxed);
-        ema_error_cost += error_cost;
-        const int64_t max_error_cost =
-            ema_latency * _window_size * (_max_error_percent / 100.0) * (1.0 + EPSILON);
-        return ema_error_cost <= max_error_cost;
-    }
-
-    // Ordinary response
-    int64_t ema_error_cost = _ema_error_cost.load(butil::memory_order_relaxed);
-    do {
-        if (ema_error_cost == 0) {
-            break;
-        } else if (ema_error_cost < FLAGS_circuit_breaker_min_error_cost_us) {
-            if (_ema_error_cost.compare_exchange_weak(
-                ema_error_cost, 0, butil::memory_order_relaxed)) {
-                break;
-            }
-        } else {
-            int64_t next_ema_error_cost = ema_error_cost * _smooth;
-            if (_ema_error_cost.compare_exchange_weak(
-                ema_error_cost, next_ema_error_cost)) {
-                break;
-            }
-        }
-    } while (true);
-    return true;
-}
+                                                       int64_t ema_latency) { __builtin_trap() /* STUB: not implemented */; }
 
 CircuitBreaker::CircuitBreaker()
     : _long_window(FLAGS_circuit_breaker_long_window_size,
@@ -180,77 +99,15 @@ CircuitBreaker::CircuitBreaker()
     , _isolated_times(0)
     , _broken(false)
     , _half_open(false)
-    , _half_open_success_count(0) {
-}
+    , _half_open_success_count(0) { __builtin_trap() /* STUB: not implemented */; }
 
-bool CircuitBreaker::OnCallEnd(int error_code, int64_t latency) {
-    // If the server has reached its maximum concurrency, it will return
-    // ELIMIT directly when a new request arrives. This usually means that
-    // the entire downstream cluster is overloaded. If we isolate nodes at
-    // this time, may increase the pressure on downstream. On the other hand,
-    // since the latency corresponding to ELIMIT is usually very small, we
-    // cannot handle it as a successful request. Here we simply ignore the requests
-    // that returned ELIMIT.
-    if (error_code == ELIMIT) {
-        return true;
-    }
-    if (_broken.load(butil::memory_order_relaxed)) {
-        return false;
-    }
-    if (FLAGS_circuit_breaker_half_open_window_size > 0
-        && _half_open.load(butil::memory_order_relaxed)) {
-        if (error_code != 0) {
-            MarkAsBroken();
-            return false;
-        }
-        if (_half_open_success_count.fetch_add(1, butil::memory_order_relaxed)
-                + 1 == FLAGS_circuit_breaker_half_open_window_size) {
-            _half_open.store(false, butil::memory_order_relaxed);
-            _half_open_success_count.store(0, butil::memory_order_relaxed);
-        }
-    }
+bool CircuitBreaker::OnCallEnd(int error_code, int64_t latency) { __builtin_trap() /* STUB: not implemented */; }
 
-    if (_long_window.OnCallEnd(error_code, latency) &&
-        _short_window.OnCallEnd(error_code, latency)) {
-        return true;
-    }
-    MarkAsBroken();
-    return false;
-}
+void CircuitBreaker::Reset() { __builtin_trap() /* STUB: not implemented */; }
 
-void CircuitBreaker::Reset() {
-    _long_window.Reset();
-    _short_window.Reset();
-    _last_reset_time_ms = butil::cpuwide_time_ms();
-    _broken.store(false, butil::memory_order_release);
-    if (FLAGS_circuit_breaker_half_open_window_size > 0) {
-        _half_open.store(true, butil::memory_order_relaxed);
-        _half_open_success_count.store(0, butil::memory_order_relaxed);
-    }
-}
+void CircuitBreaker::MarkAsBroken() { __builtin_trap() /* STUB: not implemented */; }
 
-void CircuitBreaker::MarkAsBroken() {
-    if (!_broken.exchange(true, butil::memory_order_acquire)) {
-        _isolated_times.fetch_add(1, butil::memory_order_relaxed);
-        UpdateIsolationDuration();
-    }
-}
-
-void CircuitBreaker::UpdateIsolationDuration() {
-    int64_t now_time_ms = butil::cpuwide_time_ms();
-    int isolation_duration_ms = _isolation_duration_ms.load(butil::memory_order_relaxed);
-    const int max_isolation_duration_ms =
-        FLAGS_circuit_breaker_max_isolation_duration_ms;
-    const int min_isolation_duration_ms =
-        FLAGS_circuit_breaker_min_isolation_duration_ms;
-    if (now_time_ms - _last_reset_time_ms < max_isolation_duration_ms) {
-        isolation_duration_ms =
-            std::min(isolation_duration_ms * 2, max_isolation_duration_ms);
-    } else {
-        isolation_duration_ms = min_isolation_duration_ms;
-    }
-    _isolation_duration_ms.store(isolation_duration_ms, butil::memory_order_relaxed);
-}
+void CircuitBreaker::UpdateIsolationDuration() { __builtin_trap() /* STUB: not implemented */; }
 
 
 }  // namespace brpc

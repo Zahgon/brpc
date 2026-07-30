@@ -34,42 +34,6 @@ namespace brpc {
 void BthreadsService::default_method(::google::protobuf::RpcController* cntl_base,
                                      const ::brpc::BthreadsRequest*,
                                      ::brpc::BthreadsResponse*,
-                                     ::google::protobuf::Closure* done) {
-    ClosureGuard done_guard(done);
-    Controller *cntl = static_cast<Controller*>(cntl_base);
-    cntl->http_response().set_content_type("text/plain");
-    butil::IOBufBuilder os;
-    const std::string& constraint = cntl->http_request().unresolved_path();
-    if (constraint.empty()) {
-#ifdef BRPC_BTHREAD_TRACER
-        os << "Use /bthreads/<bthread_id> or /bthreads/<bthread_id>?st=1 for stack trace\n";
-        os << "To check all living bthread, use /bthreads/all or /bthreads/all?st=1 for stack trace\n";
-#else
-        os << "Use /bthreads/<bthread_id>\n";
-        os << "To check all living bthread, use /bthreads/all\n";
-#endif // BRPC_BTHREAD_TRACER
-    } else {
-        bool enable_trace = false;
-#ifdef BRPC_BTHREAD_TRACER
-            const std::string* st = cntl->http_request().uri().GetQuery("st");
-            if (NULL != st && *st == "1") {
-                enable_trace = true;
-            }
-#endif // BRPC_BTHREAD_TRACER
-        char* endptr = NULL;
-        bthread_t tid = strtoull(constraint.c_str(), &endptr, 10);
-        if (*endptr == '\0' || *endptr == '/' || *endptr == '?') {
-            ::bthread::print_task(os, tid, enable_trace);
-        }
-        else if (constraint != "all" && constraint != "all?st=1") {
-            cntl->SetFailed(ENOMETHOD, "path=%s is not a bthread id or all, or all?st=1\n",
-                            constraint.c_str());
-        } else {
-            ::bthread::print_living_tasks(os, enable_trace);
-        }
-
-    }
-    os.move_to(cntl->response_attachment());
-}
+                                     ::google::protobuf::Closure* done) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

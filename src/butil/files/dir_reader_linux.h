@@ -31,59 +31,20 @@ class DirReaderLinux {
   explicit DirReaderLinux(const char* directory_path)
       : fd_(open(directory_path, O_RDONLY | O_DIRECTORY)),
         offset_(0),
-        size_(0) {
-    memset(buf_, 0, sizeof(buf_));
-  }
+        size_(0) { __builtin_trap() /* STUB: not implemented */; }
 
-  ~DirReaderLinux() {
-    if (fd_ >= 0) {
-      if (IGNORE_EINTR(close(fd_)))
-        RAW_LOG(ERROR, "Failed to close directory handle");
-    }
-  }
+  ~DirReaderLinux() { __builtin_trap() /* STUB: not implemented */; }
 
-  bool IsValid() const {
-    return fd_ >= 0;
-  }
+  bool IsValid() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Move to the next entry returning false if the iteration is complete.
-  bool Next() {
-    if (size_) {
-      linux_dirent* dirent = reinterpret_cast<linux_dirent*>(buf_ + offset_);
-      offset_ += dirent->d_reclen;
-    }
+  bool Next() { __builtin_trap() /* STUB: not implemented */; }
 
-    if (offset_ != size_)
-      return true;
+  const char* name() const { __builtin_trap() /* STUB: not implemented */; }
 
-    const int r = syscall(__NR_getdents64, fd_, buf_, sizeof(buf_));
-    if (r == 0)
-      return false;
-    if (r == -1) {
-      DPLOG(FATAL) << "getdents64 returned an error: " << errno;
-      return false;
-    }
-    size_ = r;
-    offset_ = 0;
-    return true;
-  }
+  int fd() const { __builtin_trap() /* STUB: not implemented */; }
 
-  const char* name() const {
-    if (!size_)
-      return NULL;
-
-    const linux_dirent* dirent =
-        reinterpret_cast<const linux_dirent*>(&buf_[offset_]);
-    return dirent->d_name;
-  }
-
-  int fd() const {
-    return fd_;
-  }
-
-  static bool IsFallback() {
-    return false;
-  }
+  static bool IsFallback() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   const int fd_;

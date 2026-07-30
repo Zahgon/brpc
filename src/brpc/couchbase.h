@@ -57,40 +57,15 @@ class ReaderWriterLock {
 
  public:
   ReaderWriterLock()
-      : reader_count_(0), writer_active_(false), waiting_writers_(0) {}
+      : reader_count_(0), writer_active_(false), waiting_writers_(0) { __builtin_trap() /* STUB: not implemented */; }
 
-  void lock_shared() {
-    std::unique_lock<std::mutex> lock(mutex_);
-    reader_cv_.wait(lock, [this] {
-      return !writer_active_.load() && waiting_writers_.load() == 0;
-    });
-    reader_count_.fetch_add(1);
-  }
+  void lock_shared() { __builtin_trap() /* STUB: not implemented */; }
 
-  void unlock_shared() {
-    reader_count_.fetch_sub(1);
-    if (reader_count_.load() == 0) {
-      std::lock_guard<std::mutex> lock(mutex_);
-      writer_cv_.notify_one();
-    }
-  }
+  void unlock_shared() { __builtin_trap() /* STUB: not implemented */; }
 
-  void lock() {
-    std::unique_lock<std::mutex> lock(mutex_);
-    waiting_writers_.fetch_add(1);
-    writer_cv_.wait(lock, [this] {
-      return !writer_active_.load() && reader_count_.load() == 0;
-    });
-    waiting_writers_.fetch_sub(1);
-    writer_active_.store(true);
-  }
+  void lock() { __builtin_trap() /* STUB: not implemented */; }
 
-  void unlock() {
-    writer_active_.store(false);
-    std::lock_guard<std::mutex> lock(mutex_);
-    writer_cv_.notify_one();
-    reader_cv_.notify_all();
-  }
+  void unlock() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // RAII helper classes
@@ -99,10 +74,8 @@ class SharedLock {
   ReaderWriterLock& lock_;
 
  public:
-  explicit SharedLock(ReaderWriterLock& lock) : lock_(lock) {
-    lock_.lock_shared();
-  }
-  ~SharedLock() { lock_.unlock_shared(); }
+  explicit SharedLock(ReaderWriterLock& lock) : lock_(lock) { __builtin_trap() /* STUB: not implemented */; }
+  ~SharedLock() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class UniqueLock {
@@ -110,8 +83,8 @@ class UniqueLock {
   ReaderWriterLock& lock_;
 
  public:
-  explicit UniqueLock(ReaderWriterLock& lock) : lock_(lock) { lock_.lock(); }
-  ~UniqueLock() { lock_.unlock(); }
+  explicit UniqueLock(ReaderWriterLock& lock) : lock_(lock) { __builtin_trap() /* STUB: not implemented */; }
+  ~UniqueLock() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // manager
@@ -131,8 +104,8 @@ class CouchbaseManifestManager {
   ReaderWriterLock rw_bucket_to_collection_manifest_mutex_;
 
  public:
-  CouchbaseManifestManager() {}
-  ~CouchbaseManifestManager() { bucket_to_collection_manifest_.clear(); }
+  CouchbaseManifestManager() { __builtin_trap() /* STUB: not implemented */; }
+  ~CouchbaseManifestManager() { __builtin_trap() /* STUB: not implemented */; }
   bool setBucketToCollectionManifest(std::string server, std::string bucket,
                                      CollectionManifest manifest);
 
@@ -201,13 +174,13 @@ class CouchbaseOperations {
   bool clearPipeline();
 
   // Pipeline status
-  bool isPipelineActive() const { return pipeline_active; }
-  size_t getPipelineSize() const { return pipeline_operations_queue.size(); }
+  bool isPipelineActive() const { __builtin_trap() /* STUB: not implemented */; }
+  size_t getPipelineSize() const { __builtin_trap() /* STUB: not implemented */; }
 
   CouchbaseOperations()
       : pipeline_request_couchbase_req(&local_bucket_to_collection_manifest_),
-        pipeline_active(false) {}
-  ~CouchbaseOperations() {}
+        pipeline_active(false) { __builtin_trap() /* STUB: not implemented */; }
+  ~CouchbaseOperations() { __builtin_trap() /* STUB: not implemented */; }
   bool getLocalCachedCollectionId(const std::string& bucket, const std::string& scope,
                                   const std::string& collection, uint8_t* coll_id);
 
@@ -260,29 +233,13 @@ class CouchbaseOperations {
         std::unordered_map<std::string /*bucket*/,
                       CouchbaseManifestManager::CollectionManifest>*
             local_cache_reference)
-        : NonreflectableMessage<CouchbaseRequest>() {
-      metadata_tracking = &common_metadata_tracking;
-      local_collection_manifest_cache = local_cache_reference;
-      sharedCtor();
-    }
-    CouchbaseRequest() : NonreflectableMessage<CouchbaseRequest>() {
-      metadata_tracking = &common_metadata_tracking;
-      sharedCtor();
-    }
-    ~CouchbaseRequest() { sharedDtor(); }
+        : NonreflectableMessage<CouchbaseRequest>() { __builtin_trap() /* STUB: not implemented */; }
+    CouchbaseRequest() : NonreflectableMessage<CouchbaseRequest>() { __builtin_trap() /* STUB: not implemented */; }
+    ~CouchbaseRequest() { __builtin_trap() /* STUB: not implemented */; }
     CouchbaseRequest(const CouchbaseRequest& from)
-        : NonreflectableMessage<CouchbaseRequest>() {
-      metadata_tracking = &common_metadata_tracking;
-      sharedCtor();
-      MergeFrom(from);
-    }
+        : NonreflectableMessage<CouchbaseRequest>() { __builtin_trap() /* STUB: not implemented */; }
 
-    inline CouchbaseRequest& operator=(const CouchbaseRequest& from) {
-      if (this != &from) {
-        MergeFrom(from);
-      }
-      return *this;
-    }
+    inline CouchbaseRequest& operator=(const CouchbaseRequest& from) { __builtin_trap() /* STUB: not implemented */; }
 
     bool selectBucketRequest(const butil::StringPiece& bucket_name);
     bool authenticateRequest(const butil::StringPiece& username,
@@ -349,12 +306,10 @@ class CouchbaseOperations {
 
     bool versionRequest();
 
-    int pipelinedCount() const { return _pipelined_count; }
+    int pipelinedCount() const { __builtin_trap() /* STUB: not implemented */; }
 
-    butil::IOBuf& rawBuffer() { return _buf; }
-    const butil::IOBuf& rawBuffer() const {
-      return _buf;
-    }  // used in couchbase_protocol serialization.
+    butil::IOBuf& rawBuffer() { __builtin_trap() /* STUB: not implemented */; }
+    const butil::IOBuf& rawBuffer() const { __builtin_trap() /* STUB: not implemented */; }  // used in couchbase_protocol serialization.
     void Swap(CouchbaseRequest* other);
     void MergeFrom(const CouchbaseRequest& from) override;
     void Clear() override;
@@ -379,22 +334,11 @@ class CouchbaseOperations {
    public:
     uint16_t _status_code;
 
-    CouchbaseResponse() : NonreflectableMessage<CouchbaseResponse>() {
-      sharedCtor();
-    }
-    ~CouchbaseResponse() { sharedDtor(); }
+    CouchbaseResponse() : NonreflectableMessage<CouchbaseResponse>() { __builtin_trap() /* STUB: not implemented */; }
+    ~CouchbaseResponse() { __builtin_trap() /* STUB: not implemented */; }
     CouchbaseResponse(const CouchbaseResponse& from)
-        : NonreflectableMessage<CouchbaseResponse>() {
-      metadata_tracking = &common_metadata_tracking;
-      sharedCtor();
-      MergeFrom(from);
-    }
-    inline CouchbaseResponse& operator=(const CouchbaseResponse& from) {
-      if (this != &from) {
-        MergeFrom(from);
-      }
-      return *this;
-    }
+        : NonreflectableMessage<CouchbaseResponse>() { __builtin_trap() /* STUB: not implemented */; }
+    inline CouchbaseResponse& operator=(const CouchbaseResponse& from) { __builtin_trap() /* STUB: not implemented */; }
 
     // the status codes are from Couchbase Binary Protocol documentation,
     // for original reference of status codes visit
@@ -462,7 +406,7 @@ class CouchbaseOperations {
     void Clear() override;
     bool IsInitialized() const PB_527_OVERRIDE;
 
-    butil::IOBuf& rawBuffer() { return _buf; }
+    butil::IOBuf& rawBuffer() { __builtin_trap() /* STUB: not implemented */; }
     static const char* statusStr(Status);
 
     // Helper method to format error messages with status codes
@@ -474,7 +418,7 @@ class CouchbaseOperations {
     void swap(CouchbaseResponse* other);
     bool popGet(butil::IOBuf* value, uint32_t* flags, uint64_t* cas_value);
     bool popGet(std::string* value, uint32_t* flags, uint64_t* cas_value);
-    const std::string& lastError() const { return _err; }
+    const std::string& lastError() const { __builtin_trap() /* STUB: not implemented */; }
     bool popUpsert(uint64_t* cas_value);
     bool popAdd(uint64_t* cas_value);
     // Warning: Not tested

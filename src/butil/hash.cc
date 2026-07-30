@@ -11,8 +11,6 @@ extern "C" uint32_t SuperFastHash(const char* data, int len);
 
 namespace butil {
 
-uint32_t SuperFastHash(const char* data, int len) {
-  return ::SuperFastHash(data, len);
-}
+uint32_t SuperFastHash(const char* data, int len) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil

@@ -23,50 +23,25 @@
 namespace brpc {
 
 SerializedRequest::SerializedRequest()
-    : NonreflectableMessage<SerializedRequest>() {
-    SharedCtor();
-}
+    : NonreflectableMessage<SerializedRequest>() { __builtin_trap() /* STUB: not implemented */; }
 
 SerializedRequest::SerializedRequest(const SerializedRequest& from)
-    : NonreflectableMessage<SerializedRequest>(from) {
-    SharedCtor();
-    MergeFrom(from);
-}
+    : NonreflectableMessage<SerializedRequest>(from) { __builtin_trap() /* STUB: not implemented */; }
 
-void SerializedRequest::SharedCtor() {
-}
+void SerializedRequest::SharedCtor() { __builtin_trap() /* STUB: not implemented */; }
 
-SerializedRequest::~SerializedRequest() {
-    SharedDtor();
-}
+SerializedRequest::~SerializedRequest() { __builtin_trap() /* STUB: not implemented */; }
 
-void SerializedRequest::SharedDtor() {
-}
+void SerializedRequest::SharedDtor() { __builtin_trap() /* STUB: not implemented */; }
 
-void SerializedRequest::Clear() {
-    _serialized.clear();
-}
+void SerializedRequest::Clear() { __builtin_trap() /* STUB: not implemented */; }
 
-size_t SerializedRequest::ByteSizeLong() const {
-    return _serialized.size();
-}
+size_t SerializedRequest::ByteSizeLong() const { __builtin_trap() /* STUB: not implemented */; }
 
-void SerializedRequest::MergeFrom(const SerializedRequest& from) {
-    CHECK_NE(&from, this);
-    _serialized = from._serialized;
-}
+void SerializedRequest::MergeFrom(const SerializedRequest& from) { __builtin_trap() /* STUB: not implemented */; }
 
-void SerializedRequest::Swap(SerializedRequest* other) {
-    if (other != this) {
-        _serialized.swap(other->_serialized);
-    }
-}
+void SerializedRequest::Swap(SerializedRequest* other) { __builtin_trap() /* STUB: not implemented */; }
 
-::google::protobuf::Metadata SerializedRequest::GetMetadata() const {
-    ::google::protobuf::Metadata metadata{};
-    metadata.descriptor = SerializedRequestBase::descriptor();
-    metadata.reflection = nullptr;
-    return metadata;
-}
+::google::protobuf::Metadata SerializedRequest::GetMetadata() const { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

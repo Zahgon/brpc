@@ -9,24 +9,13 @@ namespace mac {
 namespace internal {
 
 // static
-void SendRightTraits::Free(mach_port_t port) {
-  kern_return_t kr = mach_port_deallocate(mach_task_self(), port);
-  LOG_IF(ERROR, kr != KERN_SUCCESS) << "Fail to call mach_port_deallocate";
-}
+void SendRightTraits::Free(mach_port_t port) { __builtin_trap() /* STUB: not implemented */; }
 
 // static
-void ReceiveRightTraits::Free(mach_port_t port) {
-  kern_return_t kr =
-      mach_port_mod_refs(mach_task_self(), port, MACH_PORT_RIGHT_RECEIVE, -1);
-  LOG_IF(ERROR, kr != KERN_SUCCESS) << "Fail to call mach_port_mod_refs";
-}
+void ReceiveRightTraits::Free(mach_port_t port) { __builtin_trap() /* STUB: not implemented */; }
 
 // static
-void PortSetTraits::Free(mach_port_t port) {
-  kern_return_t kr =
-      mach_port_mod_refs(mach_task_self(), port, MACH_PORT_RIGHT_PORT_SET, -1);
-  LOG_IF(ERROR, kr != KERN_SUCCESS) << "Fail to call mach_port_mod_refs";
-}
+void PortSetTraits::Free(mach_port_t port) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace internal
 }  // namespace mac

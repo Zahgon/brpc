@@ -44,28 +44,22 @@ struct SubCall {
         , request(request2)
         , response(response2)
         , flags(flags2)
-    { }
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    SubCall() : method(NULL), request(NULL), response(NULL), flags(0) { }
+    SubCall() : method(NULL), request(NULL), response(NULL), flags(0) { __builtin_trap() /* STUB: not implemented */; }
 
     // Returning this makes the call to ParallelChannel fail immediately.
-    static SubCall Bad() { return SubCall(); }
+    static SubCall Bad() { __builtin_trap() /* STUB: not implemented */; }
 
     // Returning this makes the channel being skipped.
-    static SubCall Skip() {
-        SubCall sc;
-        sc.flags = SKIP_SUB_CHANNEL;
-        return sc;
-    }
+    static SubCall Skip() { __builtin_trap() /* STUB: not implemented */; }
 
     // True if this object is constructed by Bad().
-    bool is_bad() const {
-        return request == NULL || response == NULL;
-    }
+    bool is_bad() const { __builtin_trap() /* STUB: not implemented */; }
 
     // True if this object is constructed by Skip().
     // true is_skip() implies true is_bad().
-    bool is_skip() const { return flags & SKIP_SUB_CHANNEL; }
+    bool is_skip() const { __builtin_trap() /* STUB: not implemented */; }
             
     const google::protobuf::MethodDescriptor* method;
     const google::protobuf::Message* request;
@@ -105,15 +99,10 @@ public:
                         int channel_count,
                         const google::protobuf::MethodDescriptor* method,
                         const google::protobuf::Message* request,
-                        google::protobuf::Message* response) {
-        return Map(channel_index, method, request, response);
-    }
+                        google::protobuf::Message* response) { __builtin_trap() /* STUB: not implemented */; }
 
     virtual void MapController(int channel_index/*starting from 0*/, int channel_count,
-                               const Controller* main_cntl, Controller* sub_cntl) {
-        // Forward the attachment to each sub call by default.
-        sub_cntl->request_attachment().append(main_cntl->request_attachment());
-    }
+                               const Controller* main_cntl, Controller* sub_cntl) { __builtin_trap() /* STUB: not implemented */; }
 
 protected:
     // TODO: Remove this backward compatibility method.
@@ -121,21 +110,14 @@ protected:
     virtual SubCall Map(int channel_index/*starting from 0*/,
                         const google::protobuf::MethodDescriptor* method,
                         const google::protobuf::Message* request,
-                        google::protobuf::Message* response) {
-        return SubCall::Bad();
-    }
+                        google::protobuf::Message* response) { __builtin_trap() /* STUB: not implemented */; }
     
     // Only callable by subclasses and butil::intrusive_ptr
     ~CallMapper() override = default;
 };
 
 // Clone req_base typed `Req'.
-template <typename Req> Req* Clone(const google::protobuf::Message* req_base) {
-    const Req* req = dynamic_cast<const Req*>(req_base);
-    Req* copied_req = req->New();
-    copied_req->MergeFrom(*req);
-    return copied_req;
-}
+template <typename Req> Req* Clone(const google::protobuf::Message* req_base) { __builtin_trap() /* STUB: not implemented */; }
 
 // Merge sub_response into response.
 class ResponseMerger : public SharedObject {
@@ -253,7 +235,7 @@ public:
                     google::protobuf::Closure* done) override;
 
     // Number of sub channels.
-    size_t channel_count() const { return _chans.size(); }
+    size_t channel_count() const { __builtin_trap() /* STUB: not implemented */; }
     
     // Reset to the state that this channel was just constructed.
     // NOTE: fail_limit is kept.

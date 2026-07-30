@@ -23,11 +23,9 @@ class AutoReset {
  public:
   AutoReset(T* scoped_variable, T new_value)
       : scoped_variable_(scoped_variable),
-        original_value_(*scoped_variable) {
-    *scoped_variable_ = new_value;
-  }
+        original_value_(*scoped_variable) { __builtin_trap() /* STUB: not implemented */; }
 
-  ~AutoReset() { *scoped_variable_ = original_value_; }
+  ~AutoReset() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   T* scoped_variable_;

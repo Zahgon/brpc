@@ -40,147 +40,88 @@ class AuthContext;
 // This is supposed to be used by internal RPC protocols ONLY
 class ControllerPrivateAccessor {
 public:
-    explicit ControllerPrivateAccessor(Controller* cntl) {
-        _cntl = cntl;
-    }
+    explicit ControllerPrivateAccessor(Controller* cntl) { __builtin_trap() /* STUB: not implemented */; }
 
-    void OnResponse(CallId id, int saved_error) {
-        const Controller::CompletionInfo info = { id, true };
-        _cntl->OnVersionedRPCReturned(info, false, saved_error);
-    }
+    void OnResponse(CallId id, int saved_error) { __builtin_trap() /* STUB: not implemented */; }
 
-    ControllerPrivateAccessor &set_peer_id(SocketId peer_id) {
-        _cntl->_current_call.peer_id = peer_id;
-        return *this;
-    }
+    ControllerPrivateAccessor &set_peer_id(SocketId peer_id) { __builtin_trap() /* STUB: not implemented */; }
 
-    Socket* get_sending_socket() {
-        return _cntl->_current_call.sending_sock.get();
-    }
+    Socket* get_sending_socket() { __builtin_trap() /* STUB: not implemented */; }
 
-    int64_t real_timeout_ms() {
-        return _cntl->_real_timeout_ms;
-    }
+    int64_t real_timeout_ms() { __builtin_trap() /* STUB: not implemented */; }
 
-    void move_in_server_receiving_sock(SocketUniquePtr& ptr) {
-        CHECK(_cntl->_current_call.sending_sock == NULL);
-        _cntl->_current_call.sending_sock.reset(ptr.release());
-    }
+    void move_in_server_receiving_sock(SocketUniquePtr& ptr) { __builtin_trap() /* STUB: not implemented */; }
 
-    StreamUserData* get_stream_user_data() {
-        return _cntl->_current_call.stream_user_data;
-    }
+    StreamUserData* get_stream_user_data() { __builtin_trap() /* STUB: not implemented */; }
 
-    ControllerPrivateAccessor &set_security_mode(bool security_mode) {
-        _cntl->set_flag(Controller::FLAGS_SECURITY_MODE, security_mode);
-        return *this;
-    }
+    ControllerPrivateAccessor &set_security_mode(bool security_mode) { __builtin_trap() /* STUB: not implemented */; }
 
-    ControllerPrivateAccessor &set_remote_side(const butil::EndPoint& pt) {
-        _cntl->_remote_side = pt;
-        return *this;
-    }
+    ControllerPrivateAccessor &set_remote_side(const butil::EndPoint& pt) { __builtin_trap() /* STUB: not implemented */; }
 
-    ControllerPrivateAccessor &set_local_side(const butil::EndPoint& pt) {
-        _cntl->_local_side = pt;
-        return *this;
-    }
+    ControllerPrivateAccessor &set_local_side(const butil::EndPoint& pt) { __builtin_trap() /* STUB: not implemented */; }
  
-    ControllerPrivateAccessor &set_auth_context(const AuthContext* ctx) {
-        _cntl->set_auth_context(ctx);
-        return *this;
-    }
+    ControllerPrivateAccessor &set_auth_context(const AuthContext* ctx) { __builtin_trap() /* STUB: not implemented */; }
 
     // Overloaded set_span methods to support both shared_ptr and raw pointer
     ControllerPrivateAccessor &set_span(const std::shared_ptr<Span>& span);
     ControllerPrivateAccessor &set_span(Span* span);
     
-    ControllerPrivateAccessor &set_request_protocol(ProtocolType protocol) {
-        _cntl->_request_protocol = protocol;
-        return *this;
-    }
+    ControllerPrivateAccessor &set_request_protocol(ProtocolType protocol) { __builtin_trap() /* STUB: not implemented */; }
     
     std::shared_ptr<Span> span() const;
 
-    uint32_t pipelined_count() const { return _cntl->_pipelined_count; }
-    void set_pipelined_count(uint32_t count) {  _cntl->_pipelined_count = count; }
+    uint32_t pipelined_count() const { __builtin_trap() /* STUB: not implemented */; }
+    void set_pipelined_count(uint32_t count) { __builtin_trap() /* STUB: not implemented */; }
 
     // The mysql protocol stores its statement type (MYSQL_NORMAL_STATEMENT /
     // MYSQL_PREPARED_STATEMENT) in the pipelined_count slot.
-    void set_mysql_statement_type(uint32_t type) { set_pipelined_count(type); }
+    void set_mysql_statement_type(uint32_t type) { __builtin_trap() /* STUB: not implemented */; }
 
-    ControllerPrivateAccessor& set_server(const Server* server) {
-        _cntl->_server = server;
-        return *this;
-    }
+    ControllerPrivateAccessor& set_server(const Server* server) { __builtin_trap() /* STUB: not implemented */; }
 
     // Pass the owership of |settings| to _cntl, while is going to be
     // destroyed in Controller::Reset()
-    void set_remote_stream_settings(StreamSettings *settings) {
-        _cntl->_remote_stream_settings = settings;
-    }
-    StreamSettings* remote_stream_settings() {
-        return _cntl->_remote_stream_settings;
-    }
+    void set_remote_stream_settings(StreamSettings *settings) { __builtin_trap() /* STUB: not implemented */; }
+    StreamSettings* remote_stream_settings() { __builtin_trap() /* STUB: not implemented */; }
 
-    StreamIds request_streams() { return _cntl->_request_streams; }
-    StreamIds response_streams() { return _cntl->_response_streams; }
+    StreamIds request_streams() { __builtin_trap() /* STUB: not implemented */; }
+    StreamIds response_streams() { __builtin_trap() /* STUB: not implemented */; }
 
     void set_method(const google::protobuf::MethodDescriptor* method) 
-    { _cntl->_method = method; }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void set_readable_progressive_attachment(ReadableProgressiveAttachment* s)
-    { _cntl->_rpa.reset(s); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    void set_auth_flags(uint32_t auth_flags) {
-        _cntl->_auth_flags = auth_flags;
-    }
+    void set_auth_flags(uint32_t auth_flags) { __builtin_trap() /* STUB: not implemented */; }
 
-    void clear_auth_flags() { _cntl->_auth_flags = 0; }
+    void clear_auth_flags() { __builtin_trap() /* STUB: not implemented */; }
 
     // Set how the sending socket is reserved after the RPC (mysql transactions).
-    void set_bind_sock_action(BindSockAction action) { _cntl->set_bind_sock_action(action); }
+    void set_bind_sock_action(BindSockAction action) { __builtin_trap() /* STUB: not implemented */; }
     // Transfer ownership of the reserved socket to `ptr`.
-    void get_bind_sock(SocketUniquePtr* ptr) {
-        if (_cntl->_bind_sock) {
-            _cntl->_bind_sock->ReAddress(ptr);
-        }
-    }
+    void get_bind_sock(SocketUniquePtr* ptr) { __builtin_trap() /* STUB: not implemented */; }
     // Reuse an externally-reserved socket for the next RPC.
-    void use_bind_sock(SocketId sock_id) {
-        _cntl->set_bind_sock_action(BIND_SOCK_USE);
-        Socket::Address(sock_id, &_cntl->_bind_sock);
-    }
-    void set_session_data(void* d) { _cntl->_session_data = d; }
-    void* session_data() const { return _cntl->_session_data; }
+    void use_bind_sock(SocketId sock_id) { __builtin_trap() /* STUB: not implemented */; }
+    void set_session_data(void* d) { __builtin_trap() /* STUB: not implemented */; }
+    void* session_data() const { __builtin_trap() /* STUB: not implemented */; }
 
-    std::string& protocol_param() { return _cntl->protocol_param(); }
-    const std::string& protocol_param() const { return _cntl->protocol_param(); }
+    std::string& protocol_param() { __builtin_trap() /* STUB: not implemented */; }
+    const std::string& protocol_param() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Note: This function can only be called in server side. The deadline of client
     // side is properly set in the RPC sending path.
-    void set_deadline_us(int64_t deadline_us) { _cntl->_deadline_us = deadline_us; }
+    void set_deadline_us(int64_t deadline_us) { __builtin_trap() /* STUB: not implemented */; }
 
-    ControllerPrivateAccessor& set_begin_time_us(int64_t begin_time_us) {
-        _cntl->_begin_time_us = begin_time_us;
-        _cntl->_end_time_us = UNSET_MAGIC_NUM;
-        return *this;
-    }
+    ControllerPrivateAccessor& set_begin_time_us(int64_t begin_time_us) { __builtin_trap() /* STUB: not implemented */; }
 
-    ControllerPrivateAccessor& set_health_check_call() {
-        _cntl->add_flag(Controller::FLAGS_HEALTH_CHECK_CALL);
-        return *this;
-    }
+    ControllerPrivateAccessor& set_health_check_call() { __builtin_trap() /* STUB: not implemented */; }
 
-    void set_checksum_value(const char* c, size_t size) {
-        _cntl->_checksum_value.assign(c, size);
-    }
+    void set_checksum_value(const char* c, size_t size) { __builtin_trap() /* STUB: not implemented */; }
 
-    void set_checksum_value(const std::string& c) {
-        _cntl->_checksum_value = c;
-    }
+    void set_checksum_value(const std::string& c) { __builtin_trap() /* STUB: not implemented */; }
 
-    const std::string& checksum_value() const { return _cntl->_checksum_value; }
+    const std::string& checksum_value() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     Controller* _cntl;
@@ -190,7 +131,7 @@ private:
 // utility only useable by brpc developers.
 class RPCSender {
 public:
-    virtual ~RPCSender() {}
+    virtual ~RPCSender() { __builtin_trap() /* STUB: not implemented */; }
     virtual int IssueRPC(int64_t start_realtime_us) = 0;
 };
 

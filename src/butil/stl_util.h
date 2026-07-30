@@ -21,13 +21,7 @@ namespace butil {
 // STL clear()/reserve(0) does not always free internal memory allocated
 // This function uses swap/destructor to ensure the internal memory is freed.
 template<class T>
-void STLClearObject(T* obj) {
-  T tmp;
-  tmp.swap(*obj);
-  // Sometimes "T tmp" allocates objects with memory (arena implementation?).
-  // Hence using additional reserve(0) even if it doesn't always work.
-  obj->reserve(0);
-}
+void STLClearObject(T* obj) { __builtin_trap() /* STUB: not implemented */; }
 
 // For a range within a container of pointers, calls delete (non-array version)
 // on these pointers.
@@ -39,13 +33,7 @@ void STLClearObject(T* obj) {
 // advanced, which could result in the hash function trying to deference a
 // stale pointer.
 template <class ForwardIterator>
-void STLDeleteContainerPointers(ForwardIterator begin, ForwardIterator end) {
-  while (begin != end) {
-    ForwardIterator temp = begin;
-    ++begin;
-    delete *temp;
-  }
-}
+void STLDeleteContainerPointers(ForwardIterator begin, ForwardIterator end) { __builtin_trap() /* STUB: not implemented */; }
 
 // For a range within a container of pairs, calls delete (non-array version) on
 // BOTH items in the pairs.
@@ -56,27 +44,14 @@ void STLDeleteContainerPointers(ForwardIterator begin, ForwardIterator end) {
 // pointer.
 template <class ForwardIterator>
 void STLDeleteContainerPairPointers(ForwardIterator begin,
-                                    ForwardIterator end) {
-  while (begin != end) {
-    ForwardIterator temp = begin;
-    ++begin;
-    delete temp->first;
-    delete temp->second;
-  }
-}
+                                    ForwardIterator end) { __builtin_trap() /* STUB: not implemented */; }
 
 // For a range within a container of pairs, calls delete (non-array version) on
 // the FIRST item in the pairs.
 // NOTE: Like STLDeleteContainerPointers, deleting behind the iterator.
 template <class ForwardIterator>
 void STLDeleteContainerPairFirstPointers(ForwardIterator begin,
-                                         ForwardIterator end) {
-  while (begin != end) {
-    ForwardIterator temp = begin;
-    ++begin;
-    delete temp->first;
-  }
-}
+                                         ForwardIterator end) { __builtin_trap() /* STUB: not implemented */; }
 
 // For a range within a container of pairs, calls delete.
 // NOTE: Like STLDeleteContainerPointers, deleting behind the iterator.
@@ -84,26 +59,16 @@ void STLDeleteContainerPairFirstPointers(ForwardIterator begin,
 // do so if the key is a pointer into the value object.
 template <class ForwardIterator>
 void STLDeleteContainerPairSecondPointers(ForwardIterator begin,
-                                          ForwardIterator end) {
-  while (begin != end) {
-    ForwardIterator temp = begin;
-    ++begin;
-    delete temp->second;
-  }
-}
+                                          ForwardIterator end) { __builtin_trap() /* STUB: not implemented */; }
 
 // To treat a possibly-empty vector as an array, use these functions.
 // If you know the array will never be empty, you can use &*v.begin()
 // directly, but that is undefined behaviour if |v| is empty.
 template<typename T>
-inline T* vector_as_array(std::vector<T>* v) {
-  return v->empty() ? NULL : &*v->begin();
-}
+inline T* vector_as_array(std::vector<T>* v) { __builtin_trap() /* STUB: not implemented */; }
 
 template<typename T>
-inline const T* vector_as_array(const std::vector<T>* v) {
-  return v->empty() ? NULL : &*v->begin();
-}
+inline const T* vector_as_array(const std::vector<T>* v) { __builtin_trap() /* STUB: not implemented */; }
 
 // Return a mutable char* pointing to a string's internal buffer,
 // which may not be null-terminated. Writing through this pointer will
@@ -117,10 +82,7 @@ inline const T* vector_as_array(const std::vector<T>* v) {
 // (http://www.open-std.org/JTC1/SC22/WG21/docs/lwg-active.html#530)
 // proposes this as the method. According to Matt Austern, this should
 // already work on all current implementations.
-inline char* string_as_array(std::string* str) {
-  // DO NOT USE const_cast<char*>(str->data())
-  return str->empty() ? NULL : &*str->begin();
-}
+inline char* string_as_array(std::string* str) { __builtin_trap() /* STUB: not implemented */; }
 
 // The following functions are useful for cleaning up STL containers whose
 // elements point to allocated memory.
@@ -136,24 +98,13 @@ inline char* string_as_array(std::string* str) {
 // STLElementDeleter (defined below), which ensures that your container's
 // elements are deleted when the STLElementDeleter goes out of scope.
 template <class T>
-void STLDeleteElements(T* container) {
-  if (!container)
-    return;
-  STLDeleteContainerPointers(container->begin(), container->end());
-  container->clear();
-}
+void STLDeleteElements(T* container) { __builtin_trap() /* STUB: not implemented */; }
 
 // Given an STL container consisting of (key, value) pairs, STLDeleteValues
 // deletes all the "value" components and clears the container.  Does nothing
 // in the case it's given a NULL pointer.
 template <class T>
-void STLDeleteValues(T* container) {
-  if (!container)
-    return;
-  for (typename T::iterator i(container->begin()); i != container->end(); ++i)
-    delete i->second;
-  container->clear();
-}
+void STLDeleteValues(T* container) { __builtin_trap() /* STUB: not implemented */; }
 
 
 // The following classes provide a convenient way to delete all elements or
@@ -172,8 +123,8 @@ void STLDeleteValues(T* container) {
 template<class T>
 class STLElementDeleter {
  public:
-  STLElementDeleter(T* container) : container_(container) {}
-  ~STLElementDeleter() { STLDeleteElements(container_); }
+  STLElementDeleter(T* container) : container_(container) { __builtin_trap() /* STUB: not implemented */; }
+  ~STLElementDeleter() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   T* container_;
@@ -184,8 +135,8 @@ class STLElementDeleter {
 template<class T>
 class STLValueDeleter {
  public:
-  STLValueDeleter(T* container) : container_(container) {}
-  ~STLValueDeleter() { STLDeleteValues(container_); }
+  STLValueDeleter(T* container) : container_(container) { __builtin_trap() /* STUB: not implemented */; }
+  ~STLValueDeleter() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   T* container_;
@@ -194,66 +145,29 @@ class STLValueDeleter {
 // Test to see if a set, map, hash_set or hash_map contains a particular key.
 // Returns true if the key is in the collection.
 template <typename Collection, typename Key>
-bool ContainsKey(const Collection& collection, const Key& key) {
-  return collection.find(key) != collection.end();
-}
+bool ContainsKey(const Collection& collection, const Key& key) { __builtin_trap() /* STUB: not implemented */; }
 
 // Returns true if the container is sorted.
 template <typename Container>
-bool STLIsSorted(const Container& cont) {
-  // Note: Use reverse iterator on container to ensure we only require
-  // value_type to implement operator<.
-  return std::adjacent_find(cont.rbegin(), cont.rend(),
-                            std::less<typename Container::value_type>())
-      == cont.rend();
-}
+bool STLIsSorted(const Container& cont) { __builtin_trap() /* STUB: not implemented */; }
 
 // Returns a new ResultType containing the difference of two sorted containers.
 template <typename ResultType, typename Arg1, typename Arg2>
-ResultType STLSetDifference(const Arg1& a1, const Arg2& a2) {
-  DCHECK(STLIsSorted(a1));
-  DCHECK(STLIsSorted(a2));
-  ResultType difference;
-  std::set_difference(a1.begin(), a1.end(),
-                      a2.begin(), a2.end(),
-                      std::inserter(difference, difference.end()));
-  return difference;
-}
+ResultType STLSetDifference(const Arg1& a1, const Arg2& a2) { __builtin_trap() /* STUB: not implemented */; }
 
 // Returns a new ResultType containing the union of two sorted containers.
 template <typename ResultType, typename Arg1, typename Arg2>
-ResultType STLSetUnion(const Arg1& a1, const Arg2& a2) {
-  DCHECK(STLIsSorted(a1));
-  DCHECK(STLIsSorted(a2));
-  ResultType result;
-  std::set_union(a1.begin(), a1.end(),
-                 a2.begin(), a2.end(),
-                 std::inserter(result, result.end()));
-  return result;
-}
+ResultType STLSetUnion(const Arg1& a1, const Arg2& a2) { __builtin_trap() /* STUB: not implemented */; }
 
 // Returns a new ResultType containing the intersection of two sorted
 // containers.
 template <typename ResultType, typename Arg1, typename Arg2>
-ResultType STLSetIntersection(const Arg1& a1, const Arg2& a2) {
-  DCHECK(STLIsSorted(a1));
-  DCHECK(STLIsSorted(a2));
-  ResultType result;
-  std::set_intersection(a1.begin(), a1.end(),
-                        a2.begin(), a2.end(),
-                        std::inserter(result, result.end()));
-  return result;
-}
+ResultType STLSetIntersection(const Arg1& a1, const Arg2& a2) { __builtin_trap() /* STUB: not implemented */; }
 
 // Returns true if the sorted container |a1| contains all elements of the sorted
 // container |a2|.
 template <typename Arg1, typename Arg2>
-bool STLIncludes(const Arg1& a1, const Arg2& a2) {
-  DCHECK(STLIsSorted(a1));
-  DCHECK(STLIsSorted(a2));
-  return std::includes(a1.begin(), a1.end(),
-                       a2.begin(), a2.end());
-}
+bool STLIncludes(const Arg1& a1, const Arg2& a2) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil
 

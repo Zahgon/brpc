@@ -9,44 +9,15 @@ namespace butil {
 
 namespace subtle {
 
-bool RefCountedThreadSafeBase::HasOneRef() const {
-  return AtomicRefCountIsOne(
-      &const_cast<RefCountedThreadSafeBase*>(this)->ref_count_);
-}
+bool RefCountedThreadSafeBase::HasOneRef() const { __builtin_trap() /* STUB: not implemented */; }
 
-RefCountedThreadSafeBase::RefCountedThreadSafeBase() : ref_count_(0) {
-#ifndef NDEBUG
-  in_dtor_ = false;
-#endif
-}
+RefCountedThreadSafeBase::RefCountedThreadSafeBase() : ref_count_(0) { __builtin_trap() /* STUB: not implemented */; }
 
-RefCountedThreadSafeBase::~RefCountedThreadSafeBase() {
-#ifndef NDEBUG
-  DCHECK(in_dtor_) << "RefCountedThreadSafe object deleted without "
-                      "calling Release()";
-#endif
-}
+RefCountedThreadSafeBase::~RefCountedThreadSafeBase() { __builtin_trap() /* STUB: not implemented */; }
 
-void RefCountedThreadSafeBase::AddRef() const {
-#ifndef NDEBUG
-  DCHECK(!in_dtor_);
-#endif
-  AtomicRefCountInc(&ref_count_);
-}
+void RefCountedThreadSafeBase::AddRef() const { __builtin_trap() /* STUB: not implemented */; }
 
-bool RefCountedThreadSafeBase::Release() const {
-#ifndef NDEBUG
-  DCHECK(!in_dtor_);
-  DCHECK(!AtomicRefCountIsZero(&ref_count_));
-#endif
-  if (!AtomicRefCountDec(&ref_count_)) {
-#ifndef NDEBUG
-    in_dtor_ = true;
-#endif
-    return true;
-  }
-  return false;
-}
+bool RefCountedThreadSafeBase::Release() const { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace subtle
 

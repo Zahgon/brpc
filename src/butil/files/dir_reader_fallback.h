@@ -11,23 +11,23 @@ class DirReaderFallback {
  public:
   // Open a directory. If |IsValid| is true, then |Next| can be called to start
   // the iteration at the beginning of the directory.
-  explicit DirReaderFallback(const char* directory_path) {}
+  explicit DirReaderFallback(const char* directory_path) { __builtin_trap() /* STUB: not implemented */; }
 
   // After construction, IsValid returns true iff the directory was
   // successfully opened.
-  bool IsValid() const { return false; }
+  bool IsValid() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Move to the next entry returning false if the iteration is complete.
-  bool Next() { return false; }
+  bool Next() { __builtin_trap() /* STUB: not implemented */; }
 
   // Return the name of the current directory entry.
-  const char* name() { return 0;}
+  const char* name() { __builtin_trap() /* STUB: not implemented */; }
 
   // Return the file descriptor which is being used.
-  int fd() const { return -1; }
+  int fd() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Returns true if this is a no-op fallback class (for testing).
-  static bool IsFallback() { return true; }
+  static bool IsFallback() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 }  // namespace butil

@@ -67,7 +67,7 @@ class BUTIL_EXPORT AtExitManager {
 #if defined(UNIT_TEST)
 class ShadowingAtExitManager : public AtExitManager {
  public:
-  ShadowingAtExitManager() : AtExitManager(true) {}
+  ShadowingAtExitManager() : AtExitManager(true) { __builtin_trap() /* STUB: not implemented */; }
 };
 #endif  // defined(UNIT_TEST)
 

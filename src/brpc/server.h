@@ -214,11 +214,11 @@ struct ServerOptions {
     bool has_builtin_services;
 
     // Enable more secured code which protects internal information from exposure.
-    bool security_mode() const { return internal_port >= 0 || !has_builtin_services; }
+    bool security_mode() const { __builtin_trap() /* STUB: not implemented */; }
 
     // SSL related options. Refer to `ServerSSLOptions' for details
-    bool has_ssl_options() const { return _ssl_options != NULL; }
-    const ServerSSLOptions& ssl_options() const { return *_ssl_options; }
+    bool has_ssl_options() const { __builtin_trap() /* STUB: not implemented */; }
+    const ServerSSLOptions& ssl_options() const { __builtin_trap() /* STUB: not implemented */; }
     ServerSSLOptions* mutable_ssl_options();
 
     // Force ssl for all connections of the port to Start().
@@ -365,8 +365,7 @@ struct PortRange {
     int max_port;
 
     PortRange(int min_port2, int max_port2)
-        : min_port(min_port2), max_port(max_port2) {
-    }
+        : min_port(min_port2), max_port(max_port2) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // Server dispatches requests from clients to registered services and
@@ -388,9 +387,7 @@ public:
         google::protobuf::Service* service;
         RestfulMap* restful_map;
 
-        bool is_user_service() const {
-            return !is_builtin_service && !restful_map;
-        }
+        bool is_user_service() const { __builtin_trap() /* STUB: not implemented */; }
 
         const std::string service_name() const;
     };
@@ -435,7 +432,7 @@ public:
 
         ThreadLocalOptions()
             : tls_key(INVALID_BTHREAD_KEY)
-            , thread_local_data_factory(NULL) {}
+            , thread_local_data_factory(NULL) { __builtin_trap() /* STUB: not implemented */; }
     };
 
 public:
@@ -540,13 +537,13 @@ public:
     void GetStat(ServerStatistics* stat) const;
 
     // Get the options passed to Start().
-    const ServerOptions& options() const { return _options; }
+    const ServerOptions& options() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Status of this server.
-    Status status() const { return _status; }
+    Status status() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Return true iff this server is serving requests.
-    bool IsRunning() const { return status() == RUNNING; }
+    bool IsRunning() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Return the first service added to this server. If a service was once
     // returned by first_service() and then removed, first_service() will
@@ -555,22 +552,22 @@ public:
     // contain a service name, in which case this service works as the
     // default service.
     google::protobuf::Service* first_service() const
-    { return _first_service; }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // Set version string for this server, will be shown in /version page
-    void set_version(const std::string& version) { _version = version; }
-    const std::string& version() const { return _version; }
+    void set_version(const std::string& version) { __builtin_trap() /* STUB: not implemented */; }
+    const std::string& version() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Return the address this server is listening
-    butil::EndPoint listen_address() const { return _listen_addr; }
+    butil::EndPoint listen_address() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Last time that Start() was successfully called. 0 if Start() was
     // never called
-    time_t last_start_time() const { return _last_start_time; }
+    time_t last_start_time() const { __builtin_trap() /* STUB: not implemented */; }
 
-    SimpleDataPool* session_local_data_pool() const { return _session_local_data_pool; }
+    SimpleDataPool* session_local_data_pool() const { __builtin_trap() /* STUB: not implemented */; }
 
-    const ThreadLocalOptions& thread_local_options() const { return _tl_options; }
+    const ThreadLocalOptions& thread_local_options() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Print the html code of tabs into `os'.
     // current_tab_name is the tab highlighted.
@@ -605,16 +602,12 @@ public:
     bool& IgnoreEovercrowdedOf(const butil::StringPiece& full_method_name);
     bool IgnoreEovercrowdedOf(const butil::StringPiece& full_method_name) const;
 
-    int Concurrency() const {
-        return butil::subtle::NoBarrier_Load(&_concurrency);
-    };
+    int Concurrency() const { __builtin_trap() /* STUB: not implemented */; };
   
     // Returns true if accept request, reject request otherwise.
     bool AcceptRequest(Controller* cntl) const;
 
-    bool has_progressive_read_method() const {
-        return this->_has_progressive_read_method;
-    }
+    bool has_progressive_read_method() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
 friend class StatusService;
@@ -650,14 +643,10 @@ friend class Controller;
                       const ServerOptions *opt);
 
     // Number of user added services, not counting builtin services.
-    size_t service_count() const {
-        return _fullname_service_map.size() -
-            _builtin_service_count -
-            _virtual_service_count;
-    }
+    size_t service_count() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Number of builtin services.
-    size_t builtin_service_count() const { return _builtin_service_count; }
+    size_t builtin_service_count() const { __builtin_trap() /* STUB: not implemented */; }
 
     static void* UpdateDerivedVars(void*);
 
@@ -714,21 +703,7 @@ friend class Controller;
                                          ConcurrencyLimiter** out);
 
     template <typename T>
-    int SetServiceMaxConcurrency(T* service) {
-        if (NULL != service && NULL != service->_status) {
-            const AdaptiveMaxConcurrency* amc = &service->_max_concurrency;
-            if (amc->type() == AdaptiveMaxConcurrency::UNLIMITED()) {
-                amc = &_options.method_max_concurrency;
-            }
-            ConcurrencyLimiter* cl = NULL;
-            if (!CreateConcurrencyLimiter(*amc, &cl)) {
-                LOG(ERROR) << "Fail to create ConcurrencyLimiter for method";
-                return -1;
-            }
-            service->_status->SetConcurrencyLimiter(cl);
-        }
-        return 0;
-    }
+    int SetServiceMaxConcurrency(T* service) { __builtin_trap() /* STUB: not implemented */; }
 
     DISALLOW_COPY_AND_ASSIGN(Server);
 

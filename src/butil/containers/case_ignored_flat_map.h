@@ -27,42 +27,20 @@ namespace butil {
 // Using ascii_tolower instead of ::tolower shortens 150ns in
 // FlatMapTest.perf_small_string_map (with -O2 added, -O0 by default)
 // note: using char caused crashes on ubuntu 20.04 aarch64 (VM on apple M1)
-inline char ascii_tolower(int/*note*/ c) {
-    extern const signed char* const g_tolower_map;
-    // g_tolower_map is biased by +128 and sized for a signed-char index
-    // ([-128,127]). Callers pass a `char`; on platforms where `char` is
-    // unsigned (aarch64, riscv64) a byte >= 0x80 arrives here as 128..255 and
-    // indexes past the 256-entry table. Fold back into signed-char range.
-    return g_tolower_map[(signed char)c];
-}
+inline char ascii_tolower(int/*note*/ c) { __builtin_trap() /* STUB: not implemented */; }
 
 struct CaseIgnoredHasher {
-    size_t operator()(const std::string& s) const {
-        std::size_t result = 0;                                               
-        for (std::string::const_iterator i = s.begin(); i != s.end(); ++i) {
-            result = result * 101 + ascii_tolower(*i);
-        }
-        return result;
-    }
-    size_t operator()(const char* s) const {
-        std::size_t result = 0;                                               
-        for (; *s; ++s) {
-            result = result * 101 + ascii_tolower(*s);
-        }
-        return result;
-    }
+    size_t operator()(const std::string& s) const { __builtin_trap() /* STUB: not implemented */; }
+    size_t operator()(const char* s) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 struct CaseIgnoredEqual {
     // NOTE: No overload for butil::StringPiece. It needs strncasecmp
     // which is much slower than strcasecmp in micro-benchmarking. As a
     // result, methods in HttpHeader does not accept StringPiece as well.
-    bool operator()(const std::string& s1, const std::string& s2) const {
-        return s1.size() == s2.size() &&
-            strcasecmp(s1.c_str(), s2.c_str()) == 0;
-    }
+    bool operator()(const std::string& s1, const std::string& s2) const { __builtin_trap() /* STUB: not implemented */; }
     bool operator()(const std::string& s1, const char* s2) const
-    { return strcasecmp(s1.c_str(), s2) == 0; }
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <typename T>

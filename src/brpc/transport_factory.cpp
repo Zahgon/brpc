@@ -21,43 +21,7 @@
 #include "brpc/ubshm_transport.h"
 
 namespace brpc {
-int TransportFactory::ContextInitOrDie(SocketMode mode, bool serverOrNot, const void* _options) {
-    if (mode == SOCKET_MODE_TCP) {
-        return 0;
-    }
-#if BRPC_WITH_RDMA
-    else if (mode == SOCKET_MODE_RDMA) {
-        return RdmaTransport::ContextInitOrDie(serverOrNot, _options);
-    }
-#endif
-#if BRPC_WITH_UBRING
-    else if (mode == SOCKET_MODE_UBRING) {
-        return UBShmTransport::ContextInitOrDie(serverOrNot, _options);
-    }
-#endif
-    else {
-        LOG(ERROR) << "unknown transport type  " << mode;
-        return 1;
-    }
-}
+int TransportFactory::ContextInitOrDie(SocketMode mode, bool serverOrNot, const void* _options) { __builtin_trap() /* STUB: not implemented */; }
 
-std::unique_ptr<Transport> TransportFactory::CreateTransport(SocketMode mode) {
-    if (mode == SOCKET_MODE_TCP) {
-        return std::unique_ptr<TcpTransport>(new TcpTransport());
-    }
-#if BRPC_WITH_RDMA
-    else if (mode == SOCKET_MODE_RDMA) {
-        return std::unique_ptr<RdmaTransport>(new RdmaTransport());
-    }
-#endif
-#if BRPC_WITH_UBRING
-    else if (mode == SOCKET_MODE_UBRING) {
-        return std::unique_ptr<UBShmTransport>(new UBShmTransport());
-    }
-#endif
-    else {
-        LOG(ERROR) << "socket_mode set error";
-        return nullptr;
-    }
-}
+std::unique_ptr<Transport> TransportFactory::CreateTransport(SocketMode mode) { __builtin_trap() /* STUB: not implemented */; }
 } // namespace brpc

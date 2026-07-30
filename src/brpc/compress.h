@@ -33,62 +33,37 @@ class Serializer : public NonreflectableMessage<Serializer> {
 public:
     using Callback = std::function<bool(google::protobuf::io::ZeroCopyOutputStream*)>;
 
-    Serializer() :Serializer(NULL) {}
+    Serializer() :Serializer(NULL) { __builtin_trap() /* STUB: not implemented */; }
 
     explicit Serializer(Callback callback)
-        :_callback(std::move(callback)) {
-        SharedCtor();
-    }
+        :_callback(std::move(callback)) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~Serializer() override {
-        SharedDtor();
-    }
+    ~Serializer() override { __builtin_trap() /* STUB: not implemented */; }
 
     Serializer(const Serializer& from)
-        : NonreflectableMessage(from) {
-        SharedCtor();
-        MergeFrom(from);
-    }
+        : NonreflectableMessage(from) { __builtin_trap() /* STUB: not implemented */; }
 
-    Serializer& operator=(const Serializer& from) {
-        CopyFrom(from);
-        return *this;
-    }
+    Serializer& operator=(const Serializer& from) { __builtin_trap() /* STUB: not implemented */; }
 
-    void Swap(Serializer* other) {
-        if (other != this) {
-        }
-    }
+    void Swap(Serializer* other) { __builtin_trap() /* STUB: not implemented */; }
 
-    void MergeFrom(const Serializer& from) override {
-        CHECK_NE(&from, this);
-    }
+    void MergeFrom(const Serializer& from) override { __builtin_trap() /* STUB: not implemented */; }
 
     // implements Message ----------------------------------------------
-    void Clear() override {
-        _callback = nullptr;
-    }
-    size_t ByteSizeLong() const override { return 0; }
-    int GetCachedSize() const PB_425_OVERRIDE { return ByteSize(); }
+    void Clear() override { __builtin_trap() /* STUB: not implemented */; }
+    size_t ByteSizeLong() const override { __builtin_trap() /* STUB: not implemented */; }
+    int GetCachedSize() const PB_425_OVERRIDE { __builtin_trap() /* STUB: not implemented */; }
 
     ::google::protobuf::Metadata GetMetadata() const PB_527_OVERRIDE;
 
     // Converts the data into `output' for later compression.
-    bool SerializeTo(google::protobuf::io::ZeroCopyOutputStream* output) const {
-        if (!_callback) {
-            LOG(WARNING) << "Serializer::SerializeTo() called without callback";
-            return false;
-        }
-        return _callback(output);
-    }
+    bool SerializeTo(google::protobuf::io::ZeroCopyOutputStream* output) const { __builtin_trap() /* STUB: not implemented */; }
 
-    void SetCallback(Callback callback) {
-        _callback = std::move(callback);
-    }
+    void SetCallback(Callback callback) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
-    void SharedCtor() {}
-    void SharedDtor() {}
+    void SharedCtor() { __builtin_trap() /* STUB: not implemented */; }
+    void SharedDtor() { __builtin_trap() /* STUB: not implemented */; }
 
     Callback _callback;
 };
@@ -100,60 +75,35 @@ public:
 public:
     using Callback = std::function<bool(google::protobuf::io::ZeroCopyInputStream*)>;
 
-    Deserializer() :Deserializer(NULL) {}
+    Deserializer() :Deserializer(NULL) { __builtin_trap() /* STUB: not implemented */; }
 
-    explicit Deserializer(Callback callback) : _callback(std::move(callback)) {
-        SharedCtor();
-    }
+    explicit Deserializer(Callback callback) : _callback(std::move(callback)) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~Deserializer() override {
-        SharedDtor();
-    }
+    ~Deserializer() override { __builtin_trap() /* STUB: not implemented */; }
 
     Deserializer(const Deserializer& from)
-        : NonreflectableMessage(from) {
-        SharedCtor();
-        MergeFrom(from);
-    }
+        : NonreflectableMessage(from) { __builtin_trap() /* STUB: not implemented */; }
 
-    Deserializer& operator=(const Deserializer& from) {
-        CopyFrom(from);
-        return *this;
-    }
+    Deserializer& operator=(const Deserializer& from) { __builtin_trap() /* STUB: not implemented */; }
 
-    void Swap(Deserializer* other) {
-        if (other != this) {
-            _callback.swap(other->_callback);
-        }
-    }
+    void Swap(Deserializer* other) { __builtin_trap() /* STUB: not implemented */; }
 
-    void MergeFrom(const Deserializer& from) override {
-        CHECK_NE(&from, this);
-        _callback = from._callback;
-    }
+    void MergeFrom(const Deserializer& from) override { __builtin_trap() /* STUB: not implemented */; }
 
     // implements Message ----------------------------------------------
-    void Clear() override { _callback = nullptr; }
-    size_t ByteSizeLong() const override { return 0; }
-    int GetCachedSize() const PB_425_OVERRIDE { return ByteSize(); }
+    void Clear() override { __builtin_trap() /* STUB: not implemented */; }
+    size_t ByteSizeLong() const override { __builtin_trap() /* STUB: not implemented */; }
+    int GetCachedSize() const PB_425_OVERRIDE { __builtin_trap() /* STUB: not implemented */; }
 
     ::google::protobuf::Metadata GetMetadata() const PB_527_OVERRIDE;
 
     // Converts the decompressed `input'.
-    bool DeserializeFrom(google::protobuf::io::ZeroCopyInputStream* intput) const {
-        if (!_callback) {
-            LOG(WARNING) << "Deserializer::DeserializeFrom() called without callback";
-            return false;
-        }
-        return _callback(intput);
-    }
-    void SetCallback(Callback callback) {
-        _callback = std::move(callback);
-    }
+    bool DeserializeFrom(google::protobuf::io::ZeroCopyInputStream* intput) const { __builtin_trap() /* STUB: not implemented */; }
+    void SetCallback(Callback callback) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
-    void SharedCtor() {}
-    void SharedDtor() {}
+    void SharedCtor() { __builtin_trap() /* STUB: not implemented */; }
+    void SharedDtor() { __builtin_trap() /* STUB: not implemented */; }
 
     Callback _callback;
 };

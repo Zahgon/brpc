@@ -29,7 +29,7 @@ namespace brpc {
 class LoadBalancerWithNaming : public SharedLoadBalancer,
                                public NamingServiceWatcher {
 public:
-    LoadBalancerWithNaming() {}
+    LoadBalancerWithNaming() { __builtin_trap() /* STUB: not implemented */; }
     ~LoadBalancerWithNaming();
 
     int Init(const char* ns_url, const char* lb_name,

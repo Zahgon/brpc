@@ -28,17 +28,6 @@ namespace brpc {
 void HealthService::default_method(::google::protobuf::RpcController* cntl_base,
                                    const ::brpc::HealthRequest*,
                                    ::brpc::HealthResponse*,
-                                   ::google::protobuf::Closure* done) {
-    ClosureGuard done_guard(done);
-    Controller *cntl = static_cast<Controller*>(cntl_base);
-    const Server* server = cntl->server();
-    if (server->options().health_reporter) {
-        server->options().health_reporter->GenerateReport(
-            cntl, done_guard.release());
-    } else {
-        cntl->http_response().set_content_type("text/plain");
-        cntl->response_attachment().append("OK");
-    }
-}
+                                   ::google::protobuf::Closure* done) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

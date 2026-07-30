@@ -66,323 +66,40 @@ static unsigned char const crc8_table[] = {
     0xbd, 0x83, 0xc1, 0xff
 };
 
-static uint8_t SizeChecksum(uint32_t input) {
-    uint8_t crc = 0;
-    crc = crc8_table[crc ^ (input & 0xFF)];
-    crc = crc8_table[crc ^ ((input >> 8) & 0xFF)];
-    crc = crc8_table[crc ^ ((input >> 16) & 0xFF)];
-    crc = crc8_table[crc ^ ((input >> 24) & 0xFF)];
-    return crc;
-}
+static uint8_t SizeChecksum(uint32_t input) { __builtin_trap() /* STUB: not implemented */; }
 
-const butil::IOBuf* Record::Meta(const char* name) const {
-    for (size_t i = 0; i < _metas.size(); ++i) {
-        if (_metas[i].name == name) {
-            return _metas[i].data.get();
-        }
-    }
-    return NULL;
-}
+const butil::IOBuf* Record::Meta(const char* name) const { __builtin_trap() /* STUB: not implemented */; }
 
-butil::IOBuf* Record::MutableMeta(const char* name_cstr, bool null_on_found) {
-    const butil::StringPiece name = name_cstr;
-    for (size_t i = 0; i < _metas.size(); ++i) {
-        if (_metas[i].name == name) {
-            return null_on_found ? NULL : _metas[i].data.get();
-        }
-    }
-    if (name.size() > MAX_NAME_SIZE) {
-        LOG(ERROR) << "Too long name=" << name;
-        return NULL;
-    } else if (name.empty()) {
-        LOG(ERROR) << "Empty name";
-        return NULL;
-    }
-    NamedMeta p;
-    name.CopyToString(&p.name);
-    p.data = std::make_shared<butil::IOBuf>();
-    _metas.push_back(p);
-    return p.data.get();
-}
+butil::IOBuf* Record::MutableMeta(const char* name_cstr, bool null_on_found) { __builtin_trap() /* STUB: not implemented */; }
 
-butil::IOBuf* Record::MutableMeta(const std::string& name, bool null_on_found) {
-    for (size_t i = 0; i < _metas.size(); ++i) {
-        if (_metas[i].name == name) {
-            return null_on_found ? NULL : _metas[i].data.get();
-        }
-    }
-    if (name.size() > MAX_NAME_SIZE) {
-        LOG(ERROR) << "Too long name" << name;
-        return NULL;
-    } else if (name.empty()) {
-        LOG(ERROR) << "Empty name";
-        return NULL;
-    }
-    NamedMeta p;
-    p.name = name;
-    p.data = std::make_shared<butil::IOBuf>();
-    _metas.push_back(p);
-    return p.data.get();
-}
+butil::IOBuf* Record::MutableMeta(const std::string& name, bool null_on_found) { __builtin_trap() /* STUB: not implemented */; }
 
-bool Record::RemoveMeta(const butil::StringPiece& name) {
-    for (size_t i = 0; i < _metas.size(); ++i) {
-        if (_metas[i].name == name) {
-            _metas[i] = _metas.back();
-            _metas.pop_back();
-            return true;
-        }
-    }
-    return false;
-}
+bool Record::RemoveMeta(const butil::StringPiece& name) { __builtin_trap() /* STUB: not implemented */; }
 
-void Record::Clear() {
-    _payload.clear();
-    _metas.clear();
-}
+void Record::Clear() { __builtin_trap() /* STUB: not implemented */; }
 
-size_t Record::ByteSize() const {
-    size_t n = 9 + _payload.size();
-    for (size_t i = 0; i < _metas.size(); ++i) {
-        const NamedMeta& m = _metas[i];
-        n += 5 + m.name.size() + m.data->size();
-    }
-    return n;
-}
+size_t Record::ByteSize() const { __builtin_trap() /* STUB: not implemented */; }
 
 RecordReader::RecordReader(IReader* reader)
     : _reader(reader)
     , _cutter(&_portal)
     , _ncut(0)
-    , _last_error(0) {
-}
+    , _last_error(0) { __builtin_trap() /* STUB: not implemented */; }
 
-bool RecordReader::ReadNext(Record* out) {
-    const size_t MAX_READ = 1024 * 1024;
-    do {
-        const int rc = CutRecord(out);
-        if (rc > 0) {
-            _last_error = 0;
-            return true;
-        } else if (rc < 0) {
-            while (!CutUntilNextRecordCandidate()) {
-                const ssize_t nr = _portal.append_from_reader(_reader, MAX_READ);
-                if (nr <= 0) {
-                    _last_error = (nr < 0 ? errno : END_OF_READER);
-                    return false;
-                }
-            }
-        } else { // rc == 0, not enough data to parse
-            const ssize_t nr = _portal.append_from_reader(_reader, MAX_READ);
-            if (nr <= 0) {
-                _last_error = (nr < 0 ? errno : END_OF_READER);
-                return false;
-            }
-        }
-    } while (true);
-}
+bool RecordReader::ReadNext(Record* out) { __builtin_trap() /* STUB: not implemented */; }
 
-bool RecordReader::CutUntilNextRecordCandidate() {
-    const size_t old_ncut = _ncut;
-    // Skip beginning magic
-    char magic[4];
-    if (_cutter.copy_to(magic, sizeof(magic)) != sizeof(magic)) {
-        return false;
-    }
-    void* dummy = magic;  // suppressing strict-aliasing warning
-    if (*(const uint32_t*)dummy == *(const uint32_t*)BRPC_RECORDIO_MAGIC) {
-        _cutter.pop_front(sizeof(magic));
-        _ncut += sizeof(magic);
-    }
-    char buf[512];
-    do {
-        const size_t nc = _cutter.copy_to(buf, sizeof(buf));
-        if (nc < sizeof(magic)) {
-            return false;
-        }
-        const size_t m = nc + 1 - sizeof(magic);
-        for (size_t i = 0; i < m; ++i) {
-            void* dummy = buf + i;  // suppressing strict-aliasing warning
-            if (*(const uint32_t*)dummy == *(const uint32_t*)BRPC_RECORDIO_MAGIC) {
-                _cutter.pop_front(i);
-                _ncut += i;
-                LOG(INFO) << "Found record candidate after " << _ncut - old_ncut << " bytes";
-                return true;
-            }
-        }
-        _cutter.pop_front(m);
-        _ncut += m;
-        if (nc < sizeof(buf)) {
-            return false;
-        }
-    } while (true);
-}
+bool RecordReader::CutUntilNextRecordCandidate() { __builtin_trap() /* STUB: not implemented */; }
 
-int RecordReader::CutRecord(Record* rec) {
-    uint8_t headbuf[9];
-    if (_cutter.copy_to(headbuf, sizeof(headbuf)) != sizeof(headbuf)) {
-        return 0;
-    }
-    void* dummy = headbuf;  // suppressing strict-aliasing warning
-    if (*(const uint32_t*)dummy != *(const uint32_t*)BRPC_RECORDIO_MAGIC) {
-        LOG(ERROR) << "Invalid magic_num="
-                   << butil::PrintedAsBinary(std::string((char*)headbuf, 4))
-                   << ", offset=" << offset();
-        return -1;
-    }
-    uint32_t tmp = NetToHost32(*(const uint32_t*)(headbuf + 4));
-    const uint8_t checksum = SizeChecksum(tmp);
-    bool has_meta = (tmp & 0x80000000);
-    // NOTE: use size_t rather than uint32_t for sizes to avoid potential
-    // addition overflows
-    const size_t data_size = (tmp & 0x7FFFFFFF);
-    if (checksum != headbuf[8]) {
-        LOG(ERROR) << "Unmatched checksum of 0x"
-                   << std::hex << tmp << std::dec
-                   << "(metabit=" << has_meta
-                   << " size=" << data_size
-                   << " offset=" << offset()
-                   << "), expected=" << (unsigned)headbuf[8]
-                   << " actual=" << (unsigned)checksum;
-        return -1;
-    }
-    if (data_size > (size_t)FLAGS_recordio_max_record_size) {
-        LOG(ERROR) << "data_size=" << data_size
-                   << " is larger than -recordio_max_record_size="
-                   << FLAGS_recordio_max_record_size
-                   << ", offset=" << offset();
-        return -1;
-    }
-    if (_cutter.remaining_bytes() < data_size + sizeof(headbuf)) {
-        return 0;
-    }
-    rec->Clear();
-    _cutter.pop_front(sizeof(headbuf));
-    _ncut += sizeof(headbuf);
-    size_t consumed_bytes = 0;
-    while (has_meta) {
-        char name_size_buf = 0;
-        CHECK(_cutter.cut1(&name_size_buf));
-        const size_t name_size = (uint8_t)name_size_buf;
-        std::string name;
-        _cutter.cutn(&name, name_size);
-        _cutter.cutn(&tmp, 4);
-        tmp = NetToHost32(tmp);
-        has_meta = (tmp & 0x80000000);
-        const size_t meta_size = (tmp & 0x7FFFFFFF);
-        _ncut += 5 + name_size;
-        if (consumed_bytes + 5 + name_size + meta_size > data_size) {
-            LOG(ERROR) << name << ".meta_size=" << meta_size
-                       << " is inconsistent with its data_size=" << data_size
-                       << ", offset=" << offset();
-            return -1;
-        }
-        butil::IOBuf* meta = rec->MutableMeta(name, true/*null_on_found*/);
-        if (meta == NULL) {
-            LOG(ERROR) << "Fail to add meta=" << name
-                       << ", offset=" << offset();
-            return -1;
-        }
-        _cutter.cutn(meta, meta_size);
-        _ncut += meta_size;
-        consumed_bytes += 5 + name_size + meta_size;
-    }
-    const size_t previous_payload_size = rec->Payload().size();
-    const size_t cut_bytes = _cutter.cutn(rec->MutablePayload(), data_size - consumed_bytes);
-    const size_t after_payload_size = rec->Payload().size();
-    if (cut_bytes != after_payload_size) {
-        LOG(ERROR) << "cut_bytes=" << cut_bytes << " does not match after_payload_size=" << after_payload_size << " previous_size=" << previous_payload_size << " data_size=" << data_size << " consumed_bytes=" << consumed_bytes;
-    }
-    if (cut_bytes != data_size - consumed_bytes) {
-        LOG(ERROR) << "cut_bytes=" << cut_bytes << " does not match input=" << data_size - consumed_bytes;
-    }
-    _ncut += cut_bytes;
-    return 1;
-}
+int RecordReader::CutRecord(Record* rec) { __builtin_trap() /* STUB: not implemented */; }
 
 RecordWriter::RecordWriter(IWriter* writer)
-    :_writer(writer) {
-}
+    :_writer(writer) { __builtin_trap() /* STUB: not implemented */; }
 
-int RecordWriter::WriteWithoutFlush(const Record& rec) {
-    const size_t old_size = _buf.size();
-    uint8_t headbuf[9];
-    const IOBuf::Area headarea = _buf.reserve(sizeof(headbuf));
-    for (size_t i = 0; i < rec.MetaCount(); ++i) {
-        auto& s = rec.MetaAt(i);
-        if (s.name.size() > MAX_NAME_SIZE) {
-            LOG(ERROR) << "Too long name=" << s.name;
-            _buf.pop_back(_buf.size() - old_size);
-            return -1;
-        }
-        char metabuf[s.name.size() + 5];
-        char* p = metabuf;
-        *p = s.name.size();
-        ++p;
-        memcpy(p, s.name.data(), s.name.size());
-        p += s.name.size();
-        if (s.data->size() > 0x7FFFFFFFULL) {
-            LOG(ERROR) << "Meta named `" << s.name << "' is too long, size="
-                       << s.data->size();
-            _buf.pop_back(_buf.size() - old_size);
-            return -1;
-        }
-        uint32_t tmp = s.data->size() & 0x7FFFFFFF;
-        if (i < rec.MetaCount() - 1) {
-            tmp |= 0x80000000;
-        }
-        *(uint32_t*)p = HostToNet32(tmp);
-        _buf.append(metabuf, sizeof(metabuf));
-        _buf.append(*s.data.get());
-    }
-    if (!rec.Payload().empty()) {
-        _buf.append(rec.Payload());
-    }
-    void* dummy = headbuf;  // suppressing strict-aliasing warning
-    *(uint32_t*)dummy = *(const uint32_t*)BRPC_RECORDIO_MAGIC;
-    const size_t data_size = _buf.size() - old_size - sizeof(headbuf);
-    if (data_size > 0x7FFFFFFFULL) {
-        LOG(ERROR) << "data_size=" << data_size << " is too long";
-        _buf.pop_back(_buf.size() - old_size);
-        return -1;
-    }
-    uint32_t tmp = (data_size & 0x7FFFFFFF);
-    if (rec.MetaCount() > 0) {
-        tmp |= 0x80000000;
-    }
-    *(uint32_t*)(headbuf + 4) = HostToNet32(tmp);
-    headbuf[8] = SizeChecksum(tmp);
-    _buf.unsafe_assign(headarea, headbuf);
-    return 0;
-}
+int RecordWriter::WriteWithoutFlush(const Record& rec) { __builtin_trap() /* STUB: not implemented */; }
 
-int RecordWriter::Flush() {
-    size_t total_nw = 0;
-    do {
-        const ssize_t nw = _buf.cut_into_writer(_writer);
-        if (nw > 0) {
-            total_nw += nw;
-        } else {
-            if (total_nw) {
-                // We've flushed sth., return as success.
-                return 0;
-            }
-            if (nw == 0) {
-                return _buf.empty() ? 0 : EAGAIN;
-            } else {
-                return errno;
-            }
-        }
-    } while (true);
-}
+int RecordWriter::Flush() { __builtin_trap() /* STUB: not implemented */; }
 
-int RecordWriter::Write(const Record& record) {
-    const int rc = WriteWithoutFlush(record);
-    if (rc) {
-        return rc;
-    }
-    return Flush();
-}
+int RecordWriter::Write(const Record& record) { __builtin_trap() /* STUB: not implemented */; }
 
 
 } // namespace butil

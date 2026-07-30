@@ -65,7 +65,7 @@ public:
     typedef std::vector<RestfulMethodProperty*> PathList;
 
     explicit RestfulMap(const std::string& service_name)
-        : _service_name(service_name) {}
+        : _service_name(service_name) { __builtin_trap() /* STUB: not implemented */; }
     virtual ~RestfulMap();
 
     // Map `path' to the method denoted by `method_name' in `service'.
@@ -92,10 +92,10 @@ public:
     FindMethodProperty(const butil::StringPiece& method_path,
                        std::string* unresolved_path) const;
 
-    const std::string& service_name() const { return _service_name; }
+    const std::string& service_name() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Number of methods in this map. Only for UT right now.
-    size_t size() const { return _dedup_map.size(); }
+    size_t size() const { __builtin_trap() /* STUB: not implemented */; }
     
 private:
     DISALLOW_COPY_AND_ASSIGN(RestfulMap);

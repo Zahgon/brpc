@@ -46,20 +46,14 @@ class PlatformThreadRef {
   typedef pthread_t RefType;
 #endif
   PlatformThreadRef()
-      : id_(0) {
-  }
+      : id_(0) { __builtin_trap() /* STUB: not implemented */; }
 
   explicit PlatformThreadRef(RefType id)
-      : id_(id) {
-  }
+      : id_(id) { __builtin_trap() /* STUB: not implemented */; }
 
-  bool operator==(PlatformThreadRef other) const {
-    return id_ == other.id_;
-  }
+  bool operator==(PlatformThreadRef other) const { __builtin_trap() /* STUB: not implemented */; }
 
-  bool is_null() const {
-    return id_ == 0;
-  }
+  bool is_null() const { __builtin_trap() /* STUB: not implemented */; }
  private:
   RefType id_;
 };
@@ -75,31 +69,22 @@ class PlatformThreadHandle {
 
   PlatformThreadHandle()
       : handle_(0),
-        id_(0) {
-  }
+        id_(0) { __builtin_trap() /* STUB: not implemented */; }
 
   explicit PlatformThreadHandle(Handle handle)
       : handle_(handle),
-        id_(0) {
-  }
+        id_(0) { __builtin_trap() /* STUB: not implemented */; }
 
   PlatformThreadHandle(Handle handle,
                        PlatformThreadId id)
       : handle_(handle),
-        id_(id) {
-  }
+        id_(id) { __builtin_trap() /* STUB: not implemented */; }
 
-  bool is_equal(const PlatformThreadHandle& other) const {
-    return handle_ == other.handle_;
-  }
+  bool is_equal(const PlatformThreadHandle& other) const { __builtin_trap() /* STUB: not implemented */; }
 
-  bool is_null() const {
-    return !handle_;
-  }
+  bool is_null() const { __builtin_trap() /* STUB: not implemented */; }
 
-  Handle platform_handle() const {
-    return handle_;
-  }
+  Handle platform_handle() const { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   friend class PlatformThread;

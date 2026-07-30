@@ -8,14 +8,8 @@
 
 namespace butil {
 
-FileEnumerator::FileInfo::~FileInfo() {
-}
+FileEnumerator::FileInfo::~FileInfo() { __builtin_trap() /* STUB: not implemented */; }
 
-bool FileEnumerator::ShouldSkip(const FilePath& path) {
-  FilePath::StringType basename = path.BaseName().value();
-  return basename == FILE_PATH_LITERAL(".") ||
-         (basename == FILE_PATH_LITERAL("..") &&
-          !(INCLUDE_DOT_DOT & file_type_));
-}
+bool FileEnumerator::ShouldSkip(const FilePath& path) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil

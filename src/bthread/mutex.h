@@ -122,27 +122,9 @@ namespace std {
 
 template <> class lock_guard<bthread_mutex_t> {
 public:
-    explicit lock_guard(bthread_mutex_t& mutex) : _pmutex(&mutex) {
-#if !defined(NDEBUG)
-        const int rc = bthread_mutex_lock(_pmutex);
-        if (rc) {
-            LOG(FATAL) << "Fail to lock bthread_mutex_t=" << _pmutex << ", " << berror(rc);
-            _pmutex = NULL;
-        }
-#else
-        bthread_mutex_lock(_pmutex);
-#endif  // NDEBUG
-    }
+    explicit lock_guard(bthread_mutex_t& mutex) : _pmutex(&mutex) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~lock_guard() {
-#ifndef NDEBUG
-        if (_pmutex) {
-            bthread_mutex_unlock(_pmutex);
-        }
-#else
-        bthread_mutex_unlock(_pmutex);
-#endif
-    }
+    ~lock_guard() { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     DISALLOW_COPY_AND_ASSIGN(lock_guard);
@@ -153,79 +135,34 @@ template <> class unique_lock<bthread_mutex_t> {
     DISALLOW_COPY_AND_ASSIGN(unique_lock);
 public:
     typedef bthread_mutex_t         mutex_type;
-    unique_lock() : _mutex(NULL), _owns_lock(false) {}
+    unique_lock() : _mutex(NULL), _owns_lock(false) { __builtin_trap() /* STUB: not implemented */; }
     explicit unique_lock(mutex_type& mutex)
-        : _mutex(&mutex), _owns_lock(false) {
-        lock();
-    }
+        : _mutex(&mutex), _owns_lock(false) { __builtin_trap() /* STUB: not implemented */; }
     unique_lock(mutex_type& mutex, defer_lock_t)
         : _mutex(&mutex), _owns_lock(false)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
     unique_lock(mutex_type& mutex, try_to_lock_t) 
         : _mutex(&mutex), _owns_lock(bthread_mutex_trylock(&mutex) == 0)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
     unique_lock(mutex_type& mutex, adopt_lock_t) 
         : _mutex(&mutex), _owns_lock(true)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    ~unique_lock() {
-        if (_owns_lock) {
-            unlock();
-        }
-    }
+    ~unique_lock() { __builtin_trap() /* STUB: not implemented */; }
 
-    void lock() {
-        if (!_mutex) {
-            CHECK(false) << "Invalid operation";
-            return;
-        }
-        if (_owns_lock) {
-            CHECK(false) << "Detected deadlock issue";     
-            return;
-        }
-        bthread_mutex_lock(_mutex);
-        _owns_lock = true;
-    }
+    void lock() { __builtin_trap() /* STUB: not implemented */; }
 
-    bool try_lock() {
-        if (!_mutex) {
-            CHECK(false) << "Invalid operation";
-            return false;
-        }
-        if (_owns_lock) {
-            CHECK(false) << "Detected deadlock issue";     
-            return false;
-        }
-        _owns_lock = !bthread_mutex_trylock(_mutex);
-        return _owns_lock;
-    }
+    bool try_lock() { __builtin_trap() /* STUB: not implemented */; }
 
-    void unlock() {
-        if (!_owns_lock) {
-            CHECK(false) << "Invalid operation";
-            return;
-        }
-        if (_mutex) {
-            bthread_mutex_unlock(_mutex);
-            _owns_lock = false;
-        }
-    }
+    void unlock() { __builtin_trap() /* STUB: not implemented */; }
 
-    void swap(unique_lock& rhs) {
-        std::swap(_mutex, rhs._mutex);
-        std::swap(_owns_lock, rhs._owns_lock);
-    }
+    void swap(unique_lock& rhs) { __builtin_trap() /* STUB: not implemented */; }
 
-    mutex_type* release() {
-        mutex_type* saved_mutex = _mutex;
-        _mutex = NULL;
-        _owns_lock = false;
-        return saved_mutex;
-    }
+    mutex_type* release() { __builtin_trap() /* STUB: not implemented */; }
 
-    mutex_type* mutex() { return _mutex; }
-    bool owns_lock() const { return _owns_lock; }
-    operator bool() const { return owns_lock(); }
+    mutex_type* mutex() { __builtin_trap() /* STUB: not implemented */; }
+    bool owns_lock() const { __builtin_trap() /* STUB: not implemented */; }
+    operator bool() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     mutex_type*                     _mutex;
@@ -238,16 +175,12 @@ namespace bvar {
 
 template <>
 struct MutexConstructor<bthread_mutex_t> {
-    bool operator()(bthread_mutex_t* mutex) const { 
-        return bthread_mutex_init(mutex, NULL) == 0;
-    }
+    bool operator()(bthread_mutex_t* mutex) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <>
 struct MutexDestructor<bthread_mutex_t> {
-    bool operator()(bthread_mutex_t* mutex) const { 
-        return bthread_mutex_destroy(mutex) == 0;
-    }
+    bool operator()(bthread_mutex_t* mutex) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 }  // namespace bvar

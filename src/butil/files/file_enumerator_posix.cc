@@ -15,25 +15,15 @@ namespace butil {
 
 // FileEnumerator::FileInfo ----------------------------------------------------
 
-FileEnumerator::FileInfo::FileInfo() {
-  memset(&stat_, 0, sizeof(stat_));
-}
+FileEnumerator::FileInfo::FileInfo() { __builtin_trap() /* STUB: not implemented */; }
 
-bool FileEnumerator::FileInfo::IsDirectory() const {
-  return S_ISDIR(stat_.st_mode);
-}
+bool FileEnumerator::FileInfo::IsDirectory() const { __builtin_trap() /* STUB: not implemented */; }
 
-FilePath FileEnumerator::FileInfo::GetName() const {
-  return filename_;
-}
+FilePath FileEnumerator::FileInfo::GetName() const { __builtin_trap() /* STUB: not implemented */; }
 
-int64_t FileEnumerator::FileInfo::GetSize() const {
-  return stat_.st_size;
-}
+int64_t FileEnumerator::FileInfo::GetSize() const { __builtin_trap() /* STUB: not implemented */; }
 
-butil::Time FileEnumerator::FileInfo::GetLastModifiedTime() const {
-  return butil::Time::FromTimeT(stat_.st_mtime);
-}
+butil::Time FileEnumerator::FileInfo::GetLastModifiedTime() const { __builtin_trap() /* STUB: not implemented */; }
 
 // FileEnumerator --------------------------------------------------------------
 
@@ -43,11 +33,7 @@ FileEnumerator::FileEnumerator(const FilePath& root_path,
     : current_directory_entry_(0),
       root_path_(root_path),
       recursive_(recursive),
-      file_type_(file_type) {
-  // INCLUDE_DOT_DOT must not be specified if recursive.
-  DCHECK(!(recursive && (INCLUDE_DOT_DOT & file_type_)));
-  pending_paths_.push(root_path);
-}
+      file_type_(file_type) { __builtin_trap() /* STUB: not implemented */; }
 
 FileEnumerator::FileEnumerator(const FilePath& root_path,
                                bool recursive,
@@ -57,112 +43,13 @@ FileEnumerator::FileEnumerator(const FilePath& root_path,
       root_path_(root_path),
       recursive_(recursive),
       file_type_(file_type),
-      pattern_(root_path.Append(pattern).value()) {
-  // INCLUDE_DOT_DOT must not be specified if recursive.
-  DCHECK(!(recursive && (INCLUDE_DOT_DOT & file_type_)));
-  // The Windows version of this code appends the pattern to the root_path,
-  // potentially only matching against items in the top-most directory.
-  // Do the same here.
-  if (pattern.empty())
-    pattern_ = FilePath::StringType();
-  pending_paths_.push(root_path);
-}
+      pattern_(root_path.Append(pattern).value()) { __builtin_trap() /* STUB: not implemented */; }
 
-FileEnumerator::~FileEnumerator() {
-}
+FileEnumerator::~FileEnumerator() { __builtin_trap() /* STUB: not implemented */; }
 
-FilePath FileEnumerator::Next() {
-  ++current_directory_entry_;
+FilePath FileEnumerator::Next() { __builtin_trap() /* STUB: not implemented */; }
 
-  // While we've exhausted the entries in the current directory, do the next
-  while (current_directory_entry_ >= directory_entries_.size()) {
-    if (pending_paths_.empty())
-      return FilePath();
-
-    root_path_ = pending_paths_.top();
-    root_path_ = root_path_.StripTrailingSeparators();
-    pending_paths_.pop();
-
-    std::vector<FileInfo> entries;
-    if (!ReadDirectory(&entries, root_path_, file_type_ & SHOW_SYM_LINKS))
-      continue;
-
-    directory_entries_.clear();
-    current_directory_entry_ = 0;
-    for (std::vector<FileInfo>::const_iterator i = entries.begin();
-         i != entries.end(); ++i) {
-      FilePath full_path = root_path_.Append(i->filename_);
-      if (ShouldSkip(full_path))
-        continue;
-
-      if (pattern_.size() &&
-          fnmatch(pattern_.c_str(), full_path.value().c_str(), FNM_NOESCAPE))
-        continue;
-
-      if (recursive_ && S_ISDIR(i->stat_.st_mode))
-        pending_paths_.push(full_path);
-
-      if ((S_ISDIR(i->stat_.st_mode) && (file_type_ & DIRECTORIES)) ||
-          (!S_ISDIR(i->stat_.st_mode) && (file_type_ & FILES)))
-        directory_entries_.push_back(*i);
-    }
-  }
-
-  return root_path_.Append(
-      directory_entries_[current_directory_entry_].filename_);
-}
-
-FileEnumerator::FileInfo FileEnumerator::GetInfo() const {
-  return directory_entries_[current_directory_entry_];
-}
+FileEnumerator::FileInfo FileEnumerator::GetInfo() const { __builtin_trap() /* STUB: not implemented */; }
 
 bool FileEnumerator::ReadDirectory(std::vector<FileInfo>* entries,
-                                   const FilePath& source, bool show_links) {
-  butil::ThreadRestrictions::AssertIOAllowed();
-  DIR* dir = opendir(source.value().c_str());
-  if (!dir)
-    return false;
-
-#if !defined(OS_LINUX) && !defined(OS_MACOSX) && !defined(OS_BSD) && \
-    !defined(OS_SOLARIS) && !defined(OS_ANDROID)
-  #error Port warning: depending on the definition of struct dirent, \
-         additional space for pathname may be needed
-#endif
-
-  struct dirent* dent;
-  // readdir_r is marked as deprecated since glibc 2.24. 
-  // Using readdir on _different_ DIR* object is already thread-safe in
-  // most modern libc implementations.
-#if defined(__GLIBC__) &&  \
-    (__GLIBC__ > 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 24))
-  while ((dent = readdir(dir))) {
-#else
-  struct dirent dent_buf;
-  while (readdir_r(dir, &dent_buf, &dent) == 0 && dent) {
-#endif
-    FileInfo info;
-    info.filename_ = FilePath(dent->d_name);
-
-    FilePath full_name = source.Append(dent->d_name);
-    int ret;
-    if (show_links)
-      ret = lstat(full_name.value().c_str(), &info.stat_);
-    else
-      ret = stat(full_name.value().c_str(), &info.stat_);
-    if (ret < 0) {
-      // Print the stat() error message unless it was ENOENT and we're
-      // following symlinks.
-      if (!(errno == ENOENT && !show_links)) {
-        DPLOG(ERROR) << "Couldn't stat "
-                     << source.Append(dent->d_name).value();
-      }
-      memset(&info.stat_, 0, sizeof(info.stat_));
-    }
-    entries->push_back(info);
-  }
-
-  closedir(dir);
-  return true;
-}
-
-}  // namespace butil
+                                   const FilePath& source, bool show_links) { __builtin_trap() /* STUB: not implemented */; }  // namespace butil

@@ -32,38 +32,24 @@ public:
 
     // Support users creating arrays of ManualConstructor<>s.  This ensures that
     // the array itself has the correct alignment.
-    static void* operator new[](size_t size) {
-#if defined(COMPILER_MSVC)
-        return AlignedAlloc(size, __alignof(Type));
-#else
-        return AlignedAlloc(size, __alignof__(Type));
-#endif
-    }
+    static void* operator new[](size_t size) { __builtin_trap() /* STUB: not implemented */; }
 
-    static void operator delete[](void* mem) {
-        AlignedFree(mem);
-    }
+    static void operator delete[](void* mem) { __builtin_trap() /* STUB: not implemented */; }
 
-    Type* get() {
-        return _space.template data_as<Type>();
-    }
+    Type* get() { __builtin_trap() /* STUB: not implemented */; }
 
-    const Type* get() const  {
-        return _space.template data_as<Type>();
-    }
+    const Type* get() const  { __builtin_trap() /* STUB: not implemented */; }
 
-    Type* operator->() { return get(); }
-    const Type* operator->() const { return get(); }
+    Type* operator->() { __builtin_trap() /* STUB: not implemented */; }
+    const Type* operator->() const { __builtin_trap() /* STUB: not implemented */; }
 
-    Type& operator*() { return *get(); }
-    const Type& operator*() const { return *get(); }
+    Type& operator*() { __builtin_trap() /* STUB: not implemented */; }
+    const Type& operator*() const { __builtin_trap() /* STUB: not implemented */; }
 
     template<typename... Args>
-    void Init(Args&&... args) {
-        new (_space.void_data()) Type(std::forward<Args>(args)...);
-    }
+    void Init(Args&&... args) { __builtin_trap() /* STUB: not implemented */; }
 
-     void Destroy() { get()->~Type(); }
+     void Destroy() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
 #if defined(COMPILER_MSVC)

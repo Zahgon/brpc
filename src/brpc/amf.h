@@ -40,9 +40,9 @@ public:
         , _data(NULL)
         , _zc_stream(stream)
         , _popped_bytes(0)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    ~AMFInputStream() { }
+    ~AMFInputStream() { __builtin_trap() /* STUB: not implemented */; }
 
     // Cut off at-most n bytes from front side and copy to `out'.
     // Returns bytes cut.
@@ -54,14 +54,14 @@ public:
     size_t cut_u64(uint64_t* u64);
 
     // Returns bytes popped and cut since creation of this stream.
-    size_t popped_bytes() const { return _popped_bytes; }
+    size_t popped_bytes() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Returns false if error occurred in other consuming functions.
-    bool good() const { return _good; }
+    bool good() const { __builtin_trap() /* STUB: not implemented */; }
     
     // If the error prevents parsing from going on, call this method.
     // This method is also called in other functions in this class.
-    void set_bad() { _good = false; }
+    void set_bad() { __builtin_trap() /* STUB: not implemented */; }
 
     // Return true if the stream is empty. Notice that this function
     // may update _data and _size.
@@ -84,9 +84,9 @@ public:
         , _data(NULL)
         , _zc_stream(stream)
         , _pushed_bytes(0)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    ~AMFOutputStream() { done(); }
+    ~AMFOutputStream() { __builtin_trap() /* STUB: not implemented */; }
 
     // Append n bytes.
     void putn(const void* data, int n);
@@ -97,12 +97,12 @@ public:
     void put_u64(uint64_t u64);
 
     // Returns bytes pushed and cut since creation of this stream.
-    size_t pushed_bytes() const { return _pushed_bytes; }
+    size_t pushed_bytes() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Returns false if error occurred during serialization.
-    bool good() { return _good; }
+    bool good() { __builtin_trap() /* STUB: not implemented */; }
 
-    void set_bad() { _good = false; }
+    void set_bad() { __builtin_trap() /* STUB: not implemented */; }
 
     // Optionally called to backup buffered bytes to zero-copy stream.
     void done();
@@ -153,25 +153,25 @@ public:
     AMFField();
     AMFField(const AMFField&);
     AMFField& operator=(const AMFField&);
-    ~AMFField() { Clear(); }
-    void Clear() { if (_type != AMF_MARKER_UNDEFINED) { SlowerClear(); } }
+    ~AMFField() { __builtin_trap() /* STUB: not implemented */; }
+    void Clear() { __builtin_trap() /* STUB: not implemented */; }
 
-    AMFMarker type() const { return (AMFMarker)_type; }
+    AMFMarker type() const { __builtin_trap() /* STUB: not implemented */; }
     
     bool IsString() const
-    { return _type == AMF_MARKER_STRING || _type == AMF_MARKER_LONG_STRING; }
-    bool IsBool() const { return _type == AMF_MARKER_BOOLEAN; }
-    bool IsNumber() const { return _type == AMF_MARKER_NUMBER; }
+    { __builtin_trap() /* STUB: not implemented */; }
+    bool IsBool() const { __builtin_trap() /* STUB: not implemented */; }
+    bool IsNumber() const { __builtin_trap() /* STUB: not implemented */; }
     bool IsObject() const
-    { return _type == AMF_MARKER_OBJECT || _type == AMF_MARKER_ECMA_ARRAY; }
-    bool IsArray() const { return _type == AMF_MARKER_STRICT_ARRAY; }
+    { __builtin_trap() /* STUB: not implemented */; }
+    bool IsArray() const { __builtin_trap() /* STUB: not implemented */; }
     
     butil::StringPiece AsString() const
-    { return butil::StringPiece((_is_shortstr ? _shortstr : _str), _strsize); }
-    bool AsBool() const { return _b; }
-    double AsNumber() const { return _num; }
-    const AMFObject& AsObject() const { return *_obj; }
-    const AMFArray& AsArray() const { return *_arr; }
+    { __builtin_trap() /* STUB: not implemented */; }
+    bool AsBool() const { __builtin_trap() /* STUB: not implemented */; }
+    double AsNumber() const { __builtin_trap() /* STUB: not implemented */; }
+    const AMFObject& AsObject() const { __builtin_trap() /* STUB: not implemented */; }
+    const AMFArray& AsArray() const { __builtin_trap() /* STUB: not implemented */; }
 
     void SetString(const butil::StringPiece& str);
     void SetBool(bool val);
@@ -206,8 +206,8 @@ public:
     typedef std::map<std::string, AMFField>::const_iterator const_iterator;
 
     const AMFField* Find(const char* name) const;
-    void Remove(const std::string& name) { _fields.erase(name); }
-    void Clear() { _fields.clear(); }
+    void Remove(const std::string& name) { __builtin_trap() /* STUB: not implemented */; }
+    void Clear() { __builtin_trap() /* STUB: not implemented */; }
     
     void SetString(const std::string& name, const butil::StringPiece& val);
     void SetBool(const std::string& name, bool val);
@@ -218,10 +218,10 @@ public:
     AMFObject* MutableObject(const std::string& name);
     AMFArray* MutableArray(const std::string& name);
 
-    iterator begin() { return _fields.begin(); }
-    const_iterator begin() const { return _fields.begin(); }
-    iterator end() { return _fields.end(); }
-    const_iterator end() const { return _fields.end(); }
+    iterator begin() { __builtin_trap() /* STUB: not implemented */; }
+    const_iterator begin() const { __builtin_trap() /* STUB: not implemented */; }
+    iterator end() { __builtin_trap() /* STUB: not implemented */; }
+    const_iterator end() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     std::map<std::string, AMFField> _fields;
@@ -234,21 +234,21 @@ public:
     AMFArray();
     AMFArray(const AMFArray&);
     AMFArray& operator=(const AMFArray&);
-    ~AMFArray() { Clear(); }
+    ~AMFArray() { __builtin_trap() /* STUB: not implemented */; }
     void Clear();
 
     const AMFField& operator[](size_t index) const;
     AMFField& operator[](size_t index);
-    size_t size() const { return _size; }
+    size_t size() const { __builtin_trap() /* STUB: not implemented */; }
 
-    void AddString(const butil::StringPiece& val) { AddField()->SetString(val); }
-    void AddBool(bool val) { AddField()->SetBool(val); }
-    void AddNumber(double val) { AddField()->SetNumber(val); }
-    void AddNull() { AddField()->SetNull(); }
-    void AddUndefined() { AddField()->SetUndefined(); }
-    void AddUnsupported() { AddField()->SetUnsupported(); }
-    AMFObject* AddObject() { return AddField()->MutableObject(); }
-    AMFArray* AddArray() { return AddField()->MutableArray(); }
+    void AddString(const butil::StringPiece& val) { __builtin_trap() /* STUB: not implemented */; }
+    void AddBool(bool val) { __builtin_trap() /* STUB: not implemented */; }
+    void AddNumber(double val) { __builtin_trap() /* STUB: not implemented */; }
+    void AddNull() { __builtin_trap() /* STUB: not implemented */; }
+    void AddUndefined() { __builtin_trap() /* STUB: not implemented */; }
+    void AddUnsupported() { __builtin_trap() /* STUB: not implemented */; }
+    AMFObject* AddObject() { __builtin_trap() /* STUB: not implemented */; }
+    AMFArray* AddArray() { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     AMFField* AddField();
@@ -260,14 +260,8 @@ private:
 };
 std::ostream& operator<<(std::ostream& os, const AMFArray&);
 
-inline const AMFField& AMFArray::operator[](size_t index) const {
-    return (index < arraysize(_fields) ? _fields[index] :
-            _morefields[index - arraysize(_fields)]);
-}
-inline AMFField& AMFArray::operator[](size_t index) {
-    return (index < arraysize(_fields) ? _fields[index] :
-            _morefields[index - arraysize(_fields)]);
-}
+inline const AMFField& AMFArray::operator[](size_t index) const { __builtin_trap() /* STUB: not implemented */; }
+inline AMFField& AMFArray::operator[](size_t index) { __builtin_trap() /* STUB: not implemented */; }
 
 // Parse types of the stream.
 bool ReadAMFString(std::string* val, AMFInputStream* stream);

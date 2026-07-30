@@ -84,25 +84,11 @@ class ObserverListBase
           index_(0),
           max_index_(list.type_ == NOTIFY_ALL ?
                      std::numeric_limits<size_t>::max() :
-                     list.observers_.size()) {
-      ++list_->notify_depth_;
-    }
+                     list.observers_.size()) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~Iterator() {
-      if (list_.get() && --list_->notify_depth_ == 0)
-        list_->Compact();
-    }
+    ~Iterator() { __builtin_trap() /* STUB: not implemented */; }
 
-    ObserverType* GetNext() {
-      if (!list_.get())
-        return NULL;
-      ListType& observers = list_->observers_;
-      // Advance if the current element is null
-      size_t max_index = std::min(max_index_, observers.size());
-      while (index_ < max_index && !observers[index_])
-        ++index_;
-      return index_ < max_index ? observers[index_++] : NULL;
-    }
+    ObserverType* GetNext() { __builtin_trap() /* STUB: not implemented */; }
 
    private:
     butil::WeakPtr<ObserverListBase<ObserverType> > list_;
@@ -110,61 +96,25 @@ class ObserverListBase
     size_t max_index_;
   };
 
-  ObserverListBase() : notify_depth_(0), type_(NOTIFY_ALL) {}
+  ObserverListBase() : notify_depth_(0), type_(NOTIFY_ALL) { __builtin_trap() /* STUB: not implemented */; }
   explicit ObserverListBase(NotificationType type)
-      : notify_depth_(0), type_(type) {}
+      : notify_depth_(0), type_(type) { __builtin_trap() /* STUB: not implemented */; }
 
   // Add an observer to the list.  An observer should not be added to
   // the same list more than once.
-  void AddObserver(ObserverType* obs) {
-    if (std::find(observers_.begin(), observers_.end(), obs)
-        != observers_.end()) {
-      NOTREACHED() << "Observers can only be added once!";
-      return;
-    }
-    observers_.push_back(obs);
-  }
+  void AddObserver(ObserverType* obs) { __builtin_trap() /* STUB: not implemented */; }
 
   // Remove an observer from the list if it is in the list.
-  void RemoveObserver(ObserverType* obs) {
-    typename ListType::iterator it =
-      std::find(observers_.begin(), observers_.end(), obs);
-    if (it != observers_.end()) {
-      if (notify_depth_) {
-        *it = 0;
-      } else {
-        observers_.erase(it);
-      }
-    }
-  }
+  void RemoveObserver(ObserverType* obs) { __builtin_trap() /* STUB: not implemented */; }
 
-  bool HasObserver(ObserverType* observer) const {
-    for (size_t i = 0; i < observers_.size(); ++i) {
-      if (observers_[i] == observer)
-        return true;
-    }
-    return false;
-  }
+  bool HasObserver(ObserverType* observer) const { __builtin_trap() /* STUB: not implemented */; }
 
-  void Clear() {
-    if (notify_depth_) {
-      for (typename ListType::iterator it = observers_.begin();
-           it != observers_.end(); ++it) {
-        *it = 0;
-      }
-    } else {
-      observers_.clear();
-    }
-  }
+  void Clear() { __builtin_trap() /* STUB: not implemented */; }
 
  protected:
-  size_t size() const { return observers_.size(); }
+  size_t size() const { __builtin_trap() /* STUB: not implemented */; }
 
-  void Compact() {
-    observers_.erase(
-        std::remove(observers_.begin(), observers_.end(),
-                    static_cast<ObserverType*>(NULL)), observers_.end());
-  }
+  void Compact() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   friend class ObserverListThreadSafe<ObserverType>;
@@ -186,21 +136,13 @@ class ObserverList : public ObserverListBase<ObserverType> {
   typedef typename ObserverListBase<ObserverType>::NotificationType
       NotificationType;
 
-  ObserverList() {}
+  ObserverList() { __builtin_trap() /* STUB: not implemented */; }
   explicit ObserverList(NotificationType type)
-      : ObserverListBase<ObserverType>(type) {}
+      : ObserverListBase<ObserverType>(type) { __builtin_trap() /* STUB: not implemented */; }
 
-  ~ObserverList() {
-    // When check_empty is true, assert that the list is empty on destruction.
-    if (check_empty) {
-      ObserverListBase<ObserverType>::Compact();
-      DCHECK_EQ(ObserverListBase<ObserverType>::size(), 0U);
-    }
-  }
+  ~ObserverList() { __builtin_trap() /* STUB: not implemented */; }
 
-  bool might_have_observers() const {
-    return ObserverListBase<ObserverType>::size() != 0;
-  }
+  bool might_have_observers() const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 #define FOR_EACH_OBSERVER(ObserverType, observer_list, func)               \

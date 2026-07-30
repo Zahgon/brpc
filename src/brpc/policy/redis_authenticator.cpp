@@ -26,17 +26,7 @@
 namespace brpc {
 namespace policy {
 
-int RedisAuthenticator::GenerateCredential(std::string* auth_str) const {
-    butil::IOBuf buf;
-    if (!passwd_.empty()) {
-        brpc::RedisCommandFormat(&buf, "AUTH %s", passwd_.c_str());
-    }
-    if (db_ >= 0) {
-        brpc::RedisCommandFormat(&buf, "SELECT %d", db_);
-    }
-    *auth_str = buf.to_string();
-    return 0;
-}
+int RedisAuthenticator::GenerateCredential(std::string* auth_str) const { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace policy
 }  // namespace brpc

@@ -100,17 +100,17 @@ public:
         size_t nbytes;
 
         const BlockRef& ref_at(uint32_t i) const
-        { return refs[(start + i) & cap_mask]; }
+        { __builtin_trap() /* STUB: not implemented */; }
         
         BlockRef& ref_at(uint32_t i)
-        { return refs[(start + i) & cap_mask]; }
+        { __builtin_trap() /* STUB: not implemented */; }
 
-        uint32_t capacity() const { return cap_mask + 1; }
+        uint32_t capacity() const { __builtin_trap() /* STUB: not implemented */; }
     };
 
     struct Movable {
-        explicit Movable(IOBuf& v) : _v(&v) { }
-        IOBuf& value() const { return *_v; }
+        explicit Movable(IOBuf& v) : _v(&v) { __builtin_trap() /* STUB: not implemented */; }
+        IOBuf& value() const { __builtin_trap() /* STUB: not implemented */; }
     private:
         IOBuf *_v;
     };
@@ -121,7 +121,7 @@ public:
     IOBuf();
     IOBuf(const IOBuf&);
     IOBuf(const Movable&);
-    ~IOBuf() { clear(); }
+    ~IOBuf() { __builtin_trap() /* STUB: not implemented */; }
     void operator=(const IOBuf&);
     void operator=(const Movable&);
     void operator=(const char*);
@@ -239,7 +239,7 @@ public:
     //   foo.appendv(vec, arraysize(vec));
     int appendv(const const_iovec vec[], size_t n);
     int appendv(const iovec* vec, size_t n)
-    { return appendv((const const_iovec*)vec, n); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // Append a c-style string to back side. (with copying)
     // Returns 0 on success, -1 otherwise.
@@ -272,7 +272,7 @@ public:
     // as many |c| as needed to reach a size of n. If c is not specified,
     // null-character would be appended.
     // Returns 0 on success, -1 otherwise.
-    int resize(size_t n) { return resize(n, '\0'); }
+    int resize(size_t n) { __builtin_trap() /* STUB: not implemented */; }
     int resize(size_t n, char c);
 
     // Reserve `n' uninitialized bytes at back-side.
@@ -352,7 +352,7 @@ public:
 
     // Number of bytes
     size_t length() const;
-    size_t size() const { return length(); }
+    size_t size() const { __builtin_trap() /* STUB: not implemented */; }
     
     // Get number of Blocks in use. block_memory = block_count * BLOCK_SIZE
     static size_t block_count();
@@ -365,13 +365,13 @@ public:
     bool equals(const IOBuf& other) const;
 
     // Get the number of backing blocks
-    size_t backing_block_num() const { return _ref_num(); }
+    size_t backing_block_num() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get #i backing_block, an empty StringPiece is returned if no such block
     StringPiece backing_block(size_t i) const;
 
     // Make a movable version of self
-    Movable movable() { return Movable(*this); }
+    Movable movable() { __builtin_trap() /* STUB: not implemented */; }
 
 protected:
     int _cut_by_char(IOBuf* out, char);
@@ -395,11 +395,11 @@ protected:
 
     // Pop a BlockRef from front side.
     // Returns: 0 on success and -1 on empty.
-    int _pop_front_ref() { return _pop_or_moveout_front_ref<false>(); }
+    int _pop_front_ref() { __builtin_trap() /* STUB: not implemented */; }
 
     // Move a BlockRef out from front side.
     // Returns: 0 on success and -1 on empty.
-    int _moveout_front_ref() { return _pop_or_moveout_front_ref<true>(); }
+    int _moveout_front_ref() { __builtin_trap() /* STUB: not implemented */; }
 
     template <bool MOVEOUT>
     int _pop_or_moveout_front_ref();
@@ -438,24 +438,24 @@ private:
 std::ostream& operator<<(std::ostream&, const IOBuf& buf);
 
 inline bool operator==(const butil::IOBuf& b, const butil::StringPiece& s)
-{ return b.equals(s); }
+{ __builtin_trap() /* STUB: not implemented */; }
 inline bool operator==(const butil::StringPiece& s, const butil::IOBuf& b)
-{ return b.equals(s); }
+{ __builtin_trap() /* STUB: not implemented */; }
 inline bool operator!=(const butil::IOBuf& b, const butil::StringPiece& s)
-{ return !b.equals(s); }
+{ __builtin_trap() /* STUB: not implemented */; }
 inline bool operator!=(const butil::StringPiece& s, const butil::IOBuf& b)
-{ return !b.equals(s); }
+{ __builtin_trap() /* STUB: not implemented */; }
 inline bool operator==(const butil::IOBuf& b1, const butil::IOBuf& b2)
-{ return b1.equals(b2); }
+{ __builtin_trap() /* STUB: not implemented */; }
 inline bool operator!=(const butil::IOBuf& b1, const butil::IOBuf& b2)
-{ return !b1.equals(b2); }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 // IOPortal is a subclass of IOBuf that can read from file descriptors.
 // Typically used as the buffer to store bytes from sockets.
 class IOPortal : public IOBuf {
 public:
-    IOPortal() : _block(NULL) { }
-    IOPortal(const IOPortal& rhs) : IOBuf(rhs), _block(NULL) { } 
+    IOPortal() : _block(NULL) { __builtin_trap() /* STUB: not implemented */; }
+    IOPortal(const IOPortal& rhs) : IOBuf(rhs), _block(NULL) { __builtin_trap() /* STUB: not implemented */; } 
     ~IOPortal();
     IOPortal& operator=(const IOPortal& rhs);
         
@@ -499,7 +499,7 @@ private:
 class IOReserveAlignedBuf : public IOBuf {
 public:
     IOReserveAlignedBuf(size_t alignment)
-        : _alignment(alignment), _reserved(false) {}
+        : _alignment(alignment), _reserved(false) { __builtin_trap() /* STUB: not implemented */; }
     Area reserve(size_t count);
 
 private:
@@ -624,7 +624,7 @@ class IOBufAsInputStreamBuf : public std::streambuf {
 public:
     // `buf' must outlive this streambuf and must not be modified while the
     // streambuf is in use.
-    explicit IOBufAsInputStreamBuf(const IOBuf& buf) : _buf(buf) {}
+    explicit IOBufAsInputStreamBuf(const IOBuf& buf) : _buf(buf) { __builtin_trap() /* STUB: not implemented */; }
 
 protected:
     int_type underflow() override;
@@ -665,9 +665,7 @@ public:
     // `buf' must outlive this stream and must not be modified while the
     // stream is in use.
     explicit IOBufInputStream(const IOBuf& buf)
-        : std::istream(NULL), _sb(buf) {
-        rdbuf(&_sb);
-    }
+        : std::istream(NULL), _sb(buf) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     IOBufAsInputStreamBuf _sb;
@@ -692,9 +690,9 @@ private:
 class IOBufAsOutputStreamBuf : public std::streambuf {
 public:
     // `buf' must outlive this streambuf.
-    explicit IOBufAsOutputStreamBuf(IOBuf& buf) : _zc(&buf) {}
+    explicit IOBufAsOutputStreamBuf(IOBuf& buf) : _zc(&buf) { __builtin_trap() /* STUB: not implemented */; }
     IOBufAsOutputStreamBuf(IOBuf& buf, uint32_t block_size)
-        : _zc(&buf, block_size) {}
+        : _zc(&buf, block_size) { __builtin_trap() /* STUB: not implemented */; }
     ~IOBufAsOutputStreamBuf() override;
 
     // Return the unused tail of the current put area to the underlying IOBuf
@@ -758,13 +756,9 @@ class IOBufOutputStream : public std::ostream {
 public:
     // `buf' must outlive this stream.
     explicit IOBufOutputStream(IOBuf& buf)
-        : std::ostream(NULL), _sb(buf) {
-        rdbuf(&_sb);
-    }
+        : std::ostream(NULL), _sb(buf) { __builtin_trap() /* STUB: not implemented */; }
     IOBufOutputStream(IOBuf& buf, uint32_t block_size)
-        : std::ostream(NULL), _sb(buf, block_size) {
-        rdbuf(&_sb);
-    }
+        : std::ostream(NULL), _sb(buf, block_size) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     IOBufAsOutputStreamBuf _sb;
@@ -774,8 +768,8 @@ private:
 class IOBufAsSnappySource : public butil::snappy::Source {
 public:
     explicit IOBufAsSnappySource(const butil::IOBuf& buf)
-        : _buf(&buf), _stream(buf) {}
-    virtual ~IOBufAsSnappySource() {}
+        : _buf(&buf), _stream(buf) { __builtin_trap() /* STUB: not implemented */; }
+    virtual ~IOBufAsSnappySource() { __builtin_trap() /* STUB: not implemented */; }
 
     // Return the number of bytes left to read from the source
     size_t Available() const override;
@@ -796,7 +790,7 @@ private:
 class IOBufAsSnappySink : public butil::snappy::Sink {
 public:
     explicit IOBufAsSnappySink(butil::IOBuf& buf);
-    virtual ~IOBufAsSnappySink() {}
+    virtual ~IOBufAsSnappySink() { __builtin_trap() /* STUB: not implemented */; }
 
     // Append "bytes[0,n-1]" to this.
     void Append(const char* bytes, size_t n) override;
@@ -830,18 +824,11 @@ public:
         : IOBufAsZeroCopyOutputStream(this)
         , ZeroCopyStreamAsStreamBuf(this)
         , std::ostream(this)
-    { }
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    IOBuf& buf() {
-        this->shrink();
-        return *this;
-    }
-    void buf(const IOBuf& buf) {
-        *static_cast<IOBuf*>(this) = buf;
-    }
-    void move_to(IOBuf& target) {
-        target = Movable(buf());
-    }
+    IOBuf& buf() { __builtin_trap() /* STUB: not implemented */; }
+    void buf(const IOBuf& buf) { __builtin_trap() /* STUB: not implemented */; }
+    void move_to(IOBuf& target) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // Create IOBuf by appending data *faster*
@@ -867,13 +854,8 @@ public:
     // Returns 0 on success, -1 otherwise.
     int push_back(char c);
     
-    IOBuf& buf() {
-        shrink();
-        return _buf;
-    }
-    void move_to(IOBuf& target) {
-        target = IOBuf::Movable(buf());
-    }
+    IOBuf& buf() { __builtin_trap() /* STUB: not implemented */; }
+    void move_to(IOBuf& target) { __builtin_trap() /* STUB: not implemented */; }
     
 private:
     void shrink();
@@ -898,10 +880,10 @@ public:
     // Returning unsigned is safer than char which would be more error prone
     // to bitwise operations. For example: in "uint32_t value = *it", value
     // is (unexpected) 4294967168 when *it returns (char)128.
-    unsigned char operator*() const { return (unsigned char)*_block_begin; }
-    operator const void*() const { return (const void*)!!_bytes_left; }
+    unsigned char operator*() const { __builtin_trap() /* STUB: not implemented */; }
+    operator const void*() const { __builtin_trap() /* STUB: not implemented */; }
     void operator++();
-    void operator++(int) { return operator++(); }
+    void operator++(int) { __builtin_trap() /* STUB: not implemented */; }
     // Copy at most n bytes into buf, forwarding this iterator.
     // Returns bytes copied.
     size_t copy_and_forward(void* buf, size_t n);
@@ -912,7 +894,7 @@ public:
     // referenced rather than copied.
     size_t append_and_forward(butil::IOBuf* buf, size_t n);
     bool forward_one_block(const void** data, size_t* size);
-    size_t bytes_left() const { return _bytes_left; }
+    size_t bytes_left() const { __builtin_trap() /* STUB: not implemented */; }
 private:
     void try_next_block();
     const char* _block_begin;
@@ -932,9 +914,7 @@ private:
 #endif  // __cplusplus < 201103L
 namespace std {
 template <>
-inline void swap(butil::IOBuf& a, butil::IOBuf& b) {
-    return a.swap(b);
-}
+inline void swap(butil::IOBuf& a, butil::IOBuf& b) { __builtin_trap() /* STUB: not implemented */; }
 } // namespace std
 
 #include "butil/iobuf_inl.h"

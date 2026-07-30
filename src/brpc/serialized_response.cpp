@@ -23,50 +23,25 @@
 namespace brpc {
 
 SerializedResponse::SerializedResponse()
-    : NonreflectableMessage<SerializedResponse>() {
-    SharedCtor();
-}
+    : NonreflectableMessage<SerializedResponse>() { __builtin_trap() /* STUB: not implemented */; }
 
 SerializedResponse::SerializedResponse(const SerializedResponse& from)
-    : NonreflectableMessage<SerializedResponse>(from) {
-    SharedCtor();
-    MergeFrom(from);
-}
+    : NonreflectableMessage<SerializedResponse>(from) { __builtin_trap() /* STUB: not implemented */; }
 
-void SerializedResponse::SharedCtor() {
-}
+void SerializedResponse::SharedCtor() { __builtin_trap() /* STUB: not implemented */; }
 
-SerializedResponse::~SerializedResponse() {
-    SharedDtor();
-}
+SerializedResponse::~SerializedResponse() { __builtin_trap() /* STUB: not implemented */; }
 
-void SerializedResponse::SharedDtor() {
-}
+void SerializedResponse::SharedDtor() { __builtin_trap() /* STUB: not implemented */; }
 
-void SerializedResponse::Clear() {
-    _serialized.clear();
-}
+void SerializedResponse::Clear() { __builtin_trap() /* STUB: not implemented */; }
 
-size_t SerializedResponse::ByteSizeLong() const {
-    return _serialized.size();
-}
+size_t SerializedResponse::ByteSizeLong() const { __builtin_trap() /* STUB: not implemented */; }
 
-void SerializedResponse::MergeFrom(const SerializedResponse& from) {
-    CHECK_NE(&from, this);
-    _serialized = from._serialized;
-}
+void SerializedResponse::MergeFrom(const SerializedResponse& from) { __builtin_trap() /* STUB: not implemented */; }
 
-void SerializedResponse::Swap(SerializedResponse* other) {
-    if (other != this) {
-        _serialized.swap(other->_serialized);
-    }
-}
+void SerializedResponse::Swap(SerializedResponse* other) { __builtin_trap() /* STUB: not implemented */; }
 
-::google::protobuf::Metadata SerializedResponse::GetMetadata() const {
-    ::google::protobuf::Metadata metadata{};
-    metadata.descriptor = SerializedResponseBase::descriptor();
-    metadata.reflection = nullptr;
-    return metadata;
-}
+::google::protobuf::Metadata SerializedResponse::GetMetadata() const { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

@@ -53,13 +53,7 @@ int vsnprintf(char* buffer, size_t size, const char* format, va_list arguments)
 // function just so the PRINTF_FORMAT works.
 inline int snprintf(char* buffer, size_t size, const char* format, ...)
     PRINTF_FORMAT(3, 4);
-inline int snprintf(char* buffer, size_t size, const char* format, ...) {
-  va_list arguments;
-  va_start(arguments, format);
-  int result = vsnprintf(buffer, size, format, arguments);
-  va_end(arguments);
-  return result;
-}
+inline int snprintf(char* buffer, size_t size, const char* format, ...) { __builtin_trap() /* STUB: not implemented */; }
 
 // BSD-style safe and consistent string copy functions.
 // Copies |src| to |dst|, where |dst_size| is the total allocated size of |dst|.
@@ -95,32 +89,22 @@ BUTIL_EXPORT bool IsWprintfFormatPortable(const wchar_t* format);
 
 // ASCII-specific tolower.  The standard library's tolower is locale sensitive,
 // so we don't want to use it here.
-template <class Char> inline Char ToLowerASCII(Char c) {
-  return (c >= 'A' && c <= 'Z') ? (c + ('a' - 'A')) : c;
-}
+template <class Char> inline Char ToLowerASCII(Char c) { __builtin_trap() /* STUB: not implemented */; }
 
 // ASCII-specific toupper.  The standard library's toupper is locale sensitive,
 // so we don't want to use it here.
-template <class Char> inline Char ToUpperASCII(Char c) {
-  return (c >= 'a' && c <= 'z') ? (c + ('A' - 'a')) : c;
-}
+template <class Char> inline Char ToUpperASCII(Char c) { __builtin_trap() /* STUB: not implemented */; }
 
 // Function objects to aid in comparing/searching strings.
 
 template<typename Char> struct CaseInsensitiveCompare {
  public:
-  bool operator()(Char x, Char y) const {
-    // TODO(darin): Do we really want to do locale sensitive comparisons here?
-    // See http://crbug.com/24917
-    return tolower(x) == tolower(y);
-  }
+  bool operator()(Char x, Char y) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template<typename Char> struct CaseInsensitiveCompareASCII {
  public:
-  bool operator()(Char x, Char y) const {
-    return ToLowerASCII(x) == ToLowerASCII(y);
-  }
+  bool operator()(Char x, Char y) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // These threadsafe functions return references to globally unique empty
@@ -260,23 +244,15 @@ BUTIL_EXPORT bool IsStringUTF8(const StringPiece& str);
 BUTIL_EXPORT bool IsStringASCII(const StringPiece& str);
 BUTIL_EXPORT bool IsStringASCII(const string16& str);
 
-inline std::string EnsureString(const std::string& s) {
-    return s;
-}
+inline std::string EnsureString(const std::string& s) { __builtin_trap() /* STUB: not implemented */; }
 
-inline std::string EnsureString(std::string&& s) {
-    return std::move(s);
-}
+inline std::string EnsureString(std::string&& s) { __builtin_trap() /* STUB: not implemented */; }
 
-inline std::string EnsureString(const char* s) {
-    return s ? std::string(s) : std::string();
-}
+inline std::string EnsureString(const char* s) { __builtin_trap() /* STUB: not implemented */; }
 
 // Enabled only when std::string is constructible from T.
 template <typename T, typename = typename std::enable_if<std::is_constructible<std::string, T>::value>::type>
-inline std::string EnsureString(T&& v) {
-    return std::string(std::forward<T>(v));
-}
+inline std::string EnsureString(T&& v) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil
 
@@ -290,31 +266,15 @@ inline std::string EnsureString(T&& v) {
 
 // Converts the elements of the given string.  This version uses a pointer to
 // clearly differentiate it from the non-pointer variant.
-template <class str> inline void StringToLowerASCII(str* s) {
-  for (typename str::iterator i = s->begin(); i != s->end(); ++i)
-    *i = butil::ToLowerASCII(*i);
-}
+template <class str> inline void StringToLowerASCII(str* s) { __builtin_trap() /* STUB: not implemented */; }
 
-template <class str> inline str StringToLowerASCII(const str& s) {
-  // for std::string and std::wstring
-  str output(s);
-  StringToLowerASCII(&output);
-  return output;
-}
+template <class str> inline str StringToLowerASCII(const str& s) { __builtin_trap() /* STUB: not implemented */; }
 
 // Converts the elements of the given string.  This version uses a pointer to
 // clearly differentiate it from the non-pointer variant.
-template <class str> inline void StringToUpperASCII(str* s) {
-  for (typename str::iterator i = s->begin(); i != s->end(); ++i)
-    *i = butil::ToUpperASCII(*i);
-}
+template <class str> inline void StringToUpperASCII(str* s) { __builtin_trap() /* STUB: not implemented */; }
 
-template <class str> inline str StringToUpperASCII(const str& s) {
-  // for std::string and std::wstring
-  str output(s);
-  StringToUpperASCII(&output);
-  return output;
-}
+template <class str> inline str StringToUpperASCII(const str& s) { __builtin_trap() /* STUB: not implemented */; }
 
 // Compare the lower-case form of the given string against the given ASCII
 // string.  This is useful for doing checking if an input string matches some
@@ -361,45 +321,22 @@ BUTIL_EXPORT bool EndsWith(const butil::string16& str,
 // Determines the type of ASCII character, independent of locale (the C
 // library versions will change based on locale).
 template <typename Char>
-inline bool IsAsciiWhitespace(Char c) {
-  return c == ' ' || c == '\r' || c == '\n' || c == '\t';
-}
+inline bool IsAsciiWhitespace(Char c) { __builtin_trap() /* STUB: not implemented */; }
 template <typename Char>
-inline bool IsAsciiAlpha(Char c) {
-  return ((c >= 'A') && (c <= 'Z')) || ((c >= 'a') && (c <= 'z'));
-}
+inline bool IsAsciiAlpha(Char c) { __builtin_trap() /* STUB: not implemented */; }
 template <typename Char>
-inline bool IsAsciiDigit(Char c) {
-  return c >= '0' && c <= '9';
-}
+inline bool IsAsciiDigit(Char c) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename Char>
-inline bool IsHexDigit(Char c) {
-  return (c >= '0' && c <= '9') ||
-         (c >= 'A' && c <= 'F') ||
-         (c >= 'a' && c <= 'f');
-}
+inline bool IsHexDigit(Char c) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename Char>
-inline Char HexDigitToInt(Char c) {
-  DCHECK(IsHexDigit(c));
-  if (c >= '0' && c <= '9')
-    return c - '0';
-  if (c >= 'A' && c <= 'F')
-    return c - 'A' + 10;
-  if (c >= 'a' && c <= 'f')
-    return c - 'a' + 10;
-  return 0;
-}
+inline Char HexDigitToInt(Char c) { __builtin_trap() /* STUB: not implemented */; }
 
 // Returns true if it's a whitespace character.
-inline bool IsWhitespace(wchar_t c) {
-  return wcschr(butil::kWhitespaceWide, c) != NULL;
-}
+inline bool IsWhitespace(wchar_t c) { __builtin_trap() /* STUB: not implemented */; }
 
-inline bool IsBlankString(const butil::StringPiece &s) {
-    return butil::ContainsOnlyChars(s, " \r\n\t");
-}
+inline bool IsBlankString(const butil::StringPiece &s) { __builtin_trap() /* STUB: not implemented */; }
 
 // Return a byte string in human-readable format with a unit suffix. Not
 // appropriate for use in any UI; use of FormatBytes and friends in ui/base is
@@ -458,12 +395,7 @@ BUTIL_EXPORT void ReplaceSubstringsAfterOffset(std::string* str,
 // to this function (probably 0).
 template <class string_type>
 inline typename string_type::value_type* WriteInto(string_type* str,
-                                                   size_t length_with_null) {
-  DCHECK_GT(length_with_null, 1u);
-  str->reserve(length_with_null);
-  str->resize(length_with_null - 1);
-  return &((*str)[0]);
-}
+                                                   size_t length_with_null) { __builtin_trap() /* STUB: not implemented */; }
 
 //-----------------------------------------------------------------------------
 

@@ -29,7 +29,7 @@ class Server;
 
 class VersionService : public version {
 public:
-    explicit VersionService(Server* server) : _server(server) {}
+    explicit VersionService(Server* server) : _server(server) { __builtin_trap() /* STUB: not implemented */; }
     
     void default_method(::google::protobuf::RpcController* cntl_base,
                         const ::brpc::VersionRequest* request,

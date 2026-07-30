@@ -94,17 +94,11 @@ struct PositionOfSignBit {
 // Helper templates for integer manipulations.
 
 template <typename T>
-bool HasSignBit(T x) {
-  // Cast to unsigned since right shift on signed is undefined.
-  return !!(static_cast<typename UnsignedIntegerForSize<T>::type>(x) >>
-            PositionOfSignBit<T>::value);
-}
+bool HasSignBit(T x) { __builtin_trap() /* STUB: not implemented */; }
 
 // This wrapper undoes the standard integer promotions.
 template <typename T>
-T BinaryComplement(T x) {
-  return ~x;
-}
+T BinaryComplement(T x) { __builtin_trap() /* STUB: not implemented */; }
 
 // Here are the actual portable checked integer math implementations.
 // TODO(jschuh): Break this code out from the enable_if pattern and find a clean
@@ -112,49 +106,11 @@ T BinaryComplement(T x) {
 
 template <typename T>
 typename enable_if<std::numeric_limits<T>::is_integer, T>::type
-CheckedAdd(T x, T y, RangeConstraint* validity) {
-  // Since the value of x+y is undefined if we have a signed type, we compute
-  // it using the unsigned type of the same size.
-  typedef typename UnsignedIntegerForSize<T>::type UnsignedDst;
-  UnsignedDst ux = static_cast<UnsignedDst>(x);
-  UnsignedDst uy = static_cast<UnsignedDst>(y);
-  UnsignedDst uresult = ux + uy;
-  // Addition is valid if the sign of (x + y) is equal to either that of x or
-  // that of y.
-  if (std::numeric_limits<T>::is_signed) {
-    if (HasSignBit(BinaryComplement((uresult ^ ux) & (uresult ^ uy))))
-      *validity = RANGE_VALID;
-    else  // Direction of wrap is inverse of result sign.
-      *validity = HasSignBit(uresult) ? RANGE_OVERFLOW : RANGE_UNDERFLOW;
-
-  } else {  // Unsigned is either valid or overflow.
-    *validity = BinaryComplement(x) >= y ? RANGE_VALID : RANGE_OVERFLOW;
-  }
-  return static_cast<T>(uresult);
-}
+CheckedAdd(T x, T y, RangeConstraint* validity) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 typename enable_if<std::numeric_limits<T>::is_integer, T>::type
-CheckedSub(T x, T y, RangeConstraint* validity) {
-  // Since the value of x+y is undefined if we have a signed type, we compute
-  // it using the unsigned type of the same size.
-  typedef typename UnsignedIntegerForSize<T>::type UnsignedDst;
-  UnsignedDst ux = static_cast<UnsignedDst>(x);
-  UnsignedDst uy = static_cast<UnsignedDst>(y);
-  UnsignedDst uresult = ux - uy;
-  // Subtraction is valid if either x and y have same sign, or (x-y) and x have
-  // the same sign.
-  if (std::numeric_limits<T>::is_signed) {
-    if (HasSignBit(BinaryComplement((uresult ^ ux) & (ux ^ uy))))
-      *validity = RANGE_VALID;
-    else  // Direction of wrap is inverse of result sign.
-      *validity = HasSignBit(uresult) ? RANGE_OVERFLOW : RANGE_UNDERFLOW;
-
-  } else {  // Unsigned is either valid or underflow.
-    *validity = x >= y ? RANGE_VALID : RANGE_UNDERFLOW;
-  }
-  return static_cast<T>(uresult);
-}
+CheckedSub(T x, T y, RangeConstraint* validity) { __builtin_trap() /* STUB: not implemented */; }
 
 // Integer multiplication is a bit complicated. In the fast case we just
 // we just promote to a twice wider type, and range check the result. In the
@@ -164,54 +120,20 @@ template <typename T>
 typename enable_if<
     std::numeric_limits<T>::is_integer && sizeof(T) * 2 <= sizeof(uintmax_t),
     T>::type
-CheckedMul(T x, T y, RangeConstraint* validity) {
-  typedef typename TwiceWiderInteger<T>::type IntermediateType;
-  IntermediateType tmp =
-      static_cast<IntermediateType>(x) * static_cast<IntermediateType>(y);
-  *validity = DstRangeRelationToSrcRange<T>(tmp);
-  return static_cast<T>(tmp);
-}
+CheckedMul(T x, T y, RangeConstraint* validity) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 typename enable_if<std::numeric_limits<T>::is_integer&& std::numeric_limits<
                        T>::is_signed&&(sizeof(T) * 2 > sizeof(uintmax_t)),
                    T>::type
-CheckedMul(T x, T y, RangeConstraint* validity) {
-  // if either side is zero then the result will be zero.
-  if (!(x || y)) {
-    return RANGE_VALID;
-
-  } else if (x > 0) {
-    if (y > 0)
-      *validity =
-          x <= std::numeric_limits<T>::max() / y ? RANGE_VALID : RANGE_OVERFLOW;
-    else
-      *validity = y >= std::numeric_limits<T>::min() / x ? RANGE_VALID
-                                                         : RANGE_UNDERFLOW;
-
-  } else {
-    if (y > 0)
-      *validity = x >= std::numeric_limits<T>::min() / y ? RANGE_VALID
-                                                         : RANGE_UNDERFLOW;
-    else
-      *validity =
-          y >= std::numeric_limits<T>::max() / x ? RANGE_VALID : RANGE_OVERFLOW;
-  }
-
-  return x * y;
-}
+CheckedMul(T x, T y, RangeConstraint* validity) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 typename enable_if<std::numeric_limits<T>::is_integer &&
                        !std::numeric_limits<T>::is_signed &&
                        (sizeof(T) * 2 > sizeof(uintmax_t)),
                    T>::type
-CheckedMul(T x, T y, RangeConstraint* validity) {
-  *validity = (y == 0 || x <= std::numeric_limits<T>::max() / y)
-                  ? RANGE_VALID
-                  : RANGE_OVERFLOW;
-  return x * y;
-}
+CheckedMul(T x, T y, RangeConstraint* validity) { __builtin_trap() /* STUB: not implemented */; }
 
 // Division just requires a check for an invalid negation on signed min/-1.
 template <typename T>
@@ -219,76 +141,43 @@ T CheckedDiv(
     T x,
     T y,
     RangeConstraint* validity,
-    typename enable_if<std::numeric_limits<T>::is_integer, int>::type = 0) {
-  if (std::numeric_limits<T>::is_signed && x == std::numeric_limits<T>::min() &&
-      y == static_cast<T>(-1)) {
-    *validity = RANGE_OVERFLOW;
-    return std::numeric_limits<T>::min();
-  }
-
-  *validity = RANGE_VALID;
-  return x / y;
-}
+    typename enable_if<std::numeric_limits<T>::is_integer, int>::type = 0) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 typename enable_if<
     std::numeric_limits<T>::is_integer&& std::numeric_limits<T>::is_signed,
     T>::type
-CheckedMod(T x, T y, RangeConstraint* validity) {
-  *validity = y > 0 ? RANGE_VALID : RANGE_INVALID;
-  return x % y;
-}
+CheckedMod(T x, T y, RangeConstraint* validity) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 typename enable_if<
     std::numeric_limits<T>::is_integer && !std::numeric_limits<T>::is_signed,
     T>::type
-CheckedMod(T x, T y, RangeConstraint* validity) {
-  *validity = RANGE_VALID;
-  return x % y;
-}
+CheckedMod(T x, T y, RangeConstraint* validity) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 typename enable_if<
     std::numeric_limits<T>::is_integer&& std::numeric_limits<T>::is_signed,
     T>::type
-CheckedNeg(T value, RangeConstraint* validity) {
-  *validity =
-      value != std::numeric_limits<T>::min() ? RANGE_VALID : RANGE_OVERFLOW;
-  // The negation of signed min is min, so catch that one.
-  return -value;
-}
+CheckedNeg(T value, RangeConstraint* validity) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 typename enable_if<
     std::numeric_limits<T>::is_integer && !std::numeric_limits<T>::is_signed,
     T>::type
-CheckedNeg(T value, RangeConstraint* validity) {
-  // The only legal unsigned negation is zero.
-  *validity = value ? RANGE_UNDERFLOW : RANGE_VALID;
-  return static_cast<T>(
-      -static_cast<typename SignedIntegerForSize<T>::type>(value));
-}
+CheckedNeg(T value, RangeConstraint* validity) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 typename enable_if<
     std::numeric_limits<T>::is_integer&& std::numeric_limits<T>::is_signed,
     T>::type
-CheckedAbs(T value, RangeConstraint* validity) {
-  *validity =
-      value != std::numeric_limits<T>::min() ? RANGE_VALID : RANGE_OVERFLOW;
-  return std::abs(value);
-}
+CheckedAbs(T value, RangeConstraint* validity) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 typename enable_if<
     std::numeric_limits<T>::is_integer && !std::numeric_limits<T>::is_signed,
     T>::type
-CheckedAbs(T value, RangeConstraint* validity) {
-  // Absolute value of a positive is just its identiy.
-  *validity = RANGE_VALID;
-  return value;
-}
+CheckedAbs(T value, RangeConstraint* validity) { __builtin_trap() /* STUB: not implemented */; }
 
 // These are the floating point stubs that the compiler needs to see. Only the
 // negation operation is ever called.
@@ -311,16 +200,12 @@ BUTIL_FLOAT_ARITHMETIC_STUBS(Mod)
 template <typename T>
 typename enable_if<std::numeric_limits<T>::is_iec559, T>::type CheckedNeg(
     T value,
-    RangeConstraint*) {
-  return -value;
-}
+    RangeConstraint*) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 typename enable_if<std::numeric_limits<T>::is_iec559, T>::type CheckedAbs(
     T value,
-    RangeConstraint*) {
-  return std::abs(value);
-}
+    RangeConstraint*) { __builtin_trap() /* STUB: not implemented */; }
 
 // Floats carry around their validity state with them, but integers do not. So,
 // we wrap the underlying value in a specialization in order to hide that detail
@@ -355,23 +240,20 @@ class CheckedNumericState<T, NUMERIC_INTEGER> {
   template <typename Src, NumericRepresentation type>
   friend class CheckedNumericState;
 
-  CheckedNumericState() : value_(0), validity_(RANGE_VALID) {}
+  CheckedNumericState() : value_(0), validity_(RANGE_VALID) { __builtin_trap() /* STUB: not implemented */; }
 
   template <typename Src>
   CheckedNumericState(Src value, RangeConstraint validity)
       : value_(value),
         validity_(GetRangeConstraint(validity |
-                                     DstRangeRelationToSrcRange<T>(value))) {
-    COMPILE_ASSERT(std::numeric_limits<Src>::is_specialized,
-                   argument_must_be_numeric);
-  }
+                                     DstRangeRelationToSrcRange<T>(value))) { __builtin_trap() /* STUB: not implemented */; }
 
   // Copy constructor.
   template <typename Src>
   CheckedNumericState(const CheckedNumericState<Src>& rhs)
       : value_(static_cast<T>(rhs.value())),
         validity_(GetRangeConstraint(
-            rhs.validity() | DstRangeRelationToSrcRange<T>(rhs.value()))) {}
+            rhs.validity() | DstRangeRelationToSrcRange<T>(rhs.value()))) { __builtin_trap() /* STUB: not implemented */; }
 
   template <typename Src>
   explicit CheckedNumericState(
@@ -379,10 +261,10 @@ class CheckedNumericState<T, NUMERIC_INTEGER> {
       typename enable_if<std::numeric_limits<Src>::is_specialized, int>::type =
           0)
       : value_(static_cast<T>(value)),
-        validity_(DstRangeRelationToSrcRange<T>(value)) {}
+        validity_(DstRangeRelationToSrcRange<T>(value)) { __builtin_trap() /* STUB: not implemented */; }
 
-  RangeConstraint validity() const { return validity_; }
-  T value() const { return value_; }
+  RangeConstraint validity() const { __builtin_trap() /* STUB: not implemented */; }
+  T value() const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // Floating points maintain their own validity, but need translation wrappers.
@@ -395,52 +277,28 @@ class CheckedNumericState<T, NUMERIC_FLOATING> {
   template <typename Src, NumericRepresentation type>
   friend class CheckedNumericState;
 
-  CheckedNumericState() : value_(0.0) {}
+  CheckedNumericState() : value_(0.0) { __builtin_trap() /* STUB: not implemented */; }
 
   template <typename Src>
   CheckedNumericState(
       Src value,
       RangeConstraint validity,
-      typename enable_if<std::numeric_limits<Src>::is_integer, int>::type = 0) {
-    switch (DstRangeRelationToSrcRange<T>(value)) {
-      case RANGE_VALID:
-        value_ = static_cast<T>(value);
-        break;
-
-      case RANGE_UNDERFLOW:
-        value_ = -std::numeric_limits<T>::infinity();
-        break;
-
-      case RANGE_OVERFLOW:
-        value_ = std::numeric_limits<T>::infinity();
-        break;
-
-      case RANGE_INVALID:
-        value_ = std::numeric_limits<T>::quiet_NaN();
-        break;
-
-      default:
-        NOTREACHED();
-    }
-  }
+      typename enable_if<std::numeric_limits<Src>::is_integer, int>::type = 0) { __builtin_trap() /* STUB: not implemented */; }
 
   template <typename Src>
   explicit CheckedNumericState(
       Src value,
       typename enable_if<std::numeric_limits<Src>::is_specialized, int>::type =
           0)
-      : value_(static_cast<T>(value)) {}
+      : value_(static_cast<T>(value)) { __builtin_trap() /* STUB: not implemented */; }
 
   // Copy constructor.
   template <typename Src>
   CheckedNumericState(const CheckedNumericState<Src>& rhs)
-      : value_(static_cast<T>(rhs.value())) {}
+      : value_(static_cast<T>(rhs.value())) { __builtin_trap() /* STUB: not implemented */; }
 
-  RangeConstraint validity() const {
-    return GetRangeConstraint(value_ <= std::numeric_limits<T>::max(),
-                              value_ >= -std::numeric_limits<T>::max());
-  }
-  T value() const { return value_; }
+  RangeConstraint validity() const { __builtin_trap() /* STUB: not implemented */; }
+  T value() const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // For integers less than 128-bit and floats 32-bit or larger, we can distil

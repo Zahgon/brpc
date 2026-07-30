@@ -21,31 +21,19 @@ namespace brpc {
 namespace policy {
 
 ConstantConcurrencyLimiter::ConstantConcurrencyLimiter(int max_concurrency)
-    : _max_concurrency(max_concurrency) {
-}
+    : _max_concurrency(max_concurrency) { __builtin_trap() /* STUB: not implemented */; }
 
-bool ConstantConcurrencyLimiter::OnRequested(int current_concurrency, Controller*) {
-    return current_concurrency <= _max_concurrency;
-}
+bool ConstantConcurrencyLimiter::OnRequested(int current_concurrency, Controller*) { __builtin_trap() /* STUB: not implemented */; }
 
-void ConstantConcurrencyLimiter::OnResponded(int error_code, int64_t latency) {
-}
+void ConstantConcurrencyLimiter::OnResponded(int error_code, int64_t latency) { __builtin_trap() /* STUB: not implemented */; }
 
-int ConstantConcurrencyLimiter::MaxConcurrency() {
-    return _max_concurrency.load(butil::memory_order_relaxed);
-}
+int ConstantConcurrencyLimiter::MaxConcurrency() { __builtin_trap() /* STUB: not implemented */; }
 
 int ConstantConcurrencyLimiter::ResetMaxConcurrency(
-    const AdaptiveMaxConcurrency& amc) {
-    _max_concurrency.store(static_cast<int>(amc), butil::memory_order_relaxed);
-    return 0;
-}
+    const AdaptiveMaxConcurrency& amc) { __builtin_trap() /* STUB: not implemented */; }
 
 ConstantConcurrencyLimiter*
-ConstantConcurrencyLimiter::New(const AdaptiveMaxConcurrency& amc) const {
-    CHECK_EQ(amc.type(), AdaptiveMaxConcurrency::CONSTANT());
-    return new ConstantConcurrencyLimiter(static_cast<int>(amc));
-}
+ConstantConcurrencyLimiter::New(const AdaptiveMaxConcurrency& amc) const { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace policy
 }  // namespace brpc

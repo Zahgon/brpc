@@ -425,10 +425,7 @@ namespace file_util {
 
 // Functor for |ScopedFILE| (below).
 struct ScopedFILEClose {
-  inline void operator()(FILE* x) const {
-    if (x)
-      fclose(x);
-  }
+  inline void operator()(FILE* x) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // Automatically closes |FILE*|s.

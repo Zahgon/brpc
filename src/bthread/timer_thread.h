@@ -83,7 +83,7 @@ public:
 
     // Get identifier of internal pthread.
     // Returns (pthread_t)0 if start() is not called yet.
-    pthread_t thread_id() const { return _thread; }
+    pthread_t thread_id() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     // the timer thread will run this method.

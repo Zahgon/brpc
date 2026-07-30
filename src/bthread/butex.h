@@ -41,10 +41,7 @@ static const int64_t MIN_SLEEP_US = 2;
 void* butex_create();
 
 // Check width of user type before casting.
-template <typename T> T* butex_create_checked() {
-    BAIDU_CASSERT(sizeof(T) == sizeof(int), sizeof_T_must_equal_int);
-    return static_cast<T*>(butex_create());
-}
+template <typename T> T* butex_create_checked() { __builtin_trap() /* STUB: not implemented */; }
 
 // Destroy the butex.
 void butex_destroy(void* butex);

@@ -60,18 +60,14 @@ enum DisplayFilter {
 // If dump() returns false, Variable::dump_exposed() stops and returns -1.
 class Dumper {
 public:
-    virtual ~Dumper() { }
+    virtual ~Dumper() { __builtin_trap() /* STUB: not implemented */; }
     virtual bool dump(const std::string& name,
                       const butil::StringPiece& description) = 0;
     // Only for dumping value of multiple dimension var to prometheus service
     virtual bool dump_mvar(const std::string& name,
-                           const butil::StringPiece& description) {
-        return true;
-    }
+                           const butil::StringPiece& description) { __builtin_trap() /* STUB: not implemented */; }
     // Only for dumping comment of multiple dimension var to prometheus service
-    virtual bool dump_comment(const std::string&, const std::string& /*type*/) {
-        return true;
-    }
+    virtual bool dump_comment(const std::string&, const std::string& /*type*/) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // Options for Variable::dump_exposed().
@@ -97,7 +93,7 @@ struct DumpOptions {
 };
 
 struct SeriesOptions {
-    SeriesOptions() : fixed_length(true), test_only(false) {}
+    SeriesOptions() : fixed_length(true), test_only(false) { __builtin_trap() /* STUB: not implemented */; }
     
     bool fixed_length; // useless now
     bool test_only;
@@ -117,7 +113,7 @@ struct SeriesOptions {
 //     safely (provided that there's no non-const methods going on).
 class Variable {
 public:
-    Variable() {}
+    Variable() { __builtin_trap() /* STUB: not implemented */; }
     virtual ~Variable();
 
     // Implement this method to print the variable into ostream.
@@ -137,7 +133,7 @@ public:
     // The output will be ploted by flot.js
     // Returns 0 on success, 1 otherwise(this variable does not save series).
     virtual int describe_series(std::ostream&, const SeriesOptions&) const
-    { return 1; }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // Expose this variable globally so that it's counted in following
     // functions:
@@ -147,9 +143,7 @@ public:
     //   find_exposed
     // Return 0 on success, -1 otherwise.
     int expose(const butil::StringPiece& name,
-               DisplayFilter display_filter = DISPLAY_ON_ALL) {
-        return expose_impl(butil::StringPiece(), name, display_filter);
-    }
+               DisplayFilter display_filter = DISPLAY_ON_ALL) { __builtin_trap() /* STUB: not implemented */; }
  
     // Expose this variable with a prefix.
     // Example:
@@ -168,9 +162,7 @@ public:
     // Returns 0 on success, -1 otherwise.
     int expose_as(const butil::StringPiece& prefix,
                   const butil::StringPiece& name,
-                  DisplayFilter display_filter = DISPLAY_ON_ALL) {
-        return expose_impl(prefix, name, display_filter);
-    }
+                  DisplayFilter display_filter = DISPLAY_ON_ALL) { __builtin_trap() /* STUB: not implemented */; }
 
     // Hide this variable so that it's not counted in *_exposed functions.
     // Returns false if this variable is already hidden.
@@ -182,7 +174,7 @@ public:
     bool is_hidden() const;
 
     // Get exposed name. If this variable is not exposed, the name is empty.
-    const std::string& name() const { return _name; }
+    const std::string& name() const { __builtin_trap() /* STUB: not implemented */; }
 
     // ====================================================================
     
@@ -256,10 +248,7 @@ void to_underscored_name(std::string* out, const butil::StringPiece& name);
 // Make variables printable.
 namespace std {
 
-inline ostream& operator<<(ostream &os, const ::bvar::Variable &var) {
-    var.describe(os, false);
-    return os;
-}
+inline ostream& operator<<(ostream &os, const ::bvar::Variable &var) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace std
 

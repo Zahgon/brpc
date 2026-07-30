@@ -43,7 +43,7 @@ public:
     // Returns true when the ExecutionQueue is stopped and there will never be
     // more tasks and you can safely release all the related resources ever 
     // after.
-    bool is_queue_stopped() const { return _is_stopped; }
+    bool is_queue_stopped() const { __builtin_trap() /* STUB: not implemented */; }
     explicit operator bool() const;
 protected:
     TaskIteratorBase(TaskNode* head, ExecutionQueueBase* queue,
@@ -55,12 +55,12 @@ protected:
         , _high_priority(high_priority)
         , _should_break(false)
         , _num_iterated(0)
-    { operator++(); }
+    { __builtin_trap() /* STUB: not implemented */; }
     ~TaskIteratorBase();
     void operator++();
-    TaskNode* cur_node() const { return _cur_node; }
+    TaskNode* cur_node() const { __builtin_trap() /* STUB: not implemented */; }
 private:
-    int num_iterated() const { return _num_iterated; }
+    int num_iterated() const { __builtin_trap() /* STUB: not implemented */; }
     bool should_break_for_high_priority_tasks();
 
     TaskNode*               _cur_node;
@@ -94,7 +94,7 @@ public:
 
     TaskIterator() = delete;
     reference operator*() const;
-    pointer operator->() const { return &(operator*()); }
+    pointer operator->() const { __builtin_trap() /* STUB: not implemented */; }
     TaskIterator& operator++();
     void operator++(int);
 };

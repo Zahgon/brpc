@@ -52,28 +52,13 @@ static unsigned char s_favicon_array[] = {
 
 static pthread_once_t s_favicon_buf_once = PTHREAD_ONCE_INIT; 
 static butil::IOBuf* s_favicon_buf = NULL;
-static void InitFavIcon() {
-    s_favicon_buf = new butil::IOBuf;
-    s_favicon_buf->append((const void *)s_favicon_array, 
-                          arraysize(s_favicon_array));
-}
-static const butil::IOBuf& GetFavIcon() {
-    pthread_once(&s_favicon_buf_once, InitFavIcon);
-    return *s_favicon_buf;
-}
+static void InitFavIcon() { __builtin_trap() /* STUB: not implemented */; }
+static const butil::IOBuf& GetFavIcon() { __builtin_trap() /* STUB: not implemented */; }
 
 void GetFaviconService::default_method(
     ::google::protobuf::RpcController* controller,
     const GetFaviconRequest* /*request*/,
     GetFaviconResponse* /*response*/,
-    ::google::protobuf::Closure* done) {
-    Controller *cntl = (Controller*)controller;
-    cntl->http_response().set_content_type("image/x-icon");
-    cntl->response_attachment().clear();
-    cntl->response_attachment().append(GetFavIcon());
-    if (done) {
-        done->Run();
-    }
-}
+    ::google::protobuf::Closure* done) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

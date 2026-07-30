@@ -53,26 +53,26 @@ public:
     void Clear();
 
     // Get http version, 1.1 by default.
-    int major_version() const { return _version.first; }
-    int minor_version() const { return _version.second; }
+    int major_version() const { __builtin_trap() /* STUB: not implemented */; }
+    int minor_version() const { __builtin_trap() /* STUB: not implemented */; }
     // Change the http version
     void set_version(int http_major, int http_minor)
-    { _version = std::make_pair(http_major, http_minor); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // True if version of http is earlier than 1.1
     bool before_http_1_1() const
-    { return (major_version() * 10000 +  minor_version()) <= 10000; }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // True if the message is from HTTP2.
-    bool is_http2() const { return major_version() == 2; }
+    bool is_http2() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get/set "Content-Type".
     // possible values: "text/plain", "application/json" ...
     // NOTE: Equal to `GetHeader("Content-Type")', ·SetHeader("Content-Type")‘ (case-insensitive).
-    const std::string& content_type() const { return _content_type; }
-    void set_content_type(const std::string& type) { _content_type = type; }
-    void set_content_type(const char* type) { _content_type = type; }
-    std::string& mutable_content_type() { return _content_type; }
+    const std::string& content_type() const { __builtin_trap() /* STUB: not implemented */; }
+    void set_content_type(const std::string& type) { __builtin_trap() /* STUB: not implemented */; }
+    void set_content_type(const char* type) { __builtin_trap() /* STUB: not implemented */; }
+    std::string& mutable_content_type() { __builtin_trap() /* STUB: not implemented */; }
     
     // Get value of a header which is case-insensitive according to:
     //   https://www.w3.org/Protocols/rfc2616/rfc2616-sec4.html#sec4.2
@@ -93,7 +93,7 @@ public:
 
     // Remove all headers of key.
     void RemoveHeader(const char* key);
-    void RemoveHeader(const std::string& key) { RemoveHeader(key.c_str()); }
+    void RemoveHeader(const std::string& key) { __builtin_trap() /* STUB: not implemented */; }
 
     // Append value to a header. If the header already exists, separate
     // old value and new value with comma(,), two-byte delimiter of "; "
@@ -117,23 +117,23 @@ public:
     void AppendHeader(const std::string& key, const butil::StringPiece& value);
     
     // Get header iterators which are invalidated after calling AppendHeader()
-    HeaderIterator HeaderBegin() const { return _headers.begin(); }
-    HeaderIterator HeaderEnd() const { return _headers.end(); }
+    HeaderIterator HeaderBegin() const { __builtin_trap() /* STUB: not implemented */; }
+    HeaderIterator HeaderEnd() const { __builtin_trap() /* STUB: not implemented */; }
     // #headers
-    size_t HeaderCount() const { return _headers.size(); }
+    size_t HeaderCount() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get the URI object, check src/brpc/uri.h for details.
-    const URI& uri() const { return _uri; }
-    URI& uri() { return _uri; }
+    const URI& uri() const { __builtin_trap() /* STUB: not implemented */; }
+    URI& uri() { __builtin_trap() /* STUB: not implemented */; }
 
     // Get/set http method.
-    HttpMethod method() const { return _method; }
-    void set_method(const HttpMethod method) { _method = method; }
+    HttpMethod method() const { __builtin_trap() /* STUB: not implemented */; }
+    void set_method(const HttpMethod method) { __builtin_trap() /* STUB: not implemented */; }
 
     // Get/set status-code and reason-phrase. Notice that the const char*
     // returned by reason_phrase() will be invalidated after next call to
     // set_status_code().
-    int status_code() const { return _status_code; }
+    int status_code() const { __builtin_trap() /* STUB: not implemented */; }
     const char* reason_phrase() const;
     void set_status_code(int status_code);
 
@@ -153,7 +153,7 @@ public:
     //   "/FileService/123.txt"              "123.txt"
     //   "/FileService/mydir/123.txt"        "mydir/123.txt"
     //   "/FileService//mydir///123.txt//"   "mydir/123.txt"
-    const std::string& unresolved_path() const { return _unresolved_path; }
+    const std::string& unresolved_path() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
 friend class HttpMessage;
@@ -171,28 +171,18 @@ friend void policy::ProcessHttpRequest(InputMessageBase *msg);
 
     std::string& AddHeader(const std::string& key);
 
-    bool IsSetCookie(const std::string& key) const {
-        return _header_key_equal(key, SET_COOKIE);
-    }
+    bool IsSetCookie(const std::string& key) const { __builtin_trap() /* STUB: not implemented */; }
 
-    bool IsCookie(const std::string& key) const {
-        return _header_key_equal(key, COOKIE);
-    }
+    bool IsCookie(const std::string& key) const { __builtin_trap() /* STUB: not implemented */; }
 
-    bool IsContentType(const std::string& key) const {
-        return _header_key_equal(key, CONTENT_TYPE);
-    }
+    bool IsContentType(const std::string& key) const { __builtin_trap() /* STUB: not implemented */; }
 
     // Return true if the header can be folded in line,
     // otherwise, returns false, i.e., Set-Cookie header.
     // See comments of `AppendHeader'.
-    bool CanFoldedInLine(const std::string& key) {
-        return !IsSetCookie(key);
-    }
+    bool CanFoldedInLine(const std::string& key) { __builtin_trap() /* STUB: not implemented */; }
 
-    const char* HeaderValueDelimiter(const std::string& key) {
-        return IsCookie(key) ? "; " : ",";
-    }
+    const char* HeaderValueDelimiter(const std::string& key) { __builtin_trap() /* STUB: not implemented */; }
 
     HeaderKeyEqual _header_key_equal;
     HeaderMap _headers;

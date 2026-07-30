@@ -89,30 +89,7 @@ typedef int errno_t;
 #define EPOLLET 0x80000000
 #endif
 
-static inline int Copy64Byte(int8_t *dst, int8_t *src) {
-#ifdef LS64
-    asm volatile (
-        "mov x12, %0\n"
-        "mov x13, %1\n"
-        "ldr x4, [x12]\n"
-        "ldr x5, [x12, #8]\n"
-        "ldr x6, [x12, #16]\n"
-        "ldr x7, [x12, #24]\n"
-        "ldr x8, [x12, #32]\n"
-        "ldr x9, [x12, #40]\n"
-        "ldr x10, [x12, #48]\n"
-        "ldr x11, [x12, #56]\n"
-        "ST64B x4, [x13]\n"
-        :
-        : "r" (src), "r" (dst)
-        : "memory", "x4", "x5", "x6", "x7", "x8", "x9", "x10", "x11", "x12", "x13"
-    );
-    return EOK;
-#else
-    memcpy(dst, src, COPY_ALIGNED_DATA_BYTES);
-    return EOK;
-#endif
-}
+static inline int Copy64Byte(int8_t *dst, int8_t *src) { __builtin_trap() /* STUB: not implemented */; }
 
 #define SEC_TO_NSEC 1000000000
 #define MSEC_TO_NSEC 1000000
@@ -121,12 +98,7 @@ static inline int Copy64Byte(int8_t *dst, int8_t *src) {
 #define MAX_IP_PORT_STR_LEN 23
 #define DECIMAL_BASE 10
 
-static inline uint64_t GetCurNanoSeconds(void) {
-    struct timespec ts;
-    clock_gettime(CLOCK_MONOTONIC, &ts);
-    uint64_t timestamp = (uint64_t)ts.tv_sec * SEC_TO_NSEC + (uint64_t)ts.tv_nsec;
-    return timestamp;
-}
+static inline uint64_t GetCurNanoSeconds(void) { __builtin_trap() /* STUB: not implemented */; }
 
 #define FREE_PTR(ptr) \
     do {              \
@@ -166,17 +138,8 @@ typedef enum {
 #define ALIGN_BYTES 0x40
 #define CHECKED_ALIGN_BITS (ALIGN_BYTES - 1)
 
-static inline size_t Aligned64Offset(uint8_t *addr) {
-    return ((ALIGN_BYTES - (((size_t)(addr)) & CHECKED_ALIGN_BITS)) & CHECKED_ALIGN_BITS);
-}
+static inline size_t Aligned64Offset(uint8_t *addr) { __builtin_trap() /* STUB: not implemented */; }
 
-static inline RETURN_CODE HasTimedOut(const uint64_t start_time, const uint32_t timeout) {
-    uint64_t end_time = start_time + (uint64_t)timeout * SEC_TO_NSEC;
-    if (GetCurNanoSeconds() > end_time) {
-        LOG(ERROR) << "task time out " << timeout << " seconds.";
-        return UBRING_ERR;
-    }
-    return UBRING_OK;
-}
+static inline RETURN_CODE HasTimedOut(const uint64_t start_time, const uint32_t timeout) { __builtin_trap() /* STUB: not implemented */; }
 
 #endif // BRPC_COMMON_H

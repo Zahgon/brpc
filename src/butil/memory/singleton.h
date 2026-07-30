@@ -47,16 +47,10 @@ BUTIL_EXPORT subtle::AtomicWord WaitForInstance(subtle::AtomicWord* instance);
 template<typename Type>
 struct DefaultSingletonTraits {
   // Allocates the object.
-  static Type* New() {
-    // The parenthesis is very important here; it forces POD type
-    // initialization.
-    return new Type();
-  }
+  static Type* New() { __builtin_trap() /* STUB: not implemented */; }
 
   // Destroys the object.
-  static void Delete(Type* x) {
-    delete x;
-  }
+  static void Delete(Type* x) { __builtin_trap() /* STUB: not implemented */; }
 
   // Set to true to automatically register deletion of the object on process
   // exit. See below for the required call that makes this happen.
@@ -122,26 +116,15 @@ template <typename Type>
 struct StaticMemorySingletonTraits {
   // WARNING: User has to deal with get() in the singleton class
   // this is traits for returning NULL.
-  static Type* New() {
-    // Only constructs once and returns pointer; otherwise returns NULL.
-    if (butil::subtle::NoBarrier_AtomicExchange(&dead_, 1))
-      return NULL;
+  static Type* New() { __builtin_trap() /* STUB: not implemented */; }
 
-    return new(buffer_.void_data()) Type();
-  }
-
-  static void Delete(Type* p) {
-    if (p != NULL)
-      p->Type::~Type();
-  }
+  static void Delete(Type* p) { __builtin_trap() /* STUB: not implemented */; }
 
   static const bool kRegisterAtExit = true;
   static const bool kAllowedToAccessOnNonjoinableThread = true;
 
   // Exposed for unittesting.
-  static void Resurrect() {
-    butil::subtle::NoBarrier_Store(&dead_, 0);
-  }
+  static void Resurrect() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   static butil::AlignedMemory<sizeof(Type), ALIGNOF(Type)> buffer_;
@@ -239,57 +222,12 @@ class Singleton {
   // member.
 
   // Return a pointer to the one true instance of the class.
-  static Type* get() {
-    // The load has acquire memory ordering as the thread which reads the
-    // instance_ pointer must acquire visibility over the singleton data.
-    butil::subtle::AtomicWord value = butil::subtle::Acquire_Load(&instance_);
-    if (value != 0 && value != butil::internal::kBeingCreatedMarker) {
-      // See the corresponding HAPPENS_BEFORE below.
-      ANNOTATE_HAPPENS_AFTER(&instance_);
-      return reinterpret_cast<Type*>(value);
-    }
-
-    // Object isn't created yet, maybe we will get to create it, let's try...
-    if (butil::subtle::Acquire_CompareAndSwap(
-          &instance_, 0, butil::internal::kBeingCreatedMarker) == 0) {
-      // instance_ was NULL and is now kBeingCreatedMarker.  Only one thread
-      // will ever get here.  Threads might be spinning on us, and they will
-      // stop right after we do this store.
-      Type* newval = Traits::New();
-
-      // This annotation helps race detectors recognize correct lock-less
-      // synchronization between different threads calling get().
-      // See the corresponding HAPPENS_AFTER below and above.
-      ANNOTATE_HAPPENS_BEFORE(&instance_);
-      // Releases the visibility over instance_ to the readers.
-      butil::subtle::Release_Store(
-          &instance_, reinterpret_cast<butil::subtle::AtomicWord>(newval));
-
-      if (newval != NULL && Traits::kRegisterAtExit) {
-        butil::AtExitManager::RegisterCallback(OnExit, NULL);
-      }
-
-      return newval;
-    }
-
-    // We hit a race. Wait for the other thread to complete it.
-    value = butil::internal::WaitForInstance(&instance_);
-
-    // See the corresponding HAPPENS_BEFORE above.
-    ANNOTATE_HAPPENS_AFTER(&instance_);
-    return reinterpret_cast<Type*>(value);
-  }
+  static Type* get() { __builtin_trap() /* STUB: not implemented */; }
 
   // Adapter function for use with AtExit().  This should be called single
   // threaded, so don't use atomic operations.
   // Calling OnExit while singleton is in use by other threads is a mistake.
-  static void OnExit(void* /*unused*/) {
-    // AtExit should only ever be register after the singleton instance was
-    // created.  We should only ever get here with a valid instance_ pointer.
-    Traits::Delete(
-        reinterpret_cast<Type*>(butil::subtle::NoBarrier_Load(&instance_)));
-    instance_ = 0;
-  }
+  static void OnExit(void* /*unused*/) { __builtin_trap() /* STUB: not implemented */; }
   static butil::subtle::AtomicWord instance_;
 };
 

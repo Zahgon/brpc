@@ -6,10 +6,8 @@
 
 namespace butil {
 
-DefaultTickClock::~DefaultTickClock() {}
+DefaultTickClock::~DefaultTickClock() { __builtin_trap() /* STUB: not implemented */; }
 
-TimeTicks DefaultTickClock::NowTicks() {
-  return TimeTicks::Now();
-}
+TimeTicks DefaultTickClock::NowTicks() { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil

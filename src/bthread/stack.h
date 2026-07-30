@@ -39,12 +39,7 @@ struct StackStorage {
     unsigned valgrind_stack_id;
 
     // Clears all members.
-    void zeroize() {
-        stacksize = 0;
-        guardsize = 0;
-        bottom = NULL;
-        valgrind_stack_id = 0;
-    }
+    void zeroize() { __builtin_trap() /* STUB: not implemented */; }
 };
  
 // Allocate a piece of stack.

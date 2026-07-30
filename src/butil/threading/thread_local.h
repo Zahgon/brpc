@@ -83,23 +83,13 @@ struct BUTIL_EXPORT ThreadLocalPlatform {
 template <typename Type>
 class ThreadLocalPointer {
  public:
-  ThreadLocalPointer() : slot_() {
-    internal::ThreadLocalPlatform::AllocateSlot(&slot_);
-  }
+  ThreadLocalPointer() : slot_() { __builtin_trap() /* STUB: not implemented */; }
 
-  ~ThreadLocalPointer() {
-    internal::ThreadLocalPlatform::FreeSlot(slot_);
-  }
+  ~ThreadLocalPointer() { __builtin_trap() /* STUB: not implemented */; }
 
-  Type* Get() {
-    return static_cast<Type*>(
-        internal::ThreadLocalPlatform::GetValueFromSlot(slot_));
-  }
+  Type* Get() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Set(Type* ptr) {
-    internal::ThreadLocalPlatform::SetValueInSlot(
-        slot_, const_cast<void*>(static_cast<const void*>(ptr)));
-  }
+  void Set(Type* ptr) { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   typedef internal::ThreadLocalPlatform::SlotType SlotType;
@@ -111,16 +101,12 @@ class ThreadLocalPointer {
 
 class ThreadLocalBoolean {
  public:
-  ThreadLocalBoolean() {}
-  ~ThreadLocalBoolean() {}
+  ThreadLocalBoolean() { __builtin_trap() /* STUB: not implemented */; }
+  ~ThreadLocalBoolean() { __builtin_trap() /* STUB: not implemented */; }
 
-  bool Get() {
-    return tlp_.Get() != NULL;
-  }
+  bool Get() { __builtin_trap() /* STUB: not implemented */; }
 
-  void Set(bool val) {
-    tlp_.Set(val ? this : NULL);
-  }
+  void Set(bool val) { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   ThreadLocalPointer<void> tlp_;

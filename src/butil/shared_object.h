@@ -34,38 +34,29 @@ friend void intrusive_ptr_add_ref(SharedObject*);
 friend void intrusive_ptr_release(SharedObject*);
 
 public:
-    SharedObject() : _nref(0) { }
-    int ref_count() const { return _nref.load(butil::memory_order_relaxed); }
+    SharedObject() : _nref(0) { __builtin_trap() /* STUB: not implemented */; }
+    int ref_count() const { __builtin_trap() /* STUB: not implemented */; }
     
     // Add ref and returns the ref_count seen before added.
     // The effect is basically same as butil::intrusive_ptr<T>(obj).detach()
     // except that the latter one does not return the seen ref_count which is
     // useful in some scenarios.
     int AddRefManually()
-    { return _nref.fetch_add(1, butil::memory_order_relaxed); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // Remove one ref, if the ref_count hit zero, delete this object.
     // Same as butil::intrusive_ptr<T>(obj, false).reset(NULL)
-    void RemoveRefManually() {
-        if (_nref.fetch_sub(1, butil::memory_order_release) == 1) {
-            butil::atomic_thread_fence(butil::memory_order_acquire);
-            delete this;
-        }
-    }
+    void RemoveRefManually() { __builtin_trap() /* STUB: not implemented */; }
 
 protected:
-    virtual ~SharedObject() { }
+    virtual ~SharedObject() { __builtin_trap() /* STUB: not implemented */; }
 private:
     butil::atomic<int> _nref;
 };
 
-inline void intrusive_ptr_add_ref(SharedObject* obj) {
-    obj->AddRefManually();
-}
+inline void intrusive_ptr_add_ref(SharedObject* obj) { __builtin_trap() /* STUB: not implemented */; }
 
-inline void intrusive_ptr_release(SharedObject* obj) {
-    obj->RemoveRefManually();
-}
+inline void intrusive_ptr_release(SharedObject* obj) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace butil
 

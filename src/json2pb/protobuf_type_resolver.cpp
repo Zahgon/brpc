@@ -23,14 +23,7 @@ using google::protobuf::DescriptorPool;
 using google::protobuf::util::TypeResolver;
 using google::protobuf::util::NewTypeResolverForDescriptorPool;
 
-TypeResolverUniqueptr GetTypeResolver(const google::protobuf::Message& message) {
-    auto pool = message.GetDescriptor()->file()->pool();
-    bool is_generated_pool = pool == DescriptorPool::generated_pool();
-    TypeResolver* resolver = is_generated_pool
-        ? butil::get_leaky_singleton<TypeResolver>()
-        : NewTypeResolverForDescriptorPool(PROTOBUF_TYPE_URL_PREFIX, pool);
-    return { resolver, TypeResolverDeleter(is_generated_pool) };
-}
+TypeResolverUniqueptr GetTypeResolver(const google::protobuf::Message& message) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace json2pb
 

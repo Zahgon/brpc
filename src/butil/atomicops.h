@@ -193,27 +193,9 @@ Atomic64 Release_Load(volatile const Atomic64* ptr);
 
 namespace std {
 
-BUTIL_FORCE_INLINE void atomic_thread_fence(memory_order v) {
-    switch (v) {
-    case memory_order_relaxed:
-        break;
-    case memory_order_consume:
-    case memory_order_acquire:
-    case memory_order_release:
-    case memory_order_acq_rel:
-        __asm__ __volatile__("" : : : "memory");
-        break;
-    case memory_order_seq_cst:
-        __asm__ __volatile__("mfence" : : : "memory");
-        break;
-    }
-}
+BUTIL_FORCE_INLINE void atomic_thread_fence(memory_order v) { __builtin_trap() /* STUB: not implemented */; }
 
-BUTIL_FORCE_INLINE void atomic_signal_fence(memory_order v) {
-    if (v != memory_order_relaxed) {
-        __asm__ __volatile__("" : : : "memory");
-    }
-}
+BUTIL_FORCE_INLINE void atomic_signal_fence(memory_order v) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace std
 
@@ -231,12 +213,9 @@ using ::std::atomic_thread_fence;
 using ::std::atomic_signal_fence;
 template <typename T> class atomic : public ::std::atomic<T> {
 public:
-    atomic() {}
-    atomic(T v) : ::std::atomic<T>(v) {}
-    atomic& operator=(T v) {
-        this->store(v);
-        return *this;
-    }
+    atomic() { __builtin_trap() /* STUB: not implemented */; }
+    atomic(T v) : ::std::atomic<T>(v) { __builtin_trap() /* STUB: not implemented */; }
+    atomic& operator=(T v) { __builtin_trap() /* STUB: not implemented */; }
 private:
     DISALLOW_COPY_AND_ASSIGN(atomic);
     // Make sure memory layout of std::atomic<T> and boost::atomic<T>
@@ -259,12 +238,9 @@ using ::boost::atomic_thread_fence;
 using ::boost::atomic_signal_fence;
 template <typename T> class atomic : public ::boost::atomic<T> {
 public:
-    atomic() {}
-    atomic(T v) : ::boost::atomic<T>(v) {}
-    atomic& operator=(T v) {
-        this->store(v);
-        return *this;
-    }
+    atomic() { __builtin_trap() /* STUB: not implemented */; }
+    atomic(T v) : ::boost::atomic<T>(v) { __builtin_trap() /* STUB: not implemented */; }
+    atomic& operator=(T v) { __builtin_trap() /* STUB: not implemented */; }
 private:
     DISALLOW_COPY_AND_ASSIGN(atomic);
     // Make sure memory layout of std::atomic<T> and boost::atomic<T>
@@ -290,34 +266,27 @@ template <typename T> struct static_atomic {
     T val;
 
     // NOTE: the memory_order parameters must be present.
-    T load(memory_order o) { return ref().load(o); }
-    void store(T v, memory_order o) { return ref().store(v, o); }
-    T exchange(T v, memory_order o) { return ref().exchange(v, o); }
+    T load(memory_order o) { __builtin_trap() /* STUB: not implemented */; }
+    void store(T v, memory_order o) { __builtin_trap() /* STUB: not implemented */; }
+    T exchange(T v, memory_order o) { __builtin_trap() /* STUB: not implemented */; }
     bool compare_exchange_weak(T& e, T d, memory_order o)
-    { return ref().compare_exchange_weak(e, d, o); }
+    { __builtin_trap() /* STUB: not implemented */; }
     bool compare_exchange_weak(T& e, T d, memory_order so, memory_order fo)
-    { return ref().compare_exchange_weak(e, d, so, fo); }
+    { __builtin_trap() /* STUB: not implemented */; }
     bool compare_exchange_strong(T& e, T d, memory_order o)
-    { return ref().compare_exchange_strong(e, d, o); }
+    { __builtin_trap() /* STUB: not implemented */; }
     bool compare_exchange_strong(T& e, T d, memory_order so, memory_order fo)
-    { return ref().compare_exchange_strong(e, d, so, fo); }
-    T fetch_add(T v, memory_order o) { return ref().fetch_add(v, o); }
-    T fetch_sub(T v, memory_order o) { return ref().fetch_sub(v, o); }
-    T fetch_and(T v, memory_order o) { return ref().fetch_and(v, o); }
-    T fetch_or(T v, memory_order o) { return ref().fetch_or(v, o); }
-    T fetch_xor(T v, memory_order o) { return ref().fetch_xor(v, o); }
-    static_atomic& operator=(T v) {
-        store(v, memory_order_seq_cst);
-        return *this;
-    }
+    { __builtin_trap() /* STUB: not implemented */; }
+    T fetch_add(T v, memory_order o) { __builtin_trap() /* STUB: not implemented */; }
+    T fetch_sub(T v, memory_order o) { __builtin_trap() /* STUB: not implemented */; }
+    T fetch_and(T v, memory_order o) { __builtin_trap() /* STUB: not implemented */; }
+    T fetch_or(T v, memory_order o) { __builtin_trap() /* STUB: not implemented */; }
+    T fetch_xor(T v, memory_order o) { __builtin_trap() /* STUB: not implemented */; }
+    static_atomic& operator=(T v) { __builtin_trap() /* STUB: not implemented */; }
 private:
     DISALLOW_ASSIGN(static_atomic);
     BAIDU_CASSERT(sizeof(T) == sizeof(atomic<T>), size_must_match);
-    atomic<T>& ref() {
-        // Suppress strict-alias warnings.
-        atomic<T>* p = reinterpret_cast<atomic<T>*>(&val);
-        return *p;
-    }
+    atomic<T>& ref() { __builtin_trap() /* STUB: not implemented */; }
 };
 } // namespace butil
 

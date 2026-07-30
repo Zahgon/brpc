@@ -25,17 +25,9 @@ namespace brpc {
 namespace policy {
 
 ParseResult ParseRdmaHandshake(butil::IOBuf* source, Socket* socket,
-                               bool /*read_eof*/, const void* /*arg*/) {
-    return rdma::ExecuteServerHandshake(source, socket);
-}
+                               bool /*read_eof*/, const void* /*arg*/) { __builtin_trap() /* STUB: not implemented */; }
 
-void ProcessRdmaHandshake(InputMessageBase* msg) {
-    // ParseRdmaHandshake replies inline and only ever returns
-    // NOT_ENOUGH_DATA / TRY_OTHERS / hard errors, never a real message, so this
-    // must never run. Keep a placeholder (required for server registration).
-    DestroyingPtr<InputMessageBase> destroying_msg(msg);
-    CHECK(false) << "ProcessRdmaHandshake should never be called";
-}
+void ProcessRdmaHandshake(InputMessageBase* msg) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace policy
 }  // namespace brpc

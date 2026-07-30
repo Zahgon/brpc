@@ -45,7 +45,7 @@ public:
     // eg:
     // printf("%d", options.max_concurrency)                  // compile error
     // printf("%s", options.max_concurrency.value().c_str()) // ok
-    ~AdaptiveMaxConcurrency() {}
+    ~AdaptiveMaxConcurrency() { __builtin_trap() /* STUB: not implemented */; }
 
     void operator=(int max_concurrency);
     void operator=(const butil::StringPiece& value);
@@ -54,13 +54,13 @@ public:
     // 0  for type="unlimited"
     // >0 for type="constant"
     // <0 for type="user-defined"
-    operator int() const { return _max_concurrency; }
-    operator TimeoutConcurrencyConf() const { return _timeout_conf; }
+    operator int() const { __builtin_trap() /* STUB: not implemented */; }
+    operator TimeoutConcurrencyConf() const { __builtin_trap() /* STUB: not implemented */; }
 
     // "unlimited" for type="unlimited"
     // "10" "20" "30" for type="constant"
     // "user-defined" for type="user-defined"
-    const std::string& value() const { return _value; }
+    const std::string& value() const { __builtin_trap() /* STUB: not implemented */; }
 
     // "unlimited", "constant" or "user-defined"
     const std::string& type() const;
@@ -77,7 +77,7 @@ public:
         return s_constant;
     }
 
-    void SetConcurrencyLimiter(ConcurrencyLimiter* cl) { _cl = cl; }
+    void SetConcurrencyLimiter(ConcurrencyLimiter* cl) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     std::string _value;
@@ -87,27 +87,19 @@ private:
     ConcurrencyLimiter* _cl{nullptr};
 };
 
-inline std::ostream& operator<<(std::ostream& os, const AdaptiveMaxConcurrency& amc) {
-    return os << amc.value();
-}
+inline std::ostream& operator<<(std::ostream& os, const AdaptiveMaxConcurrency& amc) { __builtin_trap() /* STUB: not implemented */; }
 
 bool operator==(const AdaptiveMaxConcurrency& adaptive_concurrency,
                        const butil::StringPiece& concurrency);
 
 inline bool operator==(const butil::StringPiece& concurrency,
-                       const AdaptiveMaxConcurrency& adaptive_concurrency) {
-    return adaptive_concurrency == concurrency;
-}
+                       const AdaptiveMaxConcurrency& adaptive_concurrency) { __builtin_trap() /* STUB: not implemented */; }
 
 inline bool operator!=(const AdaptiveMaxConcurrency& adaptive_concurrency,
-                       const butil::StringPiece& concurrency) {
-    return !(adaptive_concurrency == concurrency);
-}
+                       const butil::StringPiece& concurrency) { __builtin_trap() /* STUB: not implemented */; }
 
 inline bool operator!=(const butil::StringPiece& concurrency,
-                  const AdaptiveMaxConcurrency& adaptive_concurrency) {
-    return !(adaptive_concurrency == concurrency);
-}
+                  const AdaptiveMaxConcurrency& adaptive_concurrency) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace brpc
 

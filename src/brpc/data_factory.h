@@ -28,7 +28,7 @@ namespace brpc {
 // Method implementations of this interface should be thread-safe
 class DataFactory {
 public:
-    virtual ~DataFactory() {}
+    virtual ~DataFactory() { __builtin_trap() /* STUB: not implemented */; }
 
     // Implement this method to create a piece of data
     // Returns the data, NULL on error.
@@ -42,7 +42,7 @@ public:
     //   true:  the data can be kept for future reuse
     //   false: the data is improper to be reused and should be sent to 
     //          DestroyData() immediately after calling this method
-    virtual bool ResetData(void*) const { return true; }
+    virtual bool ResetData(void*) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 } // namespace brpc

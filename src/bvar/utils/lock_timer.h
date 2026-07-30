@@ -106,39 +106,23 @@ namespace bvar {
 // as pthread_mutex_t
 template <typename Mutex>
 struct MutexConstructor {
-    bool operator()(Mutex*) const { return true; }
+    bool operator()(Mutex*) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <typename Mutex>
 struct MutexDestructor {
-    bool operator()(Mutex*) const { return true; }
+    bool operator()(Mutex*) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // Specialize for pthread_mutex_t
 template <>
 struct MutexConstructor<pthread_mutex_t> {
-    bool operator()(pthread_mutex_t* mutex) const { 
-#ifndef NDEBUG
-        const int rc = pthread_mutex_init(mutex, nullptr);
-        CHECK_EQ(0, rc) << "Fail to init pthread_mutex, " << berror(rc);
-        return rc == 0;
-#else
-        return pthread_mutex_init(mutex, nullptr) == 0;
-#endif
-    }
+    bool operator()(pthread_mutex_t* mutex) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <>
 struct MutexDestructor<pthread_mutex_t> {
-    bool operator()(pthread_mutex_t* mutex) const { 
-#ifndef NDEBUG
-        const int rc = pthread_mutex_destroy(mutex);
-        CHECK_EQ(0, rc) << "Fail to destroy pthread_mutex, " << berror(rc);
-        return rc == 0;
-#else
-        return pthread_mutex_destroy(mutex) == 0;
-#endif
-    }
+    bool operator()(pthread_mutex_t* mutex) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 namespace detail {
@@ -154,32 +138,19 @@ public:
                                   MCtor, MDtor>     self_type;
 
     explicit MutexWithRecorderBase(recorder_type &recorder)
-        : _recorder(&recorder) {
-        MCtor()(&_mutex);
-    }
+        : _recorder(&recorder) { __builtin_trap() /* STUB: not implemented */; }
 
-    MutexWithRecorderBase() : _recorder(nullptr) {
-        MCtor()(&_mutex);
-    }
+    MutexWithRecorderBase() : _recorder(nullptr) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~MutexWithRecorderBase() {
-        MDtor()(&_mutex);
-    }
+    ~MutexWithRecorderBase() { __builtin_trap() /* STUB: not implemented */; }
 
-    void set_recorder(recorder_type& recorder) {
-        _recorder = &recorder;
-    }
+    void set_recorder(recorder_type& recorder) { __builtin_trap() /* STUB: not implemented */; }
 
-    mutex_type& mutex() { return _mutex; }
-    operator mutex_type&() { return _mutex; }
+    mutex_type& mutex() { __builtin_trap() /* STUB: not implemented */; }
+    operator mutex_type&() { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename T>
-    self_type& operator<<(T value) {
-        if (_recorder) {
-            *_recorder << value;
-        }
-        return *this;
-    }
+    self_type& operator<<(T value) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     mutex_type          _mutex;
@@ -193,17 +164,13 @@ class LockGuardBase {
     DISALLOW_COPY_AND_ASSIGN(LockGuardBase);
 public:
     LockGuardBase(Mutex& m)
-        : _timer(m), _lock_guard(m.mutex()) {
-        _timer.timer.stop();
-    }
+        : _timer(m), _lock_guard(m.mutex()) { __builtin_trap() /* STUB: not implemented */; }
 private:
     // This trick makes the recoding happens after the destructor of _lock_guard
     struct TimerAndMutex {
         TimerAndMutex(Mutex &m)
-            : timer(butil::Timer::STARTED), mutex(&m) {}
-        ~TimerAndMutex() {
-            *mutex << timer.u_elapsed();
-        }
+            : timer(butil::Timer::STARTED), mutex(&m) { __builtin_trap() /* STUB: not implemented */; }
+        ~TimerAndMutex() { __builtin_trap() /* STUB: not implemented */; }
         butil::Timer timer;
         Mutex* mutex;
     };
@@ -220,96 +187,39 @@ public:
     typedef Mutex                   mutex_type;
     explicit UniqueLockBase(mutex_type& mutex) 
         : _timer(butil::Timer::STARTED), _lock(mutex.mutex()),
-          _mutex(&mutex) {
-        _timer.stop();
-    }
+          _mutex(&mutex) { __builtin_trap() /* STUB: not implemented */; }
 
     UniqueLockBase(mutex_type& mutex, std::defer_lock_t defer_lock) 
-        : _timer(), _lock(mutex.mutex(), defer_lock), _mutex(&mutex) {
-    }
+        : _timer(), _lock(mutex.mutex(), defer_lock), _mutex(&mutex) { __builtin_trap() /* STUB: not implemented */; }
 
     UniqueLockBase(mutex_type& mutex, std::try_to_lock_t try_to_lock)
         : _timer(butil::Timer::STARTED)
         , _lock(mutex.mutex(), try_to_lock)
-        , _mutex(&mutex) {
-    
-        _timer.stop();
-        if (!owns_lock()) {
-            *_mutex << _timer.u_elapsed();
-        }
-    }
+        , _mutex(&mutex) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~UniqueLockBase() {
-        if (_lock.owns_lock()) {
-            unlock();
-        }
-    }
+    ~UniqueLockBase() { __builtin_trap() /* STUB: not implemented */; }
 
-    operator std::unique_lock<typename Mutex::mutex_type>&() { return _lock; }
-    void lock() {
-        _timer.start();
-        _lock.lock();
-        _timer.stop();
-    }
+    operator std::unique_lock<typename Mutex::mutex_type>&() { __builtin_trap() /* STUB: not implemented */; }
+    void lock() { __builtin_trap() /* STUB: not implemented */; }
 
-    bool try_lock() { 
-        _timer.start();
-        const bool rc = _lock.try_lock(); 
-        _timer.stop();
-        if (!rc) {
-            _mutex->recorder() << _timer.u_elapsed();
-        }
-        return rc;
-    }
+    bool try_lock() { __builtin_trap() /* STUB: not implemented */; }
 
-    void unlock() { 
-        _lock.unlock(); 
-        // Recorde the time out of the critical section
-        *_mutex << _timer.u_elapsed();
-    }
+    void unlock() { __builtin_trap() /* STUB: not implemented */; }
 
-    mutex_type* release() {
-        if (_lock.owns_lock()) {
-            // We have to recorde this time in the critical section owtherwise
-            // the event will be lost
-            *_mutex << _timer.u_elapsed();
-        }
-        mutex_type* saved_mutex = _mutex;
-        _mutex = nullptr;
-        _lock.release();
-        return saved_mutex;
-    }
+    mutex_type* release() { __builtin_trap() /* STUB: not implemented */; }
 
-    mutex_type* mutex() { return _mutex; }
-    bool owns_lock() const { return _lock.owns_lock(); }
-    operator bool() const { return static_cast<bool>(_lock); }
+    mutex_type* mutex() { __builtin_trap() /* STUB: not implemented */; }
+    bool owns_lock() const { __builtin_trap() /* STUB: not implemented */; }
+    operator bool() const { __builtin_trap() /* STUB: not implemented */; }
 
 #if __cplusplus >= 201103L
     template <class Rep, class Period>
     bool try_lock_for(
-            const std::chrono::duration<Rep, Period>& timeout_duration) {
-        _timer.start();
-        const bool rc = _lock.try_lock_for(timeout_duration);
-        _timer.stop();
-        if (!rc) {
-            *_mutex <<  _timer.u_elapsed();
-        }
-        return rc;
-    }
+            const std::chrono::duration<Rep, Period>& timeout_duration) { __builtin_trap() /* STUB: not implemented */; }
 
     template <class Clock, class Duration>
     bool try_lock_until(
-            const std::chrono::time_point<Clock,Duration>& timeout_time ) {
-        _timer.start();
-        const bool rc = _lock.try_lock_until(timeout_time);
-        _timer.stop();
-        if (!rc) {
-            // Out of the criticle section. Otherwise the time will be recorded
-            // in unlock
-            *_mutex << _timer.u_elapsed();
-        }
-        return rc;
-    }
+            const std::chrono::time_point<Clock,Duration>& timeout_time ) { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 private:
@@ -333,9 +243,9 @@ struct MutexWithRecorder
 
     explicit MutexWithRecorder(IntRecorder& recorder)
         : Base(recorder)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    MutexWithRecorder() : Base() {}
+    MutexWithRecorder() : Base() { __builtin_trap() /* STUB: not implemented */; }
 
 };
 
@@ -351,8 +261,8 @@ struct MutexWithLatencyRecorder
 
     explicit MutexWithLatencyRecorder(LatencyRecorder& recorder)
         : Base(recorder)
-    {}
-    MutexWithLatencyRecorder() : Base() {}
+    { __builtin_trap() /* STUB: not implemented */; }
+    MutexWithLatencyRecorder() : Base() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 }  // namespace bvar
@@ -369,7 +279,7 @@ public:
             LockGuardBase<bvar::MutexWithRecorder<Mutex> > Base;
     explicit lock_guard(::bvar::MutexWithRecorder<Mutex> &mutex) 
         : Base(mutex)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <typename Mutex>
@@ -381,7 +291,7 @@ public:
             LockGuardBase<bvar::MutexWithLatencyRecorder<Mutex> > Base;
     explicit lock_guard(::bvar::MutexWithLatencyRecorder<Mutex> &mutex) 
         : Base(mutex)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <typename Mutex>
@@ -395,15 +305,15 @@ public:
 
     explicit unique_lock(mutex_type& mutex) 
         : Base(mutex)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
     unique_lock(mutex_type& mutex, std::defer_lock_t defer_lock) 
         : Base(mutex, defer_lock)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
     unique_lock(mutex_type& mutex, std::try_to_lock_t try_to_lock)
         : Base(mutex, try_to_lock)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <typename Mutex>
@@ -417,15 +327,15 @@ public:
 
     explicit unique_lock(mutex_type& mutex) 
         : Base(mutex)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
     unique_lock(mutex_type& mutex, std::defer_lock_t defer_lock) 
         : Base(mutex, defer_lock)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 
     unique_lock(mutex_type& mutex, std::try_to_lock_t try_to_lock)
         : Base(mutex, try_to_lock)
-    {}
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 
 }  // namespace std

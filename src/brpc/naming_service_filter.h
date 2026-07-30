@@ -26,7 +26,7 @@ namespace brpc {
 
 class NamingServiceFilter {
 public:
-    virtual ~NamingServiceFilter() {}
+    virtual ~NamingServiceFilter() { __builtin_trap() /* STUB: not implemented */; }
 
     // Return true to take this `server' as a candidate to issue RPC
     // Return false to filter it out

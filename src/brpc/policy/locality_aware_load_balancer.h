@@ -72,7 +72,7 @@ private:
         int64_t Update(const CallInfo&, size_t index);
 
         // Weight of self. Notice that this value may change at any time.
-        int64_t volatile_value() const { return _weight; }
+        int64_t volatile_value() const { __builtin_trap() /* STUB: not implemented */; }
 
         struct AddInflightResult {
             bool chosen;
@@ -85,7 +85,7 @@ private:
         void Describe(std::ostream& os, int64_t now);
 
         int64_t Disable();
-        bool Disabled() const { return _base_weight < 0; }
+        bool Disabled() const { __builtin_trap() /* STUB: not implemented */; }
         int64_t MarkOld(size_t index);
         std::pair<int64_t, int64_t> ClearOld();
 
@@ -117,11 +117,7 @@ private:
         std::vector<ServerInfo> weight_tree;
         butil::FlatMap<SocketId, size_t> server_map;
 
-        Servers() {
-            if (server_map.init(1024, 70) != 0) {
-                LOG(WARNING) << "Fail to init server_map";
-            }
-        }
+        Servers() { __builtin_trap() /* STUB: not implemented */; }
 
         // Add diff to left_weight of all parent nodes of node `index'.
         // Not require position `index' to exist.
@@ -140,11 +136,8 @@ private:
     static bool RemoveAll(Servers& bg, const Servers& fg);
 
     // Add a entry to _left_weights.
-    butil::atomic<int64_t>* PushLeft() {
-        _left_weights.push_back(0);
-        return (butil::atomic<int64_t>*)&_left_weights.back();
-    }
-    void PopLeft() { _left_weights.pop_back(); }
+    butil::atomic<int64_t>* PushLeft() { __builtin_trap() /* STUB: not implemented */; }
+    void PopLeft() { __builtin_trap() /* STUB: not implemented */; }
 
     butil::atomic<int64_t> _total;
     butil::DoublyBufferedData<Servers> _db_servers;
@@ -153,70 +146,17 @@ private:
 };
 
 inline void LocalityAwareLoadBalancer::Servers::UpdateParentWeights(
-    int64_t diff, size_t index) const {
-    while (index != 0) {
-        const size_t parent_index = (index - 1) >> 1;
-        if ((parent_index << 1) + 1 == index) {  // left child
-            weight_tree[parent_index].left->fetch_add(
-                diff, butil::memory_order_relaxed);
-        }
-        index = parent_index;
-    }
-}
+    int64_t diff, size_t index) const { __builtin_trap() /* STUB: not implemented */; }
 
 inline int64_t LocalityAwareLoadBalancer::Weight::ResetWeight(
-    size_t index, int64_t now_us) {
-    int64_t new_weight = _base_weight;
-    if (_begin_time_count > 0) {
-        const int64_t inflight_delay =
-            now_us - _begin_time_sum / _begin_time_count;
-        const int64_t punish_latency =
-            (int64_t)(_avg_latency * FLAGS_punish_inflight_ratio);
-        if (inflight_delay >= punish_latency && _avg_latency > 0) {
-            new_weight = new_weight * punish_latency / inflight_delay;
-        }
-    }
-    if (new_weight < FLAGS_min_weight) {
-        new_weight = FLAGS_min_weight;
-    }
-    const int64_t old_weight = _weight;
-    _weight = new_weight;
-    const int64_t diff = new_weight - old_weight;
-    if (_old_index == index && diff != 0) {
-        _old_diff_sum += diff;
-    }
-    return diff;
-}
+    size_t index, int64_t now_us) { __builtin_trap() /* STUB: not implemented */; }
 
 inline LocalityAwareLoadBalancer::Weight::AddInflightResult
 LocalityAwareLoadBalancer::Weight::AddInflight(
-    const SelectIn& in, size_t index, int64_t dice) {
-    BAIDU_SCOPED_LOCK(_mutex);
-    if (Disabled()) {
-        AddInflightResult r = { false, 0 };
-        return r;
-    }
-    const int64_t diff = ResetWeight(index, in.begin_time_us);
-    if (_weight < dice) {
-        // inflight delay makes the weight too small to choose.
-        AddInflightResult r = { false, diff };
-        return r;
-    }
-    _begin_time_sum += in.begin_time_us;
-    ++_begin_time_count;
-    AddInflightResult r = { true, diff };
-    return r;
-}
+    const SelectIn& in, size_t index, int64_t dice) { __builtin_trap() /* STUB: not implemented */; }
 
 inline int64_t LocalityAwareLoadBalancer::Weight::MarkFailed(
-    size_t index, int64_t avg_weight) {
-    BAIDU_SCOPED_LOCK(_mutex);
-    if (_base_weight <= avg_weight) {
-        return 0;
-    }
-    _base_weight = avg_weight;
-    return ResetWeight(index, 0);
-}
+    size_t index, int64_t avg_weight) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace policy
 } // namespace brpc

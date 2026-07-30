@@ -30,223 +30,28 @@ namespace ubring {
 DEFINE_int32(ub_shm_type, 1, "shm type: 1-ipc; 2-ub_ring");
 static SHM_TYPE g_shm_type;
 
-static bool CheckInputShmParam(SHM *shm) {
-    if (shm == NULL) {
-        LOG(ERROR) << "Input Param shm is NULL.";
-        return false;
-    }
+static bool CheckInputShmParam(SHM *shm) { __builtin_trap() /* STUB: not implemented */; }
 
-    size_t name_len = strlen(shm->name);
-    if (name_len <= 0 || name_len > SHM_MAX_NAME_LEN) {
-        LOG(ERROR) << "Shm name=" << shm->name << ", length=" << shm->len 
-                   << ", which is not between 1 and " << SHM_MAX_NAME_LEN;
-        return false;
-    }
+RETURN_CODE ShmMgrInit(void) { __builtin_trap() /* STUB: not implemented */; }
 
-    if (shm->len <= 0) {
-        LOG(ERROR) << "Shm length=" << shm->len << " is invalid.";
-        return false;
-    }
+void ShmMgrFini(void) { __builtin_trap() /* STUB: not implemented */; }
 
-    if (shm->len < SHM_ALLOC_UNIT_SIZE || (shm->len & (SHM_ALLOC_UNIT_SIZE - 1)) != 0) {
-        LOG(ERROR) << "Shm length=" << shm->len << " need to be (1..n) * 4MB.";
-        return false;
-    }
+void SetShmType(SHM_TYPE type) { __builtin_trap() /* STUB: not implemented */; }
 
-    return true;
-}
+RETURN_CODE ShmLocalMalloc(SHM *shm) { __builtin_trap() /* STUB: not implemented */; }
 
-RETURN_CODE ShmMgrInit(void) {
-    if (UNLIKELY(FLAGS_ub_shm_type >= (int32_t)SHM_TYPE_UNSUPPORT || FLAGS_ub_shm_type <= (int32_t)SHM_TYPE_UB)) {
-        LOG(ERROR) << "Shm type config=" << FLAGS_ub_shm_type << " is not supported.";
-        return UBRING_ERR;
-    }
+RETURN_CODE ShmLocalCalloc(SHM *shm) { __builtin_trap() /* STUB: not implemented */; }
 
-    g_shm_type = (SHM_TYPE)FLAGS_ub_shm_type;
-    if (g_shm_type == SHM_TYPE_UBS) {
-        if (UbsShmInit() != UBRING_OK) {
-            LOG(ERROR) << "Init beiming ubs shm failed.";
-            return UBRING_ERR;
-        }
-    }
-    LOG(INFO) << "shm mgr init success, shm type=" << g_shm_type;
-    return UBRING_OK;
-}
+RETURN_CODE ShmLocalFree(SHM *shm) { __builtin_trap() /* STUB: not implemented */; }
 
-void ShmMgrFini(void) {
-    if (g_shm_type == SHM_TYPE_UBS) {
-        if (UbsShmFini() != UBRING_OK) {
-            LOG(ERROR) << "Fini beiming ubs shm failed.";
-            return;
-        }
-    }
-    LOG(INFO) << "shm mgr fini success, shm type=" << g_shm_type;
-}
+RETURN_CODE ShmRemoteMalloc(SHM *shm) { __builtin_trap() /* STUB: not implemented */; }
 
-void SetShmType(SHM_TYPE type) {
-    g_shm_type = type;
-}
+RETURN_CODE ShmRemoteFree(SHM *shm) { __builtin_trap() /* STUB: not implemented */; }
 
-RETURN_CODE ShmLocalMalloc(SHM *shm) {
-    if (UNLIKELY(!CheckInputShmParam(shm))) {
-        LOG(ERROR) << "Input param shm is invalid.";
-        return SHM_ERR_INPUT_INVALID;
-    }
+RETURN_CODE ShmLocalMmap(SHM *shm, int prot) { __builtin_trap() /* STUB: not implemented */; }
 
-    RETURN_CODE rc = UBRING_OK;
-    switch (g_shm_type) {
-        case SHM_TYPE_IPC:
-            rc = IpcShmLocalMalloc(shm);
-            break;
-        case SHM_TYPE_UBS:
-            rc = UbsShmLocalMalloc(shm);
-            break;
-        default:
-            rc = SHM_ERR;
-            LOG(ERROR) << "Unsupported shm type.";
-    }
-    return rc;
-}
+RETURN_CODE ShmMunmap(SHM *shm) { __builtin_trap() /* STUB: not implemented */; }
 
-RETURN_CODE ShmLocalCalloc(SHM *shm) {
-    RETURN_CODE rc = ShmLocalMalloc(shm);
-    if (UNLIKELY(rc != UBRING_OK)) {
-        LOG(ERROR) << "Failed to alloc local shm.";
-        return rc;
-    }
-    if (UNLIKELY(shm->addr == NULL)) {
-        LOG(ERROR) << "Local shm=" << shm->name << " allocated with NULL address.";
-        ShmFree(shm);
-        return SHM_ERR;
-    }
-    memset(shm->addr, 0, shm->len);
-    return UBRING_OK;
-}
-
-RETURN_CODE ShmLocalFree(SHM *shm) {
-    if (UNLIKELY(!CheckInputShmParam(shm))) {
-        LOG(ERROR) << "Input param shm is invalid.";
-        return SHM_ERR_INPUT_INVALID;
-    }
-
-    RETURN_CODE rc = UBRING_OK;
-    switch (g_shm_type) {
-        case SHM_TYPE_IPC:
-            rc = IpcShmLocalFree(shm);
-            break;
-        case SHM_TYPE_UBS:
-            rc = UbsShmLocalFree(shm);
-            break;
-        default:
-            rc = SHM_ERR;
-            LOG(ERROR) << "Unsupported shm type.";
-    }
-    return rc;
-}
-
-RETURN_CODE ShmRemoteMalloc(SHM *shm) {
-    if (UNLIKELY(!CheckInputShmParam(shm))) {
-        LOG(ERROR) << "Input param shm is invalid.";
-        return SHM_ERR_INPUT_INVALID;
-    }
-
-    RETURN_CODE rc = UBRING_OK;
-    switch (g_shm_type) {
-        case SHM_TYPE_IPC:
-            rc = IpcShmRemoteMalloc(shm);
-            break;
-        case SHM_TYPE_UBS:
-            rc = UbsShmRemoteMalloc(shm);
-            break;
-        default:
-            rc = SHM_ERR;
-            LOG(ERROR) << "Unsupported shm type.";
-    }
-    return rc;
-}
-
-RETURN_CODE ShmRemoteFree(SHM *shm) {
-    if (UNLIKELY(!CheckInputShmParam(shm))) {
-        LOG(ERROR) << "Input param shm is invalid.";
-        return SHM_ERR_INPUT_INVALID;
-    }
-
-    RETURN_CODE rc = UBRING_OK;
-    switch (g_shm_type) {
-        case SHM_TYPE_IPC:
-            rc = IpcShmRemoteFree(shm);
-            break;
-        case SHM_TYPE_UBS:
-            rc = UbsShmRemoteFree(shm);
-            break;
-        default:
-            rc = SHM_ERR;
-            LOG(ERROR) << "Unsupported shm type.";
-    }
-    return rc;
-}
-
-RETURN_CODE ShmLocalMmap(SHM *shm, int prot) {
-    if (UNLIKELY(!CheckInputShmParam(shm))) {
-        LOG(ERROR) << "Input param shm is invalid.";
-        return SHM_ERR_INPUT_INVALID;
-    }
-
-    RETURN_CODE rc = UBRING_OK;
-    switch (g_shm_type) {
-        case SHM_TYPE_IPC:
-            rc = IpcShmLocalMmap(shm, prot);
-            break;
-        case SHM_TYPE_UBS:
-            rc = UbsShmLocalMmap(shm, prot);
-            break;
-        default:
-            rc = SHM_ERR;
-            LOG(ERROR) << "Unsupported shm type.";
-    }
-    return rc;
-}
-
-RETURN_CODE ShmMunmap(SHM *shm) {
-    if (UNLIKELY(!CheckInputShmParam(shm))) {
-        LOG(ERROR) << "Input param shm is invalid.";
-        return SHM_ERR_INPUT_INVALID;
-    }
-
-    RETURN_CODE rc = UBRING_OK;
-    switch (g_shm_type) {
-        case SHM_TYPE_IPC:
-            rc = IpcShmMunmap(shm);
-            break;
-        case SHM_TYPE_UBS:
-            rc = UbsShmMunmap(shm);
-            break;
-        default:
-            rc = SHM_ERR;
-            LOG(ERROR) << "Unsupported shm type.";
-    }
-    return rc;
-}
-
-RETURN_CODE ShmFree(SHM *shm) {
-    if (UNLIKELY(!CheckInputShmParam(shm))) {
-        LOG(ERROR) << "Input param shm is invalid.";
-        return SHM_ERR_INPUT_INVALID;
-    }
-
-    RETURN_CODE rc = UBRING_OK;
-    switch (g_shm_type) {
-        case SHM_TYPE_IPC:
-            rc = IpcShmFree(shm);
-            break;
-        case SHM_TYPE_UBS:
-            rc = UbsShmFree(shm);
-            break;
-        default:
-            rc = SHM_ERR;
-            LOG(ERROR) << "Unsupported shm type.";
-    }
-    return rc;
-}
+RETURN_CODE ShmFree(SHM *shm) { __builtin_trap() /* STUB: not implemented */; }
 }
 }

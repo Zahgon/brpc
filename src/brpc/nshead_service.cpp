@@ -25,37 +25,15 @@ namespace brpc {
 
 BAIDU_CASSERT(sizeof(nshead_t) == 36, sizeof_nshead_must_be_36);
 
-NsheadService::NsheadService() : _additional_space(0) {
-    _status = new MethodStatus;
-}
+NsheadService::NsheadService() : _additional_space(0) { __builtin_trap() /* STUB: not implemented */; }
 
 NsheadService::NsheadService(const NsheadServiceOptions& options)
-    : _status(NULL), _additional_space(options.additional_space) {
-    if (options.generate_status) {
-        _status = new MethodStatus;
-    }
-}
+    : _status(NULL), _additional_space(options.additional_space) { __builtin_trap() /* STUB: not implemented */; }
 
-NsheadService::~NsheadService() {
-    delete _status;
-    _status = NULL;
-}
+NsheadService::~NsheadService() { __builtin_trap() /* STUB: not implemented */; }
 
-void NsheadService::Describe(std::ostream &os, const DescribeOptions&) const {
-    os << butil::class_name_str(*this);
-}
+void NsheadService::Describe(std::ostream &os, const DescribeOptions&) const { __builtin_trap() /* STUB: not implemented */; }
 
-void NsheadService::Expose(const butil::StringPiece& prefix) {
-    _cached_name = butil::class_name_str(*this);
-    if (_status == NULL) {
-        return;
-    }
-    std::string s;
-    s.reserve(prefix.size() + 1 + _cached_name.size());
-    s.append(prefix.data(), prefix.size());
-    s.push_back('_');
-    s.append(_cached_name);
-    _status->Expose(s);
-}
+void NsheadService::Expose(const butil::StringPiece& prefix) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

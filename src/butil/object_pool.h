@@ -53,7 +53,7 @@ template <typename T> struct ObjectPoolBlockMaxItem {
 //       ObjectPoolBlockMaxSize<T>::value,
 //       ObjectPoolBlockMaxItem<T>::value * sizeof(T))
 template <typename T> struct ObjectPoolFreeChunkMaxItem {
-    static size_t value() { return 256; }
+    static size_t value() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // ObjectPool calls this function on newly constructed objects. If this
@@ -61,7 +61,7 @@ template <typename T> struct ObjectPoolFreeChunkMaxItem {
 // get_object() shall return NULL. This is useful when the constructor
 // failed internally(namely ENOMEM).
 template <typename T> struct ObjectPoolValidator {
-    static bool validate(const T*) { return true; }
+    static bool validate(const T*) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 //
@@ -75,39 +75,29 @@ struct ObjectPoolWithASanPoison : true_type {};
 namespace butil {
 
 // Whether if FreeChunk of LocalPool is empty.
-template <typename T> inline bool local_pool_free_empty() {
-    return ObjectPool<T>::singleton()->local_free_empty();
-}
+template <typename T> inline bool local_pool_free_empty() { __builtin_trap() /* STUB: not implemented */; }
 
 // Get an object typed |T|. The object should be cleared before usage.
 // NOTE: If there are no arguments, T must be default-constructible.
 template <typename T, typename... Args>
-inline T* get_object(Args&&... args) {
-    return ObjectPool<T>::singleton()->get_object(std::forward<Args>(args)...);
-}
+inline T* get_object(Args&&... args) { __builtin_trap() /* STUB: not implemented */; }
 
 // Return the object |ptr| back. The object is NOT destructed and will be
 // returned by later get_object<T>. Similar with free/delete, validity of
 // the object is not checked, user shall not return a not-yet-allocated or
 // already-returned object otherwise behavior is undefined.
 // Returns 0 when successful, -1 otherwise.
-template <typename T> inline int return_object(T* ptr) {
-    return ObjectPool<T>::singleton()->return_object(ptr);
-}
+template <typename T> inline int return_object(T* ptr) { __builtin_trap() /* STUB: not implemented */; }
 
 // Reclaim all allocated objects typed T if caller is the last thread called
 // this function, otherwise do nothing. You rarely need to call this function
 // manually because it's called automatically when each thread quits.
-template <typename T> inline void clear_objects() {
-    ObjectPool<T>::singleton()->clear_objects();
-}
+template <typename T> inline void clear_objects() { __builtin_trap() /* STUB: not implemented */; }
 
 // Get description of objects typed T.
 // This function is possibly slow because it iterates internal structures.
 // Don't use it frequently like a "getter" function.
-template <typename T> ObjectPoolInfo describe_objects() {
-    return ObjectPool<T>::singleton()->describe_objects();
-}
+template <typename T> ObjectPoolInfo describe_objects() { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil
 

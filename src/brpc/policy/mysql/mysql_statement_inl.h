@@ -35,27 +35,11 @@ struct MysqlStatementId {
 typedef butil::FlatMap<SocketId, MysqlStatementId> MysqlStatementKVMap;
 typedef butil::DoublyBufferedData<MysqlStatementKVMap> MysqlStatementDBD;
 
-inline size_t my_init_kv(MysqlStatementKVMap& m) {
-    if (FLAGS_mysql_statement_map_size < 100) {
-        FLAGS_mysql_statement_map_size = 100;
-    }
-    m.init(FLAGS_mysql_statement_map_size);
-    return 1;
-}
+inline size_t my_init_kv(MysqlStatementKVMap& m) { __builtin_trap() /* STUB: not implemented */; }
 
-inline size_t my_update_kv(MysqlStatementKVMap& m, SocketId key, MysqlStatementId value) {
-    MysqlStatementId* p = m.seek(key);
-    if (p == NULL) {
-        m.insert(key, value);
-    } else {
-        *p = value;
-    }
-    return 1;
-}
+inline size_t my_update_kv(MysqlStatementKVMap& m, SocketId key, MysqlStatementId value) { __builtin_trap() /* STUB: not implemented */; }
 
-inline size_t my_delete_k(MysqlStatementKVMap& m, SocketId key) {
-    return m.erase(key);
-}
+inline size_t my_delete_k(MysqlStatementKVMap& m, SocketId key) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace brpc
 #endif

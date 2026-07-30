@@ -37,19 +37,11 @@ class ScopeGuard<Callback> {
 public:
     ScopeGuard(ScopeGuard&& other) noexcept
         : _callback(std::move(other._callback))
-        , _dismiss(other._dismiss) {
-        other.dismiss();
-    }
+        , _dismiss(other._dismiss) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~ScopeGuard() noexcept {
-        if(!_dismiss) {
-            _callback();
-        }
-    }
+    ~ScopeGuard() noexcept { __builtin_trap() /* STUB: not implemented */; }
 
-    void dismiss() noexcept {
-        _dismiss = true;
-    }
+    void dismiss() noexcept { __builtin_trap() /* STUB: not implemented */; }
 
     ScopeGuard() = delete;
     ScopeGuard(const ScopeGuard&) = delete;
@@ -62,7 +54,7 @@ friend ScopeGuard<Callback> MakeScopeGuard<Callback>(Callback&& callback) noexce
 
     explicit ScopeGuard(Callback&& callback) noexcept
         :_callback(std::forward<Callback>(callback))
-        , _dismiss(false) {}
+        , _dismiss(false) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     Callback _callback;
@@ -73,9 +65,7 @@ private:
 // It can be instantiated with a lambda function, a std::function<void()>,
 // a functor, or a void(*)() function pointer.
 template<typename Callback>
-ScopeGuard<Callback> MakeScopeGuard(Callback&& callback) noexcept {
-    return ScopeGuard<Callback>{ std::forward<Callback>(callback)};
-}
+ScopeGuard<Callback> MakeScopeGuard(Callback&& callback) noexcept { __builtin_trap() /* STUB: not implemented */; }
 
 namespace internal {
 // for BRPC_SCOPE_EXIT.
@@ -83,9 +73,7 @@ enum class ScopeExitHelper {};
 
 template<typename Callback>
 ScopeGuard<Callback>
-operator+(ScopeExitHelper, Callback&& callback) {
-    return MakeScopeGuard(std::forward<Callback>(callback));
-}
+operator+(ScopeExitHelper, Callback&& callback) { __builtin_trap() /* STUB: not implemented */; }
 } // namespace internal
 } // namespace butil
 

@@ -28,48 +28,28 @@ namespace butil {
 template <typename T>
 class PtrContainer {
 public:
-    PtrContainer() : _ptr(NULL) {}
+    PtrContainer() : _ptr(NULL) { __builtin_trap() /* STUB: not implemented */; }
 
-    explicit PtrContainer(T* obj) : _ptr(obj) {}
+    explicit PtrContainer(T* obj) : _ptr(obj) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~PtrContainer() {
-        delete _ptr;
-    }
+    ~PtrContainer() { __builtin_trap() /* STUB: not implemented */; }
 
     PtrContainer(const PtrContainer& rhs)
-        : _ptr(rhs._ptr ? new T(*rhs._ptr) : NULL) {}
+        : _ptr(rhs._ptr ? new T(*rhs._ptr) : NULL) { __builtin_trap() /* STUB: not implemented */; }
     
-    void operator=(const PtrContainer& rhs) {
-        if (this == &rhs) {
-            return;
-        }
+    void operator=(const PtrContainer& rhs) { __builtin_trap() /* STUB: not implemented */; }
 
-        if (rhs._ptr) {
-            if (_ptr) {
-                *_ptr = *rhs._ptr;
-            } else {
-                _ptr = new T(*rhs._ptr);
-            }
-        } else {
-            delete _ptr;
-            _ptr = NULL;
-        }
-    }
+    T* get() const { __builtin_trap() /* STUB: not implemented */; }
 
-    T* get() const { return _ptr; }
+    void reset(T* ptr) { __builtin_trap() /* STUB: not implemented */; }
 
-    void reset(T* ptr) {
-        delete _ptr;
-        _ptr = ptr;
-    }
+    operator void*() const { __builtin_trap() /* STUB: not implemented */; }
 
-    operator void*() const { return _ptr; }
+    explicit operator bool() const { __builtin_trap() /* STUB: not implemented */; }
 
-    explicit operator bool() const { return get() != NULL; }
+    T& operator*() const { __builtin_trap() /* STUB: not implemented */; }
 
-    T& operator*() const { return *get(); }
-
-    T* operator->() const { return get(); }
+    T* operator->() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     T* _ptr;

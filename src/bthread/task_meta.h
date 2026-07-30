@@ -53,9 +53,7 @@ const static LocalStorage LOCAL_STORAGE_INIT = BTHREAD_LOCAL_STORAGE_INITIALIZER
 
 EXTERN_BAIDU_VOLATILE_THREAD_LOCAL(LocalStorage, tls_bls);
 
-inline LocalStorage* tls_bls_ptr() {
-    return BAIDU_GET_PTR_VOLATILE_THREAD_LOCAL(tls_bls);
-}
+inline LocalStorage* tls_bls_ptr() { __builtin_trap() /* STUB: not implemented */; }
 
 enum TaskStatus {
     TASK_STATUS_UNKNOWN,
@@ -129,33 +127,15 @@ struct TaskMeta {
 public:
     // Only initialize [Not Reset] fields, other fields will be reset in
     // bthread_start* functions
-    TaskMeta() {
-        pthread_spin_init(&version_lock, 0);
-        version_butex = butex_create_checked<uint32_t>();
-        *version_butex = 1;
-        pthread_mutex_init(&trace_lock, NULL);
-    }
+    TaskMeta() { __builtin_trap() /* STUB: not implemented */; }
         
-    ~TaskMeta() {
-        pthread_mutex_destroy(&trace_lock);
-        butex_destroy(version_butex);
-        version_butex = NULL;
-        pthread_spin_destroy(&version_lock);
-    }
+    ~TaskMeta() { __builtin_trap() /* STUB: not implemented */; }
 
-    void set_stack(ContextualStack* s) {
-        stack = s;
-    }
+    void set_stack(ContextualStack* s) { __builtin_trap() /* STUB: not implemented */; }
 
-    ContextualStack* release_stack() {
-        ContextualStack* tmp = stack;
-        stack = NULL;
-        return tmp;
-    }
+    ContextualStack* release_stack() { __builtin_trap() /* STUB: not implemented */; }
 
-    StackType stack_type() const {
-        return static_cast<StackType>(attr.stack_type);
-    }
+    StackType stack_type() const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // Global callback for creating a new bthread span when creating a new bthread.

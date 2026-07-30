@@ -8,15 +8,8 @@
 
 namespace butil {
 
-void CancellationFlag::Set() {
-#if !defined(NDEBUG)
-  DCHECK_EQ(set_on_, PlatformThread::CurrentId());
-#endif
-  butil::subtle::Release_Store(&flag_, 1);
-}
+void CancellationFlag::Set() { __builtin_trap() /* STUB: not implemented */; }
 
-bool CancellationFlag::IsSet() const {
-  return butil::subtle::Acquire_Load(&flag_) != 0;
-}
+bool CancellationFlag::IsSet() const { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil

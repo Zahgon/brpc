@@ -35,69 +35,8 @@
 #endif
 namespace butil {
 
-ssize_t ReadCommandLine(char* buf, size_t len, bool with_args) {
-#if defined(OS_LINUX)
-    butil::fd_guard fd(open("/proc/self/cmdline", O_RDONLY));
-    if (fd < 0) {
-        LOG(ERROR) << "Fail to open /proc/self/cmdline";
-        return -1;
-    }
-    ssize_t nr = read(fd, buf, len);
-    if (nr <= 0) {
-        LOG(ERROR) << "Fail to read /proc/self/cmdline";
-        return -1;
-    }
-#elif defined(OS_MACOSX)
-    static pid_t pid = getpid();
-    std::ostringstream oss;
-    char cmdbuf[32];
-    snprintf(cmdbuf, sizeof(cmdbuf), "ps -p %ld -o command=", (long)pid);
-    if (butil::read_command_output(oss, cmdbuf) != 0) {
-        LOG(ERROR) << "Fail to read cmdline";
-        return -1;
-    }
-    const std::string& result = oss.str();
-    ssize_t nr = std::min(result.size(), len);
-    memcpy(buf, result.data(), nr);
-#else
-    #error Not Implemented
-#endif
+ssize_t ReadCommandLine(char* buf, size_t len, bool with_args) { __builtin_trap() /* STUB: not implemented */; }
 
-    if (with_args) {
-        if ((size_t)nr == len) {
-            return len;
-        }
-        for (ssize_t i = 0; i < nr; ++i) {
-            if (buf[i] == '\0') {
-                buf[i] = '\n';
-            }
-        }
-        return nr;
-    } else {
-        for (ssize_t i = 0; i < nr; ++i) {
-            // The command in macos is separated with space and ended with '\n'
-            if (buf[i] == '\0' || buf[i] == '\n' || buf[i] == ' ') {
-                return i;
-            }
-        }
-        if ((size_t)nr == len) {
-            LOG(ERROR) << "buf is not big enough";
-            return -1;
-        }
-        return nr;
-    }
-}
-
-ssize_t GetProcessAbsolutePath(char *buf, size_t len) {
-#if defined(OS_LINUX)
-    memset(buf, 0, len);
-    ssize_t nr = readlink("/proc/self/exe", buf, len);
-    return nr;
-#elif defined(OS_MACOSX)
-    memset(buf, 0, len);
-    int ret = proc_pidpath(getpid(), buf, len);
-    return ret;
-#endif
-}
+ssize_t GetProcessAbsolutePath(char *buf, size_t len) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace butil

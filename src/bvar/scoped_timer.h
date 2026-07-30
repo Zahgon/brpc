@@ -41,13 +41,11 @@ template <typename T>
 class ScopedTimer {
 public:
     explicit ScopedTimer(T& bvar)
-        : _start_time(butil::cpuwide_time_us()), _bvar(&bvar) {}
+        : _start_time(butil::cpuwide_time_us()), _bvar(&bvar) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~ScopedTimer() {
-        *_bvar << (butil::cpuwide_time_us() - _start_time);
-    }
+    ~ScopedTimer() { __builtin_trap() /* STUB: not implemented */; }
 
-    void reset() { _start_time = butil::cpuwide_time_us(); }
+    void reset() { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     DISALLOW_COPY_AND_ASSIGN(ScopedTimer);

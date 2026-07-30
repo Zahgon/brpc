@@ -26,53 +26,20 @@ class ZeroCopyStreamReader {
 public:
     typedef char Ch;
     ZeroCopyStreamReader(google::protobuf::io::ZeroCopyInputStream *stream)
-            : _data(NULL), _data_size(0), _nread(0), _stream(stream) {
-    }
+            : _data(NULL), _data_size(0), _nread(0), _stream(stream) { __builtin_trap() /* STUB: not implemented */; }
     //Take a charactor and return its address.
-    const char* PeekAddr() { 
-        if (!ReadBlockTail()) {
-            return _data;
-        }
-        while (_stream->Next((const void **)&_data, &_data_size)) {
-            if (!ReadBlockTail()) {
-                return _data;
-            }
-        }
-        return NULL;
-    }
-    const char* TakeWithAddr() {
-        const char* c = PeekAddr();
-        if (c) {
-            ++_nread;
-            --_data_size;
-            return _data++;
-        }
-        return NULL;
-    }
-    char Take() {
-        const char* c = PeekAddr();
-        if (c) {
-            ++_nread;
-            --_data_size;
-            ++_data;
-            return *c;
-        }
-        return '\0';
-    }
+    const char* PeekAddr() { __builtin_trap() /* STUB: not implemented */; }
+    const char* TakeWithAddr() { __builtin_trap() /* STUB: not implemented */; }
+    char Take() { __builtin_trap() /* STUB: not implemented */; }
     
-    char Peek() {
-        const char* c = PeekAddr();
-        return (c ? *c : '\0');
-    }
+    char Peek() { __builtin_trap() /* STUB: not implemented */; }
     //Tell whether read the end of this block.
-    bool ReadBlockTail() {
-        return !_data_size;
-    }
-    size_t Tell() { return _nread; }
-    void Put(char) {}
-    void Flush() {}
-    char *PutBegin() { return NULL; }
-    size_t PutEnd(char *) { return 0; }
+    bool ReadBlockTail() { __builtin_trap() /* STUB: not implemented */; }
+    size_t Tell() { __builtin_trap() /* STUB: not implemented */; }
+    void Put(char) { __builtin_trap() /* STUB: not implemented */; }
+    void Flush() { __builtin_trap() /* STUB: not implemented */; }
+    char *PutBegin() { __builtin_trap() /* STUB: not implemented */; }
+    size_t PutEnd(char *) { __builtin_trap() /* STUB: not implemented */; }
 private:
     const char *_data;
     int _data_size;

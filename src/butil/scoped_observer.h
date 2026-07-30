@@ -16,34 +16,19 @@
 template <class Source, class Observer>
 class ScopedObserver {
  public:
-  explicit ScopedObserver(Observer* observer) : observer_(observer) {}
+  explicit ScopedObserver(Observer* observer) : observer_(observer) { __builtin_trap() /* STUB: not implemented */; }
 
-  ~ScopedObserver() {
-    RemoveAll();
-  }
+  ~ScopedObserver() { __builtin_trap() /* STUB: not implemented */; }
 
   // Adds the object passed to the constructor as an observer on |source|.
-  void Add(Source* source) {
-    sources_.push_back(source);
-    source->AddObserver(observer_);
-  }
+  void Add(Source* source) { __builtin_trap() /* STUB: not implemented */; }
 
   // Remove the object passed to the constructor as an observer from |source|.
-  void Remove(Source* source) {
-    sources_.erase(std::find(sources_.begin(), sources_.end(), source));
-    source->RemoveObserver(observer_);
-  }
+  void Remove(Source* source) { __builtin_trap() /* STUB: not implemented */; }
 
-  void RemoveAll() {
-    for (size_t i = 0; i < sources_.size(); ++i)
-      sources_[i]->RemoveObserver(observer_);
-    sources_.clear();
-  }
+  void RemoveAll() { __builtin_trap() /* STUB: not implemented */; }
 
-  bool IsObserving(Source* source) const {
-    return std::find(sources_.begin(), sources_.end(), source) !=
-        sources_.end();
-  }
+  bool IsObserving(Source* source) const { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   Observer* observer_;

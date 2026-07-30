@@ -38,15 +38,11 @@ public:
           _passwd(passwd.data(), passwd.size()),
           _schema(schema.data(), schema.size()),
           _params(params.data(), params.size()),
-          _collation(collation.data(), collation.size()) {}
+          _collation(collation.data(), collation.size()) { __builtin_trap() /* STUB: not implemented */; }
 
-    int GenerateCredential(std::string* auth_str) const {
-        return 0;
-    }
+    int GenerateCredential(std::string* auth_str) const { __builtin_trap() /* STUB: not implemented */; }
 
-    int VerifyCredential(const std::string&, const butil::EndPoint&, brpc::AuthContext*) const {
-        return 0;
-    }
+    int VerifyCredential(const std::string&, const butil::EndPoint&, brpc::AuthContext*) const { __builtin_trap() /* STUB: not implemented */; }
 
     const butil::StringPiece user() const;
     const butil::StringPiece passwd() const;
@@ -65,25 +61,15 @@ private:
     const std::string _collation;
 };
 
-inline const butil::StringPiece MysqlAuthenticator::user() const {
-    return _user;
-}
+inline const butil::StringPiece MysqlAuthenticator::user() const { __builtin_trap() /* STUB: not implemented */; }
 
-inline const butil::StringPiece MysqlAuthenticator::passwd() const {
-    return _passwd;
-}
+inline const butil::StringPiece MysqlAuthenticator::passwd() const { __builtin_trap() /* STUB: not implemented */; }
 
-inline const butil::StringPiece MysqlAuthenticator::schema() const {
-    return _schema;
-}
+inline const butil::StringPiece MysqlAuthenticator::schema() const { __builtin_trap() /* STUB: not implemented */; }
 
-inline const butil::StringPiece MysqlAuthenticator::params() const {
-    return _params;
-}
+inline const butil::StringPiece MysqlAuthenticator::params() const { __builtin_trap() /* STUB: not implemented */; }
 
-inline const butil::StringPiece MysqlAuthenticator::collation() const {
-    return _collation;
-}
+inline const butil::StringPiece MysqlAuthenticator::collation() const { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace policy
 }  // namespace brpc

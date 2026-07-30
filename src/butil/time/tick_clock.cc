@@ -6,6 +6,6 @@
 
 namespace butil {
 
-TickClock::~TickClock() {}
+TickClock::~TickClock() { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil

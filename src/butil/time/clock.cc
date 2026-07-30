@@ -6,6 +6,6 @@
 
 namespace butil {
 
-Clock::~Clock() {}
+Clock::~Clock() { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil

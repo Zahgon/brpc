@@ -316,19 +316,10 @@ CF_CAST_DECL(SecTrustedApplication);
 // NSString* str = butil::mac::ObjCCastStrict<NSString>(
 //     [ns_arr_of_ns_strs objectAtIndex:0]);
 template<typename T>
-T* ObjCCast(id objc_val) {
-  if ([objc_val isKindOfClass:[T class]]) {
-    return reinterpret_cast<T*>(objc_val);
-  }
-  return nil;
-}
+T* ObjCCast(id objc_val) { __builtin_trap() /* STUB: not implemented */; }
 
 template<typename T>
-T* ObjCCastStrict(id objc_val) {
-  T* rv = ObjCCast<T>(objc_val);
-  DCHECK(objc_val == nil || rv);
-  return rv;
-}
+T* ObjCCastStrict(id objc_val) { __builtin_trap() /* STUB: not implemented */; }
 
 #endif  // defined(__OBJC__)
 
@@ -340,19 +331,7 @@ BUTIL_EXPORT std::string GetValueFromDictionaryErrorMessage(
 // Utility function to pull out a value from a dictionary, check its type, and
 // return it. Returns NULL if the key is not present or of the wrong type.
 template<typename T>
-T GetValueFromDictionary(CFDictionaryRef dict, CFStringRef key) {
-  CFTypeRef value = CFDictionaryGetValue(dict, key);
-  T value_specific = CFCast<T>(value);
-
-  if (value && !value_specific) {
-    std::string expected_type = TypeNameForCFType(value_specific);
-    DLOG(WARNING) << GetValueFromDictionaryErrorMessage(key,
-                                                        expected_type,
-                                                        value);
-  }
-
-  return value_specific;
-}
+T GetValueFromDictionary(CFDictionaryRef dict, CFStringRef key) { __builtin_trap() /* STUB: not implemented */; }
 
 // Converts |path| to an autoreleased NSString. Returns nil if |path| is empty.
 BUTIL_EXPORT NSString* FilePathToNSString(const FilePath& path);

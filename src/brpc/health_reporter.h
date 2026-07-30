@@ -28,7 +28,7 @@ namespace brpc {
 // Inherit this class and assign an instance to ServerOptions.health_reporter.
 class HealthReporter {
 public:
-    virtual ~HealthReporter() {}
+    virtual ~HealthReporter() { __builtin_trap() /* STUB: not implemented */; }
     
     // Get the http request from cntl->http_request() / cntl->request_attachment()
     // and put the response in cntl->http_response() / cntl->response_attachment()

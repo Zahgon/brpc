@@ -38,18 +38,18 @@ class H2StreamContext;
 class H2ParseResult {
 public:
     explicit H2ParseResult(H2Error err, int stream_id)
-        : _msg(NULL), _err(err), _stream_id(stream_id) {}
+        : _msg(NULL), _err(err), _stream_id(stream_id) { __builtin_trap() /* STUB: not implemented */; }
     explicit H2ParseResult(H2StreamContext* msg)
-        : _msg(msg), _err(H2_NO_ERROR), _stream_id(0) {}
+        : _msg(msg), _err(H2_NO_ERROR), _stream_id(0) { __builtin_trap() /* STUB: not implemented */; }
     
     // Return H2_NO_ERROR when the result is successful.
-    H2Error error() const { return _err; }
-    const char* error_str() const { return H2ErrorToString(_err); }
-    bool is_ok() const { return error() == H2_NO_ERROR; }
-    int stream_id() const { return _stream_id; }
+    H2Error error() const { __builtin_trap() /* STUB: not implemented */; }
+    const char* error_str() const { __builtin_trap() /* STUB: not implemented */; }
+    bool is_ok() const { __builtin_trap() /* STUB: not implemented */; }
+    int stream_id() const { __builtin_trap() /* STUB: not implemented */; }
 
     // definitely NULL when result is failed.
-    H2StreamContext* message() const { return _msg; }
+    H2StreamContext* message() const { __builtin_trap() /* STUB: not implemented */; }
  
 private:
     H2StreamContext* _msg;
@@ -58,11 +58,11 @@ private:
 };
 
 inline H2ParseResult MakeH2Error(H2Error err, int stream_id)
-{ return H2ParseResult(err, stream_id); }
+{ __builtin_trap() /* STUB: not implemented */; }
 inline H2ParseResult MakeH2Error(H2Error err)
-{ return H2ParseResult(err, 0); }
+{ __builtin_trap() /* STUB: not implemented */; }
 inline H2ParseResult MakeH2Message(H2StreamContext* msg)
-{ return H2ParseResult(msg); }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 class H2Context;
 
@@ -122,12 +122,9 @@ struct H2Bvars {
 
     H2Bvars()
         : h2_unsent_request_count("h2_unsent_request_count")
-        , h2_stream_context_count("h2_stream_context_count") {
-    }
+        , h2_stream_context_count("h2_stream_context_count") { __builtin_trap() /* STUB: not implemented */; }
 };
-inline H2Bvars* get_h2_bvars() {
-    return butil::get_leaky_singleton<H2Bvars>();
-}
+inline H2Bvars* get_h2_bvars() { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 class H2UnsentRequest : public SocketMessage, public StreamUserData {
@@ -139,14 +136,9 @@ public:
     void Print(std::ostream& os) const;
 
     int AddRefManually()
-    { return _nref.fetch_add(1, butil::memory_order_relaxed); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
-    void RemoveRefManually() {
-        if (_nref.fetch_sub(1, butil::memory_order_release) == 1) {
-            butil::atomic_thread_fence(butil::memory_order_acquire);
-            Destroy();
-        }
-    }
+    void RemoveRefManually() { __builtin_trap() /* STUB: not implemented */; }
 
     // @SocketMessage
     butil::Status AppendAndDestroySelf(butil::IOBuf* out, Socket*) override;
@@ -160,25 +152,17 @@ public:
 
 private:
     std::string& push(const std::string& name)
-    { return (new (&_list[_size++]) HPacker::Header(name))->value; }
+    { __builtin_trap() /* STUB: not implemented */; }
     
     void push(const std::string& name, const std::string& value)
-    { new (&_list[_size++]) HPacker::Header(name, value); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     H2UnsentRequest(Controller* c)
         : _nref(1)
         , _size(0)
         , _stream_id(0)
-        , _cntl(c) {
-#ifndef NDEBUG
-        get_h2_bvars()->h2_unsent_request_count << 1;
-#endif
-    }
-    ~H2UnsentRequest() {
-#ifndef NDEBUG
-        get_h2_bvars()->h2_unsent_request_count << -1;
-#endif
-    }
+        , _cntl(c) { __builtin_trap() /* STUB: not implemented */; }
+    ~H2UnsentRequest() { __builtin_trap() /* STUB: not implemented */; }
     H2UnsentRequest(const H2UnsentRequest&);
     void operator=(const H2UnsentRequest&);
     void Destroy();
@@ -204,13 +188,13 @@ public:
     
 private:
     std::string& push(const std::string& name)
-    { return (new (&_list[_size++]) HPacker::Header(name))->value; }
+    { __builtin_trap() /* STUB: not implemented */; }
     
     void push(const std::string& name, const std::string& value)
-    { new (&_list[_size++]) HPacker::Header(name, value); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     H2UnsentResponse(Controller* c, int stream_id, bool is_grpc);
-    ~H2UnsentResponse() {}
+    ~H2UnsentResponse() { __builtin_trap() /* STUB: not implemented */; }
     H2UnsentResponse(const H2UnsentResponse&);
     void operator=(const H2UnsentResponse&);
 
@@ -245,23 +229,18 @@ public:
     H2ParseResult OnContinuation(butil::IOBufBytesIterator&, const H2FrameHead&);
     H2ParseResult OnResetStream(H2Error h2_error, const H2FrameHead&);
     
-    uint64_t correlation_id() const { return _correlation_id; }
-    void set_correlation_id(uint64_t cid) { _correlation_id = cid; }
+    uint64_t correlation_id() const { __builtin_trap() /* STUB: not implemented */; }
+    void set_correlation_id(uint64_t cid) { __builtin_trap() /* STUB: not implemented */; }
     
-    size_t parsed_length() const { return this->_parsed_length; }
-    int stream_id() const { return _stream_id; }
+    size_t parsed_length() const { __builtin_trap() /* STUB: not implemented */; }
+    int stream_id() const { __builtin_trap() /* STUB: not implemented */; }
 
-    int64_t ReleaseDeferredWindowUpdate() {
-        if (_deferred_window_update.load(butil::memory_order_relaxed) == 0) {
-            return 0;
-        }
-        return _deferred_window_update.exchange(0, butil::memory_order_relaxed);
-    }
+    int64_t ReleaseDeferredWindowUpdate() { __builtin_trap() /* STUB: not implemented */; }
 
     bool ConsumeWindowSize(int64_t size);
 
 #if defined(BRPC_H2_STREAM_STATE)
-    H2StreamState state() const { return _state; }
+    H2StreamState state() const { __builtin_trap() /* STUB: not implemented */; }
     void SetState(H2StreamState state);
 #endif
 
@@ -323,28 +302,28 @@ public:
     // Must be called before usage.
     int Init();
 
-    H2ConnectionState state() const { return _conn_state; }
+    H2ConnectionState state() const { __builtin_trap() /* STUB: not implemented */; }
     ParseResult Consume(butil::IOBufBytesIterator& it, Socket*);
 
     void ClearAbandonedStreams();
     void AddAbandonedStream(uint32_t stream_id);
 
     //@Destroyable
-    void Destroy() override { delete this; }
+    void Destroy() override { __builtin_trap() /* STUB: not implemented */; }
 
     int AllocateClientStreamId();
     bool RunOutStreams() const;
     // Try to map stream_id to ctx if stream_id does not exist before
     // Returns 0 on success, -1 on exist, 1 on goaway.
     int TryToInsertStream(int stream_id, H2StreamContext* ctx);
-    size_t VolatilePendingStreamSize() const { return _pending_streams.size(); }
+    size_t VolatilePendingStreamSize() const { __builtin_trap() /* STUB: not implemented */; }
 
-    HPacker& hpacker() { return _hpacker; }
-    const H2Settings& remote_settings() const { return _remote_settings; }
-    const H2Settings& local_settings() const { return _local_settings; }
+    HPacker& hpacker() { __builtin_trap() /* STUB: not implemented */; }
+    const H2Settings& remote_settings() const { __builtin_trap() /* STUB: not implemented */; }
+    const H2Settings& local_settings() const { __builtin_trap() /* STUB: not implemented */; }
 
-    bool is_client_side() const { return _socket->CreatedByConnect(); }
-    bool is_server_side() const { return !is_client_side(); }
+    bool is_client_side() const { __builtin_trap() /* STUB: not implemented */; }
+    bool is_server_side() const { __builtin_trap() /* STUB: not implemented */; }
 
     void Describe(std::ostream& os, const DescribeOptions&) const override;
 
@@ -396,29 +375,12 @@ friend void InitFrameHandlers();
     butil::atomic<int64_t> _deferred_window_update;
 };
 
-inline int H2Context::AllocateClientStreamId() {
-    if (RunOutStreams()) {
-        LOG(WARNING) << "Fail to allocate new client stream, _last_sent_stream_id="
-            << _last_sent_stream_id;
-        return -1;
-    }
-    const int id = _last_sent_stream_id;
-    _last_sent_stream_id += 2;
-    return id;
-}
+inline int H2Context::AllocateClientStreamId() { __builtin_trap() /* STUB: not implemented */; }
 
-inline bool H2Context::RunOutStreams() const {
-    return (_last_sent_stream_id > 0x7FFFFFFF);
-}
+inline bool H2Context::RunOutStreams() const { __builtin_trap() /* STUB: not implemented */; }
 
-inline std::ostream& operator<<(std::ostream& os, const H2UnsentRequest& req) {
-    req.Print(os);
-    return os;
-}
-inline std::ostream& operator<<(std::ostream& os, const H2UnsentResponse& res) {
-    res.Print(os);
-    return os;
-}
+inline std::ostream& operator<<(std::ostream& os, const H2UnsentRequest& req) { __builtin_trap() /* STUB: not implemented */; }
+inline std::ostream& operator<<(std::ostream& os, const H2UnsentResponse& res) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace policy
 } // namespace brpc

@@ -24,71 +24,28 @@
 namespace brpc {
 
 ThriftFramedMessage::ThriftFramedMessage()
-    : NonreflectableMessage<ThriftFramedMessage>() {
-    SharedCtor();
-}
+    : NonreflectableMessage<ThriftFramedMessage>() { __builtin_trap() /* STUB: not implemented */; }
 
-void ThriftFramedMessage::SharedCtor() {
-    field_id = THRIFT_INVALID_FID;
-    _own_raw_instance = false;
-    _raw_instance = nullptr;
-}
+void ThriftFramedMessage::SharedCtor() { __builtin_trap() /* STUB: not implemented */; }
 
-ThriftFramedMessage::~ThriftFramedMessage() {
-    SharedDtor();
-    if (_own_raw_instance) {
-        delete _raw_instance;
-    }
-}
+ThriftFramedMessage::~ThriftFramedMessage() { __builtin_trap() /* STUB: not implemented */; }
 
-void ThriftFramedMessage::SharedDtor() {
-}
+void ThriftFramedMessage::SharedDtor() { __builtin_trap() /* STUB: not implemented */; }
 
-void ThriftFramedMessage::Clear() {
-    body.clear();
-    if (_own_raw_instance) {
-        delete _raw_instance;
-        _own_raw_instance = false;
-        _raw_instance = NULL;
-    }
-}
+void ThriftFramedMessage::Clear() { __builtin_trap() /* STUB: not implemented */; }
 
-size_t ThriftFramedMessage::ByteSizeLong() const {
-    if (_raw_instance) {
-        LOG(ERROR) << "ByteSize() is always 0 when _raw_instance is set";
-        return 0;
-    }
-    return body.size();
-}
+size_t ThriftFramedMessage::ByteSizeLong() const { __builtin_trap() /* STUB: not implemented */; }
 
-void ThriftFramedMessage::MergeFrom(const ThriftFramedMessage& from) {
-    CHECK_NE(&from, this);
-    LOG(ERROR) << "ThriftFramedMessage does not support MergeFrom";
-}
+void ThriftFramedMessage::MergeFrom(const ThriftFramedMessage& from) { __builtin_trap() /* STUB: not implemented */; }
 
-void ThriftFramedMessage::Swap(ThriftFramedMessage* other) {
-    if (other != this) {
-        body.swap(other->body);
-        std::swap(field_id, other->field_id);
-        std::swap(_own_raw_instance, other->_own_raw_instance);
-        std::swap(_raw_instance, other->_raw_instance);
-    }
-}
+void ThriftFramedMessage::Swap(ThriftFramedMessage* other) { __builtin_trap() /* STUB: not implemented */; }
 
-::google::protobuf::Metadata ThriftFramedMessage::GetMetadata() const {
-    ::google::protobuf::Metadata metadata{};
-    metadata.descriptor = ThriftFramedMessageBase::descriptor();
-    metadata.reflection = nullptr;
-    return metadata;
-}
+::google::protobuf::Metadata ThriftFramedMessage::GetMetadata() const { __builtin_trap() /* STUB: not implemented */; }
 
 void ThriftStub::CallMethod(const char* method_name,
                             Controller* cntl,
                             const ThriftFramedMessage* req,
                             ThriftFramedMessage* res,
-                            ::google::protobuf::Closure* done) {
-    cntl->_thrift_method_name.assign(method_name);
-    _channel->CallMethod(NULL, cntl, req, res, done);
-}
+                            ::google::protobuf::Closure* done) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

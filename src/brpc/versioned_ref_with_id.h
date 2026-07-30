@@ -41,9 +41,7 @@ void DereferenceVersionedRefWithId(T* r);
 
 template<typename T>
 struct VersionedRefWithIdDeleter {
-    void operator()(T* r) const {
-        DereferenceVersionedRefWithId(r);
-    }
+    void operator()(T* r) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template<typename T>
@@ -53,41 +51,26 @@ using VersionedRefWithIdUniquePtr =
 // Utility functions to combine and extract VRefId.
 template <typename T>
 BUTIL_FORCE_INLINE VRefId MakeVRefId(uint32_t version,
-                                     butil::ResourceId<T> slot) {
-    return VRefId((((uint64_t)version) << 32) | slot.value);
-}
+                                     butil::ResourceId<T> slot) { __builtin_trap() /* STUB: not implemented */; }
 
 template<typename T>
-BUTIL_FORCE_INLINE butil::ResourceId<T> SlotOfVRefId(VRefId vref_id) {
-    return { (vref_id & 0xFFFFFFFFul) };
-}
+BUTIL_FORCE_INLINE butil::ResourceId<T> SlotOfVRefId(VRefId vref_id) { __builtin_trap() /* STUB: not implemented */; }
 
-BUTIL_FORCE_INLINE uint32_t VersionOfVRefId(VRefId vref_id) {
-    return (uint32_t)(vref_id >> 32);
-}
+BUTIL_FORCE_INLINE uint32_t VersionOfVRefId(VRefId vref_id) { __builtin_trap() /* STUB: not implemented */; }
 
 // Utility functions to combine and extract _versioned_ref
-BUTIL_FORCE_INLINE uint32_t VersionOfVRef(uint64_t vref) {
-    return (uint32_t)(vref >> 32);
-}
+BUTIL_FORCE_INLINE uint32_t VersionOfVRef(uint64_t vref) { __builtin_trap() /* STUB: not implemented */; }
 
-BUTIL_FORCE_INLINE int32_t NRefOfVRef(uint64_t vref) {
-    return (int32_t)(vref & 0xFFFFFFFFul);
-}
+BUTIL_FORCE_INLINE int32_t NRefOfVRef(uint64_t vref) { __builtin_trap() /* STUB: not implemented */; }
 
-BUTIL_FORCE_INLINE uint64_t MakeVRef(uint32_t version, int32_t nref) {
-    // 1: Intended conversion to uint32_t, nref=-1 is 00000000FFFFFFFF
-    return (((uint64_t)version) << 32) | (uint32_t/*1*/)nref;
-}
+BUTIL_FORCE_INLINE uint64_t MakeVRef(uint32_t version, int32_t nref) { __builtin_trap() /* STUB: not implemented */; }
 
 
 template <typename Ret>
-typename std::enable_if<!butil::is_void<Ret>::value, Ret>::type ReturnEmpty() {
-    return Ret{};
-}
+typename std::enable_if<!butil::is_void<Ret>::value, Ret>::type ReturnEmpty() { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename Ret>
-typename std::enable_if<butil::is_void<Ret>::value, Ret>::type ReturnEmpty() {}
+typename std::enable_if<butil::is_void<Ret>::value, Ret>::type ReturnEmpty() { __builtin_trap() /* STUB: not implemented */; }
 
 // Call func_name of class_type if class_type implements func_name,
 // otherwise call default function.
@@ -203,7 +186,7 @@ public:
         // Must be even because Address() relies on evenness of version.
         : _versioned_ref(0)
         , _this_id(0)
-        , _additional_ref_status(ADDITIONAL_REF_USING) {}
+        , _additional_ref_status(ADDITIONAL_REF_USING) { __builtin_trap() /* STUB: not implemented */; }
 
     virtual ~VersionedRefWithId() = default;
     DISALLOW_COPY_AND_ASSIGN(VersionedRefWithId);
@@ -230,9 +213,7 @@ public:
     void ReAddress(VersionedRefWithIdUniquePtr<T>* ptr);
 
     // Returns signed 32-bit referenced-count.
-    int32_t nref() const {
-        return NRefOfVRef(_versioned_ref.load(butil::memory_order_relaxed));
-    }
+    int32_t nref() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Mark this VersionedRefWithId or the VersionedRefWithId associated
     // with `id' as failed.
@@ -251,17 +232,14 @@ public:
     template<typename... Args>
     int SetFailed(Args&&... args);
 
-    bool Failed() const {
-        return VersionOfVRef(_versioned_ref.load(butil::memory_order_relaxed))
-            != VersionOfVRefId(_this_id);
-    }
+    bool Failed() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Release the additional reference which added inside `Create'
     // before so that `VersionedRefWithId' will be recycled automatically
     // once on one is addressing it.
     int ReleaseAdditionalReference();
 
-    VRefId id() const { return _this_id; }
+    VRefId id() const { __builtin_trap() /* STUB: not implemented */; }
 
     // A brief description.
     std::string description() const;
@@ -279,15 +257,9 @@ friend void DereferenceVersionedRefWithId<>(T* r);
         ADDITIONAL_REF_RECYCLED
     };
 
-    AdditionalRefStatus additional_ref_status() const {
-        return _additional_ref_status.load(butil::memory_order_relaxed);
-    }
+    AdditionalRefStatus additional_ref_status() const { __builtin_trap() /* STUB: not implemented */; }
 
-    uint64_t versioned_ref() const {
-        // The acquire fence pairs with release fence in Dereference to avoid
-        // inconsistent states to be seen by others.
-        return _versioned_ref.load(butil::memory_order_acquire);
-    }
+    uint64_t versioned_ref() const { __builtin_trap() /* STUB: not implemented */; }
 
     template<typename... Args>
     int SetFailedImpl(Args&&... args);
@@ -297,9 +269,7 @@ friend void DereferenceVersionedRefWithId<>(T* r);
     int Dereference();
 
     // Increase the reference count by 1.
-    void AddReference() {
-        _versioned_ref.fetch_add(1, butil::memory_order_release);
-    }
+    void AddReference() { __builtin_trap() /* STUB: not implemented */; }
 
     // Make this socket addressable again.
     // If nref is less than `at_least_nref', VersionedRefWithId was
@@ -343,285 +313,50 @@ private:
 };
 
 template<typename T>
-void DereferenceVersionedRefWithId(T* r) {
-    if (r) {
-        static_cast<VersionedRefWithId<T>*>(r)->Dereference();
-    }
-}
+void DereferenceVersionedRefWithId(T* r) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename T>
 template<typename... Args>
-int VersionedRefWithId<T>::Create(VRefId* id, Args&&... args) {
-    resource_id_t slot;
-    T* const t = butil::get_resource(&slot, Forbidden());
-    if (t == NULL) {
-        LOG(FATAL) << "Fail to get_resource<"
-                   << butil::class_name<T>() << ">";
-        return -1;
-    }
-    // nref can be non-zero due to concurrent Address().
-    // _this_id will only be used in destructor/Destroy of referenced
-    // slots, which is safe and properly fenced. Although it's better
-    // to put the id into VersionedRefWithIdUniquePtr.
-    VersionedRefWithId<T>* const vref_with_id = t;
-    vref_with_id->_this_id = MakeVRefId<T>(
-        VersionOfVRef(vref_with_id->_versioned_ref.fetch_add(
-            1, butil::memory_order_release)), slot);
-    vref_with_id->_additional_ref_status.store(
-        ADDITIONAL_REF_USING, butil::memory_order_relaxed);
-    BAIDU_CASSERT((butil::is_result_int<decltype(&T::OnCreated), T, Args...>::value),
-                  "T::OnCreated must accept Args params and return int");
-    // At last, call T::OnCreated() to initialize the T object.
-    if (t->OnCreated(std::forward<Args>(args)...) != 0) {
-        vref_with_id->SetFailed();
-        // NOTE: This object may be recycled at this point,
-        // don't touch anything.
-        return -1;
-    }
-    *id = vref_with_id->_this_id;
-    return 0;
-}
+int VersionedRefWithId<T>::Create(VRefId* id, Args&&... args) { __builtin_trap() /* STUB: not implemented */; }
 
 template<typename T>
 int VersionedRefWithId<T>::Address(
-    VRefId id, VersionedRefWithIdUniquePtr<T>* ptr) {
-    return AddressImpl(id, false, ptr);
-}
+    VRefId id, VersionedRefWithIdUniquePtr<T>* ptr) { __builtin_trap() /* STUB: not implemented */; }
 
 template<typename T>
 int VersionedRefWithId<T>::AddressFailedAsWell(
-    VRefId id, VersionedRefWithIdUniquePtr<T>* ptr) {
-    return AddressImpl(id, true, ptr);
-}
+    VRefId id, VersionedRefWithIdUniquePtr<T>* ptr) { __builtin_trap() /* STUB: not implemented */; }
 
 template<typename T>
 int VersionedRefWithId<T>::AddressImpl(
-    VRefId id, bool failed_as_well, VersionedRefWithIdUniquePtr<T>* ptr) {
-    const resource_id_t slot = SlotOfVRefId<T>(id);
-    T* const t = address_resource(slot);
-    if (__builtin_expect(t != NULL, 1)) {
-        // acquire fence makes sure this thread sees latest changes before
-        // Dereference() or Revive().
-        VersionedRefWithId<T>* const vref_with_id = t;
-        const uint64_t vref1 = vref_with_id->_versioned_ref.fetch_add(
-            1, butil::memory_order_acquire);
-        const uint32_t ver1 = VersionOfVRef(vref1);
-        if (ver1 == VersionOfVRefId(id)) {
-            ptr->reset(t);
-            return 0;
-        }
-        if (failed_as_well && ver1 == VersionOfVRefId(id) + 1) {
-            ptr->reset(t);
-            return 1;
-        }
-
-        const uint64_t vref2 = vref_with_id->_versioned_ref.fetch_sub(
-            1, butil::memory_order_release);
-        const int32_t nref = NRefOfVRef(vref2);
-        if (nref > 1) {
-            return -1;
-        } else if (__builtin_expect(nref == 1, 1)) {
-            const uint32_t ver2 = VersionOfVRef(vref2);
-            if ((ver2 & 1)) {
-                if (ver1 == ver2 || ver1 + 1 == ver2) {
-                    uint64_t expected_vref = vref2 - 1;
-                    if (vref_with_id->_versioned_ref.compare_exchange_strong(
-                            expected_vref, MakeVRef(ver2 + 1, 0),
-                            butil::memory_order_acquire,
-                            butil::memory_order_relaxed)) {
-                        BAIDU_CASSERT((butil::is_result_void<
-                                          decltype(&T::BeforeRecycled), T>::value),
-                                      "T::BeforeRecycled must accept Args params"
-                                      " and return void");
-                        t->BeforeRecycled();
-                        return_resource(slot);
-                    }
-                } else {
-                    CHECK(false) << "ref-version=" << ver1
-                                 << " unref-version=" << ver2;
-                }
-            } else {
-                // Addressed a free slot.
-            }
-        } else {
-            CHECK(false) << "Over dereferenced SocketId=" << id;
-        }
-    }
-    return -1;
-}
+    VRefId id, bool failed_as_well, VersionedRefWithIdUniquePtr<T>* ptr) { __builtin_trap() /* STUB: not implemented */; }
 
 template<typename T>
-void VersionedRefWithId<T>::ReAddress(VersionedRefWithIdUniquePtr<T>* ptr) {
-    _versioned_ref.fetch_add(1, butil::memory_order_acquire);
-    ptr->reset(static_cast<T*>(this));
-}
+void VersionedRefWithId<T>::ReAddress(VersionedRefWithIdUniquePtr<T>* ptr) { __builtin_trap() /* STUB: not implemented */; }
 
 template<typename T>
 template<typename... Args>
-int VersionedRefWithId<T>::SetFailedById(VRefId id, Args&&... args) {
-    VersionedRefWithIdUniquePtr<T> ptr;
-    if (Address(id, &ptr) != 0) {
-        return -1;
-    }
-    return ptr->SetFailed(std::forward<Args>(args)...);
-}
+int VersionedRefWithId<T>::SetFailedById(VRefId id, Args&&... args) { __builtin_trap() /* STUB: not implemented */; }
 
 template<typename T>
 template<typename... Args>
-int VersionedRefWithId<T>::SetFailed(Args&&... args) {
-    return SetFailedImpl(std::forward<Args>(args)...);
-}
+int VersionedRefWithId<T>::SetFailed(Args&&... args) { __builtin_trap() /* STUB: not implemented */; }
 
 template<typename T>
 template<typename... Args>
-int VersionedRefWithId<T>::SetFailedImpl(Args&&... args) {
-    const uint32_t id_ver = VersionOfVRefId(_this_id);
-    uint64_t vref = _versioned_ref.load(butil::memory_order_relaxed);
-    for (;;) {
-        if (VersionOfVRef(vref) != id_ver) {
-            return -1;
-        }
-        // Try to set version=id_ver+1 (to make later address() return NULL),
-        // retry on fail.
-        if (_versioned_ref.compare_exchange_strong(
-                vref, MakeVRef(id_ver + 1, NRefOfVRef(vref)),
-                butil::memory_order_release,
-                butil::memory_order_relaxed)) {
-            // Call T::OnFailed() to notify the failure of T.
-            WRAPPER_CALL(OnFailed, static_cast<T*>(this), std::forward<Args>(args)...);
-            // Deref additionally which is added at creation so that this
-            // queue's reference will hit 0(recycle) when no one addresses it.
-            ReleaseAdditionalReference();
-            // NOTE: This object may be recycled at this point, don't
-            // touch anything.
-            return 0;
-        }
-    }
-}
+int VersionedRefWithId<T>::SetFailedImpl(Args&&... args) { __builtin_trap() /* STUB: not implemented */; }
 
 template<typename T>
-int VersionedRefWithId<T>::ReleaseAdditionalReference() {
-    do {
-        AdditionalRefStatus expect = ADDITIONAL_REF_USING;
-        if (_additional_ref_status.compare_exchange_strong(
-                expect, ADDITIONAL_REF_RECYCLED,
-                butil::memory_order_relaxed,
-                butil::memory_order_relaxed)) {
-            WRAPPER_CALL(BeforeAdditionalRefReleased, static_cast<T*>(this));
-            return Dereference();
-        }
-
-        if (expect == ADDITIONAL_REF_REVIVING) {
-            // sched_yield to wait until status is not REF_REVIVING.
-            sched_yield();
-        } else {
-            return -1; // REF_RECYCLED
-        }
-    } while (true);
-}
+int VersionedRefWithId<T>::ReleaseAdditionalReference() { __builtin_trap() /* STUB: not implemented */; }
 
 template<typename T>
-int VersionedRefWithId<T>::Dereference() {
-    const VRefId id = _this_id;
-    const uint64_t vref = _versioned_ref.fetch_sub(
-        1, butil::memory_order_release);
-    const int32_t nref = NRefOfVRef(vref);
-    if (nref > 1) {
-        return 0;
-    }
-    if (__builtin_expect(nref == 1, 1)) {
-        const uint32_t ver = VersionOfVRef(vref);
-        const uint32_t id_ver = VersionOfVRefId(id);
-        // Besides first successful SetFailed() adds 1 to version, one of
-        // those dereferencing nref from 1->0 adds another 1 to version.
-        // Notice "one of those": The wait-free Address() may make ref of a
-        // version-unmatched slot change from 1 to 0 for mutiple times, we
-        // have to use version as a guard variable to prevent returning the
-        // VersionedRefWithId to pool more than once.
-        //
-        // Note: `ver == id_ver' means this VersionedRefWithId has been `SetRecycle'
-        // before rather than `SetFailed'; `ver == ide_ver+1' means we
-        // had `SetFailed' this socket before. We should destroy the
-        // socket under both situation
-        if (__builtin_expect(ver == id_ver || ver == id_ver + 1, 1)) {
-            // sees nref:1->0, try to set version=id_ver+2,--nref.
-            // No retry: if version changes, the slot is already returned by
-            // another one who sees nref:1->0 concurrently; if nref changes,
-            // which must be non-zero, the slot will be returned when
-            // nref changes from 1->0 again.
-            // Example:
-            //   SetFailed(): --nref, sees nref:1->0           (1)
-            //                try to set version=id_ver+2      (2)
-            //    Address():  ++nref, unmatched version        (3)
-            //                --nref, sees nref:1->0           (4)
-            //                try to set version=id_ver+2      (5)
-            // 1,2,3,4,5 or 1,3,4,2,5:
-            //            SetFailed() succeeds, Address() fails at (5).
-            // 1,3,2,4,5: SetFailed() fails with (2), the slot will be
-            //            returned by (5) of Address()
-            // 1,3,4,5,2: SetFailed() fails with (2), the slot is already
-            //            returned by (5) of Address().
-            uint64_t expected_vref = vref - 1;
-            if (_versioned_ref.compare_exchange_strong(
-                    expected_vref, MakeVRef(id_ver + 2, 0),
-                    butil::memory_order_acquire,
-                    butil::memory_order_relaxed)) {
-                static_cast<T*>(this)->BeforeRecycled();
-                return_resource(SlotOfVRefId<T>(id));
-                return 1;
-            }
-            return 0;
-        }
-        LOG(FATAL) << "Invalid VRefId=" << id;
-        return -1;
-    }
-    LOG(FATAL) << "Over dereferenced VRefId=" << id;
-    return -1;
-}
+int VersionedRefWithId<T>::Dereference() { __builtin_trap() /* STUB: not implemented */; }
 
 template<typename T>
-void VersionedRefWithId<T>::Revive(int32_t at_least_nref) {
-    const uint32_t id_ver = VersionOfVRefId(_this_id);
-    uint64_t vref = _versioned_ref.load(butil::memory_order_relaxed);
-    _additional_ref_status.store(
-        ADDITIONAL_REF_REVIVING, butil::memory_order_relaxed);
-    while (true) {
-        CHECK_EQ(id_ver + 1, VersionOfVRef(vref)) << "id=" << id();
-
-        int32_t nref = NRefOfVRef(vref);
-        if (nref < at_least_nref) {
-            // Set the status to REF_RECYCLED since no one uses this socket
-            _additional_ref_status.store(
-                ADDITIONAL_REF_RECYCLED, butil::memory_order_relaxed);
-            CHECK_EQ(1, nref);
-            LOG(WARNING) << description() << " was abandoned during revival";
-            return;
-        }
-        // +1 is the additional ref added in Create(). TODO(gejun): we should
-        // remove this additional nref someday.
-        if (_versioned_ref.compare_exchange_weak(
-                vref, MakeVRef(id_ver, nref + 1/*note*/),
-                butil::memory_order_release,
-                butil::memory_order_relaxed)) {
-            // Set the status to REF_USING since we add additional ref again
-            _additional_ref_status.store(
-                ADDITIONAL_REF_USING, butil::memory_order_relaxed);
-            WRAPPER_CALL(AfterRevived, static_cast<T*>(this));
-            return;
-        }
-    }
-}
+void VersionedRefWithId<T>::Revive(int32_t at_least_nref) { __builtin_trap() /* STUB: not implemented */; }
 
 template<typename T>
-std::string VersionedRefWithId<T>::description() const {
-    std::string result;
-    result.reserve(128);
-    butil::string_appendf(&result, "%s{id=%" PRIu64 " ", butil::class_name<T>(), id());
-    result.append(WRAPPER_CALL(
-        OnDescription, const_cast<T*>(static_cast<const T*>(this))));
-    butil::string_appendf(&result, "} (%p)", this);
-    return result;
-}
+std::string VersionedRefWithId<T>::description() const { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc
 

@@ -85,60 +85,12 @@ static struct status_pair{
 static const char *phrases[1024];
 static pthread_once_t init_reason_phrases_once = PTHREAD_ONCE_INIT;
 
-static void InitReasonPhrases() {
-    memset(phrases, 0, sizeof(phrases));
-    for (size_t i = 0; i < ARRAY_SIZE(status_pairs); ++i) {
-        if (status_pairs[i].status_code >= 0 &&
-            status_pairs[i].status_code < (int)ARRAY_SIZE(phrases)) {
-            phrases[status_pairs[i].status_code] = status_pairs[i].reason_phrase;
-        } else {
-            LOG(FATAL) << "The status_pairs[" << i << "] is invalid" 
-                        << " status_code=" << status_pairs[i].status_code
-                        << " reason_phrase=`" << status_pairs[i].reason_phrase
-                        << '\'';
-        }
-    }
-}
+static void InitReasonPhrases() { __builtin_trap() /* STUB: not implemented */; }
 
 static BAIDU_THREAD_LOCAL char tls_phrase_cache[64];
 
-const char *HttpReasonPhrase(int status_code) {
-    pthread_once(&init_reason_phrases_once, InitReasonPhrases);
-    const char* desc = NULL;
-    if (status_code >= 0 &&
-        status_code < (int)ARRAY_SIZE(phrases) &&
-        (desc = phrases[status_code])) {
-        return desc;
-    }
-    snprintf(tls_phrase_cache, sizeof(tls_phrase_cache),
-             "Unknown status code (%d)", status_code);
-    return tls_phrase_cache;
-}
+const char *HttpReasonPhrase(int status_code) { __builtin_trap() /* STUB: not implemented */; }
 
-int ErrorCodeToStatusCode(int error_code) {
-    if (error_code == 0) {
-        return HTTP_STATUS_OK;
-    }
-    switch (error_code) {
-    case ENOSERVICE:
-    case ENOMETHOD:
-        return HTTP_STATUS_NOT_FOUND;
-    case ERPCAUTH:
-        return HTTP_STATUS_UNAUTHORIZED;
-    case EREQUEST:
-    case EINVAL:
-        return HTTP_STATUS_BAD_REQUEST;
-    case ELIMIT:
-    case ELOGOFF:
-        return HTTP_STATUS_SERVICE_UNAVAILABLE;
-    case EPERM:
-        return HTTP_STATUS_FORBIDDEN;
-    case ERPCTIMEDOUT:
-    case ETIMEDOUT:
-        return HTTP_STATUS_GATEWAY_TIMEOUT;
-    default:
-        return HTTP_STATUS_INTERNAL_SERVER_ERROR;
-    }
-}
+int ErrorCodeToStatusCode(int error_code) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

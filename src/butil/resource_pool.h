@@ -73,7 +73,7 @@ template <typename T> struct ResourcePoolBlockMaxItem {
 //       ResourcePoolBlockMaxSize<T>::value,
 //       ResourcePoolBlockMaxItem<T>::value * sizeof(T))
 template <typename T> struct ResourcePoolFreeChunkMaxItem {
-    static size_t value() { return 256; }
+    static size_t value() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // ResourcePool calls this function on newly constructed objects. If this
@@ -81,7 +81,7 @@ template <typename T> struct ResourcePoolFreeChunkMaxItem {
 // get_resource() shall return NULL. This is useful when the constructor
 // failed internally(namely ENOMEM).
 template <typename T> struct ResourcePoolValidator {
-    static bool validate(const T*) { return true; }
+    static bool validate(const T*) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 }  // namespace butil
@@ -94,18 +94,14 @@ namespace butil {
 // The object should be cleared before usage.
 // NOTE: If there are no arguments, T must be default-constructible.
 template <typename T, typename... Args>
-inline T* get_resource(ResourceId<T>* id, Args&&... args) {
-    return ResourcePool<T>::singleton()->get_resource(id, std::forward<Args>(args)...);
-}
+inline T* get_resource(ResourceId<T>* id, Args&&... args) { __builtin_trap() /* STUB: not implemented */; }
 
 // Return the object associated with identifier |id| back. The object is NOT
 // destructed and will be returned by later get_resource<T>. Similar with
 // free/delete, validity of the id is not checked, user shall not return a
 // not-yet-allocated or already-returned id otherwise behavior is undefined.
 // Returns 0 when successful, -1 otherwise.
-template <typename T> inline int return_resource(ResourceId<T> id) {
-    return ResourcePool<T>::singleton()->return_resource(id);
-}
+template <typename T> inline int return_resource(ResourceId<T> id) { __builtin_trap() /* STUB: not implemented */; }
 
 // Get the object associated with the identifier |id|.
 // Returns NULL if |id| was not allocated by get_resource<T> or
@@ -114,29 +110,21 @@ template <typename T> inline int return_resource(ResourceId<T> id) {
 // NOTE: Calling this function before any other get_resource<T>/
 //       return_resource<T>/address<T>, even if the identifier is valid,
 //       may race with another thread calling clear_resources<T>.
-template <typename T> inline T* address_resource(ResourceId<T> id) {
-    return ResourcePool<T>::address_resource(id);
-}
+template <typename T> inline T* address_resource(ResourceId<T> id) { __builtin_trap() /* STUB: not implemented */; }
 
 // Reclaim all allocated resources typed T if caller is the last thread called
 // this function, otherwise do nothing. You rarely need to call this function
 // manually because it's called automatically when each thread quits.
-template <typename T> inline void clear_resources() {
-    ResourcePool<T>::singleton()->clear_resources();
-}
+template <typename T> inline void clear_resources() { __builtin_trap() /* STUB: not implemented */; }
 
 // Get description of resources typed T.
 // This function is possibly slow because it iterates internal structures.
 // Don't use it frequently like a "getter" function.
-template <typename T> ResourcePoolInfo describe_resources() {
-    return ResourcePool<T>::singleton()->describe_resources();
-}
+template <typename T> ResourcePoolInfo describe_resources() { __builtin_trap() /* STUB: not implemented */; }
 
 // Traverse all allocated resources typed T and apply specified operation
 template <typename T, typename F>
-void for_each_resource(F const& f) {
-    ResourcePool<T>::singleton()->for_each_resource(f);
-}
+void for_each_resource(F const& f) { __builtin_trap() /* STUB: not implemented */; }
 }  // namespace butil
 
 #endif  // BUTIL_RESOURCE_POOL_H

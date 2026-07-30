@@ -49,7 +49,7 @@ private:
 class LatencyRecorderBase {
 public:
     explicit LatencyRecorderBase(time_t window_size);
-    time_t window_size() const { return _latency_window.window_size(); }
+    time_t window_size() const { __builtin_trap() /* STUB: not implemented */; }
 protected:
     IntRecorder _latency;
     Maxer<int64_t> _max_latency;
@@ -75,26 +75,18 @@ protected:
 class LatencyRecorder : public detail::LatencyRecorderBase {
     typedef detail::LatencyRecorderBase Base;
 public:
-    LatencyRecorder() : Base(-1) {}
-    explicit LatencyRecorder(time_t window_size) : Base(window_size) {}
-    LatencyRecorder(const butil::StringPiece& prefix) : Base(-1) {
-        expose(prefix);
-    }
+    LatencyRecorder() : Base(-1) { __builtin_trap() /* STUB: not implemented */; }
+    explicit LatencyRecorder(time_t window_size) : Base(window_size) { __builtin_trap() /* STUB: not implemented */; }
+    LatencyRecorder(const butil::StringPiece& prefix) : Base(-1) { __builtin_trap() /* STUB: not implemented */; }
     LatencyRecorder(const butil::StringPiece& prefix,
-                    time_t window_size) : Base(window_size) {
-        expose(prefix);
-    }
+                    time_t window_size) : Base(window_size) { __builtin_trap() /* STUB: not implemented */; }
     LatencyRecorder(const butil::StringPiece& prefix1,
-                    const butil::StringPiece& prefix2) : Base(-1) {
-        expose(prefix1, prefix2);
-    }
+                    const butil::StringPiece& prefix2) : Base(-1) { __builtin_trap() /* STUB: not implemented */; }
     LatencyRecorder(const butil::StringPiece& prefix1,
                     const butil::StringPiece& prefix2,
-                    time_t window_size) : Base(window_size) {
-        expose(prefix1, prefix2);
-    }
+                    time_t window_size) : Base(window_size) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~LatencyRecorder() { hide(); }
+    ~LatencyRecorder() { __builtin_trap() /* STUB: not implemented */; }
 
     // Record the latency.
     LatencyRecorder& operator<<(int64_t latency);
@@ -111,9 +103,7 @@ public:
     //                                    // foo_bar_read_max_latency
     //                                    // foo_bar_read_count
     //                                    // foo_bar_read_qps
-    int expose(const butil::StringPiece& prefix) {
-        return expose(butil::StringPiece(), prefix);
-    }
+    int expose(const butil::StringPiece& prefix) { __builtin_trap() /* STUB: not implemented */; }
     int expose(const butil::StringPiece& prefix1,
                const butil::StringPiece& prefix2);
     
@@ -123,38 +113,38 @@ public:
     // Get the average latency in recent |window_size| seconds
     // If |window_size| is absent, use the window_size to ctor.
     int64_t latency(time_t window_size) const
-    { return _latency_window.get_value(window_size).get_average_int(); }
+    { __builtin_trap() /* STUB: not implemented */; }
     int64_t latency() const
-    { return _latency_window.get_value().get_average_int(); }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // Get p1/p2/p3/99.9-ile latencies in recent window_size-to-ctor seconds.
     Vector<int64_t, 4> latency_percentiles() const;
 
     // Get the max latency in recent window_size-to-ctor seconds.
-    int64_t max_latency() const { return _max_latency_window.get_value(); }
+    int64_t max_latency() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get the total number of recorded latencies.
-    int64_t count() const { return _latency.get_value().num; }
+    int64_t count() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get qps in recent |window_size| seconds. The `q' means latencies
     // recorded by operator<<().
     // If |window_size| is absent, use the window_size to ctor.
     int64_t qps(time_t window_size) const;
-    int64_t qps() const { return _qps.get_value(); }
+    int64_t qps() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get |ratio|-ile latency in recent |window_size| seconds
     // E.g. 0.99 means 99%-ile
     int64_t latency_percentile(double ratio) const;
 
     // Get name of a sub-bvar.
-    const std::string& latency_name() const { return _latency_window.name(); }
+    const std::string& latency_name() const { __builtin_trap() /* STUB: not implemented */; }
     const std::string& latency_percentiles_name() const
-    { return _latency_percentiles.name(); }
-    const std::string& latency_cdf_name() const { return _latency_cdf.name(); }
+    { __builtin_trap() /* STUB: not implemented */; }
+    const std::string& latency_cdf_name() const { __builtin_trap() /* STUB: not implemented */; }
     const std::string& max_latency_name() const
-    { return _max_latency_window.name(); }
-    const std::string& count_name() const { return _count.name(); }
-    const std::string& qps_name() const { return _qps.name(); }
+    { __builtin_trap() /* STUB: not implemented */; }
+    const std::string& count_name() const { __builtin_trap() /* STUB: not implemented */; }
+    const std::string& qps_name() const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 std::ostream& operator<<(std::ostream& os, const LatencyRecorder&);

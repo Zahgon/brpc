@@ -149,13 +149,7 @@ class SupportsWeakPtrBase {
   // from SupportsWeakPtr<Base>. See butil::AsWeakPtr() below for a helper
   // function that makes calling this easier.
   template<typename Derived>
-  static WeakPtr<Derived> StaticAsWeakPtr(Derived* t) {
-    typedef
-        is_convertible<Derived, internal::SupportsWeakPtrBase&> convertible;
-    COMPILE_ASSERT(convertible::value,
-                   AsWeakPtr_argument_inherits_from_SupportsWeakPtr);
-    return AsWeakPtrImpl<Derived>(t, *t);
-  }
+  static WeakPtr<Derived> StaticAsWeakPtr(Derived* t) { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   // This template function uses type inference to find a Base of Derived
@@ -163,10 +157,7 @@ class SupportsWeakPtrBase {
   // static_cast the Base* to a Derived*.
   template <typename Derived, typename Base>
   static WeakPtr<Derived> AsWeakPtrImpl(
-      Derived* t, const SupportsWeakPtr<Base>&) {
-    WeakPtr<Base> ptr = t->Base::AsWeakPtr();
-    return WeakPtr<Derived>(ptr.ref_, static_cast<Derived*>(ptr.ptr_));
-  }
+      Derived* t, const SupportsWeakPtr<Base>&) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 }  // namespace internal
@@ -189,25 +180,17 @@ template <typename T> class WeakPtrFactory;
 template <typename T>
 class WeakPtr : public internal::WeakPtrBase {
  public:
-  WeakPtr() : ptr_(NULL) {
-  }
+  WeakPtr() : ptr_(NULL) { __builtin_trap() /* STUB: not implemented */; }
 
   // Allow conversion from U to T provided U "is a" T. Note that this
   // is separate from the (implicit) copy constructor.
   template <typename U>
-  WeakPtr(const WeakPtr<U>& other) : WeakPtrBase(other), ptr_(other.ptr_) {
-  }
+  WeakPtr(const WeakPtr<U>& other) : WeakPtrBase(other), ptr_(other.ptr_) { __builtin_trap() /* STUB: not implemented */; }
 
-  T* get() const { return ref_.is_valid() ? ptr_ : NULL; }
+  T* get() const { __builtin_trap() /* STUB: not implemented */; }
 
-  T& operator*() const {
-    DCHECK(get() != NULL);
-    return *get();
-  }
-  T* operator->() const {
-    DCHECK(get() != NULL);
-    return get();
-  }
+  T& operator*() const { __builtin_trap() /* STUB: not implemented */; }
+  T* operator->() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Allow WeakPtr<element_type> to be used in boolean expressions, but not
   // implicitly convertible to a real bool (which is dangerous).
@@ -220,12 +203,9 @@ class WeakPtr : public internal::WeakPtrBase {
   typedef T* WeakPtr::*Testable;
 
  public:
-  operator Testable() const { return get() ? &WeakPtr::ptr_ : NULL; }
+  operator Testable() const { __builtin_trap() /* STUB: not implemented */; }
 
-  void reset() {
-    ref_ = internal::WeakReference();
-    ptr_ = NULL;
-  }
+  void reset() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   // Explicitly declare comparison operators as required by the bool
@@ -240,8 +220,7 @@ class WeakPtr : public internal::WeakPtrBase {
 
   WeakPtr(const internal::WeakReference& ref, T* ptr)
       : WeakPtrBase(ref),
-        ptr_(ptr) {
-  }
+        ptr_(ptr) { __builtin_trap() /* STUB: not implemented */; }
 
   // This pointer is only valid when ref_.is_valid() is true.  Otherwise, its
   // value is undefined (as opposed to NULL).
@@ -256,29 +235,17 @@ class WeakPtr : public internal::WeakPtrBase {
 template <class T>
 class WeakPtrFactory {
  public:
-  explicit WeakPtrFactory(T* ptr) : ptr_(ptr) {
-  }
+  explicit WeakPtrFactory(T* ptr) : ptr_(ptr) { __builtin_trap() /* STUB: not implemented */; }
 
-  ~WeakPtrFactory() {
-    ptr_ = NULL;
-  }
+  ~WeakPtrFactory() { __builtin_trap() /* STUB: not implemented */; }
 
-  WeakPtr<T> GetWeakPtr() {
-    DCHECK(ptr_);
-    return WeakPtr<T>(weak_reference_owner_.GetRef(), ptr_);
-  }
+  WeakPtr<T> GetWeakPtr() { __builtin_trap() /* STUB: not implemented */; }
 
   // Call this method to invalidate all existing weak pointers.
-  void InvalidateWeakPtrs() {
-    DCHECK(ptr_);
-    weak_reference_owner_.Invalidate();
-  }
+  void InvalidateWeakPtrs() { __builtin_trap() /* STUB: not implemented */; }
 
   // Call this method to determine if any weak pointers exist.
-  bool HasWeakPtrs() const {
-    DCHECK(ptr_);
-    return weak_reference_owner_.HasRefs();
-  }
+  bool HasWeakPtrs() const { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   internal::WeakReferenceOwner weak_reference_owner_;
@@ -294,14 +261,12 @@ class WeakPtrFactory {
 template <class T>
 class SupportsWeakPtr : public internal::SupportsWeakPtrBase {
  public:
-  SupportsWeakPtr() {}
+  SupportsWeakPtr() { __builtin_trap() /* STUB: not implemented */; }
 
-  WeakPtr<T> AsWeakPtr() {
-    return WeakPtr<T>(weak_reference_owner_.GetRef(), static_cast<T*>(this));
-  }
+  WeakPtr<T> AsWeakPtr() { __builtin_trap() /* STUB: not implemented */; }
 
  protected:
-  ~SupportsWeakPtr() {}
+  ~SupportsWeakPtr() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   internal::WeakReferenceOwner weak_reference_owner_;
@@ -327,9 +292,7 @@ class SupportsWeakPtr : public internal::SupportsWeakPtrBase {
 //   butil::WeakPtr<Derived> ptr = derived.AsWeakPtr();  // Fails.
 
 template <typename Derived>
-WeakPtr<Derived> AsWeakPtr(Derived* t) {
-  return internal::SupportsWeakPtrBase::StaticAsWeakPtr<Derived>(t);
-}
+WeakPtr<Derived> AsWeakPtr(Derived* t) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil
 

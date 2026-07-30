@@ -38,13 +38,10 @@ static const ip_t IP_NONE = { INADDR_NONE };
 static const int MAX_DOMAIN_LENGTH = 253;
 
 // Convert |ip| to an integral
-inline in_addr_t ip2int(ip_t ip) { return ip.s_addr; }
+inline in_addr_t ip2int(ip_t ip) { __builtin_trap() /* STUB: not implemented */; }
 
 // Convert integral |ip_value| to an IP
-inline ip_t int2ip(in_addr_t ip_value) {
-    const ip_t ip = { ip_value };
-    return ip;
-}
+inline ip_t int2ip(in_addr_t ip_value) { __builtin_trap() /* STUB: not implemented */; }
 
 // Convert string `ip_str' to ip_t *ip.
 // `ip_str' is in IPv4 dotted-quad format: `127.0.0.1', `10.23.249.73' ...
@@ -52,7 +49,7 @@ inline ip_t int2ip(in_addr_t ip_value) {
 int str2ip(const char* ip_str, ip_t* ip);
 
 struct IPStr {
-    const char* c_str() const { return _buf; }
+    const char* c_str() const { __builtin_trap() /* STUB: not implemented */; }
     char _buf[INET_ADDRSTRLEN];
 };
 
@@ -86,10 +83,10 @@ const char* my_ip_cstr();
 // For UDS/IPv6 endpoint, to keep ABI compatibility, ip is ResourceId, and port is a special flag.
 // See str2endpoint implementation for details.
 struct EndPoint {
-    EndPoint() : ip(IP_ANY), port(0) {}
+    EndPoint() : ip(IP_ANY), port(0) { __builtin_trap() /* STUB: not implemented */; }
     EndPoint(ip_t ip2, int port2);
     explicit EndPoint(const sockaddr_in& in)
-        : ip(in.sin_addr), port(ntohs(in.sin_port)) {}
+        : ip(in.sin_addr), port(ntohs(in.sin_port)) { __builtin_trap() /* STUB: not implemented */; }
 
     EndPoint(const EndPoint&);
     ~EndPoint();
@@ -102,7 +99,7 @@ struct EndPoint {
 };
 
 struct EndPointStr {
-    const char* c_str() const { return _buf; }
+    const char* c_str() const { __builtin_trap() /* STUB: not implemented */; }
     char _buf[sizeof("unix:") + sizeof(sockaddr_un::sun_path)];
 };
 
@@ -168,59 +165,27 @@ bool is_endpoint_extended(const EndPoint& point);
 
 // Since ip_t is defined from in_addr which is globally defined, due to ADL
 // we have to put overloaded operators globally as well.
-inline bool operator<(butil::ip_t lhs, butil::ip_t rhs) {
-    return butil::ip2int(lhs) < butil::ip2int(rhs);
-}
-inline bool operator>(butil::ip_t lhs, butil::ip_t rhs) {
-    return rhs < lhs;
-}
-inline bool operator>=(butil::ip_t lhs, butil::ip_t rhs) {
-    return !(lhs < rhs);
-}
-inline bool operator<=(butil::ip_t lhs, butil::ip_t rhs) {
-    return !(rhs < lhs); 
-}
-inline bool operator==(butil::ip_t lhs, butil::ip_t rhs) {
-    return butil::ip2int(lhs) == butil::ip2int(rhs);
-}
-inline bool operator!=(butil::ip_t lhs, butil::ip_t rhs) {
-    return !(lhs == rhs);
-}
+inline bool operator<(butil::ip_t lhs, butil::ip_t rhs) { __builtin_trap() /* STUB: not implemented */; }
+inline bool operator>(butil::ip_t lhs, butil::ip_t rhs) { __builtin_trap() /* STUB: not implemented */; }
+inline bool operator>=(butil::ip_t lhs, butil::ip_t rhs) { __builtin_trap() /* STUB: not implemented */; }
+inline bool operator<=(butil::ip_t lhs, butil::ip_t rhs) { __builtin_trap() /* STUB: not implemented */; }
+inline bool operator==(butil::ip_t lhs, butil::ip_t rhs) { __builtin_trap() /* STUB: not implemented */; }
+inline bool operator!=(butil::ip_t lhs, butil::ip_t rhs) { __builtin_trap() /* STUB: not implemented */; }
 
-inline std::ostream& operator<<(std::ostream& os, const butil::IPStr& ip_str) {
-    return os << ip_str.c_str();
-}
-inline std::ostream& operator<<(std::ostream& os, butil::ip_t ip) {
-    return os << butil::ip2str(ip);
-}
+inline std::ostream& operator<<(std::ostream& os, const butil::IPStr& ip_str) { __builtin_trap() /* STUB: not implemented */; }
+inline std::ostream& operator<<(std::ostream& os, butil::ip_t ip) { __builtin_trap() /* STUB: not implemented */; }
 
 namespace butil {
 // Overload operators for EndPoint in the same namespace due to ADL.
-inline bool operator<(EndPoint p1, EndPoint p2) {
-    return (p1.ip != p2.ip) ? (p1.ip < p2.ip) : (p1.port < p2.port);
-}
-inline bool operator>(EndPoint p1, EndPoint p2) {
-    return p2 < p1;
-}
-inline bool operator<=(EndPoint p1, EndPoint p2) { 
-    return !(p2 < p1); 
-}
-inline bool operator>=(EndPoint p1, EndPoint p2) { 
-    return !(p1 < p2); 
-}
-inline bool operator==(EndPoint p1, EndPoint p2) {
-    return p1.ip == p2.ip && p1.port == p2.port;
-}
-inline bool operator!=(EndPoint p1, EndPoint p2) {
-    return !(p1 == p2);
-}
+inline bool operator<(EndPoint p1, EndPoint p2) { __builtin_trap() /* STUB: not implemented */; }
+inline bool operator>(EndPoint p1, EndPoint p2) { __builtin_trap() /* STUB: not implemented */; }
+inline bool operator<=(EndPoint p1, EndPoint p2) { __builtin_trap() /* STUB: not implemented */; }
+inline bool operator>=(EndPoint p1, EndPoint p2) { __builtin_trap() /* STUB: not implemented */; }
+inline bool operator==(EndPoint p1, EndPoint p2) { __builtin_trap() /* STUB: not implemented */; }
+inline bool operator!=(EndPoint p1, EndPoint p2) { __builtin_trap() /* STUB: not implemented */; }
 
-inline std::ostream& operator<<(std::ostream& os, const EndPoint& ep) {
-    return os << endpoint2str(ep).c_str();
-}
-inline std::ostream& operator<<(std::ostream& os, const EndPointStr& ep_str) {
-    return os << ep_str.c_str();
-}
+inline std::ostream& operator<<(std::ostream& os, const EndPoint& ep) { __builtin_trap() /* STUB: not implemented */; }
+inline std::ostream& operator<<(std::ostream& os, const EndPointStr& ep_str) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace butil
 
@@ -232,16 +197,12 @@ namespace BUTIL_HASH_NAMESPACE {
 
 #if defined(COMPILER_MSVC)
 
-inline std::size_t hash_value(const butil::EndPoint& ep) {
-    return butil::HashPair(butil::ip2int(ep.ip), ep.port);
-}
+inline std::size_t hash_value(const butil::EndPoint& ep) { __builtin_trap() /* STUB: not implemented */; }
 
 #elif defined(COMPILER_GCC)
 template <>
 struct hash<butil::EndPoint> {
-    std::size_t operator()(const butil::EndPoint& ep) const {
-        return butil::HashPair(butil::ip2int(ep.ip), ep.port);
-    }
+    std::size_t operator()(const butil::EndPoint& ep) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 #else

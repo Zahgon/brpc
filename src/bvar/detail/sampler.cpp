@@ -33,16 +33,7 @@ const int WARN_NOSLEEP_THRESHOLD = 2;
 
 // Combine two circular linked list into one.
 struct CombineSampler {
-    void operator()(Sampler* & s1, Sampler* s2) const {
-        if (s2 == nullptr) {
-            return;
-        }
-        if (s1 == nullptr) {
-            s1 = s2;
-            return;
-        }
-        s1->InsertBeforeAsList(s2);
-    }
+    void operator()(Sampler* & s1, Sampler* s2) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // True iff pthread_atfork was called. The callback to atfork works for child
@@ -65,16 +56,8 @@ public:
     SamplerCollector()
         : _created(false)
         , _stop(false)
-        , _cumulated_time_us(0) {
-        create_sampling_thread();
-    }
-    ~SamplerCollector() {
-        if (_created) {
-            _stop = true;
-            pthread_join(_tid, nullptr);
-            _created = false;
-        }
-    }
+        , _cumulated_time_us(0) { __builtin_trap() /* STUB: not implemented */; }
+    ~SamplerCollector() { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     // Support for fork:
@@ -84,39 +67,17 @@ private:
     //   be registered and the sampling thread will be re-created.
     // * A forked program can be forked again.
 
-    static void child_callback_atfork() {
-        butil::get_leaky_singleton<SamplerCollector>()->after_forked_as_child();
-    }
+    static void child_callback_atfork() { __builtin_trap() /* STUB: not implemented */; }
 
-    void create_sampling_thread() {
-        const int rc = pthread_create(&_tid, nullptr, sampling_thread, this);
-        if (rc != 0) {
-            LOG(FATAL) << "Fail to create sampling_thread, " << berror(rc);
-        } else {
-            _created = true;
-            if (!registered_atfork) {
-                registered_atfork = true;
-                pthread_atfork(nullptr, nullptr, child_callback_atfork);
-            }
-        }
-    }
+    void create_sampling_thread() { __builtin_trap() /* STUB: not implemented */; }
 
-    void after_forked_as_child() {
-        _created = false;
-        create_sampling_thread();
-    }
+    void after_forked_as_child() { __builtin_trap() /* STUB: not implemented */; }
 
     void run();
 
-    static void* sampling_thread(void* arg) {
-        butil::PlatformThread::SetNameSimple("bvar_sampler");
-        static_cast<SamplerCollector*>(arg)->run();
-        return nullptr;
-    }
+    static void* sampling_thread(void* arg) { __builtin_trap() /* STUB: not implemented */; }
 
-    static double get_cumulated_time(void* arg) {
-        return static_cast<SamplerCollector*>(arg)->_cumulated_time_us / 1000.0 / 1000.0;
-    }
+    static double get_cumulated_time(void* arg) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     bool _created;
@@ -132,89 +93,17 @@ static bvar::PerSecond<bvar::PassiveStatus<double> >* s_sampling_thread_usage_bv
 
 DEFINE_int32(bvar_sampler_thread_start_delay_us, 10000, "bvar sampler thread start delay us");
 
-void SamplerCollector::run() {
-    ::usleep(FLAGS_bvar_sampler_thread_start_delay_us);
-    
-#ifndef UNIT_TEST
-    // NOTE:
-    // * Following vars can't be created on thread's stack since this thread
-    //   may be abandoned at any time after forking.
-    // * They can't created inside the constructor of SamplerCollector as well,
-    //   which results in deadlock.
-    if (s_cumulated_time_bvar == nullptr) {
-        s_cumulated_time_bvar =
-            new PassiveStatus<double>(get_cumulated_time, this);
-    }
-    if (s_sampling_thread_usage_bvar == nullptr) {
-        s_sampling_thread_usage_bvar =
-            new bvar::PerSecond<bvar::PassiveStatus<double> >(
-                    "bvar_sampler_collector_usage", s_cumulated_time_bvar, 10);
-    }
-#endif
+void SamplerCollector::run() { __builtin_trap() /* STUB: not implemented */; }
 
-    butil::LinkNode<Sampler> root;
-    int consecutive_nosleep = 0;
-    while (!_stop) {
-        int64_t abstime = butil::cpuwide_time_us();
-        Sampler* s = this->reset();
-        if (s) {
-            s->InsertBeforeAsList(&root);
-        }
-        for (butil::LinkNode<Sampler>* p = root.next(); p != &root;) {
-            // We may remove p from the list, save next first.
-            butil::LinkNode<Sampler>* saved_next = p->next();
-            Sampler* s = p->value();
-            s->_mutex.lock();
-            if (!s->_used) {
-                s->_mutex.unlock();
-                p->RemoveFromList();
-                delete s;
-            } else {
-                s->take_sample();
-                s->_mutex.unlock();
-            }
-            p = saved_next;
-        }
-        bool slept = false;
-        int64_t now = butil::cpuwide_time_us();
-        _cumulated_time_us += now - abstime;
-        abstime += 1000000L;
-        while (abstime > now) {
-            ::usleep(abstime - now);
-            slept = true;
-            now = butil::cpuwide_time_us();
-        }
-        if (slept) {
-            consecutive_nosleep = 0;
-        } else {            
-            if (++consecutive_nosleep >= WARN_NOSLEEP_THRESHOLD) {
-                consecutive_nosleep = 0;
-                LOG(WARNING) << "bvar is busy at sampling for "
-                             << WARN_NOSLEEP_THRESHOLD << " seconds!";
-            }
-        }
-    }
-}
+Sampler::Sampler() : _used(true) { __builtin_trap() /* STUB: not implemented */; }
 
-Sampler::Sampler() : _used(true) {}
-
-Sampler::~Sampler() {}
+Sampler::~Sampler() { __builtin_trap() /* STUB: not implemented */; }
 
 DEFINE_bool(bvar_enable_sampling, true, "is enable bvar sampling");
 
-void Sampler::schedule() {
-    // since the SamplerCollector is initialized before the program starts
-    // flags will not take effect if used in the SamplerCollector constructor
-    if (FLAGS_bvar_enable_sampling) {
-        *butil::get_leaky_singleton<SamplerCollector>() << this;
-    }
-}
+void Sampler::schedule() { __builtin_trap() /* STUB: not implemented */; }
 
-void Sampler::destroy() {
-    _mutex.lock();
-    _used = false;
-    _mutex.unlock();
-}
+void Sampler::destroy() { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace detail
 }  // namespace bvar

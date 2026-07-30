@@ -59,22 +59,12 @@ public:
 
     struct KeyHash {
         template <typename K>
-        size_t operator() (const K& key) const {
-            size_t hash_value = 0;
-            for (auto& k : key) {
-                hash_value += BUTIL_HASH_NAMESPACE::hash<butil::StringPiece>()(
-                    butil::StringPiece(k));
-            }
-            return hash_value;
-        }
+        size_t operator() (const K& key) const { __builtin_trap() /* STUB: not implemented */; }
     };
 
     struct KeyEqualTo {
         template <typename K>
-        bool operator()(const key_type& k1, const K& k2) const {
-            return k1.size() == k2.size() &&
-                   std::equal(k1.cbegin(), k1.cend(), k2.cbegin());
-        }
+        bool operator()(const key_type& k1, const K& k2) const { __builtin_trap() /* STUB: not implemented */; }
     };
     
     typedef value_ptr_type op_value_type;
@@ -99,9 +89,7 @@ public:
     void describe(std::ostream& os) override;
 
     // Dump real bvar pointer
-    size_t dump(Dumper* dumper, const DumpOptions* options) override {
-        return dump_impl(dumper, options);
-    }
+    size_t dump(Dumper* dumper, const DumpOptions* options) override { __builtin_trap() /* STUB: not implemented */; }
 
     // Get real bvar pointer object
     // Return real bvar pointer on success, nullptr otherwise.
@@ -114,9 +102,7 @@ public:
     //
     // Returns a shared_ptr if `Shared' is true, otherwise returns a raw pointer.
     template <typename K = key_type>
-    value_ptr_type get_stats(const K& labels_value) {
-        return get_stats_impl(labels_value, READ_OR_INSERT);
-    }
+    value_ptr_type get_stats(const K& labels_value) { __builtin_trap() /* STUB: not implemented */; }
 
     // `delete_stats' and `clear_stats' are thread safe
     // if `Shared' is true, otherwise not.
@@ -137,26 +123,20 @@ public:
     // Put name of all stats label into `names'
     void list_stats(std::vector<key_type>* names);
 
-    void set_max_stats_count(size_t max_stats_count) {
-        _max_stats_count = std::max(max_stats_count, max_stats_count);
-    }
+    void set_max_stats_count(size_t max_stats_count) { __builtin_trap() /* STUB: not implemented */; }
     
 #ifdef UNIT_TEST
     // Get real bvar pointer object 
     // Return real bvar pointer if labels_name exist, nullptr otherwise.
     // CAUTION!!! Just For Debug!!!
     template <typename K = key_type>
-    value_ptr_type get_stats_read_only(const K& labels_value) {
-        return get_stats_impl(labels_value);
-    }
+    value_ptr_type get_stats_read_only(const K& labels_value) { __builtin_trap() /* STUB: not implemented */; }
 
     // Get real bvar pointer object 
     // Return real bvar pointer if labels_name exist, otherwise(not exist) create bvar pointer.
     // CAUTION!!! Just For Debug!!!
     template <typename K = key_type>
-    value_ptr_type get_stats_read_or_insert(const K& labels_value, bool* do_write = nullptr) {
-        return get_stats_impl(labels_value, READ_OR_INSERT, do_write);
-    }
+    value_ptr_type get_stats_read_or_insert(const K& labels_value, bool* do_write = nullptr) { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 private:
@@ -169,17 +149,11 @@ private:
 
     template <typename K>
     static typename std::enable_if<butil::is_same<K, key_type>::value>::type
-    insert_metrics_map(MetricMap& bg, const K& labels_value, op_value_type metric) {
-        bg.insert(labels_value, metric);
-    }
+    insert_metrics_map(MetricMap& bg, const K& labels_value, op_value_type metric) { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename K>
     static typename std::enable_if<!butil::is_same<K, key_type>::value>::type
-    insert_metrics_map(MetricMap& bg, const K& labels_value, op_value_type metric) {
-        // key_type::value_type must be able to convert to std::string.
-        key_type labels_value_str(labels_value.cbegin(), labels_value.cend());
-        bg.insert(labels_value_str, metric);
-    }
+    insert_metrics_map(MetricMap& bg, const K& labels_value, op_value_type metric) { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename U = T>
     typename std::enable_if<!butil::is_same<LatencyRecorder, U>::value, size_t>::type
@@ -206,23 +180,15 @@ private:
 
     // If Shared is true, return std::shared_ptr, otherwise return raw pointer.
     template <bool S = Shared>
-    typename std::enable_if<S, value_ptr_type>::type  new_value() {
-        return std::make_shared<value_type>();
-    }
+    typename std::enable_if<S, value_ptr_type>::type  new_value() { __builtin_trap() /* STUB: not implemented */; }
     template <bool S = Shared>
-    typename std::enable_if<!S, value_ptr_type>::type  new_value() {
-        return new value_type();
-    }
+    typename std::enable_if<!S, value_ptr_type>::type  new_value() { __builtin_trap() /* STUB: not implemented */; }
 
     // If Shared is true, reset std::shared_ptr, otherwise delete raw pointer.
     template <bool S = Shared>
-    typename std::enable_if<S>::type delete_value(value_ptr_type& v) {
-        v.reset();
-    }
+    typename std::enable_if<S>::type delete_value(value_ptr_type& v) { __builtin_trap() /* STUB: not implemented */; }
     template <bool S = Shared>
-    typename std::enable_if<!S>::type delete_value(value_ptr_type& v) {
-        delete v;
-    }
+    typename std::enable_if<!S>::type delete_value(value_ptr_type& v) { __builtin_trap() /* STUB: not implemented */; }
 
     size_t _max_stats_count;
     MetricMapDBD _metric_map;

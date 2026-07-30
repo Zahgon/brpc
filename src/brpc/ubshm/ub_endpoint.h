@@ -61,8 +61,8 @@ public:
             void (*done)(int err, void* data), void* data) override;
     void StopConnect(Socket*) override;
     struct RunGuard {
-        RunGuard(UBConnect* rc) { this_rc = rc; }
-        ~RunGuard() { if (this_rc) this_rc->Run(); }
+        RunGuard(UBConnect* rc) { __builtin_trap() /* STUB: not implemented */; }
+        ~RunGuard() { __builtin_trap() /* STUB: not implemented */; }
         UBConnect* this_rc;
     };
 

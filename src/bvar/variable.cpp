@@ -46,10 +46,7 @@ DEFINE_bool(quote_vector, true,
 
 // Remember abort request before bvar_abort_on_same_name is initialized.
 bool s_bvar_may_abort = false;
-static bool validate_bvar_abort_on_same_name(const char*, bool v) {
-    RELEASE_ASSERT_VERBOSE(!v || !s_bvar_may_abort, "Abort due to name conflict");
-    return true;
-}
+static bool validate_bvar_abort_on_same_name(const char*, bool v) { __builtin_trap() /* STUB: not implemented */; }
 DEFINE_bool(bvar_abort_on_same_name, false, "Abort when names of bvar are same");
 BUTIL_VALIDATE_GFLAG(bvar_abort_on_same_name, validate_bvar_abort_on_same_name);
 
@@ -64,7 +61,7 @@ BAIDU_CASSERT(!(SUB_MAP_COUNT & (SUB_MAP_COUNT - 1)), must_be_power_of_2);
 
 class VarEntry {
 public:
-    VarEntry() : var(nullptr), display_filter(DISPLAY_ON_ALL) {}
+    VarEntry() : var(nullptr), display_filter(DISPLAY_ON_ALL) { __builtin_trap() /* STUB: not implemented */; }
 
     Variable* var;
     DisplayFilter display_filter;
@@ -75,17 +72,7 @@ typedef butil::FlatMap<std::string, VarEntry> VarMap;
 struct VarMapWithLock : public VarMap {
     pthread_mutex_t mutex;
 
-    VarMapWithLock() {
-        if (init(1024) != 0) {
-            LOG(WARNING) << "Fail to init VarMap";
-        }
-
-        pthread_mutexattr_t attr;
-        pthread_mutexattr_init(&attr);
-        pthread_mutexattr_settype(&attr, PTHREAD_MUTEX_RECURSIVE);
-        pthread_mutex_init(&mutex, &attr);
-        pthread_mutexattr_destroy(&attr);
-    }
+    VarMapWithLock() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // We have to initialize global map on need because bvar is possibly used
@@ -93,221 +80,49 @@ struct VarMapWithLock : public VarMap {
 static pthread_once_t s_var_maps_once = PTHREAD_ONCE_INIT;
 static VarMapWithLock* s_var_maps = nullptr;
 
-static void init_var_maps() {
-    // It's probably slow to initialize all sub maps, but rpc often expose 
-    // variables before user. So this should not be an issue to users.
-    s_var_maps = new VarMapWithLock[SUB_MAP_COUNT];
-}
+static void init_var_maps() { __builtin_trap() /* STUB: not implemented */; }
 
-inline size_t sub_map_index(const std::string& str) {
-    if (str.empty()) {
-        return 0;
-    }
-    size_t h = 0;
-    // we're assume that str is ended with '\0', which may not be in general
-    for (const char* p  = str.c_str(); *p; ++p) {
-        h = h * 5 + *p;
-    }
-    return h & (SUB_MAP_COUNT - 1);
-}
+inline size_t sub_map_index(const std::string& str) { __builtin_trap() /* STUB: not implemented */; }
 
-inline VarMapWithLock* get_var_maps() {
-    pthread_once(&s_var_maps_once, init_var_maps);
-    return s_var_maps;
-}
+inline VarMapWithLock* get_var_maps() { __builtin_trap() /* STUB: not implemented */; }
 
-inline VarMapWithLock& get_var_map(const std::string& name) {
-    VarMapWithLock& m = get_var_maps()[sub_map_index(name)];
-    return m;
-}
+inline VarMapWithLock& get_var_map(const std::string& name) { __builtin_trap() /* STUB: not implemented */; }
 
-Variable::~Variable() {
-    CHECK(!hide()) << "Subclass of Variable MUST call hide() manually in their"
-        " dtors to avoid displaying a variable that is just destructing";
-}
+Variable::~Variable() { __builtin_trap() /* STUB: not implemented */; }
 
 int Variable::expose_impl(const butil::StringPiece& prefix,
                           const butil::StringPiece& name,
-                          DisplayFilter display_filter) {
-    if (name.empty()) {
-        LOG(ERROR) << "Parameter[name] is empty";
-        return -1;
-    }
-    // NOTE: It's impossible to atomically erase from a submap and insert into
-    // another submap without a global lock. When the to-be-exposed name
-    // already exists, there's a chance that we can't insert back previous
-    // name. But it should be fine generally because users are unlikely to
-    // expose a variable more than once and calls to expose() are unlikely
-    // to contend heavily.
+                          DisplayFilter display_filter) { __builtin_trap() /* STUB: not implemented */; }
 
-    // remove previous pointer from the map if needed.
-    hide();
+bool Variable::is_hidden() const { __builtin_trap() /* STUB: not implemented */; }
 
-    // Build the name.
-    _name.clear();
-    _name.reserve((prefix.size() + name.size()) * 5 / 4);
-    if (!prefix.empty()) {
-        to_underscored_name(&_name, prefix);
-        if (!_name.empty() && butil::back_char(_name) != '_') {
-            _name.push_back('_');
-        }
-    }
-    to_underscored_name(&_name, name);
-    
-    VarMapWithLock& m = get_var_map(_name);
-    {
-        BAIDU_SCOPED_LOCK(m.mutex);
-        VarEntry* entry = m.seek(_name);
-        if (entry == nullptr) {
-            entry = &m[_name];
-            entry->var = this;
-            entry->display_filter = display_filter;
-            return 0;
-        }
-    }
-    RELEASE_ASSERT_VERBOSE(!FLAGS_bvar_abort_on_same_name,
-                           "Abort due to name conflict");
-    if (!s_bvar_may_abort) {
-        // Mark name conflict occurs, If this conflict happens before
-        // initialization of bvar_abort_on_same_name, the validator will
-        // abort the program if needed.
-        s_bvar_may_abort = true;
-    }
-        
-    LOG(ERROR) << "Already exposed `" << _name << "' whose value is `"
-               << describe_exposed(_name) << '\'';
-    _name.clear();
-    return -1;
-}
-
-bool Variable::is_hidden() const {
-    return _name.empty();
-}
-
-bool Variable::hide() {
-    if (_name.empty()) {
-        return false;
-    }
-    VarMapWithLock& m = get_var_map(_name);
-    BAIDU_SCOPED_LOCK(m.mutex);
-    VarEntry* entry = m.seek(_name);
-    if (entry) {
-        CHECK_EQ(1UL, m.erase(_name));
-    } else {
-        CHECK(false) << "`" << _name << "' must exist";
-    }
-    _name.clear();
-    return true;
-}
+bool Variable::hide() { __builtin_trap() /* STUB: not implemented */; }
 
 void Variable::list_exposed(std::vector<std::string>* names,
-                            DisplayFilter display_filter) {
-    if (names == nullptr) {
-        return;
-    }
-    names->clear();
-    if (names->capacity() < 32) {
-        names->reserve(count_exposed());
-    }
-    VarMapWithLock* var_maps = get_var_maps();
-    for (size_t i = 0; i < SUB_MAP_COUNT; ++i) {
-        VarMapWithLock& m = var_maps[i];
-        std::unique_lock<pthread_mutex_t> mu(m.mutex);
-        size_t n = 0;
-        for (VarMap::const_iterator it = m.begin(); it != m.end(); ++it) {
-            if (++n >= 256/*max iterated one pass*/) {
-                VarMap::PositionHint hint;
-                m.save_iterator(it, &hint);
-                n = 0;
-                mu.unlock();  // yield
-                mu.lock();
-                it = m.restore_iterator(hint);
-                if (it == m.begin()) { // resized
-                    names->clear();
-                }
-                if (it == m.end()) {
-                    break;
-                }
-            }
-            if (it->second.display_filter & display_filter) {
-                names->push_back(it->first);
-            }
-        }
-    }
-}
+                            DisplayFilter display_filter) { __builtin_trap() /* STUB: not implemented */; }
 
-size_t Variable::count_exposed() {
-    size_t n = 0;
-    VarMapWithLock* var_maps = get_var_maps();
-    for (size_t i = 0; i < SUB_MAP_COUNT; ++i) {
-        n += var_maps[i].size();
-    }
-    return n;
-}
+size_t Variable::count_exposed() { __builtin_trap() /* STUB: not implemented */; }
 
 int Variable::describe_exposed(const std::string& name, std::ostream& os,
                                bool quote_string,
-                               DisplayFilter display_filter) {
-    VarMapWithLock& m = get_var_map(name);
-    BAIDU_SCOPED_LOCK(m.mutex);
-    VarEntry* p = m.seek(name);
-    if (p == nullptr) {
-        return -1;
-    }
-    if (!(display_filter & p->display_filter)) {
-        return -1;
-    }
-    p->var->describe(os, quote_string);
-    return 0;
-}
+                               DisplayFilter display_filter) { __builtin_trap() /* STUB: not implemented */; }
 
 std::string Variable::describe_exposed(const std::string& name,
                                        bool quote_string,
-                                       DisplayFilter display_filter) {
-    std::ostringstream oss;
-    if (describe_exposed(name, oss, quote_string, display_filter) == 0) {
-        return oss.str();
-    }
-    return std::string();
-}
+                                       DisplayFilter display_filter) { __builtin_trap() /* STUB: not implemented */; }
 
-std::string Variable::get_description() const {
-    std::ostringstream os;
-    describe(os, false);
-    return os.str();
-}
+std::string Variable::get_description() const { __builtin_trap() /* STUB: not implemented */; }
 
 #ifdef BAIDU_INTERNAL
-void Variable::get_value(boost::any* value) const {
-    std::ostringstream os;
-    describe(os, false);
-    *value = os.str();
-}
+void Variable::get_value(boost::any* value) const { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 int Variable::describe_series_exposed(const std::string& name,
                                       std::ostream& os,
-                                      const SeriesOptions& options) {
-    VarMapWithLock& m = get_var_map(name);
-    BAIDU_SCOPED_LOCK(m.mutex);
-    VarEntry* p = m.seek(name);
-    if (p == nullptr) {
-        return -1;
-    }
-    return p->var->describe_series(os, options);
-}
+                                      const SeriesOptions& options) { __builtin_trap() /* STUB: not implemented */; }
 
 #ifdef BAIDU_INTERNAL
-int Variable::get_exposed(const std::string& name, boost::any* value) {
-    VarMapWithLock& m = get_var_map(name);
-    BAIDU_SCOPED_LOCK(m.mutex);
-    VarEntry* p = m.seek(name);
-    if (p == nullptr) {
-        return -1;
-    }
-    p->var->get_value(value);
-    return 0;
-}
+int Variable::get_exposed(const std::string& name, boost::any* value) { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
 // TODO(gejun): This is copied from otherwhere, common it if possible.
@@ -317,91 +132,31 @@ int Variable::get_exposed(const std::string& name, boost::any* value) {
 // creation of std::string which allocates memory internally.
 class CharArrayStreamBuf : public std::streambuf {
 public:
-    explicit CharArrayStreamBuf() : _data(nullptr), _size(0) {}
+    explicit CharArrayStreamBuf() : _data(nullptr), _size(0) { __builtin_trap() /* STUB: not implemented */; }
     ~CharArrayStreamBuf();
 
     int overflow(int ch) override;
     int sync() override;
     void reset();
-    butil::StringPiece data() {
-        return butil::StringPiece(pbase(), pptr() - pbase());
-    }
+    butil::StringPiece data() { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     char* _data;
     size_t _size;
 };
 
-CharArrayStreamBuf::~CharArrayStreamBuf() {
-    free(_data);
-}
+CharArrayStreamBuf::~CharArrayStreamBuf() { __builtin_trap() /* STUB: not implemented */; }
 
-int CharArrayStreamBuf::overflow(int ch) {
-    if (ch == std::streambuf::traits_type::eof()) {
-        return ch;
-    }
-    size_t new_size = std::max(_size * 3 / 2, (size_t)64);
-    char* new_data = (char*)malloc(new_size);
-    if (BAIDU_UNLIKELY(new_data == nullptr)) {
-        setp(nullptr, nullptr);
-        return std::streambuf::traits_type::eof();
-    }
-    memcpy(new_data, _data, _size);
-    free(_data);
-    _data = new_data;
-    const size_t old_size = _size;
-    _size = new_size;
-    setp(_data, _data + new_size);
-    pbump(old_size);
-    // if size == 1, this function will call overflow again.
-    return sputc(ch);
-}
+int CharArrayStreamBuf::overflow(int ch) { __builtin_trap() /* STUB: not implemented */; }
 
-int CharArrayStreamBuf::sync() {
-    // data are already there.
-    return 0;
-}
+int CharArrayStreamBuf::sync() { __builtin_trap() /* STUB: not implemented */; }
 
-void CharArrayStreamBuf::reset() {
-    setp(_data, _data + _size);
-}
+void CharArrayStreamBuf::reset() { __builtin_trap() /* STUB: not implemented */; }
 
 
 // Written by Jack Handy
 // <A href="mailto:jakkhandy@hotmail.com">jakkhandy@hotmail.com</A>
-inline bool wildcmp(const char* wild, const char* str, char question_mark) {
-    const char* cp = nullptr;
-    const char* mp = nullptr;
-
-    while (*str && *wild != '*') {
-        if (*wild != *str && *wild != question_mark) {
-            return false;
-        }
-        ++wild;
-        ++str;
-    }
-
-    while (*str) {
-        if (*wild == '*') {
-            if (!*++wild) {
-                return true;
-            }
-            mp = wild;
-            cp = str+1;
-        } else if (*wild == *str || *wild == question_mark) {
-            ++wild;
-            ++str;
-        } else {
-            wild = mp;
-            str = cp++;
-        }
-    }
-
-    while (*wild == '*') {
-        ++wild;
-    }
-    return !*wild;
-}
+inline bool wildcmp(const char* wild, const char* str, char question_mark) { __builtin_trap() /* STUB: not implemented */; }
 
 class WildcardMatcher {
 public:
@@ -409,44 +164,12 @@ public:
                     char question_mark,
                     bool on_both_empty)
         : _question_mark(question_mark)
-        , _on_both_empty(on_both_empty) {
-        if (wildcards.empty()) {
-            return;
-        }
-        std::string name;
-        const char wc_pattern[3] = { '*', question_mark, '\0' };
-        for (butil::StringMultiSplitter sp(wildcards.c_str(), ",;");
-             sp != nullptr; ++sp) {
-            name.assign(sp.field(), sp.length());
-            if (name.find_first_of(wc_pattern) != std::string::npos) {
-                if (_wcs.empty()) {
-                    _wcs.reserve(8);
-                }
-                _wcs.push_back(name);
-            } else {
-                _exact.insert(name);
-            }
-        }
-    }
+        , _on_both_empty(on_both_empty) { __builtin_trap() /* STUB: not implemented */; }
     
-    bool match(const std::string& name) const {
-        if (!_exact.empty()) {
-            if (_exact.find(name) != _exact.end()) {
-                return true;
-            }
-        } else if (_wcs.empty()) {
-            return _on_both_empty;
-        }
-        for (size_t i = 0; i < _wcs.size(); ++i) {
-            if (wildcmp(_wcs[i].c_str(), name.c_str(), _question_mark)) {
-                return true;
-            }
-        }
-        return false;
-    }
+    bool match(const std::string& name) const { __builtin_trap() /* STUB: not implemented */; }
 
-    const std::vector<std::string>& wildcards() const { return _wcs; }
-    const std::set<std::string>& exact_names() const { return _exact; }
+    const std::vector<std::string>& wildcards() const { __builtin_trap() /* STUB: not implemented */; }
+    const std::set<std::string>& exact_names() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     char _question_mark;
@@ -459,165 +182,25 @@ DumpOptions::DumpOptions()
     : quote_string(true)
     , question_mark('?')
     , display_filter(DISPLAY_ON_PLAIN_TEXT)
-{}
+{ __builtin_trap() /* STUB: not implemented */; }
 
-int Variable::dump_exposed(Dumper* dumper, const DumpOptions* poptions) {
-    if (nullptr == dumper) {
-        LOG(ERROR) << "Parameter[dumper] is nullptr";
-        return -1;
-    }
-    DumpOptions opt;
-    if (poptions) {
-        opt = *poptions;
-    }
-    CharArrayStreamBuf streambuf;
-    std::ostream os(&streambuf);
-    int count = 0;
-    WildcardMatcher black_matcher(opt.black_wildcards,
-                                  opt.question_mark,
-                                  false);
-    WildcardMatcher white_matcher(opt.white_wildcards,
-                                  opt.question_mark,
-                                  true);
-
-    std::ostringstream dumpped_info;
-    const bool log_dummped = FLAGS_bvar_log_dumpped;
-
-    if (white_matcher.wildcards().empty() &&
-        !white_matcher.exact_names().empty()) {
-        for (std::set<std::string>::const_iterator
-                 it = white_matcher.exact_names().begin();
-             it != white_matcher.exact_names().end(); ++it) {
-            const std::string& name = *it;
-            if (!black_matcher.match(name)) {
-                if (bvar::Variable::describe_exposed(
-                        name, os, opt.quote_string, opt.display_filter) != 0) {
-                    continue;
-                }
-                if (log_dummped) {
-                    dumpped_info << '\n' << name << ": " << streambuf.data();
-                }
-                if (!dumper->dump(name, streambuf.data())) {
-                    return -1;
-                }
-                streambuf.reset();
-                ++count;
-            }
-        }
-    } else {
-        // Have to iterate all variables.
-        std::vector<std::string> varnames;
-        bvar::Variable::list_exposed(&varnames, opt.display_filter);
-        // Sort the names to make them more readable.
-        std::sort(varnames.begin(), varnames.end());
-        for (std::vector<std::string>::const_iterator
-                 it = varnames.begin(); it != varnames.end(); ++it) {
-            const std::string& name = *it;
-            if (white_matcher.match(name) && !black_matcher.match(name)) {
-                if (bvar::Variable::describe_exposed(
-                        name, os, opt.quote_string, opt.display_filter) != 0) {
-                    continue;
-                }
-                if (log_dummped) {
-                    dumpped_info << '\n' << name << ": " << streambuf.data();
-                }
-                if (!dumper->dump(name, streambuf.data())) {
-                    return -1;
-                }
-                streambuf.reset();
-                ++count;
-            }
-        }
-    }
-    if (log_dummped) {
-        LOG(INFO) << "Dumpped variables:" << dumpped_info.str();
-    }
-    return count;
-}
+int Variable::dump_exposed(Dumper* dumper, const DumpOptions* poptions) { __builtin_trap() /* STUB: not implemented */; }
 
 
 // ============= export to files ==============
 
-std::string read_command_name() {
-    std::ifstream fin("/proc/self/stat");
-    if (!fin.is_open()) {
-        return std::string();
-    }
-    int pid = 0;
-    std::string command_name;
-    fin >> pid >> command_name;
-    if (!fin.good()) {
-        return std::string();
-    }
-    // Although the man page says the command name is in parenthesis, for
-    // safety we normalize the name.
-    std::string s;
-    if (command_name.size() >= 2UL && command_name[0] == '(' &&
-        butil::back_char(command_name) == ')') {
-        // remove parenthesis.
-        to_underscored_name(&s,
-                            butil::StringPiece(command_name.data() + 1, 
-                                              command_name.size() - 2UL));
-    } else {
-        to_underscored_name(&s, command_name);
-    }
-    return s;
-}
+std::string read_command_name() { __builtin_trap() /* STUB: not implemented */; }
 
 class FileDumper : public Dumper {
 public:
     FileDumper(const std::string& filename, butil::StringPiece s/*prefix*/)
-        : _filename(filename), _fp(nullptr) {
-        // setting prefix.
-        // remove trailing spaces.
-        const char* p = s.data() + s.size();
-        for (; p != s.data() && isspace(p[-1]); --p) {}
-        s.remove_suffix(s.data() + s.size() - p);
-        // normalize it.
-        if (!s.empty()) {
-            to_underscored_name(&_prefix, s);
-            if (butil::back_char(_prefix) != '_') {
-                _prefix.push_back('_');
-            }
-        }
-    }
+        : _filename(filename), _fp(nullptr) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~FileDumper() {
-        close();
-    }
-    void close() {
-        if (_fp) {
-            fclose(_fp);
-            _fp = nullptr;
-        }
-    }
+    ~FileDumper() { __builtin_trap() /* STUB: not implemented */; }
+    void close() { __builtin_trap() /* STUB: not implemented */; }
 
 protected:
-    bool dump_impl(const std::string& name, const butil::StringPiece& desc, const std::string& separator) {
-        if (_fp == nullptr) {
-            butil::File::Error error;
-            butil::FilePath dir = butil::FilePath(_filename).DirName();
-            if (!butil::CreateDirectoryAndGetError(dir, &error)) {
-                LOG(ERROR) << "Fail to create directory=`" << dir.value()
-                           << "', " << error;
-                return false;
-            }
-            _fp = fopen(_filename.c_str(), "w");
-            if (nullptr == _fp) {
-                LOG(ERROR) << "Fail to open " << _filename;
-                return false;
-            }
-        }
-        if (fprintf(_fp, "%.*s%.*s %.*s %.*s\r\n",
-                    (int)_prefix.size(), _prefix.data(),
-                    (int)name.size(), name.data(),
-                    (int)separator.size(), separator.data(),
-                    (int)desc.size(), desc.data()) < 0) {
-            PLOG(ERROR) << "Fail to write into " << _filename;
-            return false;
-        }
-        return true;
-    }
+    bool dump_impl(const std::string& name, const butil::StringPiece& desc, const std::string& separator) { __builtin_trap() /* STUB: not implemented */; }
 private:
     std::string _filename;
     FILE* _fp;
@@ -628,10 +211,8 @@ class CommonFileDumper : public FileDumper {
 public:
     CommonFileDumper(const std::string& filename, butil::StringPiece prefix)
         : FileDumper(filename, prefix)
-        , _separator(":") {}
-    bool dump(const std::string& name, const butil::StringPiece& desc) {
-        return dump_impl(name, desc, _separator);
-    }
+        , _separator(":") { __builtin_trap() /* STUB: not implemented */; }
+    bool dump(const std::string& name, const butil::StringPiece& desc) { __builtin_trap() /* STUB: not implemented */; }
 private:
     std::string _separator;
 };
@@ -640,10 +221,8 @@ class PrometheusFileDumper : public FileDumper {
 public:
     PrometheusFileDumper(const std::string& filename, butil::StringPiece prefix)
         : FileDumper(filename, prefix)
-        , _separator(" ") {}
-    bool dump(const std::string& name, const butil::StringPiece& desc) {
-        return dump_impl(name, desc, _separator);
-    }
+        , _separator(" ") { __builtin_trap() /* STUB: not implemented */; }
+    bool dump(const std::string& name, const butil::StringPiece& desc) { __builtin_trap() /* STUB: not implemented */; }
 private:
     std::string _separator;
 };
@@ -651,42 +230,10 @@ private:
 class FileDumperGroup : public Dumper {
 public:
     FileDumperGroup(std::string tabs, std::string filename, 
-                     butil::StringPiece s/*prefix*/) {
-        butil::FilePath path(filename);
-        if (path.FinalExtension() == ".data") {
-            // .data will be appended later
-            path = path.RemoveFinalExtension();
-        }
+                     butil::StringPiece s/*prefix*/) { __builtin_trap() /* STUB: not implemented */; }
+    ~FileDumperGroup() { __builtin_trap() /* STUB: not implemented */; }
 
-        for (butil::KeyValuePairsSplitter sp(tabs, ';', '='); sp; ++sp) {
-            std::string key = sp.key().as_string();
-            std::string value = sp.value().as_string();
-            FileDumper *f = new CommonFileDumper(
-                    path.AddExtension(key).AddExtension("data").value(), s);
-            WildcardMatcher *m = new WildcardMatcher(value, '?', true);
-            dumpers.emplace_back(f, m);
-        }
-        dumpers.emplace_back(
-                    new CommonFileDumper(path.AddExtension("data").value(), s), 
-                    (WildcardMatcher *)nullptr);
-    }
-    ~FileDumperGroup() {
-        for (size_t i = 0; i < dumpers.size(); ++i) {
-            delete dumpers[i].first;
-            delete dumpers[i].second;
-        }
-        dumpers.clear();
-    }
-
-    bool dump(const std::string& name, const butil::StringPiece& desc) override {
-        for (size_t i = 0; i < dumpers.size() - 1; ++i) {
-            if (dumpers[i].second->match(name)) {
-                return dumpers[i].first->dump(name, desc);
-            }
-        }
-        // dump to default file
-        return dumpers.back().first->dump(name, desc);
-    }
+    bool dump(const std::string& name, const butil::StringPiece& desc) override { __builtin_trap() /* STUB: not implemented */; }
 private:
     std::vector<std::pair<FileDumper *, WildcardMatcher*> > dumpers;
 };
@@ -727,184 +274,21 @@ static GFlag s_gflag_bvar_dump_interval("bvar_dump_interval");
 #endif
 
 // The background thread to export all bvar periodically.
-static void* dumping_thread(void*) {
-    // NOTE: this variable was declared as static <= r34381, which was
-    // destructed when program exits and caused coredumps.
-    butil::PlatformThread::SetNameSimple("bvar_dumper");
-    const std::string command_name = read_command_name();
-    std::string last_filename;
-    std::string mbvar_last_filename;
-    while (1) {
-        // We can't access string flags directly because it's thread-unsafe.
-        std::string filename;
-        DumpOptions options;
-        std::string prefix;
-        std::string tabs;
-        std::string mbvar_filename;
-        std::string mbvar_prefix;
-        std::string mbvar_format;
-        if (!GFLAGS_NAMESPACE::GetCommandLineOption("bvar_dump_file", &filename)) {
-            LOG(ERROR) << "Fail to get gflag bvar_dump_file";
-            return nullptr;
-        }
-        if (!GFLAGS_NAMESPACE::GetCommandLineOption("bvar_dump_include",
-                                          &options.white_wildcards)) {
-            LOG(ERROR) << "Fail to get gflag bvar_dump_include";
-            return nullptr;
-        }
-        if (!GFLAGS_NAMESPACE::GetCommandLineOption("bvar_dump_exclude",
-                                          &options.black_wildcards)) {
-            LOG(ERROR) << "Fail to get gflag bvar_dump_exclude";
-            return nullptr;
-        }
-        if (!GFLAGS_NAMESPACE::GetCommandLineOption("bvar_dump_prefix", &prefix)) {
-            LOG(ERROR) << "Fail to get gflag bvar_dump_prefix";
-            return nullptr;
-        }
-        if (!GFLAGS_NAMESPACE::GetCommandLineOption("bvar_dump_tabs", &tabs)) {
-            LOG(ERROR) << "Fail to get gflags bvar_dump_tabs";
-            return nullptr;
-        }
+static void* dumping_thread(void*) { __builtin_trap() /* STUB: not implemented */; }
 
-        // We can't access string flags directly because it's thread-unsafe.
-        if (!GFLAGS_NAMESPACE::GetCommandLineOption("mbvar_dump_file", &mbvar_filename)) {
-            LOG(ERROR) << "Fail to get gflag mbvar_dump_file";
-            return nullptr;
-        }
-        if (!GFLAGS_NAMESPACE::GetCommandLineOption("mbvar_dump_prefix", &mbvar_prefix)) {
-            LOG(ERROR) << "Fail to get gflag mbvar_dump_prefix";
-            return nullptr;
-        }
-        if (!GFLAGS_NAMESPACE::GetCommandLineOption("mbvar_dump_format", &mbvar_format)) {
-            LOG(ERROR) << "Fail to get gflag mbvar_dump_format";
-            return nullptr;
-        }
-
-        if (FLAGS_bvar_dump && !filename.empty()) {
-            // Replace first <app> in filename with program name. We can't use
-            // pid because a same binary should write the data to the same 
-            // place, otherwise restarting of app may confuse noah with a lot 
-            // of *.data. noah takes 1.5 days to figure out that some data is
-            // outdated and to be removed.
-            const size_t pos = filename.find("<app>");
-            if (pos != std::string::npos) {
-                filename.replace(pos, 5/*<app>*/, command_name);
-            }
-            if (last_filename != filename) {
-                last_filename = filename;
-                LOG(INFO) << "Write all bvar to " << filename << " every "
-                          << FLAGS_bvar_dump_interval << " seconds.";
-            }
-            const size_t pos2 = prefix.find("<app>");
-            if (pos2 != std::string::npos) {
-                prefix.replace(pos2, 5/*<app>*/, command_name);
-            }            
-            FileDumperGroup dumper(tabs, filename, prefix);
-            int nline = Variable::dump_exposed(&dumper, &options);
-            if (nline < 0) {
-                LOG(ERROR) << "Fail to dump vars into " << filename;
-            }
-        }
-
-        // Dump multi dimension bvar
-        if (FLAGS_mbvar_dump && !mbvar_filename.empty()) {
-            // Replace first <app> in filename with program name. We can't use
-            // pid because a same binary should write the data to the same 
-            // place, otherwise restarting of app may confuse noah with a lot 
-            // of *.data. noah takes 1.5 days to figure out that some data is
-            // outdated and to be removed.
-            const size_t pos = mbvar_filename.find("<app>");
-            if (pos != std::string::npos) {
-                mbvar_filename.replace(pos, 5/*<app>*/, command_name);
-            }
-            if (mbvar_last_filename != mbvar_filename) {
-                mbvar_last_filename = mbvar_filename;
-                LOG(INFO) << "Write all mbvar to " << mbvar_filename << " every "
-                << FLAGS_bvar_dump_interval << " seconds.";
-            }
-            const size_t pos2 = mbvar_prefix.find("<app>");
-            if (pos2 != std::string::npos) {
-                mbvar_prefix.replace(pos2, 5/*<app>*/, command_name);
-            }
-
-            Dumper* dumper = nullptr;
-            if ("common" == mbvar_format) {
-                dumper = new CommonFileDumper(mbvar_filename, mbvar_prefix);
-            } else if ("prometheus" == mbvar_format) {
-                dumper = new PrometheusFileDumper(mbvar_filename, mbvar_prefix);
-            }
-            int nline = MVariableBase::dump_exposed(dumper, &options);
-            if (nline < 0) {
-                LOG(ERROR) << "Fail to dump mvars into " << filename;
-            }
-            delete dumper;
-            dumper = nullptr;
-        }
-
-        // We need to separate the sleeping into a long interruptible sleep
-        // and a short uninterruptible sleep. Doing this because we wake up
-        // this thread in gflag validators. If this thread dumps just after
-        // waking up from the condition, the gflags may not even be updated.
-        const int post_sleep_ms = 50;
-        int cond_sleep_ms = FLAGS_bvar_dump_interval * 1000 - post_sleep_ms;
-        if (cond_sleep_ms < 0) {
-            LOG(ERROR) << "Bad cond_sleep_ms=" << cond_sleep_ms;
-            cond_sleep_ms = 10000;
-        }
-        timespec deadline = butil::milliseconds_from_now(cond_sleep_ms);
-        pthread_mutex_lock(&dump_mutex);
-        pthread_cond_timedwait(&dump_cond, &dump_mutex, &deadline);
-        pthread_mutex_unlock(&dump_mutex);
-        usleep(post_sleep_ms * 1000);
-    }
-}
-
-static void launch_dumping_thread() {
-    pthread_t thread_id;
-    int rc = pthread_create(&thread_id, nullptr, dumping_thread, nullptr);
-    if (rc != 0) {
-        LOG(FATAL) << "Fail to launch dumping thread: " << berror(rc);
-        return;
-    }
-    // Detach the thread because no one would join it.
-    CHECK_EQ(0, pthread_detach(thread_id));
-    created_dumping_thread = true;
-}
+static void launch_dumping_thread() { __builtin_trap() /* STUB: not implemented */; }
 
 // Start dumping_thread for only once.
-static bool enable_dumping_thread() {
-    pthread_once(&dumping_thread_once, launch_dumping_thread);
-    return created_dumping_thread; 
-}
+static bool enable_dumping_thread() { __builtin_trap() /* STUB: not implemented */; }
 
-static bool validate_bvar_dump(const char*, bool enabled) {
-    if (enabled) {
-        return enable_dumping_thread();
-    }
-    return true;
-}
+static bool validate_bvar_dump(const char*, bool enabled) { __builtin_trap() /* STUB: not implemented */; }
 BUTIL_VALIDATE_GFLAG(bvar_dump, validate_bvar_dump);
 
 // validators (to make these gflags reloadable in brpc)
-static bool validate_bvar_dump_interval(const char*, int32_t v) {
-    // FIXME: -bvar_dump_interval is actually unreloadable but we need to 
-    // check validity of it, so we still add this validator. In practice
-    // this is just fine since people rarely have the intention of modifying
-    // this flag at runtime.
-    if (v < 1) {
-        LOG(ERROR) << "Invalid bvar_dump_interval=" << v;
-        return false;
-    }
-    return true;
-}
+static bool validate_bvar_dump_interval(const char*, int32_t v) { __builtin_trap() /* STUB: not implemented */; }
 BUTIL_VALIDATE_GFLAG(bvar_dump_interval, validate_bvar_dump_interval);
 
-static bool wakeup_dumping_thread(const char*, const std::string&) {
-    // We're modifying a flag, wake up dumping_thread to generate
-    // a new file soon.
-    pthread_cond_signal(&dump_cond);
-    return true;
-}
+static bool wakeup_dumping_thread(const char*, const std::string&) { __builtin_trap() /* STUB: not implemented */; }
 
 const bool ALLOW_UNUSED dummy_bvar_dump_file = GFLAGS_NAMESPACE::RegisterFlagValidator(
     &FLAGS_bvar_dump_file, wakeup_dumping_thread);
@@ -923,42 +307,12 @@ const bool ALLOW_UNUSED dummy_mbvar_dump_prefix = GFLAGS_NAMESPACE::RegisterFlag
 const bool ALLOW_UNUSED dump_mbvar_dump_file = GFLAGS_NAMESPACE::RegisterFlagValidator(
     &FLAGS_mbvar_dump_file, wakeup_dumping_thread);
 
-static bool validate_mbvar_dump_format(const char*, const std::string& format) {
-    if (format != "common"
-        && format != "prometheus") {
-        LOG(ERROR) << "Invalid mbvar_dump_format=" << format;
-        return false;
-    }
-
-    // We're modifying a flag, wake up dumping_thread to generate
-    // a new file soon.
-    pthread_cond_signal(&dump_cond);
-    return true;
-}
+static bool validate_mbvar_dump_format(const char*, const std::string& format) { __builtin_trap() /* STUB: not implemented */; }
 
 const bool ALLOW_UNUSED dummy_mbvar_dump_format = GFLAGS_NAMESPACE::RegisterFlagValidator(
     &FLAGS_mbvar_dump_format, validate_mbvar_dump_format);
 
-void to_underscored_name(std::string* name, const butil::StringPiece& src) {
-    name->reserve(name->size() + src.size() + 8/*just guess*/);
-    for (const char* p = src.data(); p != src.data() + src.size(); ++p) {
-        if (isalpha(*p)) {
-            if (*p < 'a') { // upper cases
-                if (p != src.data() && !isupper(p[-1]) &&
-                    butil::back_char(*name) != '_') {
-                    name->push_back('_');
-                }
-                name->push_back(*p - 'A' + 'a');
-            } else {
-                name->push_back(*p);
-            }
-        } else if (isdigit(*p)) {
-            name->push_back(*p);
-        } else if (name->empty() || butil::back_char(*name) != '_') {
-            name->push_back('_');
-        }
-    }
-}
+void to_underscored_name(std::string* name, const butil::StringPiece& src) { __builtin_trap() /* STUB: not implemented */; }
 
 // UT don't need default variables.
 #if !defined(BVAR_NOT_LINK_DEFAULT_VARIABLES)

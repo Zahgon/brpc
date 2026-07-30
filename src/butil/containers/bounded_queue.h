@@ -63,9 +63,7 @@ public:
         , _cap(memsize / sizeof(T))
         , _start(0)
         , _ownership(ownership)
-        , _items(mem) {
-        DCHECK(_items);
-    };
+        , _items(mem) { __builtin_trap() /* STUB: not implemented */; };
     
     // Construct a queue with the given capacity.
     // The malloc() may fail silently, call initialized() to test validity
@@ -75,211 +73,93 @@ public:
         , _cap(capacity)
         , _start(0)
         , _ownership(OWNS_STORAGE)
-        , _items(malloc(capacity * sizeof(T))) {
-        DCHECK(_items);
-    };
+        , _items(malloc(capacity * sizeof(T))) { __builtin_trap() /* STUB: not implemented */; };
     
     BoundedQueue()
         : _count(0)
         , _cap(0)
         , _start(0)
         , _ownership(NOT_OWN_STORAGE)
-        , _items(NULL) {
-    };
+        , _items(NULL) { __builtin_trap() /* STUB: not implemented */; };
 
-    ~BoundedQueue() {
-        clear();
-        if (_ownership == OWNS_STORAGE) {
-            free(_items);
-            _items = NULL;
-        }
-    }
+    ~BoundedQueue() { __builtin_trap() /* STUB: not implemented */; }
 
     // Push |item| into bottom side of this queue.
     // Returns true on success, false if queue is full.
-    bool push(const T& item) {
-        if (_count < _cap) {
-            new ((T*)_items + _mod(_start + _count, _cap)) T(item);
-            ++_count;
-            return true;
-        }
-        return false;
-    }
+    bool push(const T& item) { __builtin_trap() /* STUB: not implemented */; }
 
     // Push |item| into bottom side of this queue. If the queue is full,
     // pop topmost item first.
-    void elim_push(const T& item) {
-        if (_count < _cap) {
-            new ((T*)_items + _mod(_start + _count, _cap)) T(item);
-            ++_count;
-        } else {
-            ((T*)_items)[_start] = item;
-            _start = _mod(_start + 1, _cap);
-        }
-    }
+    void elim_push(const T& item) { __builtin_trap() /* STUB: not implemented */; }
     
     // Push a default-constructed item into bottom side of this queue
     // Returns address of the item inside this queue
-    T* push() {
-        if (_count < _cap) {
-            return new ((T*)_items + _mod(_start + _count++, _cap)) T();
-        }
-        return NULL;
-    }
+    T* push() { __builtin_trap() /* STUB: not implemented */; }
 
     // Push |item| into top side of this queue
     // Returns true on success, false if queue is full.
-    bool push_top(const T& item) {
-        if (_count < _cap) {
-            _start = _start ? (_start - 1) : (_cap - 1);
-            ++_count;
-            new ((T*)_items + _start) T(item);
-            return true;
-        }
-        return false;
-    }    
+    bool push_top(const T& item) { __builtin_trap() /* STUB: not implemented */; }    
     
     // Push a default-constructed item into top side of this queue
     // Returns address of the item inside this queue
-    T* push_top() {
-        if (_count < _cap) {
-            _start = _start ? (_start - 1) : (_cap - 1);
-            ++_count;
-            return new ((T*)_items + _start) T();
-        }
-        return NULL;
-    }
+    T* push_top() { __builtin_trap() /* STUB: not implemented */; }
     
     // Pop top-most item from this queue
     // Returns true on success, false if queue is empty
-    bool pop() {
-        if (_count) {
-            --_count;
-            ((T*)_items + _start)->~T();
-            _start = _mod(_start + 1, _cap);
-            return true;
-        }
-        return false;
-    }
+    bool pop() { __builtin_trap() /* STUB: not implemented */; }
 
     // Pop top-most item from this queue and copy into |item|.
     // Returns true on success, false if queue is empty
-    bool pop(T* item) {
-        if (_count) {
-            --_count;
-            T* const p = (T*)_items + _start;
-            *item = *p;
-            p->~T();
-            _start = _mod(_start + 1, _cap);
-            return true;
-        }
-        return false;
-    }
+    bool pop(T* item) { __builtin_trap() /* STUB: not implemented */; }
 
     // Pop bottom-most item from this queue
     // Returns true on success, false if queue is empty
-    bool pop_bottom() {
-        if (_count) {
-            --_count;
-            ((T*)_items + _mod(_start + _count, _cap))->~T();
-            return true;
-        }
-        return false;
-    }
+    bool pop_bottom() { __builtin_trap() /* STUB: not implemented */; }
 
     // Pop bottom-most item from this queue and copy into |item|.
     // Returns true on success, false if queue is empty
-    bool pop_bottom(T* item) {
-        if (_count) {
-            --_count;
-            T* const p = (T*)_items + _mod(_start + _count, _cap);
-            *item = *p;
-            p->~T();
-            return true;
-        }
-        return false;
-    }
+    bool pop_bottom(T* item) { __builtin_trap() /* STUB: not implemented */; }
 
     // Pop all items
-    void clear() {
-        for (uint32_t i = 0; i < _count; ++i) {
-            ((T*)_items + _mod(_start + i, _cap))->~T();
-        }
-        _count = 0;
-        _start = 0;
-    }
+    void clear() { __builtin_trap() /* STUB: not implemented */; }
 
     // Get address of top-most item, NULL if queue is empty
-    T* top() { 
-        return _count ? ((T*)_items + _start) : NULL; 
-    }
-    const T* top() const { 
-        return _count ? ((const T*)_items + _start) : NULL; 
-    }
+    T* top() { __builtin_trap() /* STUB: not implemented */; }
+    const T* top() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Randomly access item from top side.
     // top(0) == top(), top(size()-1) == bottom()
     // Returns NULL if |index| is out of range.
-    T* top(size_t index) {
-        if (index < _count) {
-            return (T*)_items + _mod(_start + index, _cap);
-        }
-        return NULL;   // including _count == 0
-    }
-    const T* top(size_t index) const {
-        if (index < _count) {
-            return (const T*)_items + _mod(_start + index, _cap);
-        }
-        return NULL;   // including _count == 0
-    }
+    T* top(size_t index) { __builtin_trap() /* STUB: not implemented */; }
+    const T* top(size_t index) const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get address of bottom-most item, NULL if queue is empty
-    T* bottom() { 
-        return _count ? ((T*)_items + _mod(_start + _count - 1, _cap)) : NULL; 
-    }
-    const T* bottom() const {
-        return _count ? ((const T*)_items + _mod(_start + _count - 1, _cap)) : NULL; 
-    }
+    T* bottom() { __builtin_trap() /* STUB: not implemented */; }
+    const T* bottom() const { __builtin_trap() /* STUB: not implemented */; }
     
     // Randomly access item from bottom side.
     // bottom(0) == bottom(), bottom(size()-1) == top()
     // Returns NULL if |index| is out of range.
-    T* bottom(size_t index) {
-        if (index < _count) {
-            return (T*)_items + _mod(_start + _count - index - 1, _cap);
-        }
-        return NULL;  // including _count == 0
-    }
-    const T* bottom(size_t index) const {
-        if (index < _count) {
-            return (const T*)_items + _mod(_start + _count - index - 1, _cap);
-        }
-        return NULL;  // including _count == 0
-    }
+    T* bottom(size_t index) { __builtin_trap() /* STUB: not implemented */; }
+    const T* bottom(size_t index) const { __builtin_trap() /* STUB: not implemented */; }
 
-    bool empty() const { return !_count; }
-    bool full() const { return _cap == _count; }
+    bool empty() const { __builtin_trap() /* STUB: not implemented */; }
+    bool full() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Number of items
-    size_t size() const { return _count; }
+    size_t size() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Maximum number of items that can be in this queue
-    size_t capacity() const { return _cap; }
+    size_t capacity() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Maximum value of capacity()
-    size_t max_capacity() const { return (1UL << (sizeof(_cap) * 8)) - 1; }
+    size_t max_capacity() const { __builtin_trap() /* STUB: not implemented */; }
 
     // True if the queue was constructed successfully.
-    bool initialized() const { return _items != NULL; }
+    bool initialized() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Swap internal fields with another queue.
-    void swap(BoundedQueue& rhs) {
-        std::swap(_count, rhs._count);
-        std::swap(_cap, rhs._cap);
-        std::swap(_start, rhs._start);
-        std::swap(_ownership, rhs._ownership);
-        std::swap(_items, rhs._items);
-    }
+    void swap(BoundedQueue& rhs) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     // Since the space is possibly not owned, we disable copying.
@@ -288,12 +168,7 @@ private:
     // This is faster than % in this queue because most |off| are smaller
     // than |cap|. This is probably not true in other place, be careful
     // before you use this trick.
-    static uint32_t _mod(uint32_t off, uint32_t cap) {
-        while (off >= cap) {
-            off -= cap;
-        }
-        return off;
-    }
+    static uint32_t _mod(uint32_t off, uint32_t cap) { __builtin_trap() /* STUB: not implemented */; }
     
     uint32_t _count;
     uint32_t _cap;

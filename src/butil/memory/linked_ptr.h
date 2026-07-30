@@ -49,25 +49,14 @@
 class linked_ptr_internal {
  public:
   // Create a new circle that includes only this instance.
-  void join_new() {
-    next_ = this;
-  }
+  void join_new() { __builtin_trap() /* STUB: not implemented */; }
 
   // Join an existing circle.
-  void join(linked_ptr_internal const* ptr) {
-    next_ = ptr->next_;
-    ptr->next_ = this;
-  }
+  void join(linked_ptr_internal const* ptr) { __builtin_trap() /* STUB: not implemented */; }
 
   // Leave whatever circle we're part of.  Returns true iff we were the
   // last member of the circle.  Once this is done, you can join() another.
-  bool depart() {
-    if (next_ == this) return true;
-    linked_ptr_internal const* p = next_;
-    while (p->next_ != this) p = p->next_;
-    p->next_ = next_;
-    return false;
-  }
+  bool depart() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   mutable linked_ptr_internal const* next_;
@@ -80,60 +69,34 @@ class linked_ptr {
 
   // Take over ownership of a raw pointer.  This should happen as soon as
   // possible after the object is created.
-  explicit linked_ptr(T* ptr = NULL) { capture(ptr); }
-  ~linked_ptr() { depart(); }
+  explicit linked_ptr(T* ptr = NULL) { __builtin_trap() /* STUB: not implemented */; }
+  ~linked_ptr() { __builtin_trap() /* STUB: not implemented */; }
 
   // Copy an existing linked_ptr<>, adding ourselves to the list of references.
-  template <typename U> linked_ptr(linked_ptr<U> const& ptr) { copy(&ptr); }
+  template <typename U> linked_ptr(linked_ptr<U> const& ptr) { __builtin_trap() /* STUB: not implemented */; }
 
-  linked_ptr(linked_ptr const& ptr) {
-    DCHECK_NE(&ptr, this);
-    copy(&ptr);
-  }
+  linked_ptr(linked_ptr const& ptr) { __builtin_trap() /* STUB: not implemented */; }
 
   // Assignment releases the old value and acquires the new.
-  template <typename U> linked_ptr& operator=(linked_ptr<U> const& ptr) {
-    depart();
-    copy(&ptr);
-    return *this;
-  }
+  template <typename U> linked_ptr& operator=(linked_ptr<U> const& ptr) { __builtin_trap() /* STUB: not implemented */; }
 
-  linked_ptr& operator=(linked_ptr const& ptr) {
-    if (&ptr != this) {
-      depart();
-      copy(&ptr);
-    }
-    return *this;
-  }
+  linked_ptr& operator=(linked_ptr const& ptr) { __builtin_trap() /* STUB: not implemented */; }
 
   // Smart pointer members.
-  void reset(T* ptr = NULL) {
-    depart();
-    capture(ptr);
-  }
-  T* get() const { return value_; }
-  T* operator->() const { return value_; }
-  T& operator*() const { return *value_; }
+  void reset(T* ptr = NULL) { __builtin_trap() /* STUB: not implemented */; }
+  T* get() const { __builtin_trap() /* STUB: not implemented */; }
+  T* operator->() const { __builtin_trap() /* STUB: not implemented */; }
+  T& operator*() const { __builtin_trap() /* STUB: not implemented */; }
   // Release ownership of the pointed object and returns it.
   // Sole ownership by this linked_ptr object is required.
-  T* release() {
-    bool last = link_.depart();
-    CHECK(last);
-    T* v = value_;
-    value_ = NULL;
-    return v;
-  }
+  T* release() { __builtin_trap() /* STUB: not implemented */; }
 
-  bool operator==(const T* p) const { return value_ == p; }
-  bool operator!=(const T* p) const { return value_ != p; }
+  bool operator==(const T* p) const { __builtin_trap() /* STUB: not implemented */; }
+  bool operator!=(const T* p) const { __builtin_trap() /* STUB: not implemented */; }
   template <typename U>
-  bool operator==(linked_ptr<U> const& ptr) const {
-    return value_ == ptr.get();
-  }
+  bool operator==(linked_ptr<U> const& ptr) const { __builtin_trap() /* STUB: not implemented */; }
   template <typename U>
-  bool operator!=(linked_ptr<U> const& ptr) const {
-    return value_ != ptr.get();
-  }
+  bool operator!=(linked_ptr<U> const& ptr) const { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   template <typename U>
@@ -142,40 +105,23 @@ class linked_ptr {
   T* value_;
   linked_ptr_internal link_;
 
-  void depart() {
-    if (link_.depart()) delete value_;
-  }
+  void depart() { __builtin_trap() /* STUB: not implemented */; }
 
-  void capture(T* ptr) {
-    value_ = ptr;
-    link_.join_new();
-  }
+  void capture(T* ptr) { __builtin_trap() /* STUB: not implemented */; }
 
-  template <typename U> void copy(linked_ptr<U> const* ptr) {
-    value_ = ptr->get();
-    if (value_)
-      link_.join(&ptr->link_);
-    else
-      link_.join_new();
-  }
+  template <typename U> void copy(linked_ptr<U> const* ptr) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template<typename T> inline
-bool operator==(T* ptr, const linked_ptr<T>& x) {
-  return ptr == x.get();
-}
+bool operator==(T* ptr, const linked_ptr<T>& x) { __builtin_trap() /* STUB: not implemented */; }
 
 template<typename T> inline
-bool operator!=(T* ptr, const linked_ptr<T>& x) {
-  return ptr != x.get();
-}
+bool operator!=(T* ptr, const linked_ptr<T>& x) { __builtin_trap() /* STUB: not implemented */; }
 
 // A function to convert T* into linked_ptr<T>
 // Doing e.g. make_linked_ptr(new FooBarBaz<type>(arg)) is a shorter notation
 // for linked_ptr<FooBarBaz<type> >(new FooBarBaz<type>(arg))
 template <typename T>
-linked_ptr<T> make_linked_ptr(T* ptr) {
-  return linked_ptr<T>(ptr);
-}
+linked_ptr<T> make_linked_ptr(T* ptr) { __builtin_trap() /* STUB: not implemented */; }
 
 #endif  // BUTIL_MEMORY_LINKED_PTR_H_

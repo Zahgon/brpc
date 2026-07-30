@@ -41,17 +41,15 @@ public:
 
     // True if the server shall be excluded.
     bool IsExcluded(SocketId id) const;
-    static bool IsExcluded(const ExcludedServers* s, SocketId id) {
-        return s != NULL && s->IsExcluded(id);
-    }
+    static bool IsExcluded(const ExcludedServers* s, SocketId id) { __builtin_trap() /* STUB: not implemented */; }
 
     // #servers inside.
-    size_t size() const { return _l.size(); }
+    size_t size() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     ExcludedServers(int cap)
-        : _l(_space, sizeof(SocketId)* cap, butil::NOT_OWN_STORAGE) {}
-    ~ExcludedServers() {}
+        : _l(_space, sizeof(SocketId)* cap, butil::NOT_OWN_STORAGE) { __builtin_trap() /* STUB: not implemented */; }
+    ~ExcludedServers() { __builtin_trap() /* STUB: not implemented */; }
     // Controller::_accessed may be shared by sub channels in schan, protect
     // all mutable methods with this mutex. In ordinary channels, this mutex
     // is never contended.
@@ -62,39 +60,13 @@ private:
 
 // ===================================================
 
-inline ExcludedServers* ExcludedServers::Create(int cap) {
-    void *space = malloc(
-        offsetof(ExcludedServers, _space) + sizeof(SocketId) * cap);
-    if (NULL == space) {
-        return NULL;
-    }
-    return new (space) ExcludedServers(cap);
-}
+inline ExcludedServers* ExcludedServers::Create(int cap) { __builtin_trap() /* STUB: not implemented */; }
 
-inline void ExcludedServers::Destroy(ExcludedServers* ptr) {
-    if (ptr) {
-        ptr->~ExcludedServers();
-        free(ptr);
-    }
-}
+inline void ExcludedServers::Destroy(ExcludedServers* ptr) { __builtin_trap() /* STUB: not implemented */; }
 
-inline void ExcludedServers::Add(SocketId id) {
-    BAIDU_SCOPED_LOCK(_mutex);
-    const SocketId* last_id = _l.bottom();
-    if (last_id == NULL || *last_id != id) {
-        _l.elim_push(id);
-    }
-}
+inline void ExcludedServers::Add(SocketId id) { __builtin_trap() /* STUB: not implemented */; }
 
-inline bool ExcludedServers::IsExcluded(SocketId id) const {
-    BAIDU_SCOPED_LOCK(_mutex);
-    for (size_t i = 0; i < _l.size(); ++i) {
-        if (*_l.bottom(i) == id) {
-            return true;
-        }
-    }
-    return false;
-}
+inline bool ExcludedServers::IsExcluded(SocketId id) const { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc
 

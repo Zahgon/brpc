@@ -49,55 +49,33 @@ typedef ScopedGeneric<int, internal::ScopedFDCloseTraits> ScopedFD;
 class ScopedFILE {
     MOVE_ONLY_TYPE_FOR_CPP_03(ScopedFILE, RValue);
 public:
-    ScopedFILE() : _fp(NULL) {}
+    ScopedFILE() : _fp(NULL) { __builtin_trap() /* STUB: not implemented */; }
 
     // Open file at |path| with |mode|.
     // If fopen failed, operator FILE* returns NULL and errno is set.
-    ScopedFILE(const char *path, const char *mode) {
-        _fp = fopen(path, mode);
-    }
+    ScopedFILE(const char *path, const char *mode) { __builtin_trap() /* STUB: not implemented */; }
 
     // |fp| must be the return value of fopen as we use fclose in the
     // destructor, otherwise the behavior is undefined
-    explicit ScopedFILE(FILE *fp) :_fp(fp) {}
+    explicit ScopedFILE(FILE *fp) :_fp(fp) { __builtin_trap() /* STUB: not implemented */; }
 
-    ScopedFILE(RValue rvalue) {
-        _fp = rvalue.object->_fp;
-        rvalue.object->_fp = NULL;
-    }
+    ScopedFILE(RValue rvalue) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~ScopedFILE() {
-        if (_fp != NULL) {
-            fclose(_fp);
-            _fp = NULL;
-        }
-    }
+    ~ScopedFILE() { __builtin_trap() /* STUB: not implemented */; }
 
     // Close current opened file and open another file at |path| with |mode|
-    void reset(const char* path, const char* mode) {
-        reset(fopen(path, mode));
-    }
+    void reset(const char* path, const char* mode) { __builtin_trap() /* STUB: not implemented */; }
 
-    void reset() { reset(NULL); }
+    void reset() { __builtin_trap() /* STUB: not implemented */; }
 
-    void reset(FILE *fp) {
-        if (_fp != NULL) {
-            fclose(_fp);
-            _fp = NULL;
-        }
-        _fp = fp;
-    }
+    void reset(FILE *fp) { __builtin_trap() /* STUB: not implemented */; }
 
     // Set internal FILE* to NULL and return previous value.
-    FILE* release() {
-        FILE* const prev_fp = _fp;
-        _fp = NULL;
-        return prev_fp;
-    }
+    FILE* release() { __builtin_trap() /* STUB: not implemented */; }
     
-    operator FILE*() const { return _fp; }
+    operator FILE*() const { __builtin_trap() /* STUB: not implemented */; }
 
-    FILE* get() { return _fp; }
+    FILE* get() { __builtin_trap() /* STUB: not implemented */; }
     
 private:
     FILE* _fp;

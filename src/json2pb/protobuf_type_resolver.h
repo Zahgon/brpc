@@ -31,23 +31,16 @@ namespace json2pb {
 
 #define PROTOBUF_TYPE_URL_PREFIX "type.googleapis.com"
 
-inline std::string GetTypeUrl(const google::protobuf::Message& message) {
-    return butil::string_printf(PROTOBUF_TYPE_URL_PREFIX"/%s",
-                                butil::EnsureString(message.GetDescriptor()->full_name()).c_str());
-}
+inline std::string GetTypeUrl(const google::protobuf::Message& message) { __builtin_trap() /* STUB: not implemented */; }
 
 // unique_ptr deleter for TypeResolver only deletes the object
 // when it's not from the generated pool.
 class TypeResolverDeleter {
 public:
     explicit TypeResolverDeleter(bool is_generated_pool)
-        : _is_generated_pool(is_generated_pool) {}
+        : _is_generated_pool(is_generated_pool) { __builtin_trap() /* STUB: not implemented */; }
 
-    void operator()(google::protobuf::util::TypeResolver* resolver) const {
-        if (!_is_generated_pool) {
-            delete resolver;
-        }
-    }
+    void operator()(google::protobuf::util::TypeResolver* resolver) const { __builtin_trap() /* STUB: not implemented */; }
 private:
     bool _is_generated_pool;
 };
@@ -64,10 +57,7 @@ namespace butil {
 // Customized singleton object creation for google::protobuf::util::TypeResolver.
 template<>
 inline google::protobuf::util::TypeResolver*
-create_leaky_singleton_obj<google::protobuf::util::TypeResolver>() {
-    return google::protobuf::util::NewTypeResolverForDescriptorPool(
-        PROTOBUF_TYPE_URL_PREFIX, google::protobuf::DescriptorPool::generated_pool());
-}
+create_leaky_singleton_obj<google::protobuf::util::TypeResolver>() { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace butil
 

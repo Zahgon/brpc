@@ -32,10 +32,7 @@ public:
 
     SerializedResponse(const SerializedResponse& from);
 
-    inline SerializedResponse& operator=(const SerializedResponse& from) {
-        CopyFrom(from);
-        return *this;
-    }
+    inline SerializedResponse& operator=(const SerializedResponse& from) { __builtin_trap() /* STUB: not implemented */; }
 
     void Swap(SerializedResponse* other);
 
@@ -44,9 +41,9 @@ public:
     // implements Message ----------------------------------------------
     void Clear() override;
     size_t ByteSizeLong() const override;
-    int GetCachedSize() const PB_425_OVERRIDE { return ByteSize(); }
-    butil::IOBuf& serialized_data() { return _serialized; }
-    const butil::IOBuf& serialized_data() const { return _serialized; }
+    int GetCachedSize() const PB_425_OVERRIDE { __builtin_trap() /* STUB: not implemented */; }
+    butil::IOBuf& serialized_data() { __builtin_trap() /* STUB: not implemented */; }
+    const butil::IOBuf& serialized_data() const { __builtin_trap() /* STUB: not implemented */; }
 
     ::google::protobuf::Metadata GetMetadata() const PB_527_OVERRIDE;
 

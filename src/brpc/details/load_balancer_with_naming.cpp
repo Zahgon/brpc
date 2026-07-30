@@ -21,48 +21,19 @@
 
 namespace brpc {
 
-LoadBalancerWithNaming::~LoadBalancerWithNaming() {
-    if (_nsthread_ptr.get()) {
-        _nsthread_ptr->RemoveWatcher(this);
-    }
-}
+LoadBalancerWithNaming::~LoadBalancerWithNaming() { __builtin_trap() /* STUB: not implemented */; }
 
 int LoadBalancerWithNaming::Init(const char* ns_url, const char* lb_name,
                                  const NamingServiceFilter* filter,
-                                 const GetNamingServiceThreadOptions* options) {
-    if (SharedLoadBalancer::Init(lb_name) != 0) {
-        return -1;
-    }
-    if (GetNamingServiceThread(&_nsthread_ptr, ns_url, options) != 0) {
-        LOG(ERROR) << "Fail to get NamingServiceThread";
-        return -1;
-    }
-    if (_nsthread_ptr->AddWatcher(this, filter) != 0) {
-        LOG(ERROR) << "Fail to add watcher into _server_list";
-        return -1;
-    }
-    return 0;
-}
+                                 const GetNamingServiceThreadOptions* options) { __builtin_trap() /* STUB: not implemented */; }
 
 void LoadBalancerWithNaming::OnAddedServers(
-    const std::vector<ServerId>& servers) {
-    AddServersInBatch(servers);
-}
+    const std::vector<ServerId>& servers) { __builtin_trap() /* STUB: not implemented */; }
 
 void LoadBalancerWithNaming::OnRemovedServers(
-    const std::vector<ServerId>& servers) {
-    RemoveServersInBatch(servers);
-}
+    const std::vector<ServerId>& servers) { __builtin_trap() /* STUB: not implemented */; }
 
 void LoadBalancerWithNaming::Describe(std::ostream& os,
-                                      const DescribeOptions& options) {
-    if (_nsthread_ptr) {
-        _nsthread_ptr->Describe(os, options);
-    } else {
-        os << "NULL";
-    }
-    os << " lb=";
-    SharedLoadBalancer::Describe(os, options);
-}
+                                      const DescribeOptions& options) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc

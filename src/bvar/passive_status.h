@@ -45,7 +45,7 @@ public:
     typedef detail::ReducerSampler<PassiveStatus, Tp, detail::AddTo<Tp>,
                                    detail::MinusFrom<Tp> > sampler_type;
     struct PlaceHolderOp {
-        void operator()(Tp&, const Tp&) const {}
+        void operator()(Tp&, const Tp&) const { __builtin_trap() /* STUB: not implemented */; }
     };
     static const bool ADDITIVE = (butil::is_integral<Tp>::value ||
                                   butil::is_floating_point<Tp>::value ||
@@ -55,18 +55,11 @@ public:
         typedef typename butil::conditional<
         ADDITIVE, detail::AddTo<Tp>, PlaceHolderOp>::type Op;
         explicit SeriesSampler(PassiveStatus* owner)
-            : _owner(owner), _vector_names(nullptr), _series(Op()) {}
-        ~SeriesSampler() {
-            delete _vector_names;
-        }
-        void take_sample() override { _series.append(_owner->get_value()); }
-        void describe(std::ostream& os) { _series.describe(os, _vector_names); }
-        void set_vector_names(const std::string& names) {
-            if (_vector_names == nullptr) {
-                _vector_names = new std::string;
-            }
-            *_vector_names = names;
-        }
+            : _owner(owner), _vector_names(nullptr), _series(Op()) { __builtin_trap() /* STUB: not implemented */; }
+        ~SeriesSampler() { __builtin_trap() /* STUB: not implemented */; }
+        void take_sample() override { __builtin_trap() /* STUB: not implemented */; }
+        void describe(std::ostream& os) { __builtin_trap() /* STUB: not implemented */; }
+        void set_vector_names(const std::string& names) { __builtin_trap() /* STUB: not implemented */; }
     private:
         PassiveStatus* _owner;
         std::string* _vector_names;
@@ -81,9 +74,7 @@ public:
         : _getfn(getfn)
         , _arg(arg)
         , _sampler(nullptr)
-        , _series_sampler(nullptr) {
-        expose(name);
-    }
+        , _series_sampler(nullptr) { __builtin_trap() /* STUB: not implemented */; }
     
     PassiveStatus(const butil::StringPiece& prefix,
                   const butil::StringPiece& name,
@@ -91,95 +82,39 @@ public:
         : _getfn(getfn)
         , _arg(arg)
         , _sampler(nullptr)
-        , _series_sampler(nullptr) {
-        expose_as(prefix, name);
-    }
+        , _series_sampler(nullptr) { __builtin_trap() /* STUB: not implemented */; }
     
     PassiveStatus(Tp (*getfn)(void*), void* arg) 
         : _getfn(getfn)
         , _arg(arg)
         , _sampler(nullptr)
-        , _series_sampler(nullptr) {
-    }
+        , _series_sampler(nullptr) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~PassiveStatus() {
-        hide();
-        if (_sampler) {
-            _sampler->destroy();
-            _sampler = nullptr;
-        }
-        if (_series_sampler) {
-            _series_sampler->destroy();
-            _series_sampler = nullptr;
-        }
-    }
+    ~PassiveStatus() { __builtin_trap() /* STUB: not implemented */; }
     
-    int set_vector_names(const std::string& names) {
-        if (_series_sampler) {
-            _series_sampler->set_vector_names(names);
-            return 0;
-        }
-        return -1;
-    }
+    int set_vector_names(const std::string& names) { __builtin_trap() /* STUB: not implemented */; }
 
-    void describe(std::ostream& os, bool /*quote_string*/) const override {
-        os << get_value();
-    }
+    void describe(std::ostream& os, bool /*quote_string*/) const override { __builtin_trap() /* STUB: not implemented */; }
 
 #ifdef BAIDU_INTERNAL
-    void get_value(boost::any* value) const override {
-        if (_getfn) {
-            *value = _getfn(_arg);
-        } else {
-            *value = Tp();
-        }
-    }
+    void get_value(boost::any* value) const override { __builtin_trap() /* STUB: not implemented */; }
 #endif
     
-    Tp get_value() const {
-        return (_getfn ? _getfn(_arg) : Tp());
-    }
+    Tp get_value() const { __builtin_trap() /* STUB: not implemented */; }
     
-    sampler_type* get_sampler() {
-        if (nullptr == _sampler) {
-            _sampler = new sampler_type(this);
-            _sampler->schedule();
-        }
-        return _sampler;
-    }
+    sampler_type* get_sampler() { __builtin_trap() /* STUB: not implemented */; }
 
-    detail::AddTo<Tp> op() const { return detail::AddTo<Tp>(); }
-    detail::MinusFrom<Tp> inv_op() const { return detail::MinusFrom<Tp>(); }
+    detail::AddTo<Tp> op() const { __builtin_trap() /* STUB: not implemented */; }
+    detail::MinusFrom<Tp> inv_op() const { __builtin_trap() /* STUB: not implemented */; }
 
-    int describe_series(std::ostream& os, const SeriesOptions& options) const override {
-        if (_series_sampler == nullptr) {
-            return 1;
-        }
-        if (!options.test_only) {
-            _series_sampler->describe(os);
-        }
-        return 0;
-    }
+    int describe_series(std::ostream& os, const SeriesOptions& options) const override { __builtin_trap() /* STUB: not implemented */; }
 
-    Tp reset() {
-        CHECK(false) << "PassiveStatus::reset() should never be called, abort";
-        abort();
-    }
+    Tp reset() { __builtin_trap() /* STUB: not implemented */; }
 
 protected:
     int expose_impl(const butil::StringPiece& prefix,
                     const butil::StringPiece& name,
-                    DisplayFilter display_filter) override {
-        const int rc = Variable::expose_impl(prefix, name, display_filter);
-        if (ADDITIVE &&
-            rc == 0 &&
-            _series_sampler == nullptr &&
-            FLAGS_save_series) {
-            _series_sampler = new SeriesSampler(this);
-            _series_sampler->schedule();
-        }
-        return rc;
-    }
+                    DisplayFilter display_filter) override { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     Tp (*_getfn)(void*);
@@ -201,41 +136,19 @@ public:
     // valid during lifetime of PassiveStatus.
     PassiveStatus(const butil::StringPiece& name,
                   void (*print)(std::ostream&, void*), void* arg)
-        : _print(print), _arg(arg) {
-        expose(name);
-    }
+        : _print(print), _arg(arg) { __builtin_trap() /* STUB: not implemented */; }
 
     PassiveStatus(const butil::StringPiece& prefix,
                   const butil::StringPiece& name,
                   void (*print)(std::ostream&, void*), void* arg)
-        : _print(print), _arg(arg) {
-        expose_as(prefix, name);
-    }
+        : _print(print), _arg(arg) { __builtin_trap() /* STUB: not implemented */; }
 
     PassiveStatus(void (*print)(std::ostream&, void*), void* arg) 
-        : _print(print), _arg(arg) {}
+        : _print(print), _arg(arg) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~PassiveStatus() {
-        hide();
-    }
+    ~PassiveStatus() { __builtin_trap() /* STUB: not implemented */; }
 
-    void describe(std::ostream& os, bool quote_string) const override {
-        if (quote_string) {
-            if (_print) {
-                os << '"';
-                _print(os, _arg);
-                os << '"';
-            } else {
-                os << "\"null\"";
-            }
-        } else {
-            if (_print) {
-                _print(os, _arg);
-            } else {
-                os << "null";
-            }
-        }
-    }
+    void describe(std::ostream& os, bool quote_string) const override { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     void (*_print)(std::ostream&, void*);
@@ -247,15 +160,15 @@ class BasicPassiveStatus : public PassiveStatus<Tp> {
 public:
     BasicPassiveStatus(const butil::StringPiece& name,
                        Tp (*getfn)(void*), void* arg)
-        : PassiveStatus<Tp>(name, getfn, arg) {}
+        : PassiveStatus<Tp>(name, getfn, arg) { __builtin_trap() /* STUB: not implemented */; }
     
     BasicPassiveStatus(const butil::StringPiece& prefix,
                        const butil::StringPiece& name,
                        Tp (*getfn)(void*), void* arg)
-        : PassiveStatus<Tp>(prefix, name, getfn, arg) {}
+        : PassiveStatus<Tp>(prefix, name, getfn, arg) { __builtin_trap() /* STUB: not implemented */; }
 
     BasicPassiveStatus(Tp (*getfn)(void*), void* arg)
-        : PassiveStatus<Tp>(getfn, arg) {}
+        : PassiveStatus<Tp>(getfn, arg) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <>
@@ -263,15 +176,15 @@ class BasicPassiveStatus<std::string> : public PassiveStatus<std::string> {
 public:
     BasicPassiveStatus(const butil::StringPiece& name,
                        void (*print)(std::ostream&, void*), void* arg)
-        : PassiveStatus<std::string>(name, print, arg) {}
+        : PassiveStatus<std::string>(name, print, arg) { __builtin_trap() /* STUB: not implemented */; }
     
     BasicPassiveStatus(const butil::StringPiece& prefix,
                        const butil::StringPiece& name,
                        void (*print)(std::ostream&, void*), void* arg)
-        : PassiveStatus<std::string>(prefix, name, print, arg) {}
+        : PassiveStatus<std::string>(prefix, name, print, arg) { __builtin_trap() /* STUB: not implemented */; }
 
     BasicPassiveStatus(void (*print)(std::ostream&, void*), void* arg)
-        : PassiveStatus<std::string>(print, arg) {}
+        : PassiveStatus<std::string>(print, arg) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 

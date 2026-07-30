@@ -22,31 +22,13 @@
 namespace brpc {
 
 BaiduMasterService::BaiduMasterService()
-    : _status(new (std::nothrow) MethodStatus), _ignore_eovercrowded(false) {
-    LOG_IF(FATAL, NULL == _status) << "Fail to new MethodStatus";
-}
+    : _status(new (std::nothrow) MethodStatus), _ignore_eovercrowded(false) { __builtin_trap() /* STUB: not implemented */; }
 
-BaiduMasterService::~BaiduMasterService() {
-    delete _status;
-    _status = NULL;
-}
+BaiduMasterService::~BaiduMasterService() { __builtin_trap() /* STUB: not implemented */; }
 
 void BaiduMasterService::Describe(std::ostream &os,
-                                  const DescribeOptions&) const {
-    os << butil::class_name_str(*this);
-}
+                                  const DescribeOptions&) const { __builtin_trap() /* STUB: not implemented */; }
 
-void BaiduMasterService::Expose(const butil::StringPiece& prefix) {
-    if (NULL == _status) {
-        return;
-    }
-    std::string s;
-    const std::string& cached_name = butil::class_name_str(*this);
-    s.reserve(prefix.size() + 1 + cached_name.size());
-    s.append(prefix.data(), prefix.size());
-    s.push_back('_');
-    s.append(cached_name);
-    _status->Expose(s);
-}
+void BaiduMasterService::Expose(const butil::StringPiece& prefix) { __builtin_trap() /* STUB: not implemented */; }
 
 }

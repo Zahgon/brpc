@@ -62,13 +62,9 @@ enum RtmpMessageType {
     RTMP_MESSAGE_AGGREGATE = 22,
 };
 
-inline bool is_video_frame_type_valid(FlvVideoFrameType t) {
-    return (t >= FLV_VIDEO_FRAME_KEYFRAME && t <= FLV_VIDEO_FRAME_INFOFRAME);
-}
+inline bool is_video_frame_type_valid(FlvVideoFrameType t) { __builtin_trap() /* STUB: not implemented */; }
 
-inline bool is_video_codec_valid(FlvVideoCodec id) {
-    return (id >= FLV_VIDEO_JPEG && id <= FLV_VIDEO_HEVC);
-}
+inline bool is_video_codec_valid(FlvVideoCodec id) { __builtin_trap() /* STUB: not implemented */; }
 
 // Get literal form of the message type.
 const char* messagetype2str(RtmpMessageType);
@@ -152,10 +148,9 @@ struct RtmpMessageHeader {
         : timestamp(0)
         , message_length(0)
         , message_type(0)
-        , stream_id(RTMP_CONTROL_MESSAGE_STREAM_ID) {
-    }
+        , stream_id(RTMP_CONTROL_MESSAGE_STREAM_ID) { __builtin_trap() /* STUB: not implemented */; }
 
-    bool is_valid() const { return message_type != 0; }
+    bool is_valid() const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class RtmpContext;
@@ -174,7 +169,7 @@ public:
     SocketMessagePtr<RtmpUnsentMessage> next;
 public:
     RtmpUnsentMessage()
-        : chunk_stream_id(0) , new_chunk_size(0), next(NULL) {}
+        : chunk_stream_id(0) , new_chunk_size(0), next(NULL) { __builtin_trap() /* STUB: not implemented */; }
     // @SocketMessage
     butil::Status AppendAndDestroySelf(butil::IOBuf* out, Socket*);
 };
@@ -188,7 +183,7 @@ public:
     uint32_t transaction_id;
     RtmpClientStreamOptions options;
 public:
-    explicit RtmpCreateStreamMessage() {}
+    explicit RtmpCreateStreamMessage() { __builtin_trap() /* STUB: not implemented */; }
     // @SocketMessage
     butil::Status AppendAndDestroySelf(butil::IOBuf* out, Socket*);
 };
@@ -230,7 +225,7 @@ RtmpUnsentMessage* MakeUnsentControlMessage(
 // Cancel() will be called.
 class RtmpTransactionHandler {
 public:
-    virtual ~RtmpTransactionHandler() {}
+    virtual ~RtmpTransactionHandler() { __builtin_trap() /* STUB: not implemented */; }
     virtual void Run(bool error, const RtmpMessageHeader& mh,
                      AMFInputStream*, Socket* socket) = 0;
     virtual void Cancel() = 0;
@@ -268,12 +263,12 @@ public:
     // to be thread-safe.
     ParseResult Feed(butil::IOBuf* source, Socket* socket);
 
-    const RtmpClientOptions* client_options() const { return _client_options; }
-    const Server* server() const { return _server; }
-    RtmpService* service() const { return _service; }
+    const RtmpClientOptions* client_options() const { __builtin_trap() /* STUB: not implemented */; }
+    const Server* server() const { __builtin_trap() /* STUB: not implemented */; }
+    RtmpService* service() const { __builtin_trap() /* STUB: not implemented */; }
 
-    bool is_server_side() const { return service() != NULL; }
-    bool is_client_side() const { return service() == NULL; }
+    bool is_server_side() const { __builtin_trap() /* STUB: not implemented */; }
+    bool is_client_side() const { __builtin_trap() /* STUB: not implemented */; }
 
     // XXXMessageStream may be called from multiple threads(currently not),
     // so they're protected by _stream_mutex
@@ -319,26 +314,23 @@ public:
 
     // Set the callback to be called in OnConnected(). This method should
     // be called before initiating the RTMP handshake (sending C0 and C1)
-    void SetConnectCallback(void (*app_connect_done)(int, void*), void* data) {
-        _on_connect = app_connect_done;
-        _on_connect_arg = data;
-    }
+    void SetConnectCallback(void (*app_connect_done)(int, void*), void* data) { __builtin_trap() /* STUB: not implemented */; }
     // Called when the RTMP connection is established.
     void OnConnected(int error_code);
-    bool unconnected() const { return _on_connect != NULL; }
+    bool unconnected() const { __builtin_trap() /* STUB: not implemented */; }
 
-    void only_check_simple_s0s1() { _only_check_simple_s0s1 = true; }
+    void only_check_simple_s0s1() { __builtin_trap() /* STUB: not implemented */; }
     bool can_stream_be_created_with_play_or_publish() const
-    { return _create_stream_with_play_or_publish; }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     // Call this fn to change _state.
     void SetState(const butil::EndPoint& remote_side, State new_state);
 
     void set_create_stream_with_play_or_publish(bool create_stream_with_play_or_publish)
-    { _create_stream_with_play_or_publish = create_stream_with_play_or_publish; }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     void set_simplified_rtmp(bool simplified_rtmp)
-    { _simplified_rtmp = simplified_rtmp; }
+    { __builtin_trap() /* STUB: not implemented */; }
 
     int SendConnectRequest(const butil::EndPoint& remote_side, int fd, bool simplified_rtmp);
 
@@ -418,9 +410,9 @@ public:
     ParseResult Feed(const RtmpBasicHeader& bh,
                      butil::IOBuf* source, Socket* socket);
 
-    RtmpContext* connection_context() const { return _conn_ctx; }
+    RtmpContext* connection_context() const { __builtin_trap() /* STUB: not implemented */; }
 
-    uint32_t chunk_stream_id() const { return _cs_id; }
+    uint32_t chunk_stream_id() const { __builtin_trap() /* STUB: not implemented */; }
 
     int SerializeMessage(butil::IOBuf* buf, const RtmpMessageHeader& mh,
                          butil::IOBuf* body);
@@ -563,76 +555,15 @@ void SerializeRtmpRequest(butil::IOBuf* buf,
 
 // ============== inline impl. =================
 // TODO(gejun): impl. do not work for big-endian machines.
-inline uint8_t Read1Byte(const void* void_buf) {
-    return *(const char*)void_buf;
-}
-inline uint16_t ReadBigEndian2Bytes(const void* void_buf) {
-    uint16_t ret = 0;
-    char* p = (char*)&ret;
-    const char* buf = (const char*)void_buf;
-    p[1] = buf[0];
-    p[0] = buf[1];
-    return ret;
-}
-inline uint32_t ReadBigEndian3Bytes(const void* void_buf) {
-    uint32_t ret = 0;
-    char* p = (char*)&ret;
-    const char* buf = (const char*)void_buf;
-    p[3] = 0;
-    p[2] = buf[0];
-    p[1] = buf[1];
-    p[0] = buf[2];
-    return ret;
-}
-inline uint32_t ReadBigEndian4Bytes(const void* void_buf) {
-    uint32_t ret = 0;
-    char* p = (char*)&ret;
-    const char* buf = (const char*)void_buf;
-    p[3] = buf[0];
-    p[2] = buf[1];
-    p[1] = buf[2];
-    p[0] = buf[3];
-    return ret;
-}
-inline void Write1Byte(char** buf, uint8_t val) {
-    char* out = *buf;
-    *out= val;
-    *buf = out + 1;
-}
-inline void WriteBigEndian2Bytes(char** buf, uint16_t val) {
-    const char* p = (const char*)&val;
-    char* out = *buf;
-    out[0] = p[1];
-    out[1] = p[0];
-    *buf = out + 2;
-}
-inline void WriteBigEndian3Bytes(char** buf, uint32_t val) {
-    const char* p = (const char*)&val;
-    CHECK_EQ(p[3], 0);
-    char* out = *buf;
-    out[0] = p[2];
-    out[1] = p[1];
-    out[2] = p[0];
-    *buf = out + 3;
-}
-inline void WriteBigEndian4Bytes(char** buf, uint32_t val) {
-    const char* p = (const char*)&val;
-    char* out = *buf;
-    out[0] = p[3];
-    out[1] = p[2];
-    out[2] = p[1];
-    out[3] = p[0];
-    *buf = out + 4;
-}
-inline void WriteLittleEndian4Bytes(char** buf, uint32_t val) {
-    const char* p = (const char*)&val;
-    char* out = *buf;
-    out[0] = p[0];
-    out[1] = p[1];
-    out[2] = p[2];
-    out[3] = p[3];
-    *buf = out + 4;
-}
+inline uint8_t Read1Byte(const void* void_buf) { __builtin_trap() /* STUB: not implemented */; }
+inline uint16_t ReadBigEndian2Bytes(const void* void_buf) { __builtin_trap() /* STUB: not implemented */; }
+inline uint32_t ReadBigEndian3Bytes(const void* void_buf) { __builtin_trap() /* STUB: not implemented */; }
+inline uint32_t ReadBigEndian4Bytes(const void* void_buf) { __builtin_trap() /* STUB: not implemented */; }
+inline void Write1Byte(char** buf, uint8_t val) { __builtin_trap() /* STUB: not implemented */; }
+inline void WriteBigEndian2Bytes(char** buf, uint16_t val) { __builtin_trap() /* STUB: not implemented */; }
+inline void WriteBigEndian3Bytes(char** buf, uint32_t val) { __builtin_trap() /* STUB: not implemented */; }
+inline void WriteBigEndian4Bytes(char** buf, uint32_t val) { __builtin_trap() /* STUB: not implemented */; }
+inline void WriteLittleEndian4Bytes(char** buf, uint32_t val) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace policy
 } // namespace brpc

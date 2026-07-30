@@ -66,20 +66,14 @@ class MRUCacheBase {
   // a new item is inserted. If the caller wants to manager this itself (for
   // example, maybe it has special work to do when something is evicted), it
   // can pass NO_AUTO_EVICT to not restrict the cache size.
-  explicit MRUCacheBase(size_type max_size) : max_size_(max_size) {
-  }
+  explicit MRUCacheBase(size_type max_size) : max_size_(max_size) { __builtin_trap() /* STUB: not implemented */; }
 
   MRUCacheBase(size_type max_size, const DeletorType& deletor)
-      : max_size_(max_size), deletor_(deletor) {
-  }
+      : max_size_(max_size), deletor_(deletor) { __builtin_trap() /* STUB: not implemented */; }
 
-  virtual ~MRUCacheBase() {
-    iterator i = begin();
-    while (i != end())
-      i = Erase(i);
-  }
+  virtual ~MRUCacheBase() { __builtin_trap() /* STUB: not implemented */; }
 
-  size_type max_size() const { return max_size_; }
+  size_type max_size() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Inserts a payload item with the given key. If an existing item has
   // the same key, it is removed prior to insertion. An iterator indicating the
@@ -87,96 +81,38 @@ class MRUCacheBase {
   //
   // The payload will be copied. In the case of an OwningMRUCache, this function
   // will take ownership of the pointer.
-  iterator Put(const KeyType& key, const PayloadType& payload) {
-    // Remove any existing payload with that key.
-    typename KeyIndex::iterator index_iter = index_.find(key);
-    if (index_iter != index_.end()) {
-      // Erase the reference to it. This will call the deletor on the removed
-      // element. The index reference will be replaced in the code below.
-      Erase(index_iter->second);
-    } else if (max_size_ != NO_AUTO_EVICT) {
-      // New item is being inserted which might make it larger than the maximum
-      // size: kick the oldest thing out if necessary.
-      ShrinkToSize(max_size_ - 1);
-    }
-
-    ordering_.push_front(value_type(key, payload));
-    index_.insert(std::make_pair(key, ordering_.begin()));
-    return ordering_.begin();
-  }
+  iterator Put(const KeyType& key, const PayloadType& payload) { __builtin_trap() /* STUB: not implemented */; }
 
   // Retrieves the contents of the given key, or end() if not found. This method
   // has the side effect of moving the requested item to the front of the
   // recency list.
   //
   // TODO(brettw) We may want a const version of this function in the future.
-  iterator Get(const KeyType& key) {
-    typename KeyIndex::iterator index_iter = index_.find(key);
-    if (index_iter == index_.end())
-      return end();
-    typename PayloadList::iterator iter = index_iter->second;
-
-    // Move the touched item to the front of the recency ordering.
-    ordering_.splice(ordering_.begin(), ordering_, iter);
-    return ordering_.begin();
-  }
+  iterator Get(const KeyType& key) { __builtin_trap() /* STUB: not implemented */; }
 
   // Retrieves the payload associated with a given key and returns it via
   // result without affecting the ordering (unlike Get).
-  iterator Peek(const KeyType& key) {
-    typename KeyIndex::const_iterator index_iter = index_.find(key);
-    if (index_iter == index_.end())
-      return end();
-    return index_iter->second;
-  }
+  iterator Peek(const KeyType& key) { __builtin_trap() /* STUB: not implemented */; }
 
-  const_iterator Peek(const KeyType& key) const {
-    typename KeyIndex::const_iterator index_iter = index_.find(key);
-    if (index_iter == index_.end())
-      return end();
-    return index_iter->second;
-  }
+  const_iterator Peek(const KeyType& key) const { __builtin_trap() /* STUB: not implemented */; }
 
   // Erases the item referenced by the given iterator. An iterator to the item
   // following it will be returned. The iterator must be valid.
-  iterator Erase(iterator pos) {
-    deletor_(pos->second);
-    index_.erase(pos->first);
-    return ordering_.erase(pos);
-  }
+  iterator Erase(iterator pos) { __builtin_trap() /* STUB: not implemented */; }
 
   // MRUCache entries are often processed in reverse order, so we add this
   // convenience function (not typically defined by STL containers).
-  reverse_iterator Erase(reverse_iterator pos) {
-    // We have to actually give it the incremented iterator to delete, since
-    // the forward iterator that base() returns is actually one past the item
-    // being iterated over.
-    return reverse_iterator(Erase((++pos).base()));
-  }
+  reverse_iterator Erase(reverse_iterator pos) { __builtin_trap() /* STUB: not implemented */; }
 
   // Shrinks the cache so it only holds |new_size| items. If |new_size| is
   // bigger or equal to the current number of items, this will do nothing.
-  void ShrinkToSize(size_type new_size) {
-    for (size_type i = size(); i > new_size; i--)
-      Erase(rbegin());
-  }
+  void ShrinkToSize(size_type new_size) { __builtin_trap() /* STUB: not implemented */; }
 
   // Deletes everything from the cache.
-  void Clear() {
-    for (typename PayloadList::iterator i(ordering_.begin());
-         i != ordering_.end(); ++i)
-      deletor_(i->second);
-    index_.clear();
-    ordering_.clear();
-  }
+  void Clear() { __builtin_trap() /* STUB: not implemented */; }
 
   // Returns the number of elements in the cache.
-  size_type size() const {
-    // We don't use ordering_.size() for the return value because
-    // (as a linked list) it can be O(n).
-    DCHECK(index_.size() == ordering_.size());
-    return index_.size();
-  }
+  size_type size() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Allows iteration over the list. Forward iteration starts with the most
   // recent item and works backwards.
@@ -184,17 +120,17 @@ class MRUCacheBase {
   // Note that since these iterators are actually iterators over a list, you
   // can keep them as you insert or delete things (as long as you don't delete
   // the one you are pointing to) and they will still be valid.
-  iterator begin() { return ordering_.begin(); }
-  const_iterator begin() const { return ordering_.begin(); }
-  iterator end() { return ordering_.end(); }
-  const_iterator end() const { return ordering_.end(); }
+  iterator begin() { __builtin_trap() /* STUB: not implemented */; }
+  const_iterator begin() const { __builtin_trap() /* STUB: not implemented */; }
+  iterator end() { __builtin_trap() /* STUB: not implemented */; }
+  const_iterator end() const { __builtin_trap() /* STUB: not implemented */; }
 
-  reverse_iterator rbegin() { return ordering_.rbegin(); }
-  const_reverse_iterator rbegin() const { return ordering_.rbegin(); }
-  reverse_iterator rend() { return ordering_.rend(); }
-  const_reverse_iterator rend() const { return ordering_.rend(); }
+  reverse_iterator rbegin() { __builtin_trap() /* STUB: not implemented */; }
+  const_reverse_iterator rbegin() const { __builtin_trap() /* STUB: not implemented */; }
+  reverse_iterator rend() { __builtin_trap() /* STUB: not implemented */; }
+  const_reverse_iterator rend() const { __builtin_trap() /* STUB: not implemented */; }
 
-  bool empty() const { return ordering_.empty(); }
+  bool empty() const { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   PayloadList ordering_;
@@ -213,8 +149,7 @@ class MRUCacheBase {
 template<class PayloadType>
 class MRUCacheNullDeletor {
  public:
-  void operator()(PayloadType& /*payload*/) {
-  }
+  void operator()(PayloadType& /*payload*/) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // A container that does not do anything to free its data. Use this when storing
@@ -230,10 +165,8 @@ class MRUCache : public MRUCacheBase<KeyType,
  public:
   // See MRUCacheBase, noting the possibility of using NO_AUTO_EVICT.
   explicit MRUCache(typename ParentType::size_type max_size)
-      : ParentType(max_size) {
-  }
-  virtual ~MRUCache() {
-  }
+      : ParentType(max_size) { __builtin_trap() /* STUB: not implemented */; }
+  virtual ~MRUCache() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   DISALLOW_COPY_AND_ASSIGN(MRUCache);
@@ -244,9 +177,7 @@ class MRUCache : public MRUCacheBase<KeyType,
 template<class PayloadType>
 class MRUCachePointerDeletor {
  public:
-  void operator()(PayloadType& payload) {
-    delete payload;
-  }
+  void operator()(PayloadType& payload) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // A cache that owns the payload type, which must be a non-const pointer type.
@@ -264,10 +195,8 @@ class OwningMRUCache
  public:
   // See MRUCacheBase, noting the possibility of using NO_AUTO_EVICT.
   explicit OwningMRUCache(typename ParentType::size_type max_size)
-      : ParentType(max_size) {
-  }
-  virtual ~OwningMRUCache() {
-  }
+      : ParentType(max_size) { __builtin_trap() /* STUB: not implemented */; }
+  virtual ~OwningMRUCache() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   DISALLOW_COPY_AND_ASSIGN(OwningMRUCache);
@@ -296,10 +225,8 @@ class HashingMRUCache : public MRUCacheBase<KeyType,
  public:
   // See MRUCacheBase, noting the possibility of using NO_AUTO_EVICT.
   explicit HashingMRUCache(typename ParentType::size_type max_size)
-      : ParentType(max_size) {
-  }
-  virtual ~HashingMRUCache() {
-  }
+      : ParentType(max_size) { __builtin_trap() /* STUB: not implemented */; }
+  virtual ~HashingMRUCache() { __builtin_trap() /* STUB: not implemented */; }
 
  private:
   DISALLOW_COPY_AND_ASSIGN(HashingMRUCache);

@@ -7,61 +7,35 @@
 namespace butil {
 namespace internal {
 
-WeakReference::Flag::Flag() : is_valid_(true) {
-}
+WeakReference::Flag::Flag() : is_valid_(true) { __builtin_trap() /* STUB: not implemented */; }
 
-void WeakReference::Flag::Invalidate() {
-  is_valid_ = false;
-}
+void WeakReference::Flag::Invalidate() { __builtin_trap() /* STUB: not implemented */; }
 
-bool WeakReference::Flag::IsValid() const {
-  return is_valid_;
-}
+bool WeakReference::Flag::IsValid() const { __builtin_trap() /* STUB: not implemented */; }
 
-WeakReference::Flag::~Flag() {
-}
+WeakReference::Flag::~Flag() { __builtin_trap() /* STUB: not implemented */; }
 
-WeakReference::WeakReference() {
-}
+WeakReference::WeakReference() { __builtin_trap() /* STUB: not implemented */; }
 
-WeakReference::WeakReference(const Flag* flag) : flag_(flag) {
-}
+WeakReference::WeakReference(const Flag* flag) : flag_(flag) { __builtin_trap() /* STUB: not implemented */; }
 
-WeakReference::~WeakReference() {
-}
+WeakReference::~WeakReference() { __builtin_trap() /* STUB: not implemented */; }
 
-bool WeakReference::is_valid() const { return flag_.get() && flag_->IsValid(); }
+bool WeakReference::is_valid() const { __builtin_trap() /* STUB: not implemented */; }
 
-WeakReferenceOwner::WeakReferenceOwner() {
-}
+WeakReferenceOwner::WeakReferenceOwner() { __builtin_trap() /* STUB: not implemented */; }
 
-WeakReferenceOwner::~WeakReferenceOwner() {
-  Invalidate();
-}
+WeakReferenceOwner::~WeakReferenceOwner() { __builtin_trap() /* STUB: not implemented */; }
 
-WeakReference WeakReferenceOwner::GetRef() const {
-  // If we hold the last reference to the Flag then create a new one.
-  if (!HasRefs())
-    flag_ = new WeakReference::Flag();
+WeakReference WeakReferenceOwner::GetRef() const { __builtin_trap() /* STUB: not implemented */; }
 
-  return WeakReference(flag_.get());
-}
+void WeakReferenceOwner::Invalidate() { __builtin_trap() /* STUB: not implemented */; }
 
-void WeakReferenceOwner::Invalidate() {
-  if (flag_.get()) {
-    flag_->Invalidate();
-    flag_ = NULL;
-  }
-}
+WeakPtrBase::WeakPtrBase() { __builtin_trap() /* STUB: not implemented */; }
 
-WeakPtrBase::WeakPtrBase() {
-}
+WeakPtrBase::~WeakPtrBase() { __builtin_trap() /* STUB: not implemented */; }
 
-WeakPtrBase::~WeakPtrBase() {
-}
-
-WeakPtrBase::WeakPtrBase(const WeakReference& ref) : ref_(ref) {
-}
+WeakPtrBase::WeakPtrBase(const WeakReference& ref) : ref_(ref) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace internal
 }  // namespace butil

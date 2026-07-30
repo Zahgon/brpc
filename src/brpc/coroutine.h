@@ -54,7 +54,7 @@ class Awaitable {
 public:
     using promise_type = detail::AwaitablePromise<T>;
 
-    ~Awaitable() {}
+    ~Awaitable() { __builtin_trap() /* STUB: not implemented */; }
 
     // NOTE: compiler will generate calls to these functions automatically,
     // DO NOT call them manually
@@ -69,11 +69,9 @@ friend class AwaitableDone;
 friend class Coroutine;
 
     Awaitable() = delete;
-    Awaitable(promise_type* p) : _promise(p) {}
+    Awaitable(promise_type* p) : _promise(p) { __builtin_trap() /* STUB: not implemented */; }
 
-    promise_type* promise() {
-        return _promise;
-    }
+    promise_type* promise() { __builtin_trap() /* STUB: not implemented */; }
 
     promise_type* _promise;
 };
@@ -89,9 +87,7 @@ public:
     
     void Run() override;
 
-    Awaitable<void>& awaitable() {
-        return _awaitable;
-    }
+    Awaitable<void>& awaitable() { __builtin_trap() /* STUB: not implemented */; }
 private:
     Awaitable<void> _awaitable;
 };

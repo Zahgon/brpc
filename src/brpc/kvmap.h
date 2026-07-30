@@ -28,42 +28,36 @@ public:
     typedef butil::FlatMap<std::string, std::string> Map;
     typedef Map::const_iterator Iterator;
 
-    KVMap() {}
+    KVMap() { __builtin_trap() /* STUB: not implemented */; }
 
     // Exchange internal fields with another KVMap.
-    void Swap(KVMap &rhs) { _entries.swap(rhs._entries); }
+    void Swap(KVMap &rhs) { __builtin_trap() /* STUB: not implemented */; }
 
     // Reset internal fields as if they're just default-constructed.
-    void Clear() { _entries.clear(); }
+    void Clear() { __builtin_trap() /* STUB: not implemented */; }
 
     // Get value of a key(case-sensitive)
     // Return pointer to the value, NULL on not found.
-    const std::string* Get(const char* key) const { return _entries.seek(key); }
-    const std::string* Get(const std::string& key) const {
-        return _entries.seek(key);
-    }
+    const std::string* Get(const char* key) const { __builtin_trap() /* STUB: not implemented */; }
+    const std::string* Get(const std::string& key) const { __builtin_trap() /* STUB: not implemented */; }
 
     // Set value of a key
-    void Set(const std::string& key, const std::string& value) {
-        _entries[key] = value;
-    }
-    void Set(const std::string& key, const char* value) { _entries[key] = value; }
+    void Set(const std::string& key, const std::string& value) { __builtin_trap() /* STUB: not implemented */; }
+    void Set(const std::string& key, const char* value) { __builtin_trap() /* STUB: not implemented */; }
     // Convert other types to string as well
     template <typename T>
-    void Set(const std::string& key, const T& value) {
-        _entries[key] = std::to_string(value);
-    }
+    void Set(const std::string& key, const T& value) { __builtin_trap() /* STUB: not implemented */; }
 
     // Remove a key
-    void Remove(const char* key) { _entries.erase(key); }
-    void Remove(const std::string& key) { _entries.erase(key); }
+    void Remove(const char* key) { __builtin_trap() /* STUB: not implemented */; }
+    void Remove(const std::string& key) { __builtin_trap() /* STUB: not implemented */; }
 
     // Get iterators to iterate key/value
-    Iterator Begin() const { return _entries.begin(); }
-    Iterator End() const { return _entries.end(); }
+    Iterator Begin() const { __builtin_trap() /* STUB: not implemented */; }
+    Iterator End() const { __builtin_trap() /* STUB: not implemented */; }
     
     // number of key/values
-    size_t Count() const { return _entries.size(); }
+    size_t Count() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
 

@@ -60,99 +60,27 @@ namespace butil {
 namespace {
 
 #if defined(OS_BSD) || defined(OS_MACOSX) || defined(OS_NACL)
-static int CallStat(const char *path, stat_wrapper_t *sb) {
-  ThreadRestrictions::AssertIOAllowed();
-  return stat(path, sb);
-}
-static int CallLstat(const char *path, stat_wrapper_t *sb) {
-  ThreadRestrictions::AssertIOAllowed();
-  return lstat(path, sb);
-}
+static int CallStat(const char *path, stat_wrapper_t *sb) { __builtin_trap() /* STUB: not implemented */; }
+static int CallLstat(const char *path, stat_wrapper_t *sb) { __builtin_trap() /* STUB: not implemented */; }
 #else  //  defined(OS_BSD) || defined(OS_MACOSX) || defined(OS_NACL)
-static int CallStat(const char *path, stat_wrapper_t *sb) {
-  ThreadRestrictions::AssertIOAllowed();
-  return stat64(path, sb);
-}
-static int CallLstat(const char *path, stat_wrapper_t *sb) {
-  ThreadRestrictions::AssertIOAllowed();
-  return lstat64(path, sb);
-}
+static int CallStat(const char *path, stat_wrapper_t *sb) { __builtin_trap() /* STUB: not implemented */; }
+static int CallLstat(const char *path, stat_wrapper_t *sb) { __builtin_trap() /* STUB: not implemented */; }
 #endif  // !(defined(OS_BSD) || defined(OS_MACOSX) || defined(OS_NACL))
 
 // Helper for NormalizeFilePath(), defined below.
-bool RealPath(const FilePath& path, FilePath* real_path) {
-  ThreadRestrictions::AssertIOAllowed();  // For realpath().
-  FilePath::CharType buf[PATH_MAX];
-  if (!realpath(path.value().c_str(), buf))
-    return false;
-
-  *real_path = FilePath(buf);
-  return true;
-}
+bool RealPath(const FilePath& path, FilePath* real_path) { __builtin_trap() /* STUB: not implemented */; }
 
 // Helper for VerifyPathControlledByUser.
 bool VerifySpecificPathControlledByUser(const FilePath& path,
                                         uid_t owner_uid,
-                                        const std::set<gid_t>& group_gids) {
-  stat_wrapper_t stat_info;
-  if (CallLstat(path.value().c_str(), &stat_info) != 0) {
-    DPLOG(ERROR) << "Failed to get information on path "
-                 << path.value();
-    return false;
-  }
+                                        const std::set<gid_t>& group_gids) { __builtin_trap() /* STUB: not implemented */; }
 
-  if (S_ISLNK(stat_info.st_mode)) {
-    DLOG(ERROR) << "Path " << path.value()
-               << " is a symbolic link.";
-    return false;
-  }
-
-  if (stat_info.st_uid != owner_uid) {
-    DLOG(ERROR) << "Path " << path.value()
-                << " is owned by the wrong user.";
-    return false;
-  }
-
-  if ((stat_info.st_mode & S_IWGRP) &&
-      !ContainsKey(group_gids, stat_info.st_gid)) {
-    DLOG(ERROR) << "Path " << path.value()
-                << " is writable by an unprivileged group.";
-    return false;
-  }
-
-  if (stat_info.st_mode & S_IWOTH) {
-    DLOG(ERROR) << "Path " << path.value()
-                << " is writable by any user.";
-    return false;
-  }
-
-  return true;
-}
-
-std::string TempFileName() {
-#if defined(OS_MACOSX)
-  return StringPrintf(".%s.XXXXXX", butil::mac::BaseBundleID());
-#endif
-
-#if defined(GOOGLE_CHROME_BUILD)
-  return std::string(".com.google.Chrome.XXXXXX");
-#else
-  return std::string(".org.chromium.Chromium.XXXXXX");
-#endif
-}
+std::string TempFileName() { __builtin_trap() /* STUB: not implemented */; }
 
 // Creates and opens a temporary file in |directory|, returning the
 // file descriptor. |path| is set to the temporary file path.
 // This function does NOT unlink() the file.
-int CreateAndOpenFdForTemporaryFile(FilePath directory, FilePath* path) {
-  ThreadRestrictions::AssertIOAllowed();  // For call to mkstemp().
-  *path = directory.Append(butil::TempFileName());
-  const std::string& tmpdir_string = path->value();
-  // this should be OK since mkstemp just replaces characters in place
-  char* buffer = const_cast<char*>(tmpdir_string.c_str());
-
-  return HANDLE_EINTR(mkstemp(buffer));
-}
+int CreateAndOpenFdForTemporaryFile(FilePath directory, FilePath* path) { __builtin_trap() /* STUB: not implemented */; }
 
 #if defined(OS_LINUX)
 // Determine if /dev/shm files can be mapped and then mprotect'd PROT_EXEC.
@@ -160,510 +88,82 @@ int CreateAndOpenFdForTemporaryFile(FilePath directory, FilePath* path) {
 // different Linux distributions and possibly local configuration.  It also
 // depends on details of kernel--ChromeOS uses the noexec option for /dev/shm
 // but its kernel allows mprotect with PROT_EXEC anyway.
-bool DetermineDevShmExecutable() {
-  bool result = false;
-  FilePath path;
-
-  ScopedFD fd(CreateAndOpenFdForTemporaryFile(FilePath("/dev/shm"), &path));
-  if (fd.is_valid()) {
-    DeleteFile(path, false);
-    long sysconf_result = sysconf(_SC_PAGESIZE);
-    CHECK_GE(sysconf_result, 0);
-    size_t pagesize = static_cast<size_t>(sysconf_result);
-    CHECK_GE(sizeof(pagesize), sizeof(sysconf_result));
-    void* mapping = mmap(NULL, pagesize, PROT_READ, MAP_SHARED, fd.get(), 0);
-    if (mapping != MAP_FAILED) {
-      if (mprotect(mapping, pagesize, PROT_READ | PROT_EXEC) == 0)
-        result = true;
-      munmap(mapping, pagesize);
-    }
-  }
-  return result;
-}
+bool DetermineDevShmExecutable() { __builtin_trap() /* STUB: not implemented */; }
 #endif  // defined(OS_LINUX)
 
 }  // namespace
 
-FilePath MakeAbsoluteFilePath(const FilePath& input) {
-  ThreadRestrictions::AssertIOAllowed();
-  char full_path[PATH_MAX];
-  if (realpath(input.value().c_str(), full_path) == NULL)
-    return FilePath();
-  return FilePath(full_path);
-}
+FilePath MakeAbsoluteFilePath(const FilePath& input) { __builtin_trap() /* STUB: not implemented */; }
 
 // TODO(erikkay): The Windows version of this accepts paths like "foo/bar/*"
 // which works both with and without the recursive flag.  I'm not sure we need
 // that functionality. If not, remove from file_util_win.cc, otherwise add it
 // here.
-bool DeleteFile(const FilePath& path, bool recursive) {
-  ThreadRestrictions::AssertIOAllowed();
-  const char* path_str = path.value().c_str();
-  stat_wrapper_t file_info;
-  int test = CallLstat(path_str, &file_info);
-  if (test != 0) {
-    // The Windows version defines this condition as success.
-    bool ret = (errno == ENOENT || errno == ENOTDIR);
-    return ret;
-  }
-  if (!S_ISDIR(file_info.st_mode))
-    return (unlink(path_str) == 0);
-  if (!recursive)
-    return (rmdir(path_str) == 0);
-
-  bool success = true;
-  std::stack<std::string> directories;
-  directories.push(path.value());
-  FileEnumerator traversal(path, true,
-      FileEnumerator::FILES | FileEnumerator::DIRECTORIES |
-      FileEnumerator::SHOW_SYM_LINKS);
-  for (FilePath current = traversal.Next(); success && !current.empty();
-       current = traversal.Next()) {
-    if (traversal.GetInfo().IsDirectory())
-      directories.push(current.value());
-    else
-      success = (unlink(current.value().c_str()) == 0);
-  }
-
-  while (success && !directories.empty()) {
-    FilePath dir = FilePath(directories.top());
-    directories.pop();
-    success = (rmdir(dir.value().c_str()) == 0);
-  }
-  return success;
-}
+bool DeleteFile(const FilePath& path, bool recursive) { __builtin_trap() /* STUB: not implemented */; }
 
 bool ReplaceFile(const FilePath& from_path,
                  const FilePath& to_path,
-                 File::Error* error) {
-  ThreadRestrictions::AssertIOAllowed();
-  if (rename(from_path.value().c_str(), to_path.value().c_str()) == 0)
-    return true;
-  if (error)
-    *error = File::OSErrorToFileError(errno);
-  return false;
-}
+                 File::Error* error) { __builtin_trap() /* STUB: not implemented */; }
 
 bool CopyDirectory(const FilePath& from_path,
                    const FilePath& to_path,
-                   bool recursive) {
-  ThreadRestrictions::AssertIOAllowed();
-  // Some old callers of CopyDirectory want it to support wildcards.
-  // After some discussion, we decided to fix those callers.
-  // Break loudly here if anyone tries to do this.
-  DCHECK(to_path.value().find('*') == std::string::npos);
-  DCHECK(from_path.value().find('*') == std::string::npos);
+                   bool recursive) { __builtin_trap() /* STUB: not implemented */; }
 
-  if (from_path.value().size() >= PATH_MAX) {
-    return false;
-  }
+bool PathExists(const FilePath& path) { __builtin_trap() /* STUB: not implemented */; }
 
-  // This function does not properly handle destinations within the source
-  FilePath real_to_path = to_path;
-  if (PathExists(real_to_path)) {
-    real_to_path = MakeAbsoluteFilePath(real_to_path);
-    if (real_to_path.empty())
-      return false;
-  } else {
-    real_to_path = MakeAbsoluteFilePath(real_to_path.DirName());
-    if (real_to_path.empty())
-      return false;
-  }
-  FilePath real_from_path = MakeAbsoluteFilePath(from_path);
-  if (real_from_path.empty())
-    return false;
-  if (real_to_path.value().size() >= real_from_path.value().size() &&
-      real_to_path.value().compare(0, real_from_path.value().size(),
-                                   real_from_path.value()) == 0) {
-    return false;
-  }
+bool PathIsWritable(const FilePath& path) { __builtin_trap() /* STUB: not implemented */; }
 
-  int traverse_type = FileEnumerator::FILES | FileEnumerator::SHOW_SYM_LINKS;
-  if (recursive)
-    traverse_type |= FileEnumerator::DIRECTORIES;
-  FileEnumerator traversal(from_path, recursive, traverse_type);
+bool DirectoryExists(const FilePath& path) { __builtin_trap() /* STUB: not implemented */; }
 
-  // We have to mimic windows behavior here. |to_path| may not exist yet,
-  // start the loop with |to_path|.
-  struct stat from_stat;
-  FilePath current = from_path;
-  if (stat(from_path.value().c_str(), &from_stat) < 0) {
-    DLOG(ERROR) << "CopyDirectory() couldn't stat source directory: "
-                << from_path.value() << " errno = " << errno;
-    return false;
-  }
-  struct stat to_path_stat;
-  FilePath from_path_base = from_path;
-  if (recursive && stat(to_path.value().c_str(), &to_path_stat) == 0 &&
-      S_ISDIR(to_path_stat.st_mode)) {
-    // If the destination already exists and is a directory, then the
-    // top level of source needs to be copied.
-    from_path_base = from_path.DirName();
-  }
-
-  // The Windows version of this function assumes that non-recursive calls
-  // will always have a directory for from_path.
-  // TODO(maruel): This is not necessary anymore.
-  DCHECK(recursive || S_ISDIR(from_stat.st_mode));
-
-  bool success = true;
-  while (success && !current.empty()) {
-    // current is the source path, including from_path, so append
-    // the suffix after from_path to to_path to create the target_path.
-    FilePath target_path(to_path);
-    if (from_path_base != current) {
-      if (!from_path_base.AppendRelativePath(current, &target_path)) {
-        success = false;
-        break;
-      }
-    }
-
-    if (S_ISDIR(from_stat.st_mode)) {
-      if (mkdir(target_path.value().c_str(), from_stat.st_mode & 01777) != 0 &&
-          errno != EEXIST) {
-        DLOG(ERROR) << "CopyDirectory() couldn't create directory: "
-                    << target_path.value() << " errno = " << errno;
-        success = false;
-      }
-    } else if (S_ISREG(from_stat.st_mode)) {
-      if (!CopyFile(current, target_path)) {
-        DLOG(ERROR) << "CopyDirectory() couldn't create file: "
-                    << target_path.value();
-        success = false;
-      }
-    } else {
-      DLOG(WARNING) << "CopyDirectory() skipping non-regular file: "
-                    << current.value();
-    }
-
-    current = traversal.Next();
-    if (!current.empty())
-      from_stat = traversal.GetInfo().stat();
-  }
-
-  return success;
-}
-
-bool PathExists(const FilePath& path) {
-  ThreadRestrictions::AssertIOAllowed();
-#if defined(OS_ANDROID)
-  if (path.IsContentUri()) {
-    return ContentUriExists(path);
-  }
-#endif
-  return access(path.value().c_str(), F_OK) == 0;
-}
-
-bool PathIsWritable(const FilePath& path) {
-  ThreadRestrictions::AssertIOAllowed();
-  return access(path.value().c_str(), W_OK) == 0;
-}
-
-bool DirectoryExists(const FilePath& path) {
-  ThreadRestrictions::AssertIOAllowed();
-  stat_wrapper_t file_info;
-  if (CallStat(path.value().c_str(), &file_info) == 0)
-    return S_ISDIR(file_info.st_mode);
-  return false;
-}
-
-bool ReadFromFD(int fd, char* buffer, size_t bytes) {
-  size_t total_read = 0;
-  while (total_read < bytes) {
-    ssize_t bytes_read =
-        HANDLE_EINTR(read(fd, buffer + total_read, bytes - total_read));
-    if (bytes_read <= 0)
-      break;
-    total_read += bytes_read;
-  }
-  return total_read == bytes;
-}
+bool ReadFromFD(int fd, char* buffer, size_t bytes) { __builtin_trap() /* STUB: not implemented */; }
 
 bool CreateSymbolicLink(const FilePath& target_path,
-                        const FilePath& symlink_path) {
-  DCHECK(!symlink_path.empty());
-  DCHECK(!target_path.empty());
-  return ::symlink(target_path.value().c_str(),
-                   symlink_path.value().c_str()) != -1;
-}
+                        const FilePath& symlink_path) { __builtin_trap() /* STUB: not implemented */; }
 
-bool ReadSymbolicLink(const FilePath& symlink_path, FilePath* target_path) {
-  DCHECK(!symlink_path.empty());
-  DCHECK(target_path);
-  char buf[PATH_MAX];
-  ssize_t count = ::readlink(symlink_path.value().c_str(), buf, arraysize(buf));
+bool ReadSymbolicLink(const FilePath& symlink_path, FilePath* target_path) { __builtin_trap() /* STUB: not implemented */; }
 
-  if (count <= 0) {
-    target_path->clear();
-    return false;
-  }
-
-  *target_path = FilePath(FilePath::StringType(buf, count));
-  return true;
-}
-
-bool GetPosixFilePermissions(const FilePath& path, int* mode) {
-  ThreadRestrictions::AssertIOAllowed();
-  DCHECK(mode);
-
-  stat_wrapper_t file_info;
-  // Uses stat(), because on symbolic link, lstat() does not return valid
-  // permission bits in st_mode
-  if (CallStat(path.value().c_str(), &file_info) != 0)
-    return false;
-
-  *mode = file_info.st_mode & FILE_PERMISSION_MASK;
-  return true;
-}
+bool GetPosixFilePermissions(const FilePath& path, int* mode) { __builtin_trap() /* STUB: not implemented */; }
 
 bool SetPosixFilePermissions(const FilePath& path,
-                             int mode) {
-  ThreadRestrictions::AssertIOAllowed();
-  DCHECK((mode & ~FILE_PERMISSION_MASK) == 0);
-
-  // Calls stat() so that we can preserve the higher bits like S_ISGID.
-  stat_wrapper_t stat_buf;
-  if (CallStat(path.value().c_str(), &stat_buf) != 0)
-    return false;
-
-  // Clears the existing permission bits, and adds the new ones.
-  mode_t updated_mode_bits = stat_buf.st_mode & ~FILE_PERMISSION_MASK;
-  updated_mode_bits |= mode & FILE_PERMISSION_MASK;
-
-  if (HANDLE_EINTR(chmod(path.value().c_str(), updated_mode_bits)) != 0)
-    return false;
-
-  return true;
-}
+                             int mode) { __builtin_trap() /* STUB: not implemented */; }
 
 #if !defined(OS_MACOSX)
 // This is implemented in file_util_mac.mm for Mac.
-bool GetTempDir(FilePath* path) {
-  const char* tmp = getenv("TMPDIR");
-  if (tmp) {
-    *path = FilePath(tmp);
-  } else {
-    *path = FilePath("/tmp");
-  }
-  return true;
-}
+bool GetTempDir(FilePath* path) { __builtin_trap() /* STUB: not implemented */; }
 #endif  // !defined(OS_MACOSX)
 
 #if !defined(OS_MACOSX)  // Mac implementation is in file_util_mac.mm.
-FilePath GetHomeDir() {
-#if defined(OS_CHROMEOS)
-  if (SysInfo::IsRunningOnChromeOS()) {
-    // On Chrome OS chrome::DIR_USER_DATA is overridden with a primary user
-    // homedir once it becomes available. Return / as the safe option.
-    return FilePath("/");
-  }
-#endif
-
-  const char* home_dir = getenv("HOME");
-  if (home_dir && home_dir[0])
-    return FilePath(home_dir);
-
-#if defined(OS_ANDROID)
-  DLOG(WARNING) << "OS_ANDROID: Home directory lookup not yet implemented.";
-#elif defined(USE_GLIB) && !defined(OS_CHROMEOS)
-  // g_get_home_dir calls getpwent, which can fall through to LDAP calls so
-  // this may do I/O. However, it should be rare that $HOME is not defined and
-  // this is typically called from the path service which has no threading
-  // restrictions. The path service will cache the result which limits the
-  // badness of blocking on I/O. As a result, we don't have a thread
-  // restriction here.
-  home_dir = g_get_home_dir();
-  if (home_dir && home_dir[0])
-    return FilePath(home_dir);
-#endif
-
-  FilePath rv;
-  if (GetTempDir(&rv))
-    return rv;
-
-  // Last resort.
-  return FilePath("/tmp");
-}
+FilePath GetHomeDir() { __builtin_trap() /* STUB: not implemented */; }
 #endif  // !defined(OS_MACOSX)
 
-bool CreateTemporaryFile(FilePath* path) {
-  ThreadRestrictions::AssertIOAllowed();  // For call to close().
-  FilePath directory;
-  if (!GetTempDir(&directory))
-    return false;
-  int fd = CreateAndOpenFdForTemporaryFile(directory, path);
-  if (fd < 0)
-    return false;
-  close(fd);
-  return true;
-}
+bool CreateTemporaryFile(FilePath* path) { __builtin_trap() /* STUB: not implemented */; }
 
-FILE* CreateAndOpenTemporaryFileInDir(const FilePath& dir, FilePath* path) {
-  int fd = CreateAndOpenFdForTemporaryFile(dir, path);
-  if (fd < 0)
-    return NULL;
+FILE* CreateAndOpenTemporaryFileInDir(const FilePath& dir, FilePath* path) { __builtin_trap() /* STUB: not implemented */; }
 
-  FILE* file = fdopen(fd, "a+");
-  if (!file)
-    close(fd);
-  return file;
-}
-
-bool CreateTemporaryFileInDir(const FilePath& dir, FilePath* temp_file) {
-  ThreadRestrictions::AssertIOAllowed();  // For call to close().
-  int fd = CreateAndOpenFdForTemporaryFile(dir, temp_file);
-  return ((fd >= 0) && !IGNORE_EINTR(close(fd)));
-}
+bool CreateTemporaryFileInDir(const FilePath& dir, FilePath* temp_file) { __builtin_trap() /* STUB: not implemented */; }
 
 static bool CreateTemporaryDirInDirImpl(const FilePath& base_dir,
                                         const FilePath::StringType& name_tmpl,
-                                        FilePath* new_dir) {
-  ThreadRestrictions::AssertIOAllowed();  // For call to mkdtemp().
-  DCHECK(name_tmpl.find("XXXXXX") != FilePath::StringType::npos)
-      << "Directory name template must contain \"XXXXXX\".";
-
-  FilePath sub_dir = base_dir.Append(name_tmpl);
-  std::string sub_dir_string = sub_dir.value();
-
-  // this should be OK since mkdtemp just replaces characters in place
-  char* buffer = const_cast<char*>(sub_dir_string.c_str());
-  char* dtemp = mkdtemp(buffer);
-  if (!dtemp) {
-    DPLOG(ERROR) << "mkdtemp";
-    return false;
-  }
-  *new_dir = FilePath(dtemp);
-  return true;
-}
+                                        FilePath* new_dir) { __builtin_trap() /* STUB: not implemented */; }
 
 bool CreateTemporaryDirInDir(const FilePath& base_dir,
                              const FilePath::StringType& prefix,
-                             FilePath* new_dir) {
-  FilePath::StringType mkdtemp_template = prefix;
-  mkdtemp_template.append(FILE_PATH_LITERAL("XXXXXX"));
-  return CreateTemporaryDirInDirImpl(base_dir, mkdtemp_template, new_dir);
-}
+                             FilePath* new_dir) { __builtin_trap() /* STUB: not implemented */; }
 
 bool CreateNewTempDirectory(const FilePath::StringType& prefix,
-                            FilePath* new_temp_path) {
-  FilePath tmpdir;
-  if (!GetTempDir(&tmpdir))
-    return false;
-
-  return CreateTemporaryDirInDirImpl(tmpdir, TempFileName(), new_temp_path);
-}
+                            FilePath* new_temp_path) { __builtin_trap() /* STUB: not implemented */; }
 
 bool CreateDirectoryAndGetError(const FilePath& full_path,
                                 File::Error* error,
-                                bool create_parents) {
-  ThreadRestrictions::AssertIOAllowed();  // For call to mkdir().
-  if (!create_parents) {
-    if (DirectoryExists(full_path)) {
-      return true;
-    }
-    if (mkdir(full_path.value().c_str(), 0755/*others can read the dir*/) == 0) {
-      return true;
-    }
-    const int saved_errno = errno;
-    if (DirectoryExists(full_path)) {
-      return true;
-    }
-    if (error) {
-      *error = File::OSErrorToFileError(saved_errno);
-    }
-    return false;
-  }
-  std::vector<FilePath> subpaths;
+                                bool create_parents) { __builtin_trap() /* STUB: not implemented */; }
 
-  // Collect a list of all parent directories.
-  FilePath last_path = full_path;
-  subpaths.push_back(full_path);
-  for (FilePath path = full_path.DirName();
-       path.value() != last_path.value(); path = path.DirName()) {
-    subpaths.push_back(path);
-    last_path = path;
-  }
-
-  // Iterate through the parents and create the missing ones.
-  for (std::vector<FilePath>::reverse_iterator i = subpaths.rbegin();
-       i != subpaths.rend(); ++i) {
-    if (DirectoryExists(*i))
-      continue;
-    // NOTE(gejun): permission bits of dir are different from file's
-    // -The write bit allows the affected user to create, rename, or delete
-    //  files within the directory, and modify the directory's attributes
-    // -The read bit allows the affected user to list the files within the 
-    //  directory
-    // -The execute bit allows the affected user to enter the directory, and 
-    //  access files and directories inside
-    // -The sticky bit states that files and directories within that directory
-    //  may only be deleted or renamed by their owner (or root)
-    if (mkdir(i->value().c_str(), 0755/*others can read the dir*/) == 0)
-      continue;
-    // Mkdir failed, but it might have failed with EEXIST, or some other error
-    // due to the directory appearing out of thin air. This can occur if
-    // two processes are trying to create the same file system tree at the same
-    // time. Check to see if it exists and make sure it is a directory.
-    int saved_errno = errno;
-    if (!DirectoryExists(*i)) {
-      if (error)
-        *error = File::OSErrorToFileError(saved_errno);
-      return false;
-    }
-  }
-  return true;
-}
-
-bool NormalizeFilePath(const FilePath& path, FilePath* normalized_path) {
-  FilePath real_path_result;
-  if (!RealPath(path, &real_path_result))
-    return false;
-
-  // To be consistant with windows, fail if |real_path_result| is a
-  // directory.
-  stat_wrapper_t file_info;
-  if (CallStat(real_path_result.value().c_str(), &file_info) != 0 ||
-      S_ISDIR(file_info.st_mode))
-    return false;
-
-  *normalized_path = real_path_result;
-  return true;
-}
+bool NormalizeFilePath(const FilePath& path, FilePath* normalized_path) { __builtin_trap() /* STUB: not implemented */; }
 
 // TODO(rkc): Refactor GetFileInfo and FileEnumerator to handle symlinks
 // correctly. http://code.google.com/p/chromium-os/issues/detail?id=15948
-bool IsLink(const FilePath& file_path) {
-  stat_wrapper_t st;
-  // If we can't lstat the file, it's safe to assume that the file won't at
-  // least be a 'followable' link.
-  if (CallLstat(file_path.value().c_str(), &st) != 0)
-    return false;
+bool IsLink(const FilePath& file_path) { __builtin_trap() /* STUB: not implemented */; }
 
-  if (S_ISLNK(st.st_mode))
-    return true;
-  else
-    return false;
-}
-
-bool GetFileInfo(const FilePath& file_path, File::Info* results) {
-  stat_wrapper_t file_info;
-#if defined(OS_ANDROID)
-  if (file_path.IsContentUri()) {
-    File file = OpenContentUriForRead(file_path);
-    if (!file.IsValid())
-      return false;
-    return file.GetInfo(results);
-  } else {
-#endif  // defined(OS_ANDROID)
-    if (CallStat(file_path.value().c_str(), &file_info) != 0)
-      return false;
-#if defined(OS_ANDROID)
-  }
-#endif  // defined(OS_ANDROID)
-
-  results->FromStat(file_info);
-  return true;
-}
+bool GetFileInfo(const FilePath& file_path, File::Info* results) { __builtin_trap() /* STUB: not implemented */; }
 
 FILE* OpenFile(const FilePath& filename, const char* mode) {
   ThreadRestrictions::AssertIOAllowed();

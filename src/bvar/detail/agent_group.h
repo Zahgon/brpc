@@ -86,96 +86,21 @@ public:
         Agent _agents[ELEMENTS_PER_BLOCK];
     };
 
-    inline static AgentId create_new_agent() {
-        BAIDU_SCOPED_LOCK(_s_mutex);
-        AgentId agent_id = 0;
-        if (!_get_free_ids().empty()) {
-            agent_id = _get_free_ids().back();
-            _get_free_ids().pop_back();
-        } else {
-            agent_id = _s_agent_kinds++;
-        }
-        return agent_id;
-    }
+    inline static AgentId create_new_agent() { __builtin_trap() /* STUB: not implemented */; }
 
-    inline static int destroy_agent(AgentId id) {
-        // TODO: How to avoid double free?
-        BAIDU_SCOPED_LOCK(_s_mutex);
-        if (id < 0 || id >= _s_agent_kinds) {
-            errno = EINVAL;
-            return -1;
-        }
-        _get_free_ids().push_back(id);
-        return 0;
-    }
+    inline static int destroy_agent(AgentId id) { __builtin_trap() /* STUB: not implemented */; }
 
     // Note: May return non-null for unexist id, see notes on ThreadBlock
     // We need this function to be as fast as possible.
-    inline static Agent* get_tls_agent(AgentId id) {
-        if (__builtin_expect(id >= 0, 1)) {
-            if (_s_tls_blocks) {
-                const size_t block_id = (size_t)id / ELEMENTS_PER_BLOCK;
-                if (block_id < _s_tls_blocks->size()) {
-                    ThreadBlock* const tb = (*_s_tls_blocks)[block_id];
-                    if (tb) {
-                        return tb->at(id - block_id * ELEMENTS_PER_BLOCK);
-                    }
-                }
-            }
-        }
-        return nullptr;
-    }
+    inline static Agent* get_tls_agent(AgentId id) { __builtin_trap() /* STUB: not implemented */; }
 
     // Note: May return non-null for unexist id, see notes on ThreadBlock
-    inline static Agent* get_or_create_tls_agent(AgentId id) {
-        if (__builtin_expect(id < 0, 0)) {
-            CHECK(false) << "Invalid id=" << id;
-            return nullptr;
-        }
-        if (_s_tls_blocks == nullptr) {
-            _s_tls_blocks = new (std::nothrow) std::vector<ThreadBlock *>;
-            if (__builtin_expect(_s_tls_blocks == nullptr, 0)) {
-                LOG(FATAL) << "Fail to create vector, " << berror();
-                return nullptr;
-            }
-            butil::thread_atexit(_destroy_tls_blocks);
-        }
-        const size_t block_id = (size_t)id / ELEMENTS_PER_BLOCK; 
-        if (block_id >= _s_tls_blocks->size()) {
-            // The 32ul avoid pointless small resizes.
-            _s_tls_blocks->resize(std::max(block_id + 1, 32ul));
-        }
-        ThreadBlock* tb = (*_s_tls_blocks)[block_id];
-        if (tb == nullptr) {
-            ThreadBlock *new_block = new (std::nothrow) ThreadBlock;
-            if (__builtin_expect(new_block == nullptr, 0)) {
-                return nullptr;
-            }
-            tb = new_block;
-            (*_s_tls_blocks)[block_id] = new_block;
-        }
-        return tb->at(id - block_id * ELEMENTS_PER_BLOCK);
-    }
+    inline static Agent* get_or_create_tls_agent(AgentId id) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
-    static void _destroy_tls_blocks() {
-        if (!_s_tls_blocks) {
-            return;
-        }
-        for (size_t i = 0; i < _s_tls_blocks->size(); ++i) {
-            delete (*_s_tls_blocks)[i];
-        }
-        delete _s_tls_blocks;
-        _s_tls_blocks = nullptr;
-    }
+    static void _destroy_tls_blocks() { __builtin_trap() /* STUB: not implemented */; }
 
-    inline static std::deque<AgentId> &_get_free_ids() {
-        if (__builtin_expect(!_s_free_ids, 0)) {
-            _s_free_ids = new (std::nothrow) std::deque<AgentId>();
-            RELEASE_ASSERT(_s_free_ids);
-        }
-        return *_s_free_ids;
-    }
+    inline static std::deque<AgentId> &_get_free_ids() { __builtin_trap() /* STUB: not implemented */; }
 
     static pthread_mutex_t                      _s_mutex;
     static AgentId                              _s_agent_kinds;

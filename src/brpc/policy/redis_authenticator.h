@@ -27,25 +27,14 @@ namespace policy {
 class RedisAuthenticator : public Authenticator {
 public:
     RedisAuthenticator(const std::string& passwd, int db = -1)
-        : passwd_(passwd), db_(db) {}
+        : passwd_(passwd), db_(db) { __builtin_trap() /* STUB: not implemented */; }
 
     int GenerateCredential(std::string* auth_str) const;
 
     int VerifyCredential(const std::string&, const butil::EndPoint&,
-                         brpc::AuthContext*) const {
-        return 0;
-    }
+                         brpc::AuthContext*) const { __builtin_trap() /* STUB: not implemented */; }
 
-    uint32_t GetAuthFlags() const {
-        uint32_t n = 0;
-        if (!passwd_.empty()) {
-            ++n;
-        }
-        if (db_ >= 0) {
-            ++n;
-        }
-        return n;
-    }
+    uint32_t GetAuthFlags() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     const std::string passwd_;

@@ -47,17 +47,8 @@ public:
         uint32_t hash;
         ServerId server_sock;
         butil::EndPoint server_addr;  // To make sorting stable among all clients
-        bool operator<(const Node &rhs) const {
-            if (hash < rhs.hash) { return true; }
-            if (hash > rhs.hash) { return false; }
-            if (server_addr < rhs.server_addr) { return true; }
-            if (server_addr > rhs.server_addr) { return false; }
-            // compare by tag if has the same ip-port
-            return server_sock.tag < rhs.server_sock.tag;
-        }
-        bool operator<(const uint32_t code) const {
-            return hash < code;
-        }
+        bool operator<(const Node &rhs) const { __builtin_trap() /* STUB: not implemented */; }
+        bool operator<(const uint32_t code) const { __builtin_trap() /* STUB: not implemented */; }
     };
     explicit ConsistentHashingLoadBalancer(ConsistentHashingLoadBalancerType type);
     bool AddServer(const ServerId& server);

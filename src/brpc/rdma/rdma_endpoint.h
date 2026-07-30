@@ -67,8 +67,8 @@ public:
             void (*done)(int err, void* data), void* data) override;
     void StopConnect(Socket*) override;
     struct RunGuard {
-        RunGuard(RdmaConnect* rc) { this_rc = rc; }
-        ~RunGuard() { if (this_rc) this_rc->Run(); }
+        RunGuard(RdmaConnect* rc) { __builtin_trap() /* STUB: not implemented */; }
+        ~RunGuard() { __builtin_trap() /* STUB: not implemented */; }
         RdmaConnect* this_rc;
     };
 

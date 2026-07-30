@@ -35,41 +35,17 @@ class TaskGroup;
 // The function names should be self-explanatory.
 class RemoteTaskQueue {
 public:
-    RemoteTaskQueue() {}
+    RemoteTaskQueue() { __builtin_trap() /* STUB: not implemented */; }
 
-    int init(size_t cap) {
-        const size_t memsize = sizeof(bthread_t) * cap;
-        void* q_mem = malloc(memsize);
-        if (q_mem == NULL) {
-            return -1;
-        }
-        butil::BoundedQueue<bthread_t> q(q_mem, memsize, butil::OWNS_STORAGE);
-        _tasks.swap(q);
-        return 0;
-    }
+    int init(size_t cap) { __builtin_trap() /* STUB: not implemented */; }
 
-    bool pop(bthread_t* task) {
-        if (_tasks.empty()) {
-            return false;
-        }
-        _mutex.lock();
-        const bool result = _tasks.pop(task);
-        _mutex.unlock();
-        return result;
-    }
+    bool pop(bthread_t* task) { __builtin_trap() /* STUB: not implemented */; }
 
-    bool push(bthread_t task) {
-        _mutex.lock();
-        const bool res = push_locked(task);
-        _mutex.unlock();
-        return res;
-    }
+    bool push(bthread_t task) { __builtin_trap() /* STUB: not implemented */; }
 
-    bool push_locked(bthread_t task) {
-        return _tasks.push(task);
-    }
+    bool push_locked(bthread_t task) { __builtin_trap() /* STUB: not implemented */; }
 
-    size_t capacity() const { return _tasks.capacity(); }
+    size_t capacity() const { __builtin_trap() /* STUB: not implemented */; }
     
 private:
 friend class TaskGroup;

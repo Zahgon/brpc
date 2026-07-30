@@ -91,32 +91,20 @@ public:
                          HttpMethod request_method = HTTP_METHOD_GET)
         : InputMessageBase()
         , HttpMessage(read_body_progressively, request_method)
-        , _is_stage2(false) {
-        // add one ref for Destroy
-        butil::intrusive_ptr<HttpContext>(this).detach();
-    }
+        , _is_stage2(false) { __builtin_trap() /* STUB: not implemented */; }
 
-    void AddOneRefForStage2() {
-        butil::intrusive_ptr<HttpContext>(this).detach();
-        _is_stage2 = true;
-    }
+    void AddOneRefForStage2() { __builtin_trap() /* STUB: not implemented */; }
 
-    void RemoveOneRefForStage2() {
-        butil::intrusive_ptr<HttpContext>(this, false);
-    }
+    void RemoveOneRefForStage2() { __builtin_trap() /* STUB: not implemented */; }
 
     // True if AddOneRefForStage2() was ever called.
-    bool is_stage2() const { return _is_stage2; }
+    bool is_stage2() const { __builtin_trap() /* STUB: not implemented */; }
 
     // @InputMessageBase
-    void DestroyImpl() override {
-        RemoveOneRefForStage2();
-    }
+    void DestroyImpl() override { __builtin_trap() /* STUB: not implemented */; }
 
     // @ReadableProgressiveAttachment
-    void ReadProgressiveAttachmentBy(ProgressiveReader* r) override {
-        return SetBodyReader(r);
-    }
+    void ReadProgressiveAttachmentBy(ProgressiveReader* r) override { __builtin_trap() /* STUB: not implemented */; }
 
     void CheckProgressiveRead(const void* arg, Socket *socket);
 

@@ -49,7 +49,7 @@ static const int16_t THRIFT_RESPONSE_FID = 0;
 //   from ThriftMessageBase which can be stored and handled uniformly.
 class ThriftMessageBase {
 public:
-    virtual ~ThriftMessageBase() {}
+    virtual ~ThriftMessageBase() { __builtin_trap() /* STUB: not implemented */; }
     virtual uint32_t Read(::apache::thrift::protocol::TProtocol* iprot) = 0;
     virtual uint32_t Write(::apache::thrift::protocol::TProtocol* oprot) const = 0;
 };
@@ -66,7 +66,7 @@ private:
     ThriftMessageBase* _raw_instance;
 
 public:
-    ThriftMessageBase* raw_instance() const { return _raw_instance; }
+    ThriftMessageBase* raw_instance() const { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename T> T* Cast();
 
@@ -85,7 +85,7 @@ public:
     void Clear() override;
 
     size_t ByteSizeLong() const override;
-    int GetCachedSize() const PB_425_OVERRIDE { return ByteSize(); }
+    int GetCachedSize() const PB_425_OVERRIDE { __builtin_trap() /* STUB: not implemented */; }
 
     ::google::protobuf::Metadata GetMetadata() const PB_527_OVERRIDE;
 
@@ -96,7 +96,7 @@ private:
 
 class ThriftStub {
 public:
-    explicit ThriftStub(ChannelBase* channel) : _channel(channel) {}
+    explicit ThriftStub(ChannelBase* channel) : _channel(channel) { __builtin_trap() /* STUB: not implemented */; }
 
     template <typename REQUEST, typename RESPONSE>
     void CallMethod(const char* method_name,
@@ -127,26 +127,26 @@ namespace details {
 template <typename T>
 class ThriftMessageWrapper final : public ThriftMessageBase {
 public:
-    ThriftMessageWrapper() : msg_ptr(NULL) {}
-    ThriftMessageWrapper(T* msg2) : msg_ptr(msg2) {}
-    virtual ~ThriftMessageWrapper() {}
+    ThriftMessageWrapper() : msg_ptr(NULL) { __builtin_trap() /* STUB: not implemented */; }
+    ThriftMessageWrapper(T* msg2) : msg_ptr(msg2) { __builtin_trap() /* STUB: not implemented */; }
+    virtual ~ThriftMessageWrapper() { __builtin_trap() /* STUB: not implemented */; }
     // NOTE: "T::" makes the function call work around vtable
     uint32_t Read(::apache::thrift::protocol::TProtocol* iprot) override final
-    { return msg_ptr->T::read(iprot); }
+    { __builtin_trap() /* STUB: not implemented */; }
     uint32_t Write(::apache::thrift::protocol::TProtocol* oprot) const override final
-    { return msg_ptr->T::write(oprot); }
+    { __builtin_trap() /* STUB: not implemented */; }
     T* msg_ptr;
 };
 
 template <typename T>
 class ThriftMessageHolder final : public ThriftMessageBase {
 public:
-    virtual ~ThriftMessageHolder() {}
+    virtual ~ThriftMessageHolder() { __builtin_trap() /* STUB: not implemented */; }
     // NOTE: "T::" makes the function call work around vtable
     uint32_t Read(::apache::thrift::protocol::TProtocol* iprot) override final
-    { return msg.T::read(iprot); }
+    { __builtin_trap() /* STUB: not implemented */; }
     uint32_t Write(::apache::thrift::protocol::TProtocol* oprot) const override final
-    { return msg.T::write(oprot); }
+    { __builtin_trap() /* STUB: not implemented */; }
     T msg;
 };
 
@@ -155,11 +155,8 @@ template <typename RESPONSE>
 class ThriftDoneWrapper : public ::google::protobuf::Closure {
 public:
     explicit ThriftDoneWrapper(::google::protobuf::Closure* done)
-        : _done(done) {}
-    void Run() override {
-        _done->Run();
-        delete this;
-    }
+        : _done(done) { __builtin_trap() /* STUB: not implemented */; }
+    void Run() override { __builtin_trap() /* STUB: not implemented */; }
 private:
     ::google::protobuf::Closure* _done;
 public:
@@ -170,56 +167,14 @@ public:
 } // namespace details
 
 template <typename T>
-T* ThriftFramedMessage::Cast() {
-    if (_raw_instance) {
-        auto p = dynamic_cast<details::ThriftMessageHolder<T>*>(_raw_instance);
-        if (p) {
-            return &p->msg;
-        }
-        delete _raw_instance;
-    }
-    auto raw_msg_wrapper = new details::ThriftMessageHolder<T>;
-    T* raw_msg = &raw_msg_wrapper->msg;
-    _raw_instance = raw_msg_wrapper;
-    _own_raw_instance = true;
-
-    if (!body.empty()) {
-        if (!policy::ReadThriftStruct(body, _raw_instance, field_id)) {
-            LOG(ERROR) << "Fail to parse " << butil::class_name<T>();
-        }
-    }
-    return raw_msg;
-}
+T* ThriftFramedMessage::Cast() { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename REQUEST, typename RESPONSE>
 void ThriftStub::CallMethod(const char* method_name,
                             Controller* cntl,
                             const REQUEST* raw_request,
                             RESPONSE* raw_response,
-                            ::google::protobuf::Closure* done) {
-    cntl->_thrift_method_name.assign(method_name);
-
-    details::ThriftMessageWrapper<REQUEST>
-        raw_request_wrapper(const_cast<REQUEST*>(raw_request));
-    ThriftFramedMessage request;
-    request._raw_instance = &raw_request_wrapper;
-
-    if (done == NULL) {
-        // response is guaranteed to be unused after a synchronous RPC, no
-        // need to allocate it on heap.
-        ThriftFramedMessage response;
-        details::ThriftMessageWrapper<RESPONSE> raw_response_wrapper(raw_response);
-        response._raw_instance = &raw_response_wrapper;
-        _channel->CallMethod(NULL, cntl, &request, &response, NULL);
-    } else {
-        // Let the new_done own the response and release it after Run().
-        details::ThriftDoneWrapper<RESPONSE>* new_done =
-            new details::ThriftDoneWrapper<RESPONSE>(done);
-        new_done->raw_response_wrapper.msg_ptr = raw_response;
-        new_done->response._raw_instance = &new_done->raw_response_wrapper;
-        _channel->CallMethod(NULL, cntl, &request, &new_done->response, new_done);
-    }
-}
+                            ::google::protobuf::Closure* done) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc
 

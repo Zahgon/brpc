@@ -38,10 +38,7 @@ public:
     void ProcessEvent(bthread_attr_t attr) override;
     void QueueMessage(InputMessageClosure& inputMsg, int* num_bthread_created, bool last_msg) override;
     void Debug(std::ostream &os) override;
-    ubring::UBShmEndpoint* GetUBShmEp() {
-        CHECK(_ub_ep != NULL);
-        return _ub_ep;
-    }
+    ubring::UBShmEndpoint* GetUBShmEp() { __builtin_trap() /* STUB: not implemented */; }
     static int ContextInitOrDie(bool serverOrNot, const void* _options);
 private:
     static bool OptionsAvailableForUB(const ChannelOptions* opt);

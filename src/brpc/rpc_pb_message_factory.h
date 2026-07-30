@@ -67,10 +67,7 @@ template<size_t StartBlockSize, size_t MaxBlockSize>
 struct ArenaRpcPBMessages : public RpcPBMessages {
     class ArenaOptionsWrapper {
     public:
-        ArenaOptionsWrapper() {
-            options.start_block_size = StartBlockSize;
-            options.max_block_size = MaxBlockSize;
-        }
+        ArenaOptionsWrapper() { __builtin_trap() /* STUB: not implemented */; }
 
     private:
     friend struct ArenaRpcPBMessages;
@@ -80,10 +77,10 @@ struct ArenaRpcPBMessages : public RpcPBMessages {
     explicit ArenaRpcPBMessages(ArenaOptionsWrapper options_wrapper)
         : arena(options_wrapper.options)
         , request(NULL)
-        , response(NULL) {}
+        , response(NULL) { __builtin_trap() /* STUB: not implemented */; }
 
-    ::google::protobuf::Message* Request() override { return request; }
-    ::google::protobuf::Message* Response() override { return response; }
+    ::google::protobuf::Message* Request() override { __builtin_trap() /* STUB: not implemented */; }
+    ::google::protobuf::Message* Response() override { __builtin_trap() /* STUB: not implemented */; }
 
     ::google::protobuf::Arena arena;
     ::google::protobuf::Message* request;
@@ -95,27 +92,12 @@ class ArenaRpcPBMessageFactory : public RpcPBMessageFactory {
     typedef ::brpc::internal::ArenaRpcPBMessages<StartBlockSize, MaxBlockSize>
         ArenaRpcPBMessages;
 public:
-    ArenaRpcPBMessageFactory() {
-        _arena_options.start_block_size = StartBlockSize;
-        _arena_options.max_block_size = MaxBlockSize;
-    }
+    ArenaRpcPBMessageFactory() { __builtin_trap() /* STUB: not implemented */; }
 
     RpcPBMessages* Get(const ::google::protobuf::Service& service,
-                       const ::google::protobuf::MethodDescriptor& method) override {
-        typename ArenaRpcPBMessages::ArenaOptionsWrapper options_wrapper;
-        auto messages = butil::get_object<ArenaRpcPBMessages>(options_wrapper);
-        messages->request = service.GetRequestPrototype(&method).New(&messages->arena);
-        messages->response = service.GetResponsePrototype(&method).New(&messages->arena);
-        return messages;
-    }
+                       const ::google::protobuf::MethodDescriptor& method) override { __builtin_trap() /* STUB: not implemented */; }
 
-    void Return(RpcPBMessages* messages) override {
-        auto arena_messages = static_cast<ArenaRpcPBMessages*>(messages);
-        arena_messages->request = NULL;
-        arena_messages->response = NULL;
-        arena_messages->arena.Reset();
-        butil::return_object(arena_messages);
-    }
+    void Return(RpcPBMessages* messages) override { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     ::google::protobuf::ArenaOptions _arena_options;
@@ -124,14 +106,9 @@ private:
 }
 
 template<size_t StartBlockSize, size_t MaxBlockSize>
-RpcPBMessageFactory* GetArenaRpcPBMessageFactory() {
-    return new ::brpc::internal::ArenaRpcPBMessageFactory<StartBlockSize, MaxBlockSize>();
-}
+RpcPBMessageFactory* GetArenaRpcPBMessageFactory() { __builtin_trap() /* STUB: not implemented */; }
 
-BUTIL_FORCE_INLINE RpcPBMessageFactory* GetArenaRpcPBMessageFactory() {
-    // Default arena options, same as `google::protobuf::ArenaOptions'.
-    return GetArenaRpcPBMessageFactory<256, 8192>();
-}
+BUTIL_FORCE_INLINE RpcPBMessageFactory* GetArenaRpcPBMessageFactory() { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace brpc
 

@@ -29,7 +29,7 @@ namespace policy {
 class DomainNamingService : public PeriodicNamingService {
 public:
     DomainNamingService(int default_port);
-    DomainNamingService() : DomainNamingService(80) {}
+    DomainNamingService() : DomainNamingService(80) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     int GetServers(const char *service_name,

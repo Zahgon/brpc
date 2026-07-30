@@ -34,58 +34,28 @@
 namespace bvar {
 
 struct Stat {
-    Stat() : sum(0), num(0) {}
-    Stat(int64_t sum2, int64_t num2) : sum(sum2), num(num2) {}
+    Stat() : sum(0), num(0) { __builtin_trap() /* STUB: not implemented */; }
+    Stat(int64_t sum2, int64_t num2) : sum(sum2), num(num2) { __builtin_trap() /* STUB: not implemented */; }
     int64_t sum;
     int64_t num;
         
-    int64_t get_average_int() const {
-        //num can be changed by sampling thread, use tmp_num
-        int64_t tmp_num = num;
-        if (tmp_num == 0) {
-            return 0;
-        }
-        return sum / (int64_t)tmp_num;
-    }
-    double get_average_double() const {
-        int64_t tmp_num = num;
-        if (tmp_num == 0) {
-            return 0.0;
-        }
-        return (double)sum / (double)tmp_num;
-    }
-    Stat operator-(const Stat& rhs) const {
-        return Stat(sum - rhs.sum, num - rhs.num);
-    }
-    void operator-=(const Stat& rhs) {
-        sum -= rhs.sum;
-        num -= rhs.num;
-    }
-    Stat operator+(const Stat& rhs) const {
-        return Stat(sum + rhs.sum, num + rhs.num);
-    }
-    void operator+=(const Stat& rhs) {
-        sum += rhs.sum;
-        num += rhs.num;
-    }
+    int64_t get_average_int() const { __builtin_trap() /* STUB: not implemented */; }
+    double get_average_double() const { __builtin_trap() /* STUB: not implemented */; }
+    Stat operator-(const Stat& rhs) const { __builtin_trap() /* STUB: not implemented */; }
+    void operator-=(const Stat& rhs) { __builtin_trap() /* STUB: not implemented */; }
+    Stat operator+(const Stat& rhs) const { __builtin_trap() /* STUB: not implemented */; }
+    void operator+=(const Stat& rhs) { __builtin_trap() /* STUB: not implemented */; }
 };
 
-inline std::ostream& operator<<(std::ostream& os, const Stat& s) {
-    const int64_t v = s.get_average_int();
-    if (v != 0) {
-        return os << v;
-    } else {
-        return os << s.get_average_double();
-    }
-}
+inline std::ostream& operator<<(std::ostream& os, const Stat& s) { __builtin_trap() /* STUB: not implemented */; }
 
 namespace detail {
 struct AddStat {
-    void operator()(Stat& s1, const Stat& s2) const { s1 += s2; }
+    void operator()(Stat& s1, const Stat& s2) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 struct MinusStat {
-    void operator()(Stat& s1, const Stat& s2) const { s1 -= s2; }
+    void operator()(Stat& s1, const Stat& s2) const { __builtin_trap() /* STUB: not implemented */; }
 };
 } // namespace detail
 
@@ -114,129 +84,68 @@ public:
     typedef Stat SampleSet;
     
     struct AddToStat {
-        void operator()(Stat& lhs, uint64_t rhs) const {
-            lhs.sum += _extend_sign_bit(_get_sum(rhs));
-            lhs.num += _get_num(rhs);
-        }
+        void operator()(Stat& lhs, uint64_t rhs) const { __builtin_trap() /* STUB: not implemented */; }
     };
     
     typedef detail::AgentCombiner<Stat, uint64_t, AddToStat> combiner_type;
     typedef typename combiner_type::self_shared_type shared_combiner_type;
     typedef combiner_type::Agent agent_type;
 
-    IntRecorder() : _combiner(std::make_shared<combiner_type>()), _sampler(nullptr) {}
+    IntRecorder() : _combiner(std::make_shared<combiner_type>()), _sampler(nullptr) { __builtin_trap() /* STUB: not implemented */; }
 
-    IntRecorder(const butil::StringPiece& name) : IntRecorder() {
-        expose(name);
-    }
+    IntRecorder(const butil::StringPiece& name) : IntRecorder() { __builtin_trap() /* STUB: not implemented */; }
 
     IntRecorder(const butil::StringPiece& prefix, const butil::StringPiece& name)
-        : IntRecorder() {
-        expose_as(prefix, name);
-    }
+        : IntRecorder() { __builtin_trap() /* STUB: not implemented */; }
 
-    ~IntRecorder() override {
-        hide();
-        if (_sampler) {
-            _sampler->destroy();
-            _sampler = nullptr;
-        }
-    }
+    ~IntRecorder() override { __builtin_trap() /* STUB: not implemented */; }
 
     // Note: The input type is acutally int. Use int64_t to check overflow.
     IntRecorder& operator<<(int64_t/*note*/ sample);
 
-    int64_t average() const {
-        return _combiner->combine_agents().get_average_int();
-    }
+    int64_t average() const { __builtin_trap() /* STUB: not implemented */; }
 
-    double average(double) const {
-        return _combiner->combine_agents().get_average_double();
-    }
+    double average(double) const { __builtin_trap() /* STUB: not implemented */; }
 
-    Stat get_value() const {
-        return _combiner->combine_agents();
-    }
+    Stat get_value() const { __builtin_trap() /* STUB: not implemented */; }
     
-    Stat reset() {
-        return _combiner->reset_all_agents();
-    }
+    Stat reset() { __builtin_trap() /* STUB: not implemented */; }
 
-    detail::AddStat op() const { return detail::AddStat(); }
-    detail::MinusStat inv_op() const { return detail::MinusStat(); }
+    detail::AddStat op() const { __builtin_trap() /* STUB: not implemented */; }
+    detail::MinusStat inv_op() const { __builtin_trap() /* STUB: not implemented */; }
     
-    void describe(std::ostream& os, bool /*quote_string*/) const override {
-        os << get_value();
-    }
+    void describe(std::ostream& os, bool /*quote_string*/) const override { __builtin_trap() /* STUB: not implemented */; }
 
-    bool valid() const { return _combiner->valid(); }
+    bool valid() const { __builtin_trap() /* STUB: not implemented */; }
     
-    sampler_type* get_sampler() {
-        if (nullptr == _sampler) {
-            _sampler = new sampler_type(this);
-            _sampler->schedule();
-        }
-        return _sampler;
-    }
+    sampler_type* get_sampler() { __builtin_trap() /* STUB: not implemented */; }
 
     // This name is useful for printing overflow log in operator<< since
     // IntRecorder is often used as the source of data and not exposed.
-    void set_debug_name(const butil::StringPiece& name) {
-        _debug_name.assign(name.data(), name.size());
-    }
+    void set_debug_name(const butil::StringPiece& name) { __builtin_trap() /* STUB: not implemented */; }
     
 private:
     // TODO: The following numeric functions should be independent utils
-    static uint64_t _get_sum(const uint64_t n) {
-        return (n & MAX_SUM_PER_THREAD);
-    }
+    static uint64_t _get_sum(const uint64_t n) { __builtin_trap() /* STUB: not implemented */; }
 
-    static uint64_t _get_num(const uint64_t n) {
-        return n >> SUM_BIT_WIDTH;
-    }
+    static uint64_t _get_num(const uint64_t n) { __builtin_trap() /* STUB: not implemented */; }
 
     // Fill all the first (64 - SUM_BIT_WIDTH + 1) bits with 1 if the sign bit is 1 
     // to represent a complete 64-bit negative number
     // Check out http://en.wikipedia.org/wiki/Signed_number_representations if
     // you are confused
-    static int64_t _extend_sign_bit(const uint64_t sum) {
-        return (((1ul << (64ul - SUM_BIT_WIDTH + 1)) - 1) 
-               * ((1ul << (SUM_BIT_WIDTH - 1) & sum)))
-               | (int64_t)sum;
-    }
+    static int64_t _extend_sign_bit(const uint64_t sum) { __builtin_trap() /* STUB: not implemented */; }
 
     // Convert complement into a |SUM_BIT_WIDTH|-bit unsigned integer
-    static uint64_t _get_complement(int64_t n) {
-        return n & (MAX_SUM_PER_THREAD);
-    }
+    static uint64_t _get_complement(int64_t n) { __builtin_trap() /* STUB: not implemented */; }
 
-    static uint64_t _compress(const uint64_t num, const uint64_t sum) {
-        return (num << SUM_BIT_WIDTH) 
-               // There is a redundant '1' in the front of sum which was
-               // combined with two negative number, so truncation has to be 
-               // done here
-               | (sum & MAX_SUM_PER_THREAD)
-               ;
-    }
+    static uint64_t _compress(const uint64_t num, const uint64_t sum) { __builtin_trap() /* STUB: not implemented */; }
 
     // Check whether the sum of the two integer overflows the range of signed
     // integer with the width of SUM_BIT_WIDTH, which is 
     // [-2^(SUM_BIT_WIDTH -1), 2^(SUM_BIT_WIDTH -1) - 1) (eg. [-128, 127) for
     // signed 8-bit integer)
-    static bool _will_overflow(const int64_t lhs, const int rhs) {
-        return 
-            // Both integers are positive and the sum is larger than the largest
-            // number
-            ((lhs > 0) && (rhs > 0) 
-                && (lhs + rhs > ((int64_t)MAX_SUM_PER_THREAD >> 1)))
-            // Or both integers are negative and the sum is less than the lowest
-            // number
-            || ((lhs < 0) && (rhs < 0) 
-                    && (lhs + rhs < (-((int64_t)MAX_SUM_PER_THREAD >> 1)) - 1))
-            // otherwise the sum cannot overflow iff lhs does not overflow
-            // because |sum| < |lhs| 
-            ;
-    }
+    static bool _will_overflow(const int64_t lhs, const int rhs) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     shared_combiner_type    _combiner;
@@ -244,56 +153,7 @@ private:
     std::string             _debug_name;
 };
 
-inline IntRecorder& IntRecorder::operator<<(int64_t sample) {
-    if (BAIDU_UNLIKELY((int64_t)(int)sample != sample)) {
-        const char* reason = nullptr;
-        if (sample > std::numeric_limits<int>::max()) {
-            reason = "overflows";
-            sample = std::numeric_limits<int>::max();
-        } else {
-            reason = "underflows";
-            sample = std::numeric_limits<int>::min();
-        }
-        // Truncate to be max or min of int. We're using 44 bits to store the
-        // sum thus following aggregations are not likely to be over/underflow.
-        if (!name().empty()) {
-            LOG(WARNING) << "Input=" << sample << " to `" << name()
-                       << "\' " << reason;
-        } else if (!_debug_name.empty()) {
-            LOG(WARNING) << "Input=" << sample << " to `" << _debug_name
-                       << "\' " << reason;
-        } else {
-            LOG(WARNING) << "Input=" << sample << " to IntRecorder("
-                       << (void*)this << ") " << reason;
-        }
-    }
-    agent_type* agent = _combiner->get_or_create_tls_agent();
-    if (BAIDU_UNLIKELY(!agent)) {
-        LOG(FATAL) << "Fail to create agent";
-        return *this;
-    }
-    uint64_t n;
-    agent->element.load(&n);
-    const uint64_t complement = _get_complement(sample);
-    uint64_t num;
-    uint64_t sum;
-    do {
-        num = _get_num(n);
-        sum = _get_sum(n);
-        if (BAIDU_UNLIKELY((num + 1 > MAX_NUM_PER_THREAD) ||
-                           _will_overflow(_extend_sign_bit(sum), sample))) {
-            // Although agent->element might have been cleared at this 
-            // point, it is just OK because the very value is 0 in
-            // this case
-            _combiner->commit_and_clear(agent);
-            sum = 0;
-            num = 0;
-            n = 0;
-        }
-    } while (!agent->element.compare_exchange_weak(
-                 n, _compress(num + 1, sum + complement)));
-    return *this;
-}
+inline IntRecorder& IntRecorder::operator<<(int64_t sample) { __builtin_trap() /* STUB: not implemented */; }
 #else // WITH_BABYLON_COUNTER
 class IntRecorder : public Variable {
 public:
@@ -306,82 +166,31 @@ public:
 
     DISALLOW_COPY_AND_MOVE(IntRecorder);
 
-    ~IntRecorder() override {
-        hide();
-        if (nullptr != _sampler) {
-            _sampler->destroy();
-        }
-    }
+    ~IntRecorder() override { __builtin_trap() /* STUB: not implemented */; }
 
     // Note: The input type is acutally int. Use int64_t to check overflow.
-    IntRecorder& operator<<(int64_t value) {
-        if (BAIDU_UNLIKELY((int64_t)(int)value != value)) {
-            const char* reason = nullptr;
-            if (value > std::numeric_limits<int>::max()) {
-                reason = "overflows";
-                value = std::numeric_limits<int>::max();
-            } else {
-                reason = "underflows";
-                value = std::numeric_limits<int>::min();
-            }
-            // Truncate to be max or min of int. We're using 44 bits to store the
-            // sum thus following aggregations are not likely to be over/underflow.
-            if (!name().empty()) {
-                LOG(WARNING) << "Input=" << value << " to `" << name()
-                           << "\' " << reason;
-            } else if (!_debug_name.empty()) {
-                LOG(WARNING) << "Input=" << value << " to `" << _debug_name
-                           << "\' " << reason;
-            } else {
-                LOG(WARNING) << "Input=" << value << " to IntRecorder("
-                           << (void*)this << ") " << reason;
-            }
-        }
+    IntRecorder& operator<<(int64_t value) { __builtin_trap() /* STUB: not implemented */; }
 
-        _summer << value;
-        return *this;
-    }
+    int64_t average() const { __builtin_trap() /* STUB: not implemented */; }
 
-    int64_t average() const {
-        return get_value().get_average_int();
-    }
+    double average(double) const { __builtin_trap() /* STUB: not implemented */; }
 
-    double average(double) const {
-        return get_value().get_average_double();
-    }
+    value_type get_value() const { __builtin_trap() /* STUB: not implemented */; }
 
-    value_type get_value() const {
-        auto summary = _summer.value();
-        return value_type{summary.sum, static_cast<ssize_t>(summary.num)};
-    }
+    value_type reset() { __builtin_trap() /* STUB: not implemented */; }
 
-    value_type reset() {
-        LOG_EVERY_SECOND(ERROR) << "IntRecorder with babylon counter should never call reset()";
-        return get_value();
-    }
+    Op op() const { __builtin_trap() /* STUB: not implemented */; }
+    InvOp inv_op() const { __builtin_trap() /* STUB: not implemented */; }
 
-    Op op() const { return Op(); }
-    InvOp inv_op() const { return InvOp(); }
+    void describe(::std::ostream& os, bool) const override { __builtin_trap() /* STUB: not implemented */; }
 
-    void describe(::std::ostream& os, bool) const override {
-        os << get_value();
-    }
+    bool valid() const { __builtin_trap() /* STUB: not implemented */; }
 
-    bool valid() const { return true; }
-
-    sampler_type* get_sampler() {
-        if (nullptr == _sampler) {
-            _sampler = new sampler_type(this);
-            _sampler->schedule();
-        }
-        return _sampler;
-    }
+    sampler_type* get_sampler() { __builtin_trap() /* STUB: not implemented */; }
 
     // This name is useful for printing overflow log in operator<< since
     // IntRecorder is often used as the source of data and not exposed.
-    void set_debug_name(const butil::StringPiece& name) {
-        _debug_name.assign(name.data(), name.size());
-    }
+    void set_debug_name(const butil::StringPiece& name) { __builtin_trap() /* STUB: not implemented */; }
 private:
     babylon::ConcurrentSummer _summer;
     sampler_type* _sampler{nullptr};

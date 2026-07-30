@@ -32,8 +32,8 @@ template <typename Appender>
 class BinaryCharPrinter {
 public:
     static const size_t BUF_SIZE = 127;
-    explicit BinaryCharPrinter(Appender* a) : _n(0), _appender(a) {}
-    ~BinaryCharPrinter() { Flush(); }
+    explicit BinaryCharPrinter(Appender* a) : _n(0), _appender(a) { __builtin_trap() /* STUB: not implemented */; }
+    ~BinaryCharPrinter() { __builtin_trap() /* STUB: not implemented */; }
     void PushChar(unsigned char c);
     void Flush();
 private:
@@ -43,123 +43,39 @@ private:
 };
 
 template <typename Appender>
-void BinaryCharPrinter<Appender>::Flush() {
-    if (_n > 0) {
-        _appender->Append(_buf, _n);
-        _n = 0;
-    }
-}
+void BinaryCharPrinter<Appender>::Flush() { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename Appender>
-void BinaryCharPrinter<Appender>::PushChar(unsigned char c) {
-    if (_n > BUF_SIZE - 3) {
-        _appender->Append(_buf, _n);
-        _n = 0;
-    }
-    if (c >= 32 && c <= 126) { // displayable ascii characters
-        if (c != '\\') {
-            _buf[_n++] = c;
-        } else {
-            _buf[_n++] = '\\';
-            _buf[_n++] = '\\';
-        }
-    } else {
-        _buf[_n++] = '\\';
-        switch (c) {
-        case '\b': _buf[_n++] = 'b'; break;
-        case '\t': _buf[_n++] = 't'; break;
-        case '\n': _buf[_n++] = 'n'; break;
-        case '\r': _buf[_n++] = 'r'; break;
-        default: 
-            _buf[_n++] = s_binary_char_map[c >> 4];
-            _buf[_n++] = s_binary_char_map[c & 0xF];
-            break;
-        }
-    }
-}
+void BinaryCharPrinter<Appender>::PushChar(unsigned char c) { __builtin_trap() /* STUB: not implemented */; }
 
 class OStreamAppender {
 public:
-    OStreamAppender(std::ostream& os) : _os(&os) {}
-    void Append(const char* b, size_t n) { _os->write(b, n); }
+    OStreamAppender(std::ostream& os) : _os(&os) { __builtin_trap() /* STUB: not implemented */; }
+    void Append(const char* b, size_t n) { __builtin_trap() /* STUB: not implemented */; }
 private:
     std::ostream* _os;
 };
 
 class StringAppender {
 public:
-    StringAppender(std::string* str) : _str(str) {}
-    void Append(const char* b, size_t n) { _str->append(b, n); }
+    StringAppender(std::string* str) : _str(str) { __builtin_trap() /* STUB: not implemented */; }
+    void Append(const char* b, size_t n) { __builtin_trap() /* STUB: not implemented */; }
 private:
     std::string* _str;
 };
 
 template <typename Appender>
-static void PrintIOBuf(Appender* appender, const IOBuf& b, size_t max_length) {
-    BinaryCharPrinter<Appender> printer(appender);
-    const size_t n = b.backing_block_num();
-    size_t nw = 0;
-    for (size_t i = 0; i < n; ++i) {
-        StringPiece blk = b.backing_block(i);
-        for (size_t j = 0; j < blk.size(); ++j) {
-            if (nw >= max_length) {
-                printer.Flush();
-                char buf[48];
-                int len = snprintf(buf, sizeof(buf), "...<skipping %" PRIu64 " bytes>",
-                        (uint64_t)(b.size() - nw));
-                appender->Append(buf, len);
-                return;
-            }
-            ++nw;
-            printer.PushChar(blk[j]);
-        }
-    }
-}
+static void PrintIOBuf(Appender* appender, const IOBuf& b, size_t max_length) { __builtin_trap() /* STUB: not implemented */; }
 
 template <typename Appender>
-static void PrintString(Appender* appender, const StringPiece& s, size_t max_length) {
-    BinaryCharPrinter<Appender> printer(appender);
-    for (size_t i = 0; i < s.size(); ++i) {
-        if (i >= max_length) {
-            printer.Flush();
-            char buf[48];
-            int len = snprintf(buf, sizeof(buf), "...<skipping %" PRIu64 " bytes>",
-                               (uint64_t)(s.size() - i));
-            appender->Append(buf, len);
-            return;
-        }
-        printer.PushChar(s[i]);
-    }
-}
+static void PrintString(Appender* appender, const StringPiece& s, size_t max_length) { __builtin_trap() /* STUB: not implemented */; }
 
-void ToPrintable::Print(std::ostream& os) const {
-    OStreamAppender appender(os);
-    if (_iobuf) {
-        PrintIOBuf(&appender, *_iobuf, _max_length);
-    } else if (!_str.empty()) {
-        PrintString(&appender, _str, _max_length);
-    }
-}
+void ToPrintable::Print(std::ostream& os) const { __builtin_trap() /* STUB: not implemented */; }
 
-std::string ToPrintableString(const IOBuf& data, size_t max_length) {
-    std::string result;
-    StringAppender appender(&result);
-    PrintIOBuf(&appender, data, max_length);
-    return result;
-}
+std::string ToPrintableString(const IOBuf& data, size_t max_length) { __builtin_trap() /* STUB: not implemented */; }
 
-std::string ToPrintableString(const StringPiece& data, size_t max_length) {
-    std::string result;
-    StringAppender appender(&result);
-    PrintString(&appender, data, max_length);
-    return result;
-}
+std::string ToPrintableString(const StringPiece& data, size_t max_length) { __builtin_trap() /* STUB: not implemented */; }
 
-std::string ToPrintableString(const void* data, size_t n, size_t max_length) {
-    std::string result;
-    StringAppender appender(&result);
-    PrintString(&appender, StringPiece((const char*)data, n), max_length);
-    return result;
-}
+std::string ToPrintableString(const void* data, size_t n, size_t max_length) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace butil

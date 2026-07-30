@@ -60,9 +60,9 @@ class rv {
     T& r_;
 
 public:
-    explicit rv(T& r) : r_(r) {}
-    T* operator->() {return &r_;}
-    T& operator*() {return r_;}
+    explicit rv(T& r) : r_(r) { __builtin_trap() /* STUB: not implemented */; }
+    T* operator->() { __builtin_trap() /* STUB: not implemented */; }
+    T& operator*() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <class T>
@@ -78,9 +78,7 @@ typename butil::enable_if<
     !up_detail::is_convertible<T, up_detail::rv<T> >::value,
     T&
 >::type
-move(T& t) {
-    return t;
-}
+move(T& t) { __builtin_trap() /* STUB: not implemented */; }
 
 template <class T>
 inline
@@ -88,9 +86,7 @@ typename butil::enable_if <
     !up_detail::is_convertible<T, up_detail::rv<T> >::value,
     const T&
 >::type
-move(const T& t) {
-    return t;
-}
+move(const T& t) { __builtin_trap() /* STUB: not implemented */; }
 
 template <class T>
 inline
@@ -98,9 +94,7 @@ typename butil::enable_if <
     up_detail::is_convertible<T, up_detail::rv<T> >::value,
     T
 >::type
-move(T& t) {
-    return T(up_detail::rv<T>(t));
-}
+move(T& t) { __builtin_trap() /* STUB: not implemented */; }
 
 template <class T>
 inline
@@ -108,9 +102,7 @@ typename butil::enable_if <
     butil::is_reference<T>::value,
     T
 >::type
-forward(typename up_detail::identity<T>::type t) {
-    return t;
-}
+forward(typename up_detail::identity<T>::type t) { __builtin_trap() /* STUB: not implemented */; }
 
 template <class T>
 inline
@@ -118,9 +110,7 @@ typename butil::enable_if <
     !butil::is_reference<T>::value,
     T
 >::type
-forward(typename up_detail::identity<T>::type& t) {
-    return move(t);
-}
+forward(typename up_detail::identity<T>::type& t) { __builtin_trap() /* STUB: not implemented */; }
 
 template <class T>
 inline
@@ -128,9 +118,7 @@ typename butil::enable_if <
     !butil::is_reference<T>::value,
     T
 >::type
-forward(const typename up_detail::identity<T>::type& t) {
-    return move(const_cast<T&>(t));
-}
+forward(const typename up_detail::identity<T>::type& t) { __builtin_trap() /* STUB: not implemented */; }
 
 namespace up_detail {
 
@@ -146,17 +134,17 @@ class UniquePtrStorage {
     UniquePtrStorage(const UniquePtrStorage&);
     UniquePtrStorage& operator=(const UniquePtrStorage&);
 public:
-    operator rv<UniquePtrStorage>() {return rv<UniquePtrStorage>(*this);}
+    operator rv<UniquePtrStorage>() { __builtin_trap() /* STUB: not implemented */; }
 
-    UniquePtrStorage() : t1_(), t2_() {}
-    explicit UniquePtrStorage(T1 t1) : t1_(move(t1)), t2_() {}
-    UniquePtrStorage(T1 t1, T2 t2) : t1_(move(t1)), t2_(forward<T2>(t2)) {}
+    UniquePtrStorage() : t1_(), t2_() { __builtin_trap() /* STUB: not implemented */; }
+    explicit UniquePtrStorage(T1 t1) : t1_(move(t1)), t2_() { __builtin_trap() /* STUB: not implemented */; }
+    UniquePtrStorage(T1 t1, T2 t2) : t1_(move(t1)), t2_(forward<T2>(t2)) { __builtin_trap() /* STUB: not implemented */; }
 
-          T1& first()       {return t1_;}
-    const T1& first() const {return t1_;}
+          T1& first()       { __builtin_trap() /* STUB: not implemented */; }
+    const T1& first() const { __builtin_trap() /* STUB: not implemented */; }
 
-          T2_reference second()       {return t2_;}
-    T2_const_reference second() const {return t2_;}
+          T2_reference second()       { __builtin_trap() /* STUB: not implemented */; }
+    T2_const_reference second() const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <class T1, class T2>
@@ -167,49 +155,39 @@ class UniquePtrStorage<T1, T2, true> : private T2 {
     UniquePtrStorage(const UniquePtrStorage&);
     UniquePtrStorage& operator=(const UniquePtrStorage&);
 public:
-    operator rv<UniquePtrStorage>() {return rv<UniquePtrStorage>(*this);}
+    operator rv<UniquePtrStorage>() { __builtin_trap() /* STUB: not implemented */; }
 
-    UniquePtrStorage() : t1_() {}
-    explicit UniquePtrStorage(T1 t1) : t1_(move(t1)) {}
-    UniquePtrStorage(T1 t1, T2 t2) : t2_(move(t2)), t1_(move(t1)) {}
+    UniquePtrStorage() : t1_() { __builtin_trap() /* STUB: not implemented */; }
+    explicit UniquePtrStorage(T1 t1) : t1_(move(t1)) { __builtin_trap() /* STUB: not implemented */; }
+    UniquePtrStorage(T1 t1, T2 t2) : t2_(move(t2)), t1_(move(t1)) { __builtin_trap() /* STUB: not implemented */; }
 
-          T1& first()       {return t1_;}
-    const T1& first() const {return t1_;}
+          T1& first()       { __builtin_trap() /* STUB: not implemented */; }
+    const T1& first() const { __builtin_trap() /* STUB: not implemented */; }
 
-          T2& second()       {return *this;}
-    const T2& second() const {return *this;}
+          T2& second()       { __builtin_trap() /* STUB: not implemented */; }
+    const T2& second() const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <class T1, class T2, bool b>
 inline
 void
-swap(UniquePtrStorage<T1, T2, b>& x, UniquePtrStorage<T1, T2, b>& y) {
-    using std::swap;
-    swap(x.first(), y.first());
-    swap(x.second(), y.second());
-}
+swap(UniquePtrStorage<T1, T2, b>& x, UniquePtrStorage<T1, T2, b>& y) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // up_detail
 
 template <class T>
 struct default_delete {
-    default_delete() {}
+    default_delete() { __builtin_trap() /* STUB: not implemented */; }
     template <class U>
         default_delete(const default_delete<U>&,
-            typename butil::enable_if<up_detail::is_convertible<U*, T*>::value>::type* = 0) {}
+            typename butil::enable_if<up_detail::is_convertible<U*, T*>::value>::type* = 0) { __builtin_trap() /* STUB: not implemented */; }
 
-    void operator()(T* ptr) const {
-        BAIDU_CASSERT(sizeof(T) > 0, T_is_empty);
-        delete ptr;
-    }
+    void operator()(T* ptr) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <class T>
 struct default_delete<T[]> {
-    void operator()(T* ptr) const {
-        BAIDU_CASSERT(sizeof(T) > 0, T_is_empty);
-        delete [] ptr;
-    }
+    void operator()(T* ptr) const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
 
@@ -271,24 +249,18 @@ private:
     unique_ptr& operator=(unique_ptr&);
 
 public:
-    operator up_detail::rv<unique_ptr>() {
-        return up_detail::rv<unique_ptr>(*this);
-    }
+    operator up_detail::rv<unique_ptr>() { __builtin_trap() /* STUB: not implemented */; }
     unique_ptr(up_detail::rv<unique_ptr> r)
-        : ptr_(r->release(), forward<deleter_type>(r->get_deleter())) {}
-    unique_ptr& operator=(up_detail::rv<unique_ptr> r) {
-        reset(r->release());
-        ptr_.second() = move(r->get_deleter());
-        return *this;
-    }
+        : ptr_(r->release(), forward<deleter_type>(r->get_deleter())) { __builtin_trap() /* STUB: not implemented */; }
+    unique_ptr& operator=(up_detail::rv<unique_ptr> r) { __builtin_trap() /* STUB: not implemented */; }
 
-    unique_ptr() {}
+    unique_ptr() { __builtin_trap() /* STUB: not implemented */; }
 
-    explicit unique_ptr(pointer p) : ptr_(p) {}
+    explicit unique_ptr(pointer p) : ptr_(p) { __builtin_trap() /* STUB: not implemented */; }
 
     unique_ptr(pointer p, typename butil::conditional<butil::is_reference<D>::value,
                volatile typename butil::remove_reference<D>::type&, D>::type d)
-        : ptr_(move(p), forward<D>(const_cast<typename butil::add_reference<D>::type>(d))) {}
+        : ptr_(move(p), forward<D>(const_cast<typename butil::add_reference<D>::type>(d))) { __builtin_trap() /* STUB: not implemented */; }
 
     template <class U, class E>
     unique_ptr(unique_ptr<U, E> u,
@@ -301,47 +273,27 @@ public:
                    !butil::is_reference<deleter_type>::value ||
                    butil::is_same<deleter_type, E>::value)
                >::type* = 0)
-        : ptr_(u.release(), forward<D>(forward<E>(u.get_deleter()))) {}
+        : ptr_(u.release(), forward<D>(forward<E>(u.get_deleter()))) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~unique_ptr() {
-        BAIDU_CASSERT(!butil::is_reference<deleter_type>::value, deleter_is_ref);
-        BAIDU_CASSERT(!butil::is_pointer<deleter_type>::value, deleter_is_pointer);
-        reset();
-    }
+    ~unique_ptr() { __builtin_trap() /* STUB: not implemented */; }
 
-    unique_ptr& operator=(int nat::*) {
-        reset();
-        return *this;
-    }
+    unique_ptr& operator=(int nat::*) { __builtin_trap() /* STUB: not implemented */; }
 
     template <class U, class E>
-    unique_ptr& operator=(unique_ptr<U, E> u) {
-            reset(u.release());
-            ptr_.second() = move(u.get_deleter());
-            return *this;
-        }
+    unique_ptr& operator=(unique_ptr<U, E> u) { __builtin_trap() /* STUB: not implemented */; }
 
-    typename butil::add_reference<T>::type operator*() const {return *get();}
-    pointer operator->() const {return get();}
-    pointer get() const {return ptr_.first();}
-    deleter_reference       get_deleter()       {return ptr_.second();}
-    deleter_const_reference get_deleter() const {return ptr_.second();}
-    operator int nat::*() const {return get() ? &nat::for_bool_ : 0;}
+    typename butil::add_reference<T>::type operator*() const { __builtin_trap() /* STUB: not implemented */; }
+    pointer operator->() const { __builtin_trap() /* STUB: not implemented */; }
+    pointer get() const { __builtin_trap() /* STUB: not implemented */; }
+    deleter_reference       get_deleter()       { __builtin_trap() /* STUB: not implemented */; }
+    deleter_const_reference get_deleter() const { __builtin_trap() /* STUB: not implemented */; }
+    operator int nat::*() const { __builtin_trap() /* STUB: not implemented */; }
 
-    void reset(pointer p = pointer()) {
-        pointer t = get();
-        if (t != pointer())
-            get_deleter()(t);
-        ptr_.first() = p;
-    }
+    void reset(pointer p = pointer()) { __builtin_trap() /* STUB: not implemented */; }
 
-    pointer release() {
-        pointer tmp = get();
-        ptr_.first() = pointer();
-        return tmp;
-    }
+    pointer release() { __builtin_trap() /* STUB: not implemented */; }
 
-    void swap(unique_ptr& u) {up_detail::swap(ptr_, u.ptr_);}
+    void swap(unique_ptr& u) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 template <class T, class D>
@@ -363,49 +315,32 @@ private:
     unique_ptr& operator=(unique_ptr&);
 
 public:
-    operator up_detail::rv<unique_ptr>() {return up_detail::rv<unique_ptr>(*this);}
+    operator up_detail::rv<unique_ptr>() { __builtin_trap() /* STUB: not implemented */; }
     unique_ptr(up_detail::rv<unique_ptr> r)
-        : ptr_(r->release(), forward<deleter_type>(r->get_deleter())) {}
-    unique_ptr& operator=(up_detail::rv<unique_ptr> r) {
-        reset(r->release());
-        ptr_.second() = move(r->get_deleter());
-        return *this;
-    }
+        : ptr_(r->release(), forward<deleter_type>(r->get_deleter())) { __builtin_trap() /* STUB: not implemented */; }
+    unique_ptr& operator=(up_detail::rv<unique_ptr> r) { __builtin_trap() /* STUB: not implemented */; }
 
-    unique_ptr() {}
+    unique_ptr() { __builtin_trap() /* STUB: not implemented */; }
 
-    explicit unique_ptr(pointer p) : ptr_(p) {}
+    explicit unique_ptr(pointer p) : ptr_(p) { __builtin_trap() /* STUB: not implemented */; }
 
     unique_ptr(pointer p, typename butil::conditional<butil::is_reference<D>::value,
                volatile typename butil::remove_reference<D>::type&, D>::type d)
-        : ptr_(move(p), forward<D>(const_cast<typename butil::add_reference<D>::type>(d))) {}
+        : ptr_(move(p), forward<D>(const_cast<typename butil::add_reference<D>::type>(d))) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~unique_ptr() {
-        BAIDU_CASSERT(!butil::is_reference<deleter_type>::value, deleter_is_ref);
-        BAIDU_CASSERT(!butil::is_pointer<deleter_type>::value, deleter_is_pointer);
-        reset();
-    }
+    ~unique_ptr() { __builtin_trap() /* STUB: not implemented */; }
 
-    T& operator[](size_t i) const {return get()[i];}
-    pointer get() const {return ptr_.first();}
-    deleter_reference       get_deleter()       {return ptr_.second();}
-    deleter_const_reference get_deleter() const {return ptr_.second();}
-    operator int nat::*() const {return get() ? &nat::for_bool_ : 0;}
+    T& operator[](size_t i) const { __builtin_trap() /* STUB: not implemented */; }
+    pointer get() const { __builtin_trap() /* STUB: not implemented */; }
+    deleter_reference       get_deleter()       { __builtin_trap() /* STUB: not implemented */; }
+    deleter_const_reference get_deleter() const { __builtin_trap() /* STUB: not implemented */; }
+    operator int nat::*() const { __builtin_trap() /* STUB: not implemented */; }
 
-    void reset(pointer p = pointer()) {
-        pointer t = get();
-        if (t != pointer())
-            get_deleter()(t);
-        ptr_.first() = p;
-    }
+    void reset(pointer p = pointer()) { __builtin_trap() /* STUB: not implemented */; }
 
-    pointer release() {
-        pointer tmp = get();
-        ptr_.first() = pointer();
-        return tmp;
-    }
+    pointer release() { __builtin_trap() /* STUB: not implemented */; }
 
-    void swap(unique_ptr& u) {up_detail::swap(ptr_, u.ptr_);}
+    void swap(unique_ptr& u) { __builtin_trap() /* STUB: not implemented */; }
 private:
     template <class U>
     explicit unique_ptr(
@@ -420,51 +355,37 @@ private:
 template<class T, class D>
 inline
 void
-swap(unique_ptr<T, D>& x, unique_ptr<T, D>& y) {
-    x.swap(y);
-}
+swap(unique_ptr<T, D>& x, unique_ptr<T, D>& y) { __builtin_trap() /* STUB: not implemented */; }
 
 template<class T1, class D1, class T2, class D2>
 inline
 bool
-operator==(const unique_ptr<T1, D1>& x, const unique_ptr<T2, D2>& y) {
-    return x.get() == y.get();
-}
+operator==(const unique_ptr<T1, D1>& x, const unique_ptr<T2, D2>& y) { __builtin_trap() /* STUB: not implemented */; }
 
 template<class T1, class D1, class T2, class D2>
 inline
 bool
-operator!=(const unique_ptr<T1, D1>& x, const unique_ptr<T2, D2>& y) {
-    return !(x == y);
-}
+operator!=(const unique_ptr<T1, D1>& x, const unique_ptr<T2, D2>& y) { __builtin_trap() /* STUB: not implemented */; }
 
 template<class T1, class D1, class T2, class D2> 
 inline
 bool
-operator<(const unique_ptr<T1, D1>& x, const unique_ptr<T2, D2>& y) {
-    return x.get() < y.get();
-}
+operator<(const unique_ptr<T1, D1>& x, const unique_ptr<T2, D2>& y) { __builtin_trap() /* STUB: not implemented */; }
 
 template<class T1, class D1, class T2, class D2> 
 inline
 bool
-operator<=(const unique_ptr<T1, D1>& x, const unique_ptr<T2, D2>& y) {
-    return !(y < x);
-}
+operator<=(const unique_ptr<T1, D1>& x, const unique_ptr<T2, D2>& y) { __builtin_trap() /* STUB: not implemented */; }
 
 template<class T1, class D1, class T2, class D2> 
 inline
 bool
-operator>(const unique_ptr<T1, D1>& x, const unique_ptr<T2, D2>& y) {
-    return y < x;
-}
+operator>(const unique_ptr<T1, D1>& x, const unique_ptr<T2, D2>& y) { __builtin_trap() /* STUB: not implemented */; }
 
 template<class T1, class D1, class T2, class D2> 
 inline
 bool
-operator>=(const unique_ptr<T1, D1>& x, const unique_ptr<T2, D2>& y) {
-    return !(x < y);
-}
+operator>=(const unique_ptr<T1, D1>& x, const unique_ptr<T2, D2>& y) { __builtin_trap() /* STUB: not implemented */; }
 
 }  // namespace std
 

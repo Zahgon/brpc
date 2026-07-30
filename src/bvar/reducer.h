@@ -40,9 +40,9 @@ template<typename O, typename T, typename Op>
 class SeriesSamplerImpl : public Sampler {
 public:
     SeriesSamplerImpl(O* owner, const Op& op)
-        : _owner(owner), _series(op) {}
-    void take_sample() override { _series.append(_owner->get_value()); }
-    void describe(std::ostream& os) { _series.describe(os, nullptr); }
+        : _owner(owner), _series(op) { __builtin_trap() /* STUB: not implemented */; }
+    void take_sample() override { __builtin_trap() /* STUB: not implemented */; }
+    void describe(std::ostream& os) { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     O* _owner;
@@ -60,91 +60,37 @@ public:
 
     template<typename U = T, typename std::enable_if<
         !std::is_constructible<Counter, U>::value, bool>::type = false>
-    BabylonVariable(U) {}
+    BabylonVariable(U) { __builtin_trap() /* STUB: not implemented */; }
     // For Maxer.
     template<typename U = T, typename std::enable_if<
         std::is_constructible<Counter, U>::value, bool>::type = false>
-    BabylonVariable(U default_value) : _counter(default_value) {}
+    BabylonVariable(U default_value) : _counter(default_value) { __builtin_trap() /* STUB: not implemented */; }
 
     DISALLOW_COPY_AND_MOVE(BabylonVariable);
 
-    ~BabylonVariable() override {
-        hide();
-        if (nullptr != _sampler) {
-            _sampler->destroy();
-        }
-        if (nullptr != _series_sampler) {
-            _series_sampler->destroy();
-        }
-    }
+    ~BabylonVariable() override { __builtin_trap() /* STUB: not implemented */; }
 
-    BabylonVariable& operator<<(T value) {
-        _counter << value;
-        return *this;
-    }
+    BabylonVariable& operator<<(T value) { __builtin_trap() /* STUB: not implemented */; }
 
-    sampler_type* get_sampler() {
-        if (nullptr == _sampler) {
-            _sampler = new sampler_type(this);
-            _sampler->schedule();
-        }
-        return _sampler;
-    }
+    sampler_type* get_sampler() { __builtin_trap() /* STUB: not implemented */; }
 
-    T get_value() const {
-        return _counter.value();
-    }
+    T get_value() const { __builtin_trap() /* STUB: not implemented */; }
 
-    T reset() {
-        if (BAIDU_UNLIKELY((!butil::is_same<VoidOp, InvOp>::value))) {
-            CHECK(false) << "You should not call Reducer<" << butil::class_name_str<T>()
-                         << ", " << butil::class_name_str<Op>() << ">::get_value() when a"
-                         << " Window<> is used because the operator does not have inverse.";
-            return get_value();
-        }
+    T reset() { __builtin_trap() /* STUB: not implemented */; }
 
-        T result = _counter.value();
-        _counter.reset();
-        return result;
-    }
+    bool valid() const { __builtin_trap() /* STUB: not implemented */; }
 
-    bool valid() const { return true; }
+    const Op& op() const { __builtin_trap() /* STUB: not implemented */; }
+    const InvOp& inv_op() const { __builtin_trap() /* STUB: not implemented */; }
 
-    const Op& op() const { return _op; }
-    const InvOp& inv_op() const { return _inv_op;}
+    void describe(std::ostream& os, bool quote_string) const override { __builtin_trap() /* STUB: not implemented */; }
 
-    void describe(std::ostream& os, bool quote_string) const override {
-        if (butil::is_same<T, std::string>::value && quote_string) {
-            os << '"' << get_value() << '"';
-        } else {
-            os << get_value();
-        }
-    }
-
-    int describe_series(std::ostream& os, const SeriesOptions& options) const override {
-        if (nullptr == _series_sampler) {
-            return 1;
-        }
-        if (!options.test_only) {
-            _series_sampler->describe(os);
-        }
-        return 0;
-    }
+    int describe_series(std::ostream& os, const SeriesOptions& options) const override { __builtin_trap() /* STUB: not implemented */; }
 
 protected:
     int expose_impl(const butil::StringPiece& prefix,
                     const butil::StringPiece& name,
-                    DisplayFilter display_filter) override {
-        const int rc = Variable::expose_impl(prefix, name, display_filter);
-        if (rc == 0 && nullptr == _series_sampler &&
-            !butil::is_same<InvOp, VoidOp>::value &&
-            !butil::is_same<T, std::string>::value &&
-            FLAGS_save_series) {
-            _series_sampler = new series_sampler_type(this, _op);
-            _series_sampler->schedule();
-        }
-        return rc;
-    }
+                    DisplayFilter display_filter) override { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     Counter _counter;
@@ -202,20 +148,9 @@ public:
     explicit Reducer(typename butil::add_cr_non_integral<T>::type identity = T(),
                      const Op& op = Op(), const InvOp& inv_op = InvOp())
         : _combiner(std::make_shared<combiner_type>(identity, identity, op))
-        , _sampler(nullptr) , _series_sampler(nullptr) , _inv_op(inv_op) {}
+        , _sampler(nullptr) , _series_sampler(nullptr) , _inv_op(inv_op) { __builtin_trap() /* STUB: not implemented */; }
 
-    ~Reducer() override {
-        // Calling hide() manually is a MUST required by Variable.
-        hide();
-        if (_sampler) {
-            _sampler->destroy();
-            _sampler = nullptr;
-        }
-        if (_series_sampler) {
-            _series_sampler->destroy();
-            _series_sampler = nullptr;
-        }
-    }
+    ~Reducer() override { __builtin_trap() /* STUB: not implemented */; }
 
     // Add a value.
     // Returns self reference for chaining.
@@ -224,71 +159,34 @@ public:
     // Get reduced value.
     // Notice that this function walks through threads that ever add values
     // into this reducer. You should avoid calling it frequently.
-    T get_value() const {
-        CHECK(!(butil::is_same<InvOp, detail::VoidOp>::value) || _sampler == nullptr)
-            << "You should not call Reducer<" << butil::class_name_str<T>()
-            << ", " << butil::class_name_str<Op>() << ">::get_value() when a"
-            << " Window<> is used because the operator does not have inverse.";
-        return _combiner->combine_agents();
-    }
+    T get_value() const { __builtin_trap() /* STUB: not implemented */; }
 
 
     // Reset the reduced value to T().
     // Returns the reduced value before reset.
-    T reset() { return _combiner->reset_all_agents(); }
+    T reset() { __builtin_trap() /* STUB: not implemented */; }
 
-    void describe(std::ostream& os, bool quote_string) const override {
-        if (butil::is_same<T, std::string>::value && quote_string) {
-            os << '"' << get_value() << '"';
-        } else {
-            os << get_value();
-        }
-    }
+    void describe(std::ostream& os, bool quote_string) const override { __builtin_trap() /* STUB: not implemented */; }
     
 #ifdef BAIDU_INTERNAL
-    void get_value(boost::any* value) const override { *value = get_value(); }
+    void get_value(boost::any* value) const override { __builtin_trap() /* STUB: not implemented */; }
 #endif
 
     // True if this reducer is constructed successfully.
-    bool valid() const { return _combiner->valid(); }
+    bool valid() const { __builtin_trap() /* STUB: not implemented */; }
 
     // Get instance of Op.
-    const Op& op() const { return _combiner->op(); }
-    const InvOp& inv_op() const { return _inv_op; }
+    const Op& op() const { __builtin_trap() /* STUB: not implemented */; }
+    const InvOp& inv_op() const { __builtin_trap() /* STUB: not implemented */; }
     
-    sampler_type* get_sampler() {
-        if (nullptr == _sampler) {
-            _sampler = new sampler_type(this);
-            _sampler->schedule();
-        }
-        return _sampler;
-    }
+    sampler_type* get_sampler() { __builtin_trap() /* STUB: not implemented */; }
 
-    int describe_series(std::ostream& os, const SeriesOptions& options) const override {
-        if (_series_sampler == nullptr) {
-            return 1;
-        }
-        if (!options.test_only) {
-            _series_sampler->describe(os);
-        }
-        return 0;
-    }
+    int describe_series(std::ostream& os, const SeriesOptions& options) const override { __builtin_trap() /* STUB: not implemented */; }
     
 protected:
     int expose_impl(const butil::StringPiece& prefix,
                     const butil::StringPiece& name,
-                    DisplayFilter display_filter) override {
-        const int rc = Variable::expose_impl(prefix, name, display_filter);
-        if (rc == 0 &&
-            _series_sampler == nullptr &&
-            !butil::is_same<InvOp, detail::VoidOp>::value &&
-            !butil::is_same<T, std::string>::value &&
-            FLAGS_save_series) {
-            _series_sampler = new SeriesSampler(this, _combiner->op());
-            _series_sampler->schedule();
-        }
-        return rc;
-    }
+                    DisplayFilter display_filter) override { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     shared_combiner_type _combiner;
@@ -299,16 +197,7 @@ private:
 
 template <typename T, typename Op, typename InvOp>
 inline Reducer<T, Op, InvOp>& Reducer<T, Op, InvOp>::operator<<(
-    typename butil::add_cr_non_integral<T>::type value) {
-    // It's wait-free for most time
-    agent_type* agent = _combiner->get_or_create_tls_agent();
-    if (__builtin_expect(!agent, 0)) {
-        LOG(FATAL) << "Fail to create agent";
-        return *this;
-    }
-    agent->element.modify(_combiner->op(), value);
-    return *this;
-}
+    typename butil::add_cr_non_integral<T>::type value) { __builtin_trap() /* STUB: not implemented */; }
 
 // =================== Common reducers ===================
 
@@ -321,13 +210,13 @@ template <typename Tp>
 struct AddTo {
     void operator()(Tp & lhs,
                     typename butil::add_cr_non_integral<Tp>::type rhs) const
-    { lhs += rhs; }
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 template <typename Tp>
 struct MinusFrom {
     void operator()(Tp & lhs,
                     typename butil::add_cr_non_integral<Tp>::type rhs) const
-    { lhs -= rhs; }
+    { __builtin_trap() /* STUB: not implemented */; }
 };
 } // namespace detail
 
@@ -338,15 +227,11 @@ public:
     typedef T value_type;
     typedef typename Base::sampler_type sampler_type;
 
-    Adder() : Base() {}
-    Adder(const butil::StringPiece& name) : Base() {
-        this->expose(name);
-    }
+    Adder() : Base() { __builtin_trap() /* STUB: not implemented */; }
+    Adder(const butil::StringPiece& name) : Base() { __builtin_trap() /* STUB: not implemented */; }
     Adder(const butil::StringPiece& prefix,
-          const butil::StringPiece& name) : Base() {
-        this->expose_as(prefix, name);
-    }
-    ~Adder() override { Variable::hide(); }
+          const butil::StringPiece& name) : Base() { __builtin_trap() /* STUB: not implemented */; }
+    ~Adder() override { __builtin_trap() /* STUB: not implemented */; }
 };
 
 #if WITH_BABYLON_COUNTER
@@ -376,12 +261,7 @@ namespace detail {
 template <typename Tp> 
 struct MaxTo {
     void operator()(Tp & lhs, 
-                    typename butil::add_cr_non_integral<Tp>::type rhs) const {
-        // Use operator< as well.
-        if (lhs < rhs) {
-            lhs = rhs;
-        }
-    }
+                    typename butil::add_cr_non_integral<Tp>::type rhs) const { __builtin_trap() /* STUB: not implemented */; }
 };
 
 class LatencyRecorderBase;
@@ -394,31 +274,22 @@ public:
     typedef T value_type;
     typedef typename Base::sampler_type sampler_type;
 
-    Maxer() : Base(std::numeric_limits<T>::min()) {}
+    Maxer() : Base(std::numeric_limits<T>::min()) { __builtin_trap() /* STUB: not implemented */; }
     Maxer(const butil::StringPiece& name)
-        : Base(std::numeric_limits<T>::min()) {
-        this->expose(name);
-    }
+        : Base(std::numeric_limits<T>::min()) { __builtin_trap() /* STUB: not implemented */; }
     Maxer(const butil::StringPiece& prefix, const butil::StringPiece& name)
-        : Base(std::numeric_limits<T>::min()) {
-        this->expose_as(prefix, name);
-    }
-    ~Maxer() override { Variable::hide(); }
+        : Base(std::numeric_limits<T>::min()) { __builtin_trap() /* STUB: not implemented */; }
+    ~Maxer() override { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     friend class detail::LatencyRecorderBase;
     // The following private funcition a now used in LatencyRecorder,
     // it's dangerous so we don't make them public
-    explicit Maxer(T default_value) : Base(default_value) {
-    }
+    explicit Maxer(T default_value) : Base(default_value) { __builtin_trap() /* STUB: not implemented */; }
     Maxer(T default_value, const butil::StringPiece& prefix,
           const butil::StringPiece& name) 
-        : Base(default_value) {
-        this->expose_as(prefix, name);
-    }
-    Maxer(T default_value, const butil::StringPiece& name) : Base(default_value) {
-        this->expose(name);
-    }
+        : Base(default_value) { __builtin_trap() /* STUB: not implemented */; }
+    Maxer(T default_value, const butil::StringPiece& name) : Base(default_value) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 #if WITH_BABYLON_COUNTER
@@ -428,15 +299,9 @@ class ConcurrentMaxer : public babylon::GenericsConcurrentMaxer<T> {
     typedef babylon::GenericsConcurrentMaxer<T> Base;
 public:
     ConcurrentMaxer() = default;
-    ConcurrentMaxer(T default_value) : _default_value(default_value) {}
+    ConcurrentMaxer(T default_value) : _default_value(default_value) { __builtin_trap() /* STUB: not implemented */; }
 
-    T value() const {
-        T result;
-        if (!Base::value(result)) {
-            return _default_value;
-        }
-        return std::max(result, _default_value);
-    }
+    T value() const { __builtin_trap() /* STUB: not implemented */; }
 private:
     T _default_value{0};
 };
@@ -462,15 +327,11 @@ public:
 private:
 friend class detail::LatencyRecorderBase;
 
-    Maxer(T default_value) : Base(default_value) {}
+    Maxer(T default_value) : Base(default_value) { __builtin_trap() /* STUB: not implemented */; }
     Maxer(T default_value, const butil::StringPiece& prefix, const butil::StringPiece& name)
-        : Base(default_value) {
-        Variable::expose_as(prefix, name);
-    }
+        : Base(default_value) { __builtin_trap() /* STUB: not implemented */; }
     Maxer(T default_value, const butil::StringPiece& name)
-        : Base(default_value) {
-        Variable::expose(name);
-    }
+        : Base(default_value) { __builtin_trap() /* STUB: not implemented */; }
 };
 #endif // WITH_BABYLON_COUNTER
 
@@ -481,11 +342,7 @@ namespace detail {
 template <typename Tp>
 struct MinTo {
     void operator()(Tp & lhs,
-                    typename butil::add_cr_non_integral<Tp>::type rhs) const {
-        if (rhs < lhs) {
-            lhs = rhs;
-        }
-    }
+                    typename butil::add_cr_non_integral<Tp>::type rhs) const { __builtin_trap() /* STUB: not implemented */; }
 };
 }  // namespace detail
 
@@ -496,16 +353,12 @@ public:
     typedef T value_type;
     typedef typename Base::sampler_type sampler_type;
 
-    Miner() : Base(std::numeric_limits<T>::max()) {}
+    Miner() : Base(std::numeric_limits<T>::max()) { __builtin_trap() /* STUB: not implemented */; }
     Miner(const butil::StringPiece& name)
-        : Base(std::numeric_limits<T>::max()) {
-        this->expose(name);
-    }
+        : Base(std::numeric_limits<T>::max()) { __builtin_trap() /* STUB: not implemented */; }
     Miner(const butil::StringPiece& prefix, const butil::StringPiece& name)
-        : Base(std::numeric_limits<T>::max()) {
-        this->expose_as(prefix, name);
-    }
-    ~Miner() override { Variable::hide(); }
+        : Base(std::numeric_limits<T>::max()) { __builtin_trap() /* STUB: not implemented */; }
+    ~Miner() override { __builtin_trap() /* STUB: not implemented */; }
 };
 
 #if WITH_BABYLON_COUNTER

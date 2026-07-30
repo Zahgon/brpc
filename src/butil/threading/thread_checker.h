@@ -30,11 +30,9 @@ namespace butil {
 // right version for your build configuration.
 class ThreadCheckerDoNothing {
  public:
-  bool CalledOnValidThread() const {
-    return true;
-  }
+  bool CalledOnValidThread() const { __builtin_trap() /* STUB: not implemented */; }
 
-  void DetachFromThread() {}
+  void DetachFromThread() { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // ThreadChecker is a helper class used to help verify that some methods of a

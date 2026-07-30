@@ -110,55 +110,20 @@ MessageHandler find_message_handler(const std::string& full_name);
 
 // inline impl.
 inline size_t MessageHandler::parse_from_iobuf_prefix(
-    ::google::protobuf::Message* msg, const ::butil::IOBuf& buf) {
-    if (parse == NULL) {
-        LOG(ERROR) << "`parse' is NULL";
-        return 0;
-    }
-    ::butil::IOBufAsZeroCopyInputStream zc_stream(buf);
-    return parse(msg, &zc_stream);
-}
+    ::google::protobuf::Message* msg, const ::butil::IOBuf& buf) { __builtin_trap() /* STUB: not implemented */; }
 
 inline bool MessageHandler::parse_from_iobuf(
-    ::google::protobuf::Message* msg, const ::butil::IOBuf& buf) {
-    if (parse == NULL) {
-        LOG(ERROR) << "`parse' is NULL";
-        return 0;
-    }
-    ::butil::IOBufAsZeroCopyInputStream zc_stream(buf);
-    return parse(msg, &zc_stream) == buf.size();
-}
+    ::google::protobuf::Message* msg, const ::butil::IOBuf& buf) { __builtin_trap() /* STUB: not implemented */; }
 
 inline size_t MessageHandler::parse_from_array_prefix(
-    ::google::protobuf::Message* msg, const void* data, int size) {
-    if (parse == NULL) {
-        LOG(ERROR) << "`parse' is NULL";
-        return 0;
-    }
-    ::google::protobuf::io::ArrayInputStream zc_stream(data, size);
-    return parse(msg, &zc_stream);
-}
+    ::google::protobuf::Message* msg, const void* data, int size) { __builtin_trap() /* STUB: not implemented */; }
 
 inline bool MessageHandler::parse_from_array(
-    ::google::protobuf::Message* msg, const void* data, int size) {
-    if (parse == NULL) {
-        LOG(ERROR) << "`parse' is NULL";
-        return 0;
-    }
-    ::google::protobuf::io::ArrayInputStream zc_stream(data, size);
-    return (int)parse(msg, &zc_stream) == size;
-}
+    ::google::protobuf::Message* msg, const void* data, int size) { __builtin_trap() /* STUB: not implemented */; }
 
 inline bool MessageHandler::serialize_to_iobuf(
     const ::google::protobuf::Message& msg,
-    ::butil::IOBuf* buf, SerializationFormat format) {
-    if (serialize == NULL) {
-        LOG(ERROR) << "`serialize' is NULL";
-        return false;
-    }
-    ::butil::IOBufAsZeroCopyOutputStream zc_stream(buf);
-    return serialize(msg, &zc_stream, format);
-}
+    ::butil::IOBuf* buf, SerializationFormat format) { __builtin_trap() /* STUB: not implemented */; }
 
 } // namespace mcpack2pb
 

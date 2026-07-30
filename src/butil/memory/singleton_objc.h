@@ -39,13 +39,9 @@
 // sending |release| messages.
 template<typename Type>
 struct DefaultSingletonObjCTraits : public DefaultSingletonTraits<Type> {
-  static Type* New() {
-    return [[Type alloc] init];
-  }
+  static Type* New() { __builtin_trap() /* STUB: not implemented */; }
 
-  static void Delete(Type* object) {
-    [object release];
-  }
+  static void Delete(Type* object) { __builtin_trap() /* STUB: not implemented */; }
 };
 
 // Exactly like Singleton, but without the DefaultSingletonObjCTraits as the

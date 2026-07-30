@@ -58,60 +58,34 @@ class CancelableCallback;
 template <>
 class CancelableCallback<void(void)> {
  public:
-  CancelableCallback() : weak_factory_(this) {}
+  CancelableCallback() : weak_factory_(this) { __builtin_trap() /* STUB: not implemented */; }
 
   // |callback| must not be null.
   explicit CancelableCallback(const butil::Callback<void(void)>& callback)
       : weak_factory_(this),
-        callback_(callback) {
-    DCHECK(!callback.is_null());
-    InitializeForwarder();
-  }
+        callback_(callback) { __builtin_trap() /* STUB: not implemented */; }
 
-  ~CancelableCallback() {}
+  ~CancelableCallback() { __builtin_trap() /* STUB: not implemented */; }
 
   // Cancels and drops the reference to the wrapped callback.
-  void Cancel() {
-    weak_factory_.InvalidateWeakPtrs();
-    forwarder_.Reset();
-    callback_.Reset();
-  }
+  void Cancel() { __builtin_trap() /* STUB: not implemented */; }
 
   // Returns true if the wrapped callback has been cancelled.
-  bool IsCancelled() const {
-    return callback_.is_null();
-  }
+  bool IsCancelled() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Sets |callback| as the closure that may be cancelled. |callback| may not
   // be null. Outstanding and any previously wrapped callbacks are cancelled.
-  void Reset(const butil::Callback<void(void)>& callback) {
-    DCHECK(!callback.is_null());
-
-    // Outstanding tasks (e.g., posted to a message loop) must not be called.
-    Cancel();
-
-    // |forwarder_| is no longer valid after Cancel(), so re-bind.
-    InitializeForwarder();
-
-    callback_ = callback;
-  }
+  void Reset(const butil::Callback<void(void)>& callback) { __builtin_trap() /* STUB: not implemented */; }
 
   // Returns a callback that can be disabled by calling Cancel().
-  const butil::Callback<void(void)>& callback() const {
-    return forwarder_;
-  }
+  const butil::Callback<void(void)>& callback() const { __builtin_trap() /* STUB: not implemented */; }
 
  private:
-  void Forward() {
-    callback_.Run();
-  }
+  void Forward() { __builtin_trap() /* STUB: not implemented */; }
 
   // Helper method to bind |forwarder_| using a weak pointer from
   // |weak_factory_|.
-  void InitializeForwarder() {
-    forwarder_ = butil::Bind(&CancelableCallback<void(void)>::Forward,
-                            weak_factory_.GetWeakPtr());
-  }
+  void InitializeForwarder() { __builtin_trap() /* STUB: not implemented */; }
 
   // Used to ensure Forward() is not run when this object is destroyed.
   butil::WeakPtrFactory<CancelableCallback<void(void)> > weak_factory_;
@@ -128,60 +102,34 @@ class CancelableCallback<void(void)> {
 template <typename A1>
 class CancelableCallback<void(A1)> {
  public:
-  CancelableCallback() : weak_factory_(this) {}
+  CancelableCallback() : weak_factory_(this) { __builtin_trap() /* STUB: not implemented */; }
 
   // |callback| must not be null.
   explicit CancelableCallback(const butil::Callback<void(A1)>& callback)
       : weak_factory_(this),
-        callback_(callback) {
-    DCHECK(!callback.is_null());
-    InitializeForwarder();
-  }
+        callback_(callback) { __builtin_trap() /* STUB: not implemented */; }
 
-  ~CancelableCallback() {}
+  ~CancelableCallback() { __builtin_trap() /* STUB: not implemented */; }
 
   // Cancels and drops the reference to the wrapped callback.
-  void Cancel() {
-    weak_factory_.InvalidateWeakPtrs();
-    forwarder_.Reset();
-    callback_.Reset();
-  }
+  void Cancel() { __builtin_trap() /* STUB: not implemented */; }
 
   // Returns true if the wrapped callback has been cancelled.
-  bool IsCancelled() const {
-    return callback_.is_null();
-  }
+  bool IsCancelled() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Sets |callback| as the closure that may be cancelled. |callback| may not
   // be null. Outstanding and any previously wrapped callbacks are cancelled.
-  void Reset(const butil::Callback<void(A1)>& callback) {
-    DCHECK(!callback.is_null());
-
-    // Outstanding tasks (e.g., posted to a message loop) must not be called.
-    Cancel();
-
-    // |forwarder_| is no longer valid after Cancel(), so re-bind.
-    InitializeForwarder();
-
-    callback_ = callback;
-  }
+  void Reset(const butil::Callback<void(A1)>& callback) { __builtin_trap() /* STUB: not implemented */; }
 
   // Returns a callback that can be disabled by calling Cancel().
-  const butil::Callback<void(A1)>& callback() const {
-    return forwarder_;
-  }
+  const butil::Callback<void(A1)>& callback() const { __builtin_trap() /* STUB: not implemented */; }
 
  private:
-  void Forward(A1 a1) const {
-    callback_.Run(a1);
-  }
+  void Forward(A1 a1) const { __builtin_trap() /* STUB: not implemented */; }
 
   // Helper method to bind |forwarder_| using a weak pointer from
   // |weak_factory_|.
-  void InitializeForwarder() {
-    forwarder_ = butil::Bind(&CancelableCallback<void(A1)>::Forward,
-                            weak_factory_.GetWeakPtr());
-  }
+  void InitializeForwarder() { __builtin_trap() /* STUB: not implemented */; }
 
   // Used to ensure Forward() is not run when this object is destroyed.
   butil::WeakPtrFactory<CancelableCallback<void(A1)> > weak_factory_;
@@ -198,60 +146,34 @@ class CancelableCallback<void(A1)> {
 template <typename A1, typename A2>
 class CancelableCallback<void(A1, A2)> {
  public:
-  CancelableCallback() : weak_factory_(this) {}
+  CancelableCallback() : weak_factory_(this) { __builtin_trap() /* STUB: not implemented */; }
 
   // |callback| must not be null.
   explicit CancelableCallback(const butil::Callback<void(A1, A2)>& callback)
       : weak_factory_(this),
-        callback_(callback) {
-    DCHECK(!callback.is_null());
-    InitializeForwarder();
-  }
+        callback_(callback) { __builtin_trap() /* STUB: not implemented */; }
 
-  ~CancelableCallback() {}
+  ~CancelableCallback() { __builtin_trap() /* STUB: not implemented */; }
 
   // Cancels and drops the reference to the wrapped callback.
-  void Cancel() {
-    weak_factory_.InvalidateWeakPtrs();
-    forwarder_.Reset();
-    callback_.Reset();
-  }
+  void Cancel() { __builtin_trap() /* STUB: not implemented */; }
 
   // Returns true if the wrapped callback has been cancelled.
-  bool IsCancelled() const {
-    return callback_.is_null();
-  }
+  bool IsCancelled() const { __builtin_trap() /* STUB: not implemented */; }
 
   // Sets |callback| as the closure that may be cancelled. |callback| may not
   // be null. Outstanding and any previously wrapped callbacks are cancelled.
-  void Reset(const butil::Callback<void(A1, A2)>& callback) {
-    DCHECK(!callback.is_null());
-
-    // Outstanding tasks (e.g., posted to a message loop) must not be called.
-    Cancel();
-
-    // |forwarder_| is no longer valid after Cancel(), so re-bind.
-    InitializeForwarder();
-
-    callback_ = callback;
-  }
+  void Reset(const butil::Callback<void(A1, A2)>& callback) { __builtin_trap() /* STUB: not implemented */; }
 
   // Returns a callback that can be disabled by calling Cancel().
-  const butil::Callback<void(A1, A2)>& callback() const {
-    return forwarder_;
-  }
+  const butil::Callback<void(A1, A2)>& callback() const { __builtin_trap() /* STUB: not implemented */; }
 
  private:
-  void Forward(A1 a1, A2 a2) const {
-    callback_.Run(a1, a2);
-  }
+  void Forward(A1 a1, A2 a2) const { __builtin_trap() /* STUB: not implemented */; }
 
   // Helper method to bind |forwarder_| using a weak pointer from
   // |weak_factory_|.
-  void InitializeForwarder() {
-    forwarder_ = butil::Bind(&CancelableCallback<void(A1, A2)>::Forward,
-                            weak_factory_.GetWeakPtr());
-  }
+  void InitializeForwarder() { __builtin_trap() /* STUB: not implemented */; }
 
   // Used to ensure Forward() is not run when this object is destroyed.
   butil::WeakPtrFactory<CancelableCallback<void(A1, A2)> > weak_factory_;

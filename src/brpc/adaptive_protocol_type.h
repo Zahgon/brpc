@@ -34,7 +34,7 @@ namespace brpc {
 ProtocolType StringToProtocolType(const butil::StringPiece& type,
                                   bool print_log_on_unknown);
 inline ProtocolType StringToProtocolType(const butil::StringPiece& type)
-{ return StringToProtocolType(type, true); }
+{ __builtin_trap() /* STUB: not implemented */; }
 
 // Convert a ProtocolType to a c-style string.
 const char* ProtocolTypeToString(ProtocolType);
@@ -42,45 +42,21 @@ const char* ProtocolTypeToString(ProtocolType);
 // Assignable by both ProtocolType and names.
 class AdaptiveProtocolType {
 public:
-    explicit AdaptiveProtocolType() : _type(PROTOCOL_UNKNOWN) {}
-    explicit AdaptiveProtocolType(ProtocolType type) : _type(type) {}
-    explicit AdaptiveProtocolType(butil::StringPiece name) { *this = name; }
-    ~AdaptiveProtocolType() {}
+    explicit AdaptiveProtocolType() : _type(PROTOCOL_UNKNOWN) { __builtin_trap() /* STUB: not implemented */; }
+    explicit AdaptiveProtocolType(ProtocolType type) : _type(type) { __builtin_trap() /* STUB: not implemented */; }
+    explicit AdaptiveProtocolType(butil::StringPiece name) { __builtin_trap() /* STUB: not implemented */; }
+    ~AdaptiveProtocolType() { __builtin_trap() /* STUB: not implemented */; }
 
-    void operator=(ProtocolType type) {
-        _type = type;
-        _name.clear();
-        _param.clear();
-    }
+    void operator=(ProtocolType type) { __builtin_trap() /* STUB: not implemented */; }
 
-    void operator=(butil::StringPiece name) {
-        butil::StringPiece param;
-        const size_t pos = name.find(':');
-        if (pos != butil::StringPiece::npos) {
-            param = name.substr(pos + 1);
-            name.remove_suffix(name.size() - pos);
-        }
-        _type = StringToProtocolType(name);
-        if (_type == PROTOCOL_UNKNOWN) {
-            _name.assign(name.data(), name.size());
-        } else {
-            _name.clear();
-        }
-        if (!param.empty()) {
-            _param.assign(param.data(), param.size());
-        } else {
-            _param.clear();
-        }
-    };
+    void operator=(butil::StringPiece name) { __builtin_trap() /* STUB: not implemented */; };
 
-    operator ProtocolType() const { return _type; }
+    operator ProtocolType() const { __builtin_trap() /* STUB: not implemented */; }
 
-    const char* name() const {
-        return _name.empty() ? ProtocolTypeToString(_type) : _name.c_str();
-    }
+    const char* name() const { __builtin_trap() /* STUB: not implemented */; }
 
-    bool has_param() const { return !_param.empty(); }
-    const std::string& param() const { return _param; }
+    bool has_param() const { __builtin_trap() /* STUB: not implemented */; }
+    const std::string& param() const { __builtin_trap() /* STUB: not implemented */; }
 
 private:
     ProtocolType _type;
